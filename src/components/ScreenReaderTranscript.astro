@@ -1,0 +1,69 @@
+---
+/**
+ * "Co słyszy czytnik ekranu" for one scene.
+ * Unverified by default: shows "Przybliżony odczyt, do weryfikacji" (CLAUDE.md, "Zasady dem" 8).
+ * Set `verified` only when the scenario marks the readings as verified. Never invent verified readings.
+ */
+import InlineText from './InlineText.astro';
+
+export interface TranscriptReading {
+  /** e.g. "Zła wersja", "Dobra wersja" */
+  label: string;
+  /** Scenario text, "≈" and **bold** allowed. */
+  text: string;
+}
+
+export interface TranscriptRow {
+  /** e.g. "Po strzałce w dół (Windows)"; optional for single-version scenes. */
+  situation?: string;
+  readings: TranscriptReading[];
+}
+
+interface Props {
+  heading: string;
+  headingLevel: 3 | 4;
+  rows: TranscriptRow[];
+  verified?: boolean;
+}
+
+const { heading, headingLevel, rows, verified = false } = Astro.props;
+const Heading = `h${headingLevel}` as 'h3' | 'h4';
+---
+
+<section class="flex flex-col gap-3">
+  <Heading class="text-xl">{heading}</Heading>
+
+  {
+    !verified && (
+      <p>
+        <span class="inline-block rounded border border-border px-2 text-sm font-semibold">
+          Przybliżony odczyt, do weryfikacji
+        </span>
+      </p>
+    )
+  }
+
+  <ul class="flex flex-col gap-3">
+    {
+      rows.map((row) => (
+        <li class="rounded-lg border border-border p-4">
+          {row.situation && (
+            <p class="mb-2 font-bold">
+              <InlineText text={row.situation} />
+            </p>
+          )}
+          <dl class="flex flex-col gap-2">
+            {row.readings.map((reading) => (
+              <div>
+                <dt class="font-semibold text-muted">{reading.label}:</dt>
+                <dd>
+                  <InlineText text={reading.text} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))
+    }
+  </ul>
+</section>
