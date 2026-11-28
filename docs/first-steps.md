@@ -4,6 +4,9 @@ Gotowe prompty do skopiowania, w tej kolejności. **Jedno zadanie na sesję.** P
 
 ---
 
+## Zawsze przed zadaniem
+Read CLAUDE.md and [the script file]. Show the plan first.”
+
 ## Krok 1: Projekt Astro
 
 > Przeczytaj CLAUDE.md oraz pliki w docs/. Utwórz w tym folderze nowy projekt Astro (pusty szablon, TypeScript strict) z użyciem pnpm. Nie usuwaj ani nie nadpisuj CLAUDE.md i folderu docs/. Dodaj .nvmrc, netlify.toml i .gitignore. Zainicjuj repozytorium git i zrób pierwszy commit. Najpierw pokaż plan. Tłumacz mi po kolei, co robisz, bo robię to pierwszy raz.

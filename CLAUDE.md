@@ -25,7 +25,7 @@ Nie buduj innych randek, dopóki `docs/decisions.md` nie zmieni etapu. Strona st
 - **Astro** (najnowsza stabilna wersja), **TypeScript**, wyłącznie statyczny output. Bez SSR, backendu, bazy danych i kont użytkowników.
 - **Menedżer pakietów: pnpm.** Nigdy nie używaj npm ani yarn i nie twórz `package-lock.json` ani `yarn.lock`. W `package.json` ustaw pole `packageManager` (aktualna wersja pnpm).
 - **Node 26** (wersja na komputerze Product Ownera). Wpisz `26` do `.nvmrc` i ustaw tę samą wersję dla Netlify w `netlify.toml` (`NODE_VERSION`), żeby lokalnie i na Netlify budowało się na tym samym Node. Wersję pnpm w polu `packageManager` ustaw na zainstalowaną lokalnie (`pnpm --version`).
-- **Bez frameworków UI** (React, Vue, Svelte…) i **bez Tailwind.** Czysty HTML, CSS ze zmiennymi w `src/styles/`, JavaScript tylko w `<script>` i tylko tam, gdzie scenariusz tego wymaga.
+- **Bez frameworków UI** (React, Vue, Svelte…). Czysty HTML + CSS z Tailwind ze zmiennymi, JavaScript tylko w `<script>` i tylko tam, gdzie scenariusz tego wymaga.
 - Treść randek w **Content Collections** (`src/content/dates/`), schemat w `src/content.config.ts`.
 - **Hosting: Netlify** (build: `pnpm build`, publish: `dist`). Konfiguracja w `netlify.toml`.
 - **Zero zasobów z zewnątrz:** bez CDN, fontów Google, zewnętrznych skryptów, cookies i analityki. Fonty systemowe.

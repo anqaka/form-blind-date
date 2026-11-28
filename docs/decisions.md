@@ -8,7 +8,7 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 
 | ID | Data | Decyzja |
 |---|---|---|
-| D-001 | 2026-11-27 | Jeden projekt Astro. Na start tylko „Randka w ciemno z formularzem”. „Rodzina Formularzowskich” to osobny, późniejszy etap na tych samych komponentach. |
+| D-001 | 2026-11-27 | Jeden projekt Astro. Na start tylko „Randka w ciemno z formularzem”. |
 | D-002 | 2026-11-27 | Statyczne pliki, bez backendu, bazy danych i kont. Hosting: repozytorium na GitHubie i Netlify. Domena (Netlify lub własna) do decyzji na końcu prac. |
 | D-003 | 2026-11-27 | Narratorka: swatka **Ally** (gra słów: a11y). |
 | D-004 | 2026-11-27 | Ton: śmiejemy się z formularzy, nigdy z ludzi. „Ty” bez założeń o płci, kandydaci na zmianę Pan / Pani. |
