@@ -1,0 +1,36 @@
+---
+/** Numbered list of tester steps with optional sub-steps. Used by TestSteps. */
+import InlineText from './InlineText.astro';
+
+/** A step is scenario text (**bold** allowed), optionally with numbered sub-steps. */
+export type TestStep = string | { text: string; substeps: string[] };
+
+interface Props {
+  steps: TestStep[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="flex list-decimal flex-col gap-2 pl-6">
+  {
+    steps.map((step) =>
+      typeof step === 'string' ? (
+        <li>
+          <InlineText text={step} />
+        </li>
+      ) : (
+        <li>
+          <InlineText text={step.text} />
+          <ol class="mt-2 flex list-decimal flex-col gap-1 pl-6">
+            {step.substeps.map((sub) => (
+              <li>
+                <InlineText text={sub} />
+              </li>
+            ))}
+          </ol>
+        </li>
+      ),
+    )
+  }
+</ol>
