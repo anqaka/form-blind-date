@@ -1,0 +1,149 @@
+---
+/**
+ * "Ściąga": success criteria, techniques, failures, links, test sets.
+ * Criteria names come from src/data/wcag.ts (single source).
+ */
+import InlineText from './InlineText.astro';
+import { type CriterionId, wcag, formatCriterion, techniqueUrl } from '../data/wcag';
+import { platformOrder, formatTestSet } from '../data/platforms';
+
+export interface TechniqueRef {
+  /** e.g. "G80", "F36" */
+  code: string;
+  /** Polish description from the scenario. */
+  text: string;
+}
+
+export interface CheatSheetLink {
+  /** Text before the link, e.g. "Wzorzec dobrej daty w trzech polach" */
+  intro?: string;
+  label: string;
+  href: string;
+  /** Language of the target page, e.g. "en" */
+  hreflang?: string;
+}
+
+interface Props {
+  criteria: CriterionId[];
+  techniques?: TechniqueRef[];
+  failures?: TechniqueRef[];
+  links?: CheatSheetLink[];
+  showTestSets?: boolean;
+  heading?: string;
+  headingLevel?: 2 | 3;
+}
+
+const {
+  criteria,
+  techniques = [],
+  failures = [],
+  links = [],
+  showTestSets = true,
+  heading = 'Ściąga',
+  headingLevel = 2,
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const SubHeading = `h${headingLevel + 1}` as 'h3' | 'h4';
+const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium sukcesu';
+---
+
+<section class="flex flex-col gap-4">
+  <Heading class="text-2xl">{heading}</Heading>
+
+  <div class="flex flex-col gap-2">
+    <SubHeading class="text-lg">{criteriaHeading}</SubHeading>
+    <ul class="flex flex-col gap-2">
+      {
+        criteria.map((id) => (
+          <li>
+            <p class="font-semibold">{formatCriterion(id)}</p>
+            <ul class="flex flex-wrap gap-x-4">
+              <li>
+                <a href={wcag[id].translationUrl} class="inline-flex min-h-6 items-center">
+                  Treść po polsku<span class="sr-only">: {id}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={wcag[id].understandingUrl}
+                  hreflang="en"
+                  class="inline-flex min-h-6 items-center"
+                >
+                  Wyjaśnienie W3C (po angielsku)<span class="sr-only">: {id}</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  {
+    techniques.length > 0 && (
+      <div class="flex flex-col gap-2">
+        <SubHeading class="text-lg">Techniki wystarczające</SubHeading>
+        <ul class="flex list-disc flex-col gap-1 pl-6">
+          {techniques.map((t) => (
+            <li>
+              <a href={techniqueUrl(t.code)} hreflang="en">
+                {t.code}
+              </a>
+              : <InlineText text={t.text} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    failures.length > 0 && (
+      <div class="flex flex-col gap-2">
+        <SubHeading class="text-lg">Typowe błędy (failures)</SubHeading>
+        <ul class="flex list-disc flex-col gap-1 pl-6">
+          {failures.map((t) => (
+            <li>
+              <a href={techniqueUrl(t.code)} hreflang="en">
+                {t.code}
+              </a>
+              : <InlineText text={t.text} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    links.length > 0 && (
+      <div class="flex flex-col gap-2">
+        <SubHeading class="text-lg">Wzorce i linki</SubHeading>
+        <ul class="flex list-disc flex-col gap-1 pl-6">
+          {links.map((link) => (
+            <li>
+              {link.intro && <>{link.intro}: </>}
+              <a href={link.href} hreflang={link.hreflang}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    showTestSets && (
+      <div class="flex flex-col gap-2">
+        <SubHeading class="text-lg">Zestawy testowe</SubHeading>
+        <ul class="flex list-disc flex-col gap-1 pl-6">
+          {platformOrder.map((id) => (
+            <li>{formatTestSet(id)}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>

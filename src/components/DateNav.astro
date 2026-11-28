@@ -1,0 +1,57 @@
+---
+/**
+ * Previous / next date. A neighbour that is not ready yet is shown as text with "Wkrótce", without a link.
+ */
+import { type BlindDate, dates, dateUrl } from '../data/dates';
+
+interface Props {
+  /** Number of the current date (1–12). */
+  current: number;
+}
+
+const { current } = Astro.props;
+const index = dates.findIndex((d) => d.number === current);
+const previous: BlindDate | undefined = dates[index - 1];
+const next: BlindDate | undefined = dates[index + 1];
+
+const neighbours = [
+  { date: previous, label: 'Poprzednia randka', arrow: '←', rel: 'prev' },
+  { date: next, label: 'Następna randka', arrow: '→', rel: 'next' },
+].filter((n): n is typeof n & { date: BlindDate } => Boolean(n.date));
+
+const title = (d: BlindDate) => `Randka ${d.number}: „${d.title}”`;
+---
+
+<nav aria-label="Poprzednia i następna randka" class="flex flex-col gap-4 print:hidden">
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {
+      neighbours.map(({ date, label, arrow, rel }) => (
+        <li class:list={['rounded-lg border border-border p-4', rel === 'next' && 'sm:text-right']}>
+          {date.status === 'active' ? (
+            <a href={dateUrl(date)} rel={rel} class="flex min-h-11 flex-col">
+              <span class="text-sm text-muted">
+                {rel === 'prev' && <span aria-hidden="true">{arrow} </span>}
+                {label}
+                {rel === 'next' && <span aria-hidden="true"> {arrow}</span>}
+              </span>
+              <span class="font-semibold">{title(date)}</span>
+            </a>
+          ) : (
+            <p class="flex flex-col">
+              <span class="text-sm text-muted">{label}</span>
+              <span class="font-semibold">{title(date)}</span>
+              <span>
+                <span class="inline-block rounded border border-border px-2 text-sm font-semibold">
+                  Wkrótce
+                </span>
+              </span>
+            </p>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  <p>
+    <a href="/dates" class="inline-flex min-h-11 items-center">Wszystkie randki</a>
+  </p>
+</nav>

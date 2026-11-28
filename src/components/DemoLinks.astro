@@ -1,0 +1,84 @@
+---
+/**
+ * List of micro-scenes with links to the bad / good demo (docs/product.md, section 5, point 6).
+ * Links have hidden context, so a screen reader's list of links can tell them apart:
+ * you see "Czerwona flaga", you hear "Czerwona flaga: zła wersja, scena 6A".
+ * The visible text stays at the start of the name (KS 2.5.3).
+ */
+import InlineText from './InlineText.astro';
+import { flags } from '../data/flags';
+
+export interface DemoScene {
+  /** e.g. "6A" */
+  id: string;
+  title: string;
+  /** One sentence from the scenario. */
+  summary: string;
+  /** Paired scene. */
+  bad?: string;
+  good?: string;
+  /** Single-version scene (e.g. 6D). */
+  single?: { href: string; label: string };
+}
+
+interface Props {
+  scenes: DemoScene[];
+  headingLevel: 3 | 4;
+}
+
+const { scenes, headingLevel } = Astro.props;
+const Heading = `h${headingLevel}` as 'h3' | 'h4';
+
+const linkClass =
+  'inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-bg px-3 font-semibold';
+---
+
+<ul class="flex flex-col gap-4">
+  {
+    scenes.map((scene) => (
+      <li class="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4">
+        <Heading class="text-xl">
+          {scene.id}: {scene.title}
+        </Heading>
+        <p>
+          <InlineText text={scene.summary} />
+        </p>
+        <ul class="flex flex-wrap gap-3">
+          {scene.bad && (
+            <li>
+              <a href={scene.bad} class={linkClass}>
+                <span aria-hidden="true">{flags.red.emoji}</span>
+                <span>
+                  {flags.red.label}
+                  <span class="sr-only">: zła wersja, scena {scene.id}</span>
+                </span>
+              </a>
+            </li>
+          )}
+          {scene.good && (
+            <li>
+              <a href={scene.good} class={linkClass}>
+                <span aria-hidden="true">{flags.green.emoji}</span>
+                <span>
+                  {flags.green.label}
+                  <span class="sr-only">: dobra wersja, scena {scene.id}</span>
+                </span>
+              </a>
+            </li>
+          )}
+          {scene.single && (
+            <li>
+              <a href={scene.single.href} class={linkClass}>
+                <span aria-hidden="true">{flags.green.emoji}</span>
+                <span>
+                  {scene.single.label}
+                  <span class="sr-only">: scena {scene.id}</span>
+                </span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </li>
+    ))
+  }
+</ul>
