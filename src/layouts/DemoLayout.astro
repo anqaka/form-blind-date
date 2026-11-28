@@ -1,0 +1,102 @@
+---
+/**
+ * Frame for every demo page (CLAUDE.md "Zasady dem", docs/product.md section 6, scenario 3.1).
+ * Order (PO decision): h1 → back link → banner → information → context → form (slot)
+ * → "Co sprawdzić" (<details>) → link to the twin version.
+ * Always noindex. The form and any <script> come from the page via the default slot.
+ */
+import BaseLayout from './BaseLayout.astro';
+import TestSteps, { type TestStep } from '../components/TestSteps.astro';
+import InlineText from '../components/InlineText.astro';
+
+type Variant = 'bad' | 'good' | 'single';
+
+interface Banner {
+  /** Bold opening, e.g. "Zła wersja: celowy błąd." */
+  title: string;
+  text: string;
+  /** Version name for the browser tab, e.g. "zła wersja" */
+  inTitle: string;
+}
+
+interface Props {
+  /** Date number, e.g. 6 → back link to /dates/06 */
+  date: number;
+  /** Scene h1, verbatim from the scenario. */
+  sceneTitle: string;
+  /** 1–2 sentences of scene context. */
+  context: string;
+  variant: Variant;
+  /** Tester steps for "Co sprawdzić". */
+  steps: TestStep[];
+  /** Link to the twin page (paired scenes only). */
+  twinHref?: string;
+  /** Required for single-version scenes; overrides the default banner otherwise. */
+  banner?: Banner;
+  description: string;
+}
+
+const DEFAULT_BANNERS: Record<'bad' | 'good', Banner> = {
+  bad: {
+    title: 'Zła wersja: celowy błąd.',
+    text: 'Ta strona zawiera błąd opisany w scenie. Reszta formularza jest poprawna.',
+    inTitle: 'zła wersja',
+  },
+  good: {
+    title: 'Dobra wersja.',
+    text: 'Tak powinno to działać.',
+    inTitle: 'dobra wersja',
+  },
+};
+
+const { date, sceneTitle, context, variant, steps, twinHref, banner, description } = Astro.props;
+
+const activeBanner = banner ?? (variant === 'single' ? undefined : DEFAULT_BANNERS[variant]);
+if (!activeBanner) {
+  throw new Error(`DemoLayout: a single-version scene ("${sceneTitle}") needs a banner.`);
+}
+if (variant !== 'single' && !twinHref) {
+  throw new Error(`DemoLayout: a paired scene ("${sceneTitle}") needs twinHref.`);
+}
+
+const slug = String(date).padStart(2, '0');
+const pageTitle = `${sceneTitle} (${activeBanner.inTitle}) · Randka ${date}`;
+const twinLabel = variant === 'bad' ? 'Zobacz dobrą wersję' : 'Zobacz złą wersję';
+const bannerBorder = variant === 'bad' ? 'border-flag-red' : 'border-flag-green';
+---
+
+<BaseLayout title={pageTitle} description={description} noindex>
+  <div class="flex max-w-3xl flex-col gap-6">
+    <h1 class="text-3xl sm:text-4xl">{sceneTitle}</h1>
+
+    <p>
+      <a href={`/dates/${slug}`} class="inline-flex min-h-11 items-center">
+        <span aria-hidden="true">←&nbsp;</span>Wróć do randki {date}
+      </a>
+    </p>
+
+    <p class:list={['rounded-r-lg border-l-4 bg-surface p-4', bannerBorder]}>
+      <strong>{activeBanner.title}</strong>{' '}{activeBanner.text}
+    </p>
+
+    <p class="text-muted">Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.</p>
+
+    <p class="text-lg">
+      <InlineText text={context} />
+    </p>
+
+    <slot />
+
+    <TestSteps steps={steps} collapsible />
+
+    {
+      twinHref && (
+        <p>
+          <a href={twinHref} class="inline-flex min-h-11 items-center font-semibold">
+            {twinLabel}
+          </a>
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>
