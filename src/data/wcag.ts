@@ -54,6 +54,24 @@ export const wcag = {
 
 export type CriterionId = keyof typeof wcag;
 
+/** W3C technique families, by code prefix. */
+const techniqueFolders: Record<string, string> = {
+  G: 'general',
+  H: 'html',
+  C: 'css',
+  ARIA: 'aria',
+  SCR: 'client-side-script',
+  F: 'failures',
+};
+
+/** "G80" → https://www.w3.org/WAI/WCAG22/Techniques/general/G80 */
+export const techniqueUrl = (code: string): string => {
+  const prefix = code.match(/^[A-Z]+/)?.[0] ?? '';
+  const folder = techniqueFolders[prefix];
+  if (!folder) throw new Error(`Unknown WCAG technique code: ${code}`);
+  return `https://www.w3.org/WAI/WCAG22/Techniques/${folder}/${code}`;
+};
+
 /** "3.2.2 Podczas wprowadzania danych (A)" */
 export const formatCriterion = (id: CriterionId): string => {
   const c = wcag[id];

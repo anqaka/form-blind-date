@@ -1,0 +1,28 @@
+---
+/**
+ * Renders scenario text verbatim, with two small conveniences:
+ * - **bold** → <strong> (scenarios use bold mid-sentence),
+ * - "≈" stays visible but is hidden from screen readers
+ *   (otherwise NVDA reads "almost equal to" before every approximate reading).
+ * Produces no other HTML, so it is safe for any string.
+ */
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+const segments = text.split('**').map((chunk, index) => ({
+  bold: index % 2 === 1,
+  pieces: chunk.split('≈'),
+}));
+---
+
+{
+  segments.map(({ bold, pieces }) => {
+    const content = pieces.map((piece, i) =>
+      i === 0 ? piece : [<span aria-hidden="true">≈</span>, piece],
+    );
+    return bold ? <strong>{content}</strong> : content;
+  })
+}
