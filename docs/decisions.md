@@ -30,6 +30,7 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 | D-020 | 2026-11-28 | Nazwa techniczna projektu (repozytorium, folder, projekt Netlify): **`form-blind-date`**. Tytuł na stronie zostaje po polsku: „Randka w ciemno z formularzem”. |
 | D-021 | 2026-11-28 | **Zestawy testowe:** (1) **NVDA + Chrome** (Windows), (2) **VoiceOver + Brave** (macOS, silnik Chromium), (3) **TalkBack + Chrome** (Android). Testy klawiaturą na zestawach 1 i 2, testy gestami na zestawie 3. Firefox i Safari poza zakresem. |
 | D-022 | 2026-11-28 | Środowisko: **macOS, Node 26, pnpm 12**. Ta sama wersja Node lokalnie i na Netlify (`.nvmrc`, `NODE_VERSION`). |
+| D-023 | 2026-11-28 | Style CSS: **Tailwind**. 
 
 ## Otwarte (do decyzji)
 
