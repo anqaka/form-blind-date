@@ -1,0 +1,16 @@
+# Netlify configuration for form-blind-date.
+
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  # Same Node major version as locally (.nvmrc), see D-022.
+  NODE_VERSION = "26"
+
+# Demo pages contain deliberate errors: keep them out of search engines.
+# (The pages also have <meta name="robots" content="noindex">.)
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

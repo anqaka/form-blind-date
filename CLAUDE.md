@@ -1,0 +1,127 @@
+# Randka w ciemno z formularzem: instrukcje dla Claude Code
+
+## O projekcie
+
+Statyczna strona edukacyjna zbudowana w Astro. Uczy ręcznego testowania dostępności formularzy przez serię 12 „randek”: każda randka to jeden obszar wytycznych audytowych, a każdy kandydat to formularz z „czerwoną flagą” (błędem) albo „zieloną flagą” (dobrym rozwiązaniem).
+
+- Pełny opis produktu: `docs/product.md`
+- Rejestr decyzji (obowiązujący): `docs/decisions.md`
+- Scenariusze randek (specyfikacja do budowy): `docs/scenarios/`
+- Wytyczne źródłowe: `docs/guidelines/forms-audit.md` + `docs/guidelines/proposed-corrections.md`
+
+**Obecny etap: PILOT, czyli tylko randka 6 (Pan Filtr).**
+Nie buduj innych randek, dopóki `docs/decisions.md` nie zmieni etapu. Strona startowa i lista randek mogą pokazywać pozostałe randki jako nieklikalne „wkrótce”.
+
+## Zawsze, przy każdym zadaniu
+
+1. Przeczytaj ten plik, `docs/product.md`, `docs/decisions.md` i scenariusz, którego dotyczy zadanie.
+2. **Najpierw przedstaw plan** i poczekaj na akceptację. Dopiero potem zmieniaj pliki. Wyjątek: drobne poprawki, o które poproszono wprost.
+3. Product Owner pracuje z Claude Code pierwszy raz. **Tłumacz prostym językiem**, co robisz i dlaczego. Zanim uruchomisz polecenie w terminalu, powiedz w jednym zdaniu, co ono zrobi.
+4. Po zakończeniu: krótko podsumuj zmiany i **podaj listę kroków do ręcznego przetestowania** (klawiatura, NVDA + Chrome, VoiceOver + Brave, TalkBack), z adresami stron w podglądzie lokalnym.
+5. Jeśli scenariusz jest niejasny, sprzeczny albo coś jest technicznie niewykonalne: **zapytaj, nie zgaduj**.
+
+## Technologia
+
+- **Astro** (najnowsza stabilna wersja), **TypeScript**, wyłącznie statyczny output. Bez SSR, backendu, bazy danych i kont użytkowników.
+- **Menedżer pakietów: pnpm.** Nigdy nie używaj npm ani yarn i nie twórz `package-lock.json` ani `yarn.lock`. W `package.json` ustaw pole `packageManager` (aktualna wersja pnpm).
+- **Node 26** (wersja na komputerze Product Ownera). Wpisz `26` do `.nvmrc` i ustaw tę samą wersję dla Netlify w `netlify.toml` (`NODE_VERSION`), żeby lokalnie i na Netlify budowało się na tym samym Node. Wersję pnpm w polu `packageManager` ustaw na zainstalowaną lokalnie (`pnpm --version`).
+- **Bez frameworków UI** (React, Vue, Svelte…) i **bez Tailwind.** Czysty HTML, CSS ze zmiennymi w `src/styles/`, JavaScript tylko w `<script>` i tylko tam, gdzie scenariusz tego wymaga.
+- Treść randek w **Content Collections** (`src/content/dates/`), schemat w `src/content.config.ts`.
+- **Hosting: Netlify** (build: `pnpm build`, publish: `dist`). Konfiguracja w `netlify.toml`.
+- **Zero zasobów z zewnątrz:** bez CDN, fontów Google, zewnętrznych skryptów, cookies i analityki. Fonty systemowe.
+
+## Nazewnictwo
+
+- Foldery, pliki, komponenty, zmienne, klasy CSS, nazwy gałęzi i opisy commitów: **po angielsku**.
+- Cała treść widoczna dla użytkownika: **po polsku**. `<html lang="pl">`.
+- Adresy URL oparte na numerach: `/dates/06`, `/demo/06/6a-bad` (decyzja D-019).
+
+### Docelowa struktura
+
+```
+src/
+  content.config.ts
+  content/dates/06.md            # treść strony randki (frontmatter + sekcje)
+  data/wcag.ts                   # KS: numer, nazwa PL, poziom, link do W3C
+  data/dates.ts                  # lista 12 randek (numer, tytuł, kandydat, status)
+  layouts/BaseLayout.astro
+  layouts/DemoLayout.astro
+  components/
+    Verdict.astro                # werdykt flagowy (także osobny dla każdej platformy)
+    TestSteps.astro              # „Jak sprawdzić?”
+    ScreenReaderTranscript.astro # „Co słyszy czytnik”
+    DemoLinks.astro              # lista mikro-scen z linkami zła/dobra
+    CheatSheet.astro             # „Ściąga”: KS, techniki, linki
+    DateNav.astro                # poprzednia / następna randka
+  pages/
+    index.astro
+    dates/index.astro
+    dates/[slug].astro
+    demo/06/...                  # strony dem randki 6
+  styles/global.css
+docs/                            # dokumentacja produktu (nie jest publikowana)
+```
+
+## Dostępność strony (warunek konieczny)
+
+Strona o dostępności z błędami dostępności traci wiarygodność.
+
+- Strona spełnia **WCAG 2.2 AA**. Jedyny wyjątek: celowy błąd w złej wersji demo, i tylko ten jeden, opisany w scenariuszu.
+- Semantyczny HTML przed ARIA. Jeden `h1` na stronę, logiczna hierarchia nagłówków, landmarki (`header`, `nav`, `main`, `footer`), link „Przejdź do treści”.
+- Obszary dotyku co najmniej 24 × 24 px (KS 2.5.8), bo testujemy też na telefonie z TalkBack.
+- Wyraźnie widoczny fokus. Kontrast co najmniej 4.5:1 dla tekstu i 3:1 dla elementów interfejsu i fokusa.
+- Działa przy powiększeniu do 400% i szerokości 320 px, bez przewijania w poziomie.
+- Obsługa `prefers-color-scheme` (tryb ciemny) i `prefers-reduced-motion`.
+- Treść stron randek działa bez JavaScriptu.
+- Werdykty (flagi) zawsze mają tekst. Emoji to tylko dodatek, oznaczony `aria-hidden="true"`. Nigdy nie przekazuj znaczenia samym kolorem.
+- `@media print` dla stron randek (czytelny wydruk bez nawigacji).
+
+## Zasady dem (najważniejsze)
+
+1. **Jeden błąd na demo.** Zła wersja zawiera wyłącznie błąd opisany w scenariuszu, a wszystko inne jest w niej poprawne.
+2. **Para bliźniaków.** Zła i dobra wersja mają identyczną treść, układ i pola. Różnią się tylko badaną cechą. Wspólne fragmenty wydziel do komponentów, żeby wersje się nie rozjechały.
+3. **Każde demo to osobna, pełna strona** pod `/demo/...`, z `DemoLayout`, który zawiera:
+   - baner „Zła wersja: celowy błąd” albo „Dobra wersja” (tekstem, nie tylko kolorem),
+   - link „Wróć do randki”, dostępny z klawiatury **przed** formularzem demo,
+   - informację: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
+4. **Nic nie opuszcza przeglądarki.** Formularze wysyłają się metodą GET do tej samej strony albo są przechwytywane w JS.
+5. **Żadnych pułapek klawiaturowych**, także w złych wersjach.
+6. Strony demo mają `<meta name="robots" content="noindex">`.
+7. **Buduj dokładnie według scenariusza.** Teksty (etykiety, komunikaty, nagłówki) bierz ze scenariusza dosłownie. Nie dodawaj zachowań, których scenariusz nie opisuje.
+8. **Transkrypcje czytnika ekranu** w scenariuszach są przybliżone (oznaczone „≈”). Wyświetlaj je z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki scenariusz nie oznaczy ich jako zweryfikowanych. **Nigdy nie wymyślaj zweryfikowanych odczytów.**
+
+## Ton i treść
+
+- Teksty scen, werdyktów i komunikatów pochodzą ze scenariusza. Nie dopisuj własnych żartów bez prośby.
+- Śmiejemy się z formularzy, nigdy z ludzi ani z niepełnosprawności.
+- Użytkownik to „Ty”, bez założeń o płci. Unikaj form rodzajowych w tekstach skierowanych do „Ty”, chyba że scenariusz podaje je dosłownie.
+- Narratorka: **Ally**, swatka (gra słów: a11y).
+
+## Git
+
+- Każde zadanie na osobnej gałęzi, np. `feat/date-06-scene-6a`. Małe commity z opisem po angielsku.
+- **Nie wysyłaj zmian bezpośrednio na `main`**, chyba że Product Owner o to poprosi. Preferuj pull request, bo Netlify zbuduje wtedy Deploy Preview do testów.
+- Nie commituj `node_modules/`, `dist/`, `.astro/` ani `.env`.
+
+## Polecenia
+
+| Polecenie | Co robi |
+|---|---|
+| `pnpm install` | instaluje zależności |
+| `pnpm dev` | podgląd lokalny pod http://localhost:4321 |
+| `pnpm build` | buduje statyczną stronę do `dist/` |
+| `pnpm preview` | podgląd zbudowanej wersji |
+
+## Słowniczek (PL → nazwy w kodzie)
+
+| PL | EN (kod) |
+|---|---|
+| randka | date |
+| kandydat / kandydatka | candidate |
+| scena (mikro-scena) | scene |
+| zła wersja / dobra wersja | bad / good |
+| czerwona flaga / żółta flaga / do przegadania | red flag / yellow flag / talk-about |
+| werdykt | verdict |
+| ściąga | cheat sheet |
+| bilans randek | dates summary / checklist |
+| opis przypadku | case study |

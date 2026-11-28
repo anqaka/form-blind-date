@@ -1,0 +1,347 @@
+# Scenariusz: Randka 6, „Wychodzi z restauracji w połowie zdania”
+
+Status: **PILOT, gotowy do budowy** · Transkrypcje: **niezweryfikowane (≈)**
+Decyzje: D-010, D-016, D-019 · Poprawka wytycznych: P-08
+
+---
+
+## 1. Metadane
+
+| Pole | Wartość |
+|---|---|
+| Numer | 6 |
+| Adres strony randki | `/dates/06` |
+| Tytuł | Wychodzi z restauracji w połowie zdania |
+| Kandydat | Pan Filtr |
+| Kontekst | Pan Filtr planuje z Tobą wspólny weekend |
+| Obszar wytycznych | Podczas wprowadzania danych |
+| KS | 3.2.2 Po wprowadzeniu danych (A) |
+| Narzędzia | klawiatura, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (D-021) |
+| Liczba mikro-scen | 4 (6A, 6B, 6C: para zła/dobra; 6D: jedna wersja) |
+
+---
+
+## 2. Treść strony randki (`/dates/06`)
+
+### 2.1 Kandydat w skrócie
+- **Kandydat:** Pan Filtr
+- **Kontekst:** planowanie wspólnego weekendu
+- **Obszar:** Podczas wprowadzania danych
+- **Kryterium sukcesu:** 3.2.2 Po wprowadzeniu danych (poziom A)
+
+### 2.2 Scena
+
+> Pan Filtr nachyla się nad stolikiem: „To gdzie chcesz jechać na weekend?”. Zaczynasz się zastanawiać na głos: „Może nad morze… albo w góry…”. Na słowo „góry” Pan Filtr już wstaje, płaci rachunek i rezerwuje pensjonat w Zakopanem. A przecież to był dopiero przegląd opcji.
+>
+> Gdy wspominasz, że sauna byłaby miła, Pan Filtr znowu wybiega z restauracji, żeby zmienić rezerwację. Wraca, siada, a Ty musisz zaczynać rozmowę od początku. Kiedy próbujesz powiedzieć, kiedy jedziecie, kończy za Ciebie zdanie, zanim dojdziesz do miesiąca.
+
+**Ally:** „Entuzjazm to zaleta. Podejmowanie decyzji za Ciebie, w połowie zdania, już nie”.
+
+### 2.3 A w formularzu to znaczy…
+
+Gdy wypełniasz formularz, sama zmiana wartości pola (wybór opcji z listy, zaznaczenie pola wyboru, wpisanie tekstu) nie może niespodziewanie zmieniać kontekstu: przeładowywać strony, przenosić na inną stronę, otwierać okien ani przenosić fokusa w inne miejsce. Zmiana kontekstu jest dozwolona, jeśli użytkownik sam ją uruchamia (np. przyciskiem) albo został o niej wyraźnie uprzedzony, zanim zmienił wartość.
+
+### 2.4 Mikro-sceny (lista na stronie randki)
+
+| Scena | Tytuł | Jedno zdanie | Linki |
+|---|---|---|---|
+| 6A | Dokąd jedziemy? | Lista, która sama decyduje, gdy tylko przejrzysz opcje. | Czerwona flaga: `/demo/06/6a-bad` · Zielona flaga: `/demo/06/6a-good` |
+| 6B | Co musi być na miejscu? | Pole wyboru, które od razu wysyła formularz. | `/demo/06/6b-bad` · `/demo/06/6b-good` |
+| 6C | Kiedy jedziemy? | Data, która kończy zdanie za Ciebie. | `/demo/06/6c-bad` · `/demo/06/6c-good` |
+| 6D | Co zjemy po drodze? | Zmiana, o której wiesz z wyprzedzeniem. | Zielona flaga z uprzedzeniem: `/demo/06/6d` |
+
+### 2.5 Jak sprawdzić? (kroki na stronie randki)
+
+Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
+
+1. **Klawiatura: każdy element formularza.**
+   1. Przejdź Tabem do pola tekstowego i zacznij pisać. Strona nie może się odświeżyć, przekierować, otworzyć okna ani przenieść fokusa.
+   2. Przejdź Tabem do pola wyboru i naciśnij spację. Zmienia się tylko stan pola wyboru.
+   3. W grupie przycisków opcji poruszaj się strzałkami. Zmienia się tylko zaznaczenie.
+   4. Na liście rozwijanej zmień wybór strzałkami. Nie ma automatycznego wysłania formularza ani przejścia na inną stronę.
+   5. W polach podzielonych na części (data, kod) wpisz wartość. Fokus nie przeskakuje sam do następnego pola.
+2. **Mysz:** kliknij w pole i pisz, kliknij przycisk opcji, zmień wartość listy. Nic poza samą kontrolką nie może się zmienić.
+3. **Komponenty niestandardowe:** przełączniki, wybór daty i godziny. Interakcja zmienia tylko stan komponentu.
+4. **Dopuszczalne zmiany:** jeśli zmiana kontekstu jest konieczna, sprawdź, czy:
+   1. użytkownik jest o niej uprzedzony, zanim zmieni wartość (np. „Zmiana wyboru odświeży listę miejsc poniżej”),
+   2. po zmianie fokus wraca do pola, które użytkownik wypełniał, a zmiana jest ogłaszana czytnikowi ekranu.
+5. **Czytnik ekranu (NVDA, VoiceOver lub TalkBack):** zmieniaj wartości pól i sprawdź, czy fokus nie przeskakuje w nieoczekiwany sposób. Na telefonie z TalkBack przechodź między elementami przesunięciem palca w prawo i w lewo, a aktywuj dwukrotnym stuknięciem.
+
+### 2.6 Werdykt Ally (ogólny, dla obszaru)
+
+- 🚩 **Czerwona flaga:** nieoczekiwana zmiana kontekstu sprawia, że elementu nie da się obsłużyć klawiaturą albo technologią wspomagającą. Przykład: zmiana następuje, zanim użytkownik skończył wybierać, albo zmiana kontekstu blokuje użytkownika.
+- 🟡 **Żółta flaga:** zmiany kontekstu znacznie przeszkadzają w wypełnianiu, np. fokus przenoszony jest na górę strony i trzeba wracać do pola.
+- 💬 **Do przegadania:** zmiana kontekstu jest, ale nie przeszkadza w wypełnieniu. Bez niej byłoby jednak wygodniej i szybciej.
+
+### 2.7 Ściąga
+
+- **KS:** 3.2.2 Po wprowadzeniu danych (A): https://www.w3.org/WAI/WCAG22/Understanding/on-input.html
+- **Techniki wystarczające (z wytycznych):**
+  - G80: przycisk przesyłania uruchamiający zmianę kontekstu
+  - G13: opisanie, co się stanie, zanim zmiana w kontrolce spowoduje zmianę kontekstu
+  - SCR19: zdarzenie onchange na liście wyboru bez zmiany kontekstu
+- **Typowe błędy (failures):**
+  - F36: automatyczne wysłanie formularza po wypełnieniu ostatniego pola
+  - F37: otwarcie nowego okna bez uprzedzenia po zmianie przycisku opcji, pola wyboru lub listy
+- **Wzorzec dobrej daty w trzech polach:** GOV.UK Design System, „Date input”: https://design-system.service.gov.uk/components/date-input/
+- **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Brave (macOS), TalkBack + Chrome (Android)
+
+---
+
+## 3. Wspólne dane dla dem
+
+### 3.1 Teksty w każdym demie (z `DemoLayout`)
+- Link: „← Wróć do randki 6”
+- Baner zła wersja: „**Zła wersja: celowy błąd.** Ta strona zawiera błąd opisany w scenie. Reszta formularza jest poprawna.”
+- Baner dobra wersja: „**Dobra wersja.** Tak powinno to działać.”
+- Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
+- Na dole: link do bliźniaczej wersji („Zobacz dobrą wersję” / „Zobacz złą wersję”) oraz zwinięta sekcja `<details>` „Co sprawdzić” z krokami testera danej sceny.
+
+### 3.2 Propozycje weekendu (6A)
+
+| Wartość (`value`) | Etykieta opcji | Propozycje (4) | Tekst „rezerwacji” (zła wersja) |
+|---|---|---|---|
+| `morze` | Nad morze | Spacer po molo · Gofry o zachodzie słońca · Wejście na latarnię morską · Rejs statkiem po zatoce | Pan Filtr już zarezerwował pokój z widokiem na morze. |
+| `gory` | W góry | Schronisko z widokiem · Szlak na Gęsią Szyję · Kolacja w karczmie · Sauna z widokiem na Tatry | Pan Filtr już zarezerwował pensjonat w Zakopanem. |
+| `mazury` | Na Mazury | Kajaki o poranku · Ognisko nad jeziorem · Rejs żaglówką · Leniwe śniadanie na pomoście | Pan Filtr już zarezerwował domek nad jeziorem. |
+| `krakow` | Do Krakowa | Spacer po Kazimierzu · Wawel · Obwarzanek na Rynku · Kolacja w piwnicy przy Rynku | Pan Filtr już zarezerwował hotel przy Rynku. |
+| `praga` | Do Pragi | Most Karola o świcie · Zegar Orloj · Knedliki z sosem · Spacer nad Wełtawą | Pan Filtr już kupił bilety na pociąg do Pragi. |
+
+### 3.3 Udogodnienia (6B)
+
+| `value` | Etykieta |
+|---|---|
+| `sauna` | Sauna |
+| `jedzenie` | Dobre jedzenie |
+| `psy` | Psy mile widziane |
+| `rowery` | Rowery |
+
+### 3.4 Miejsca po drodze (6D), postaci fikcyjne
+
+| `value` | Etykieta | Miejsca (3) |
+|---|---|---|
+| `pierogi` | Pierogi | Pierogarnia „U Halinki” · Bar „Ruskie i Spółka” · Gospoda „Pod Lepionym” |
+| `pizza` | Pizza | Pizzeria „Na Grubym” · „Piec i Basta” · „Margherita przy Drodze” |
+| `sushi` | Sushi | „Ryż i Rozmowy” · „Maki na Trasie” · „Sushi Pod Mostem” |
+| `wege` | Coś wege | „Zielony Postój” · „Bistro Ciecierzyca” · „Dobra Marchewka” |
+
+---
+
+## 4. Scena 6A: „Dokąd jedziemy?”
+
+**Cel:** pokazać najczęstszy błąd 3.2.2, czyli zmianę strony w momencie zmiany wartości listy.
+
+### 4.1 Wspólne elementy (obie wersje)
+- Nagłówek `h1`: „Dokąd jedziemy?”
+- Kontekst: „Pan Filtr pyta, gdzie chcesz jechać na weekend. Przejrzyj spokojnie wszystkie opcje.”
+- Formularz (GET do tej samej strony):
+  - lista `<select>` z etykietą **„Dokąd jedziemy?”**, `name="dokad"`, opcje z tabeli 3.2 w podanej kolejności, domyślnie wybrana „Nad morze”,
+  - (tylko dobra wersja) przycisk **„Pokaż propozycje”**.
+- Sekcja „Nasz plan” (`h2`) pod formularzem: lista 4 propozycji dla wybranego kierunku. Przy pierwszym wejściu bez parametru pokazuje propozycje dla „Nad morze”.
+
+### 4.2 Zła wersja (`/demo/06/6a-bad`)
+- **Błąd:** zdarzenie `change` na liście **automatycznie wysyła formularz** (GET, `?dokad=…`), więc strona się przeładowuje.
+- Po przeładowaniu z parametrem:
+  - na samej górze treści (przed formularzem) pojawia się komunikat z nagłówkiem `h2`: **„Jedziemy: W góry!”**, a pod nim tekst rezerwacji z tabeli 3.2 (np. „Pan Filtr już zarezerwował pensjonat w Zakopanem.”),
+  - lista ma ustawioną wybraną wartość, a „Nasz plan” pokazuje jej propozycje,
+  - fokus jest tam, gdzie po zwykłym załadowaniu strony (na początku dokumentu). **Nie przenosimy go sztucznie, to naturalny skutek przeładowania.**
+- Wszystko inne (etykiety, kolejność, struktura) identyczne jak w dobrej wersji.
+
+### 4.3 Dobra wersja (`/demo/06/6a-good`)
+- Zmiana wartości listy **niczego nie robi**.
+- Przycisk „Pokaż propozycje”:
+  - z JS: aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Pokazano 4 propozycje: W góry”**,
+  - bez JS: wysyła formularz GET i strona się przeładowuje. To akceptowalne, bo to świadoma akcja użytkownika.
+
+### 4.4 Kroki testera
+1. Przejdź Tabem do listy „Dokąd jedziemy?”.
+2. Naciśnij **strzałkę w dół** jeden raz.
+3. Zanotuj, co się stało i gdzie jest fokus.
+4. Powtórz, otwierając listę: **Alt + strzałka w dół** (Windows) albo **VO + spacja** (macOS). Wybierz „Do Pragi” i zatwierdź Enterem.
+5. **TalkBack:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus TalkBack.
+
+### 4.5 Oczekiwany wynik (≈)
+
+| | Zła wersja | Dobra wersja |
+|---|---|---|
+| Po strzałce w dół (Windows) | od razu przeładowanie na „W góry”. Do „Do Pragi” nie da się dojść strzałkami | ≈ „W góry”, nic więcej się nie dzieje |
+| Po przeładowaniu | ≈ „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu | brak przeładowania |
+| Po „Pokaż propozycje” | nie dotyczy | ≈ „Pokazano 4 propozycje: W góry”, fokus zostaje na przycisku |
+| Otwarcie listy i Enter (Windows, macOS) | przeładowanie po zatwierdzeniu wyboru, skok na górę | zmiana wartości, nic więcej |
+| TalkBack: wybór w oknie wyboru | po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu) | ≈ „Do Pragi, lista rozwijana” (dokładna nazwa roli do zapisania w pilocie), nic więcej |
+
+### 4.6 Werdykt (osobny dla każdej platformy, D-016)
+- 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
+- 🟡 **Żółta flaga (przewidywana, do potwierdzenia w pilocie):** macOS (VoiceOver + Brave). Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na 🚩.
+- 🟡 **Żółta flaga (przewidywana, do potwierdzenia w pilocie):** Android (TalkBack + Chrome). Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.
+
+### 4.7 Uwagi platformowe (do weryfikacji w pilocie)
+- Windows, Chrome: strzałka na zamkniętej liście zmienia wartość i uruchamia `change`.
+- macOS, Brave (Chromium): **do sprawdzenia w pilocie**, czy strzałki otwierają listę (jak natywne listy macOS), czy od razu zmieniają wartość. Od tego zależy werdykt.
+- Android, TalkBack: lista otwiera systemowe okno wyboru, a zdarzenie `change` pada dopiero po wyborze opcji. Błąd nadal jest odczuwalny przez przeładowanie i utratę miejsca na stronie.
+- Alt + strzałka w dół to obejście znane niewielu użytkownikom. Opisujemy je jako ciekawostkę, nie usprawiedliwienie.
+
+### 4.8 Kryteria akceptacji sceny
+- [ ] Zła wersja przeładowuje stronę przy każdej zmianie wartości listy (klawiatura i mysz).
+- [ ] Po przeładowaniu widać komunikat „Jedziemy: …!”, a lista ma wybraną wartość.
+- [ ] Dobra wersja nie reaguje na zmianę wartości, tylko na przycisk.
+- [ ] Region statusu istnieje od załadowania strony, a komunikat jest ogłaszany bez przenoszenia fokusa.
+- [ ] Obie wersje są poza tym identyczne.
+
+---
+
+## 5. Scena 6B: „Co musi być na miejscu?”
+
+**Cel:** pokazać, że zmiana stanu pola wyboru nie może wysyłać formularza.
+
+### 5.1 Wspólne elementy
+- Nagłówek `h1`: „Co musi być na miejscu?”
+- Kontekst: „Pan Filtr pyta, czego potrzebujesz na weekendzie. Możesz wybrać kilka rzeczy.”
+- Formularz (GET):
+  - `fieldset` z `legend` **„Co musi być na miejscu?”**,
+  - pola wyboru z tabeli 3.3 (`name="udogodnienia"`, wiele wartości),
+  - przycisk **„Pokaż propozycje”** (w obu wersjach).
+- Sekcja „Twoje wybory” (`h2`): „Wybrano: …” albo „Nic jeszcze nie wybrano.”
+
+### 5.2 Zła wersja (`/demo/06/6b-bad`)
+- **Błąd:** zdarzenie `change` na każdym polu wyboru **automatycznie wysyła formularz**, więc strona się przeładowuje.
+- Po przeładowaniu:
+  - na górze treści komunikat `h2`: **„Pan Filtr zmienił rezerwację!”** i tekst „Teraz: z sauną.” (lista wybranych w formie naturalnej, np. „z sauną i dobrym jedzeniem”),
+  - pola wyboru mają odtworzony stan z parametrów adresu,
+  - fokus jest na początku dokumentu (naturalny skutek przeładowania).
+- Przycisk „Pokaż propozycje” działa tak samo jak w dobrej wersji, ale użytkownik rzadko do niego dociera.
+
+> Formy w komunikacie: sauna → „z sauną”, jedzenie → „z dobrym jedzeniem”, psy → „z psami mile widzianymi”, rowery → „z rowerami”.
+
+### 5.3 Dobra wersja (`/demo/06/6b-good`)
+- Zaznaczenie zmienia tylko stan pola.
+- „Pokaż propozycje”: z JS aktualizuje „Twoje wybory” i region statusu: **„Pokazano propozycje: z sauną i dobrym jedzeniem”**. Fokus zostaje na przycisku. Bez JS: GET i przeładowanie (akceptowalne).
+
+### 5.4 Kroki testera
+1. Przejdź Tabem do „Sauna” i naciśnij **spację**.
+2. Spróbuj zaznaczyć jeszcze „Dobre jedzenie”.
+3. **TalkBack:** przesuń palcem do „Sauna”, stuknij dwukrotnie, a potem spróbuj dojść przesunięciem w prawo do „Dobre jedzenie”.
+
+### 5.5 Oczekiwany wynik (≈)
+- **Zła:** ≈ „Sauna, pole wyboru, zaznaczone”, zaraz potem przeładowanie i odczyt od góry: ≈ „Pan Filtr zmienił rezerwację!, nagłówek poziom 2”. Do „Dobre jedzenie” trzeba wracać kilkoma naciśnięciami Tab.
+- **Dobra:** ≈ „Sauna, pole wyboru, zaznaczone”, potem Tab i ≈ „Dobre jedzenie, pole wyboru, niezaznaczone”.
+- **TalkBack, zła:** po dwukrotnym stuknięciu przeładowanie, a fokus TalkBack wraca na początek strony. Do „Dobre jedzenie” trzeba przejść od góry.
+- **TalkBack, dobra:** ≈ „Zaznaczone, Sauna, pole wyboru”, a kolejne przesunięcie prowadzi do „Dobre jedzenie” (kolejność słów w odczycie TalkBack do zapisania w pilocie).
+
+### 5.6 Werdykt
+- 🟡 **Żółta flaga:** da się to obsłużyć, ale każdy wybór kosztuje powrót przez stronę.
+
+### 5.7 Kryteria akceptacji sceny
+- [ ] Zła wersja przeładowuje stronę przy każdej zmianie pola wyboru i odtwarza stan wszystkich pól.
+- [ ] Komunikat po przeładowaniu poprawnie odmienia wybrane udogodnienia.
+- [ ] Dobra wersja reaguje tylko na przycisk.
+- [ ] Obie wersje mają `fieldset` i `legend`.
+
+---
+
+## 6. Scena 6C: „Kiedy jedziemy?”
+
+**Cel:** pokazać mniej oczywistą zmianę kontekstu: **automatyczne przeniesienie fokusa** podczas pisania (P-08).
+
+**Ważne:** obie wersje mają identyczne, poprawne etykiety, grupę i podpowiedź. **Jedyna różnica to automatyczne przeskakiwanie fokusa.**
+
+### 6.1 Wspólne elementy
+- Nagłówek `h1`: „Kiedy jedziemy?”
+- Kontekst: „Pan Filtr pyta o datę wyjazdu. Powiedz mu to w swoim tempie.”
+- Formularz:
+  - `fieldset` z `legend` **„Kiedy jedziemy?”**,
+  - podpowiedź powiązana z grupą (`aria-describedby` na `fieldset`): **„Na przykład 12 12 2026”**,
+  - trzy pola tekstowe w jednej linii, każde z widoczną etykietą nad polem:
+    - **„Dzień”**: `name="dzien"`, `inputmode="numeric"`, szerokość na 2 znaki,
+    - **„Miesiąc”**: `name="miesiac"`, `inputmode="numeric"`, szerokość na 2 znaki,
+    - **„Rok”**: `name="rok"`, `inputmode="numeric"`, szerokość na 4 znaki,
+  - **bez** atrybutu `maxlength` (żeby nie blokować poprawiania), **bez** `type="number"`,
+  - przycisk **„Zapisz termin”**.
+- Po „Zapisz termin” region statusu (obecny od początku): **„Zapisano termin: 12.12.2026”**. Fokus zostaje na przycisku. Walidacji poprawności daty w tej scenie **nie robimy** (to temat randek 8 i 9). Jeśli któreś pole jest puste: „Uzupełnij dzień, miesiąc i rok.”
+
+### 6.2 Zła wersja (`/demo/06/6c-bad`)
+- **Błąd:**
+  - po wpisaniu 2 znaków w „Dzień” fokus **sam przeskakuje** do „Miesiąc”,
+  - po wpisaniu 2 znaków w „Miesiąc” fokus **sam przeskakuje** do „Rok”,
+  - Backspace w pustym polu **nie cofa** do poprzedniego pola (zwykłe zachowanie przeglądarki, nic nie dodajemy).
+- Wszystko inne identyczne jak w dobrej wersji.
+
+### 6.3 Dobra wersja (`/demo/06/6c-good`)
+- Brak automatycznego przeskakiwania. Między polami przechodzi się Tabem, kiedy użytkownik chce.
+
+### 6.4 Kroki testera
+1. Przejdź Tabem do „Dzień” i wpisz „13”.
+2. Zorientuj się, że miało być „12”, i spróbuj to poprawić.
+3. Z czytnikiem zwróć uwagę, czy wiesz, w którym polu jesteś.
+4. **TalkBack:** stuknij dwukrotnie w pole „Dzień”, wpisz „13” na klawiaturze ekranowej i spróbuj poprawić. Zwróć uwagę, czy klawiatura ekranowa się nie zamyka i czy TalkBack informuje o zmianie pola.
+
+### 6.5 Oczekiwany wynik (≈)
+- **Zła:** po „13” od razu ≈ „Miesiąc, pole edycji”. Użytkownik czytnika może nie zauważyć przeskoku i wpisać miesiąc jako ciąg dalszy dnia. Poprawka wymaga Shift+Tab.
+- **Dobra:** ≈ „Kiedy jedziemy?, grupa. Na przykład 12 12 2026. Dzień, pole edycji”. Po „13” nic się nie dzieje, Backspace poprawia, a Tab przenosi do ≈ „Miesiąc, pole edycji”.
+- **TalkBack, zła:** po „13” fokus przechodzi do „Miesiąc”. TalkBack może to ogłosić albo nie (do zapisania w pilocie). Poprawka wymaga wyjścia z klawiatury i odszukania pola „Dzień”.
+- **TalkBack, dobra:** po „13” fokus zostaje w „Dzień”, a klawisz usuwania na klawiaturze ekranowej poprawia wartość.
+
+### 6.6 Werdykt
+- 🟡 **Żółta flaga:** przeszkadza w wypełnianiu i prowokuje błędy, ale nie blokuje całkowicie.
+
+### 6.7 Kryteria akceptacji sceny
+- [ ] Zła wersja przenosi fokus po 2 znakach w polach „Dzień” i „Miesiąc”, także przy wklejaniu.
+- [ ] Obie wersje mają identyczną grupę, podpowiedź i etykiety.
+- [ ] Komunikat po „Zapisz termin” jest ogłaszany bez przenoszenia fokusa.
+
+---
+
+## 7. Scena 6D: „Co zjemy po drodze?” (zielona flaga z uprzedzeniem)
+
+**Cel:** pokazać, że zmiana kontekstu nie jest zakazana, jeśli użytkownik jest uprzedzony, a fokus i komunikaty są dobrze obsłużone.
+
+**Typ:** pojedyncza wersja (`/demo/06/6d`), baner: „**Dobra wersja z uprzedzeniem.** Tak można, choć da się jeszcze wygodniej.”
+
+### 7.1 Elementy
+- Nagłówek `h1`: „Co zjemy po drodze?”
+- Kontekst: „Pan Filtr pyta, na co masz ochotę w trasie. Tym razem uprzedza, co się stanie.”
+- Lista `<select>` z etykietą **„Co zjemy po drodze?”**, `name="jedzenie"`, opcje z tabeli 3.4, domyślnie „Pierogi”.
+- Opis powiązany z listą (`aria-describedby`), widoczny **nad listą** (pod etykietą): **„Zmiana wyboru odświeży listę miejsc poniżej.”**
+- Sekcja „Miejsca po drodze” (`h2`) z listą 3 miejsc.
+- Region statusu (obecny od początku).
+
+### 7.2 Zachowanie
+- Zmiana wartości listy od razu, bez przycisku, aktualizuje „Miejsca po drodze” (z JS, bez przeładowania).
+- Fokus **zostaje na liście**.
+- Region statusu dostaje: **„Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”**.
+- Bez JS: pod listą pokazuje się przycisk „Pokaż miejsca” (`<noscript>` albo przycisk ukrywany przez JS).
+
+### 7.3 Kroki testera
+1. Przejdź Tabem (albo na TalkBack przesunięciem palca) do listy i posłuchaj, czy uprzedzenie zostało odczytane.
+2. Zmień wybór strzałką.
+3. Sprawdź, czy fokus został na liście i czy komunikat został odczytany.
+
+### 7.4 Oczekiwany wynik (≈)
+- ≈ „Co zjemy po drodze?, lista rozwijana, Pierogi. Zmiana wyboru odświeży listę miejsc poniżej.”
+- Po zmianie fokus się nie przesuwa, a czytnik słyszy ≈ „Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”.
+
+### 7.5 Werdykt
+- ✅ **Zielona flaga:** zgodne z 3.2.2, bo użytkownik wie z wyprzedzeniem, co się stanie.
+- 💬 **Do przegadania:** na Windows strzałki odświeżają listę przy każdej opcji. Przycisk „Pokaż miejsca” byłby wygodniejszy. Na TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.
+
+**Ally:** „Widzisz? Zapytał, uprzedził, poczekał na Ciebie. Z takim można jechać na weekend”.
+
+### 7.6 Kryteria akceptacji sceny
+- [ ] Uprzedzenie jest widoczne przed listą i odczytywane razem z nią.
+- [ ] Zmiana wartości aktualizuje miejsca bez przeładowania i bez ruszania fokusa.
+- [ ] Komunikat jest ogłaszany przez region statusu obecny od początku.
+
+---
+
+## 8. Ramka „Dlaczego różne werdykty?” (na stronie randki, przy 6A)
+
+> Ten sam kod może działać inaczej w różnych systemach, przeglądarkach i czytnikach ekranu. W scenie 6A ta sama lista na Windows blokuje wybór, a na telefonie z TalkBack tylko przeszkadza. Dlatego testujemy na więcej niż jednym zestawie, a w raporcie podajemy, gdzie występuje problem.
+
+---
+
+## 9. Po pilocie: do uzupełnienia
+
+- [ ] zweryfikowane transkrypcje dla 3 zestawów testowych: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (zastępują „≈”),
+- [ ] potwierdzenie zachowania listy w 6A na VoiceOver + Brave (strzałki otwierają listę czy zmieniają wartość?) i ostateczny werdykt dla macOS,
+- [ ] potwierdzenie werdyktu dla TalkBack w 6A i zachowania klawiatury ekranowej w 6C,
+- [ ] decyzja PO: go / no-go.
