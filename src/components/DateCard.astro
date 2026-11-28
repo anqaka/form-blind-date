@@ -1,0 +1,52 @@
+---
+import { type BlindDate, dateUrl } from '../data/dates';
+import { formatCriterion } from '../data/wcag';
+
+interface Props {
+  date: BlindDate;
+  /** Heading level of the card title, so it fits the page outline. */
+  headingLevel: 2 | 3;
+}
+
+const { date, headingLevel } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const isActive = date.status === 'active';
+const heading = `Randka ${date.number}: „${date.title}”`;
+const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium sukcesu';
+---
+
+<li
+  class:list={[
+    'flex flex-col gap-3 rounded-lg bg-surface p-4',
+    isActive ? 'border-2 border-link' : 'border border-border',
+  ]}
+>
+  <Heading class="text-lg">
+    {isActive ? <a href={dateUrl(date)}>{heading}</a> : heading}
+  </Heading>
+
+  {
+    !isActive && (
+      <p>
+        <span class="inline-block rounded border border-border px-2 text-sm font-semibold">
+          Wkrótce
+        </span>
+      </p>
+    )
+  }
+
+  <dl class="grid gap-1 text-muted">
+    <div>
+      <dt class="inline font-semibold">Kandydat:</dt>
+      <dd class="inline">{date.candidate}, {date.context}</dd>
+    </div>
+    <div>
+      <dt class="inline font-semibold">Obszar:</dt>
+      <dd class="inline">{date.area}</dd>
+    </div>
+    <div>
+      <dt class="font-semibold">{criteriaLabel}:</dt>
+      {date.criteria.map((id) => <dd>{formatCriterion(id)}</dd>)}
+    </div>
+  </dl>
+</li>

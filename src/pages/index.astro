@@ -1,16 +1,30 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DateCard from '../components/DateCard.astro';
+import { dates } from '../data/dates';
 ---
 
-<html lang="pl">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Randka w ciemno z formularzem</title>
-	</head>
-	<body>
-		<h1>Randka w ciemno z formularzem</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Randka w ciemno z formularzem"
+  description="Ucz się ręcznego testowania dostępności formularzy na 12 randkach z formularzami."
+>
+  <h1 class="mb-6 text-3xl sm:text-4xl">Randka w ciemno z formularzem</h1>
+
+  <div class="mb-10 flex max-w-prose flex-col gap-4 text-lg">
+    <p>Formularze szukają miłości. Każdy z nich twierdzi, że jest dostępny.</p>
+    <p>
+      Ally, Twoja swatka, umówiła Cię na 12 randek. Twoje zadanie: sprawdzić, czy kandydat
+      naprawdę jest taki, za jakiego się podaje.
+    </p>
+    <p>
+      Weź ze sobą klawiaturę, czytnik ekranu i DevTools. Zdrowy sceptycyzm też się przyda.
+    </p>
+  </div>
+
+  <section aria-labelledby="dates-heading">
+    <h2 id="dates-heading" class="mb-4 text-2xl">Randki</h2>
+    <ol class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-4">
+      {dates.map((date) => <DateCard date={date} headingLevel={3} />)}
+    </ol>
+  </section>
+</BaseLayout>

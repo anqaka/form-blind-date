@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DateCard from '../../components/DateCard.astro';
+import { dates } from '../../data/dates';
+---
+
+<BaseLayout
+  title="Randki"
+  description="Lista 12 randek z formularzami: każda to jeden obszar testowania dostępności."
+  breadcrumbs={[{ label: 'Start', href: '/' }, { label: 'Randki' }]}
+>
+  <h1 class="mb-6 text-3xl sm:text-4xl">Randki</h1>
+
+  <ol class="flex max-w-3xl flex-col gap-4">
+    {dates.map((date) => <DateCard date={date} headingLevel={2} />)}
+  </ol>
+</BaseLayout>
