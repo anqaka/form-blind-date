@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens.
+ * Only these colours exist as Tailwind utilities (bg-bg, text-text, border-border…),
+ * so every colour on the site has a checked contrast ratio.
+ * Contrast (light / dark), checked on both bg and surface:
+ *   text, muted, link, link-hover >= 4.5:1; border, focus >= 3:1.
+ */
+@theme {
+  --color-*: initial;
+  --color-bg: #ffffff;
+  --color-surface: #f7f2f4;
+  --color-text: #1f1a24;
+  --color-muted: #4f4657;
+  --color-link: #8f1d4f;
+  --color-link-hover: #5e0f32;
+  --color-border: #766c7e;
+  --color-focus: #0a58b8;
+
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Dark mode: same tokens, dark values. Components need no dark: classes. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #16121a;
+    --color-surface: #231d28;
+    --color-text: #f2edf4;
+    --color-muted: #c8bece;
+    --color-link: #ff9cc6;
+    --color-link-hover: #ffc7de;
+    --color-border: #9a8fa2;
+    --color-focus: #ffd166;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Clearly visible focus on every focusable element (>= 3:1). */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Reduced motion: switch off animations and smooth scrolling everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: black on white, link addresses written out. Navigation is hidden with print:hidden. */
+@media print {
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-text: #000000;
+    --color-muted: #000000;
+    --color-link: #000000;
+    --color-link-hover: #000000;
+    --color-border: #000000;
+  }
+
+  main a[href]::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.9em;
+  }
+}
