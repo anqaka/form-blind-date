@@ -1,0 +1,44 @@
+/**
+ * The 12 dates of the series. Source: docs/product.md, section 3.
+ * Pilot stage (D-017): only date 6 is active.
+ */
+import type { CriterionId } from './wcag';
+
+export type DateStatus = 'active' | 'soon';
+
+export interface BlindDate {
+  number: number;
+  /** URL part, e.g. "06" → /dates/06 (D-019) */
+  slug: string;
+  title: string;
+  candidate: string;
+  context: string;
+  /** Guideline area from "WCAG Audyt 7 – Formularze" */
+  area: string;
+  criteria: CriterionId[];
+  status: DateStatus;
+}
+
+type DateInput = Omit<BlindDate, 'slug'>;
+
+const entries: DateInput[] = [
+  { number: 1, title: 'Nie przedstawił się', candidate: 'Pan Kontakt', context: 'formularz kontaktowy', area: 'Etykieta obecna', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'soon' },
+  { number: 2, title: 'Nie wiem, czego ode mnie oczekujesz', candidate: 'Pani Rezerwacja', context: 'rezerwacja wizyty', area: 'Pole posiada instrukcje', criteria: ['3.3.2'], status: 'soon' },
+  { number: 3, title: 'Mówi ogólnikami', candidate: 'Pan Ankieta', context: 'ankieta satysfakcji', area: 'Etykiety i instrukcje są zrozumiałe', criteria: ['3.3.2', '2.4.6'], status: 'soon' },
+  { number: 4, title: 'Catfishing', candidate: 'Pan Profil', context: 'edycja profilu', area: 'Etykieta i instrukcje zdefiniowane programistycznie', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'soon' },
+  { number: 5, title: 'Pamięta, co lubisz', candidate: 'Pani Dostawa', context: 'adres wysyłki', area: 'Określenie pożądanej wartości', criteria: ['1.3.5'], status: 'soon' },
+  { number: 6, title: 'Wychodzi z restauracji w połowie zdania', candidate: 'Pan Filtr', context: 'planowanie wspólnego weekendu', area: 'Podczas wprowadzania danych', criteria: ['3.2.2'], status: 'active' },
+  { number: 7, title: 'Nie mówi, co się zmieniło', candidate: 'Pani Tajemnicza', context: 'wspólne gotowanie', area: 'Walidacja dynamiczna i powiadomienie o zmianach', criteria: ['4.1.2', '4.1.3'], status: 'soon' },
+  { number: 8, title: 'Ma focha i nie mówi o co', candidate: 'Pan Rejestracja', context: 'zakładanie konta', area: 'Identyfikacja błędów', criteria: ['3.3.1'], status: 'soon' },
+  { number: 9, title: 'Mówi, co możesz poprawić', candidate: 'Pani Hasło', context: 'ustawianie hasła', area: 'Sugestie korekty błędów', criteria: ['3.3.3'], status: 'soon' },
+  { number: 10, title: 'Oświadczyny na pierwszej randce', candidate: 'Pan Zamówienie', context: 'koszyk i płatność', area: 'Zapobieganie błędom prawnym i finansowym', criteria: ['3.3.4'], status: 'soon' },
+  { number: 11, title: 'Trzeci raz pyta, jak masz na imię', candidate: 'Pani Kreator', context: 'wieloetapowy wniosek', area: 'Ponowne wprowadzanie danych', criteria: ['3.3.7'], status: 'soon' },
+  { number: 12, title: 'Quiz z pamięci na drugiej randce', candidate: 'Pan Logowanie', context: 'album „Nasze zdjęcia”', area: 'Dostępne uwierzytelnianie (minimum)', criteria: ['3.3.8'], status: 'soon' },
+];
+
+export const dates: BlindDate[] = entries.map((entry) => ({
+  ...entry,
+  slug: String(entry.number).padStart(2, '0'),
+}));
+
+export const dateUrl = (date: BlindDate): string => `/dates/${date.slug}`;
