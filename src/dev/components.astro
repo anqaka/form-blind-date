@@ -1,0 +1,62 @@
+---
+/** DEV PREVIEW ONLY (/dev/components, exists only in `pnpm dev`). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Verdict from '../components/Verdict.astro';
+import TestSteps from '../components/TestSteps.astro';
+import ScreenReaderTranscript from '../components/ScreenReaderTranscript.astro';
+import DemoLinks from '../components/DemoLinks.astro';
+import CheatSheet from '../components/CheatSheet.astro';
+import DateNav from '../components/DateNav.astro';
+import * as s from './date06-sample';
+---
+
+<BaseLayout title="Podgląd komponentów" description="Podgląd komponentów (tylko lokalnie)." noindex>
+  <div class="flex max-w-3xl flex-col gap-12">
+    <div class="flex flex-col gap-2">
+      <h1 class="text-3xl">Podgląd komponentów</h1>
+      <p class="text-muted">
+        Strona tylko do podglądu lokalnego (pnpm dev). Treści ze scenariusza randki 6.
+      </p>
+    </div>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-2xl">Mikro-sceny (DemoLinks)</h2>
+      <DemoLinks scenes={s.scenes} headingLevel={3} />
+    </section>
+
+    <TestSteps steps={s.howToCheck} tools={s.tools} headingLevel={2} />
+
+    <Verdict items={s.generalVerdict} headingLevel={2} />
+
+    <Verdict
+      items={s.verdict6A}
+      heading="Werdykt dla sceny 6A"
+      headingLevel={2}
+      whyDifferent={s.whyDifferent6A}
+    />
+
+    <section class="flex flex-col gap-6">
+      <h2 class="text-2xl">Co słyszy czytnik ekranu</h2>
+      <ScreenReaderTranscript heading="6A: Dokąd jedziemy?" headingLevel={3} rows={s.transcript6A} />
+      <ScreenReaderTranscript
+        heading="6D: Co zjemy po drodze?"
+        headingLevel={3}
+        rows={s.transcript6D}
+      />
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-2xl">Zwinięte kroki (TestSteps w trybie demo)</h2>
+      <TestSteps steps={s.scene6A.steps} collapsible />
+    </section>
+
+    <CheatSheet
+      criteria={['3.2.2']}
+      techniques={s.techniques}
+      failures={s.failures}
+      links={s.links}
+    />
+
+    <DateNav current={6} />
+  </div>
+</BaseLayout>

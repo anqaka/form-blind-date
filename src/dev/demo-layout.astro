@@ -1,0 +1,28 @@
+---
+/** DEV PREVIEW ONLY (/dev/demo-layout/bad|good|single, exists only in `pnpm dev`). */
+import DemoLayout from '../layouts/DemoLayout.astro';
+import { scene6A, scene6D } from './date06-sample';
+
+export function getStaticPaths() {
+  return [{ params: { variant: 'bad' } }, { params: { variant: 'good' } }, { params: { variant: 'single' } }];
+}
+
+const variant = Astro.params.variant as 'bad' | 'good' | 'single';
+const twin = { bad: '/dev/demo-layout/good', good: '/dev/demo-layout/bad', single: undefined }[variant];
+const scene = variant === 'single' ? scene6D : scene6A;
+---
+
+<DemoLayout
+  date={6}
+  sceneTitle={scene.title}
+  context={scene.context}
+  variant={variant}
+  steps={scene.steps}
+  twinHref={twin}
+  banner={variant === 'single' ? scene6D.banner : undefined}
+  description="Podgląd DemoLayout (tylko lokalnie)."
+>
+  <p class="rounded-lg border-2 border-dashed border-border p-6 text-muted">
+    (Tu będzie formularz sceny. Podgląd DemoLayout, tylko lokalnie.)
+  </p>
+</DemoLayout>
