@@ -1,0 +1,84 @@
+---
+/**
+ * Verdict ("Werdykt Ally"): a list of flags.
+ * - General verdict: items without `platform`.
+ * - Per-platform verdict (D-016): items with `platform`; a "Dlaczego różne werdykty?" box follows.
+ */
+import InlineText from './InlineText.astro';
+import { type FlagType, flags, flagBorderClass } from '../data/flags';
+import { type PlatformId, formatPlatform } from '../data/platforms';
+
+export interface VerdictItem {
+  flag: FlagType;
+  /** Scenario text; **bold** allowed. */
+  text: string;
+  platform?: PlatformId;
+  /** e.g. "przewidywana, do potwierdzenia w pilocie" */
+  note?: string;
+}
+
+interface Props {
+  items: VerdictItem[];
+  heading?: string;
+  headingLevel: 2 | 3 | 4;
+  /** Text of the "Dlaczego różne werdykty?" box. Defaults to docs/product.md, section 5. */
+  whyDifferent?: string;
+}
+
+const DEFAULT_WHY_DIFFERENT =
+  'Ten sam kod może działać inaczej w różnych systemach, przeglądarkach i czytnikach. Dlatego testujemy na więcej niż jednym zestawie.';
+
+const { items, heading = 'Werdykt Ally', headingLevel, whyDifferent } = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+const SubHeading = `h${headingLevel + 1}` as 'h3' | 'h4' | 'h5';
+const isPerPlatform = items.some((item) => item.platform);
+---
+
+<section class="flex flex-col gap-4">
+  <Heading class="text-2xl">{heading}</Heading>
+
+  <ul class="flex flex-col gap-3">
+    {
+      items.map((item) => {
+        const flag = flags[item.flag];
+        const label = (
+          <>
+            <span aria-hidden="true">{flag.emoji}</span> {flag.label}
+            {flag.severity && <span class="font-normal"> ({flag.severity})</span>}
+          </>
+        );
+        return (
+          <li class:list={['rounded-r-lg border-l-4 bg-surface p-4', flagBorderClass[item.flag]]}>
+            {item.platform ? (
+              <>
+                <p class="font-bold">
+                  {label}: {formatPlatform(item.platform)}
+                </p>
+                {item.note && <p class="text-muted italic">({item.note})</p>}
+                <p class="mt-1">
+                  <InlineText text={item.text} />
+                </p>
+              </>
+            ) : (
+              <p>
+                <strong>{label}:</strong> <InlineText text={item.text} />
+              </p>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  {
+    isPerPlatform && (
+      <div class="rounded-lg border border-border p-4">
+        <SubHeading class="mb-1 text-lg">Dlaczego różne werdykty?</SubHeading>
+        <p>
+          <InlineText text={whyDifferent ?? DEFAULT_WHY_DIFFERENT} />
+        </p>
+      </div>
+    )
+  }
+</section>
