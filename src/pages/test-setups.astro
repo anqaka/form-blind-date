@@ -1,0 +1,224 @@
+---
+/**
+ * „Na czym testować?” (D-048). Text verbatim from docs/pages/test-setups.md, without
+ * „🔧 Notatka dla zespołu”. Survey numbers: WebAIM Screen Reader User Survey #11 (July–August 2026);
+ * update them with the next edition (team note in the source).
+ * Tables: column headers th scope="col", the first cell of each row th scope="row" (the setup).
+ * The bold labels „Komputer” and „Telefon i tablet” are the captions of their tables.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Callout from '../components/Callout.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+
+const breadcrumbs = [{ label: 'Start', href: '/' }, { label: 'Na czym testować?' }];
+
+const ourSetups = [
+  ['NVDA + Chrome', 'Windows', 'komputer', 'klawiatura i czytnik ekranu'],
+  ['VoiceOver + Chrome', 'macOS', 'komputer', 'klawiatura i czytnik ekranu'],
+  ['TalkBack + Chrome', 'Android', 'telefon', 'gesty i czytnik ekranu'],
+];
+const desktopSetups = [
+  ['JAWS + Chrome lub Edge', 'Windows'],
+  ['NVDA + Chrome lub Firefox', 'Windows'],
+  ['VoiceOver + Safari', 'macOS'],
+  ['Narrator + Edge (opcjonalnie)', 'Windows'],
+];
+const mobileSetups = [
+  ['VoiceOver + Safari', 'iOS i iPadOS'],
+  ['TalkBack + Chrome', 'Android'],
+];
+
+const sectionHeading = 'text-2xl';
+const table = 'w-full border-collapse text-left';
+const cell = 'border border-border px-3 py-2 align-top';
+const caption = 'caption-top pb-2 text-left font-bold';
+---
+
+<BaseLayout
+  title="Na czym testować?"
+  description="Zestawy testowe: system, przeglądarka i czytnik ekranu. Nasz zakres, pełniejszy zakres, dane z badań i jak dobrać zestawy do serwisu."
+  breadcrumbs={breadcrumbs}
+>
+  <article class="flex max-w-3xl flex-col gap-8">
+    <h1 class="text-3xl sm:text-4xl">Na czym testować?</h1>
+
+    <div class="flex flex-col gap-3">
+      <p>
+        Ten sam formularz może działać inaczej w różnych systemach, przeglądarkach i czytnikach ekranu. Dlatego dostępność
+        testujemy na kilku <strong>zestawach testowych</strong>. Zestaw to połączenie systemu, przeglądarki i technologii
+        wspomagającej, najczęściej czytnika ekranu.
+      </p>
+      <Callout
+        callout={{ kind: 'ally', text: '„Na pierwszej randce nie poznasz nikogo w każdej sytuacji. Formularza też nie poznasz na jednym zestawie”.' }}
+        headingLevel={3}
+      />
+    </div>
+
+    <section class="flex flex-col gap-3" aria-labelledby="nasz-zakres">
+      <h2 id="nasz-zakres" class={sectionHeading}>Nasz zakres</h2>
+      <p id="nasz-zakres-opis">Wszystkie randki na tej stronie są sprawdzane na trzech zestawach:</p>
+      {/* 4 columns do not fit at 320 px: the table scrolls inside a named, focusable box, the page does not (KS 1.4.10). */}
+      <div class="table-scroll" role="region" aria-label="Nasz zakres, tabela" tabindex="0">
+        <table class={table} aria-labelledby="nasz-zakres" aria-describedby="nasz-zakres-opis">
+            <thead>
+              <tr>
+                {['Zestaw', 'System', 'Urządzenie', 'Jak testujemy'].map((h) => <th scope="col" class={cell}>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {
+                ourSetups.map(([set, ...rest]) => (
+                  <tr>
+                    <th scope="row" class={cell}>{set}</th>
+                    {rest.map((value) => <td class={cell}>{value}</td>)}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+      </div>
+      <p>
+        <strong>Dlaczego te trzy?</strong> Są dostępne dla mnie, obejmują trzy systemy, komputer i telefon oraz trzy różne
+        czytniki ekranu. To wystarcza, żeby pokazać, że ten sam kod potrafi działać różnie.
+      </p>
+      <p><strong>To zakres minimalny, a nie pełny.</strong> Nie testujemy na nim:</p>
+      <ul class="flex list-disc flex-col gap-1 pl-6">
+        <li>JAWS-a, najpopularniejszego czytnika ekranu na komputerach,</li>
+        <li>VoiceOvera na iPhonie, najpopularniejszego czytnika na telefonach,</li>
+        <li>przeglądarek Safari, Firefox i Edge.</li>
+      </ul>
+      <p>
+        <strong>Uwaga o VoiceOverze:</strong> Apple projektuje VoiceOvera przede wszystkim pod Safari. Używamy Chrome, więc
+        nasze wyniki dla „VoiceOver + Chrome” nie zawsze przenoszą się na VoiceOvera z Safari.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="pelniejszy-zakres">
+      <h2 id="pelniejszy-zakres" class={sectionHeading}>Pełniejszy zakres</h2>
+      <p>W prawdziwym audycie warto sięgnąć szerzej. Typowe zestawy:</p>
+      {
+        [
+          ['Komputer', desktopSetups],
+          ['Telefon i tablet', mobileSetups],
+        ].map(([title, rows]) => (
+          <table class={table}>
+            <caption class={caption}>{title as string}</caption>
+            <thead>
+              <tr>
+                <th scope="col" class={cell}>Zestaw</th>
+                <th scope="col" class={cell}>System</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(rows as string[][]).map(([set, system]) => (
+                <tr>
+                  <th scope="row" class={cell}>{set}</th>
+                  <td class={cell}>{system}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))
+      }
+      <p><strong>Nie tylko czytniki ekranu.</strong> Z formularzy korzystają też osoby, które:</p>
+      <ul class="flex list-disc flex-col gap-1 pl-6">
+        <li>używają wyłącznie klawiatury,</li>
+        <li>
+          powiększają stronę (powiększenie przeglądarki do 200% i 400%) albo cały ekran (Lupa w Windows, Powiększenie w
+          macOS i iOS),
+        </li>
+        <li>
+          sterują komputerem lub telefonem głosem (Sterowanie głosem w macOS i iOS, Voice Access w Androidzie, Dragon w
+          Windows),
+        </li>
+        <li>korzystają z trybów wysokiego kontrastu (np. motywy kontrastowe w Windows),</li>
+        <li>zwiększają rozmiar tekstu systemowego albo obracają telefon.</li>
+      </ul>
+      <p>Część z tych sytuacji warto sprawdzić w każdym audycie, nawet jeśli czytników ekranu jest mało.</p>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="badania">
+      <h2 id="badania" class={sectionHeading}>Co mówią badania</h2>
+      <p>
+        Najczęściej cytowane dane pochodzą z ankiety WebAIM wśród użytkowników czytników ekranu. Ostatnia edycja odbyła się
+        w lipcu i sierpniu 2026 roku i zebrała 1780 odpowiedzi.
+      </p>
+      <p><strong>Główny czytnik ekranu na komputerze:</strong> JAWS 55,0%, NVDA 32,9%, VoiceOver 6,5%.</p>
+      <p>
+        <strong>Najczęstsze połączenia czytnika i przeglądarki:</strong> JAWS z Chrome 31,2%, NVDA z Chrome 17,3%, JAWS z
+        Edge 17,0%, NVDA z Firefoksem 9,1%, NVDA z Edge 5,4%, JAWS z Firefoksem 5,0%, VoiceOver z Safari 4,3%, VoiceOver z
+        Chrome 1,6%.
+      </p>
+      <p>
+        <strong>Telefony i tablety:</strong> iOS 73,3%, Android 24,0%. Najczęściej używane czytniki mobilne: VoiceOver 72,2%,
+        TalkBack 29,5%.
+      </p>
+      <p>
+        <strong>Jak czytać te liczby:</strong> to dobrowolna, ogólnoświatowa ankieta. Nie pokazuje dokładnie, z czego
+        korzystają użytkownicy w Polsce ani w konkretnym serwisie. Traktuj ją jako punkt odniesienia, a nie jako jedyne
+        źródło.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="jak-dobrac">
+      <h2 id="jak-dobrac" class={sectionHeading}>Jak dobrać zestawy do testowanego serwisu</h2>
+      <ol class="flex list-decimal flex-col gap-2 pl-6">
+        <li>
+          <strong>Sprawdź dane analityczne serwisu:</strong> jakie systemy i przeglądarki są najpopularniejsze i ile osób
+          korzysta z telefonu, a ile z komputera.
+        </li>
+        <li>
+          <strong>Poznaj użytkowników:</strong> serwis publiczny wymaga szerokiego zakresu. Aplikacja wewnętrzna firmy może
+          działać tylko na sprzęcie służbowym.
+        </li>
+        <li><strong>Ustal zakres z klientem</strong> i zapisz go w planie testów albo w umowie.</li>
+        <li><strong>Uzupełnij danymi z badań</strong>, np. z ankiety WebAIM.</li>
+        <li>
+          <strong>Zasada minimum:</strong> co najmniej jeden zestaw na komputer i jeden na telefon. Wybieraj połączenia, które
+          twórcy czytników wspierają najlepiej: NVDA lub JAWS z Chrome, Edge albo Firefoksem, VoiceOver z Safari, TalkBack z
+          Chrome.
+        </li>
+        <li>
+          <strong>Przy małym budżecie</strong> zacznij od zestawów, które według danych analitycznych są najczęstsze w danym
+          serwisie.
+        </li>
+      </ol>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="analityka">
+      <h2 id="analityka" class={sectionHeading}>Czego analityka nie powie</h2>
+      <p>
+        Serwis nie wie, kto używa czytnika ekranu. Przeglądarki nie przekazują tej informacji i dobrze, bo to chroni
+        prywatność użytkowników. Nie próbuj tego wykrywać. Zamiast tego łącz dane o systemach i przeglądarkach z wynikami
+        badań.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="raport">
+      <h2 id="raport" class={sectionHeading}>Jak zapisać zakres w raporcie</h2>
+      <ul class="flex list-disc flex-col gap-2 pl-6">
+        <li>
+          <strong>Zestaw razem z wersjami:</strong> system, przeglądarka i czytnik ekranu, np. „Windows 11 · Chrome (wersja) ·
+          NVDA (wersja)”.
+        </li>
+        <li><strong>Co testowano, a czego nie:</strong> np. „Nie testowano na JAWS ani na iOS”.</li>
+        <li>
+          <strong>Różne wyniki na różnych zestawach:</strong> zgłaszaj najwyższą krytyczność i podawaj, na którym zestawie
+          występuje problem. Tak samo robimy w werdyktach Ally.
+        </li>
+      </ul>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="wiecej">
+      <h2 id="wiecej" class={sectionHeading}>Więcej</h2>
+      <ul class="flex list-disc flex-col gap-2 pl-6">
+        <li>
+          <ExternalLink href="https://webaim.org/projects/screenreadersurvey11/" hreflang="en">WebAIM, Screen Reader User Survey #11</ExternalLink>
+        </li>
+        <li>
+          <ExternalLink href="https://www.w3.org/WAI/WCAG22/Understanding/conformance" hreflang="en">W3C, „Accessibility Support” (w objaśnieniu zasad zgodności WCAG)</ExternalLink>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>

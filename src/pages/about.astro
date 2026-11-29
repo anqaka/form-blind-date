@@ -1,0 +1,92 @@
+---
+/**
+ * „O stronie” (D-048). Text verbatim from docs/pages/about.md, without „🔧 Notatka dla zespołu”.
+ * First person, feminine: the author's voice (team note in the source). Texts to the reader are neutral.
+ * The section „Kontakt” has id="kontakt": the footer link „Kontakt” leads to /about#kontakt.
+ *
+ * PLACEHOLDERS (marked with .placeholder, filled in by the PO before publishing):
+ * - repository link (Jak powstała),
+ * - LinkedIn name and profile link, GitHub new-issue link (Kontakt).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [{ label: 'Start', href: '/' }, { label: 'O stronie' }];
+const sectionHeading = 'text-2xl';
+---
+
+<BaseLayout
+  title="O stronie"
+  description="Po co jest strona „Randka w ciemno z formularzem”, jak powstała, zastrzeżenia, Twoje dane i kontakt."
+  breadcrumbs={breadcrumbs}
+>
+  <article class="flex max-w-3xl flex-col gap-8">
+    <h1 class="text-3xl sm:text-4xl">O stronie</h1>
+
+    <section class="flex flex-col gap-3" aria-labelledby="po-co">
+      <h2 id="po-co" class={sectionHeading}>Po co ta strona</h2>
+      <p>
+        „Randka w ciemno z formularzem” to strona edukacyjna o ręcznym testowaniu dostępności formularzy. Zamiast suchej
+        listy kryteriów masz serię randek: każdy kandydat to formularz, a Twoim zadaniem jest sprawdzić, czy jest taki, za
+        jakiego się podaje.
+      </p>
+      <p>
+        Strona jest dla testerów i audytorów, ale też dla programistów, projektantów i wszystkich, którzy chcą zrozumieć,
+        jak formularz działa z klawiaturą i czytnikiem ekranu.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="jak-powstala">
+      <h2 id="jak-powstala" class={sectionHeading}>Jak powstała</h2>
+      <p>
+        Stworzyłam ją w wolnym czasie, na podstawie moich własnych wytycznych audytowych. Opracowałam je przez lata pracy
+        przy audytach dostępności, w oparciu o standard WCAG.
+      </p>
+      <p>
+        Przy scenariuszach i kodzie pomagała mi sztuczna inteligencja (Claude). Treści i dema sprawdzam sama, także z
+        czytnikami ekranu, ale to projekt hobbystyczny, a nie oficjalny standard.
+      </p>
+      <p>Kod strony jest publiczny: <span class="placeholder">[link do repozytorium na GitHubie]</span>.</p>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="zastrzezenia">
+      <h2 id="zastrzezenia" class={sectionHeading}>Zanim zaczniesz: kilka zastrzeżeń</h2>
+      <ul class="flex list-disc flex-col gap-2 pl-6">
+        <li>Strona może zawierać błędy, zarówno w treści, jak i w demach. Jeśli coś zauważysz, daj znać.</li>
+        <li>
+          Krytyczność błędu (czerwona flaga, żółta flaga, do przegadania) to ocena, a nie wyrok. Zależy od kontekstu,
+          użytkowników i platformy, więc nie wszyscy muszą się z nią zgadzać. Jeśli Twój werdykt różni się od werdyktu
+          Ally, to nie znaczy, że jest zły. Ważne, żeby umieć go uzasadnić.
+        </li>
+        <li>
+          Odczyty czytników ekranu oznaczone „Przybliżony odczyt, do weryfikacji” nie zostały jeszcze sprawdzone na
+          wszystkich zestawach. Czytniki zmieniają się zresztą z każdą aktualizacją.
+        </li>
+        <li>
+          Testuję na trzech zestawach, a nie na wszystkich możliwych. Dlaczego akurat na tych i jak dobrać zestawy do
+          własnego projektu, opisuję na stronie <a href="/test-setups">Na czym testować?</a>.
+        </li>
+        <li>Wersje do testu celowo zawierają błędy. Nie kopiuj z nich kodu.</li>
+        <li>Strona nie zastępuje WCAG ani profesjonalnego audytu.</li>
+      </ul>
+    </section>
+
+    <section class="flex flex-col gap-3" aria-labelledby="twoje-dane">
+      <h2 id="twoje-dane" class={sectionHeading}>Twoje dane</h2>
+      <p>
+        Strona nie używa cookies ani analityki. Twoje werdykty i wybrana platforma zapisują się tylko w Twojej przeglądarce
+        i nigdzie nie są wysyłane. Możesz je w każdej chwili wyczyścić.
+      </p>
+    </section>
+
+    <section class="flex scroll-mt-4 flex-col gap-3" id="kontakt" aria-labelledby="kontakt-heading">
+      <h2 id="kontakt-heading" class={sectionHeading}>Kontakt</h2>
+      <p>Widzisz błąd, masz pomysł na nową randkę albo nie zgadzasz się z werdyktem Ally? Odezwij się:</p>
+      <ul class="flex list-disc flex-col gap-2 pl-6">
+        <li><span class="placeholder">[LinkedIn: imię i nazwisko] (link do profilu)</span>,</li>
+        <li>
+          <span class="placeholder">[zgłoś problem na GitHubie] (link do nowego zgłoszenia w repozytorium; wymaga konta na GitHubie)</span>.
+        </li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
