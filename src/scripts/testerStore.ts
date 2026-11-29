@@ -125,6 +125,14 @@ const ensureLoaded = (): void => {
   });
 };
 
+/**
+ * Read-modify-write: take the latest saved list before changing it, so a write from another
+ * tab that has not reached us yet is not overwritten. In memory-only mode there is nothing to read.
+ */
+const refreshBeforeWrite = (): void => {
+  if (persistent) verdicts = readVerdicts();
+};
+
 const sameSlot = (a: VerdictRecord, date: string, link: string, p: PlatformId) =>
   a.date === date && a.link === link && a.platform === p;
 
@@ -162,6 +170,7 @@ export const testerStore = {
   /** Saves immediately; overwrites the previous choice for the same date, link and platform. */
   setVerdict(record: Omit<VerdictRecord, 'savedAt'>): void {
     ensureLoaded();
+    refreshBeforeWrite();
     verdicts = [
       ...verdicts.filter((r) => !sameSlot(r, record.date, record.link, record.platform)),
       { ...record, savedAt: new Date().toISOString() },
@@ -173,6 +182,7 @@ export const testerStore = {
   /** Removes this date's verdicts on all platforms. */
   clearDate(date: string): void {
     ensureLoaded();
+    refreshBeforeWrite();
     verdicts = verdicts.filter((r) => r.date !== date);
     write(VERDICTS_KEY, verdicts.length > 0 ? JSON.stringify(verdicts) : null);
     emit('verdicts');
