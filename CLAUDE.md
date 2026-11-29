@@ -43,6 +43,7 @@ Nie buduj innych randek, dopóki `docs/decisions.md` nie zmieni etapu. Strona st
   - Powtarzające się zestawy klas wydzielaj do komponentów Astro zamiast kopiować długie listy klas między plikami.
 - Treść randek w **Content Collections** (`src/content/dates/`), schemat w `src/content.config.ts`.
 - **Hosting: Netlify** (build: `pnpm build`, publish: `dist`). Konfiguracja w `netlify.toml`.
+- **Testy automatyczne (D-043):** Playwright i axe tylko jako zależności deweloperskie (`devDependencies`), na lokalnym Chrome. Nigdy nie trafiają na stronę ani do builda na Netlify. Uruchamianie: `pnpm test`.
 - **Zero zasobów z zewnątrz:** bez CDN, fontów Google, zewnętrznych skryptów, cookies i analityki. Fonty systemowe.
 
 ## Nazewnictwo
@@ -63,17 +64,27 @@ src/
   layouts/DemoLayout.astro
   components/
     Verdict.astro                # werdykt flagowy (także osobny dla każdej platformy)
-    TestSteps.astro              # „Jak sprawdzić?”
-    ScreenReaderTranscript.astro # „Co słyszy czytnik”
-    DemoLinks.astro              # lista mikro-scen z linkami zła/dobra
+    TestSteps.astro              # „Jak sprawdzić?” / zwinięte „Co sprawdzić”
+    YourTurn.astro               # „Twoja kolej”: platforma, karty testów, czyszczenie
+    SceneCard.astro              # karta testu: „Wersja do testu”, „Twój werdykt”, „Werdykt swatki Ally”
+    TesterVerdict.astro          # „Twój werdykt” + „Porównaj z Ally”
+    PlatformSetting.astro        # „Na czym testujesz?”
+    DemoLinkList.astro           # linki do dem z ikonami (wersja do testu / poprawiona)
+    Icon.astro, IconLink.astro   # ikony SVG (Lucide) przy linkach
+    DemoReadings.astro           # „Co mówi czytnik ekranu” na stronach demo
     CheatSheet.astro             # „Ściąga”: KS, techniki, linki
     DateNav.astro                # poprzednia / następna randka
+    demos/ReloadNotice.astro     # komunikat po przeładowaniu w wersji do testu (nie region na żywo)
+    demos/06/*.astro             # formularze testów 6A–6D (wspólne dla obu wersji)
+  data/demos/                    # teksty i dane dem (06a.ts…), demoPage.ts
+  scripts/testerStore.ts         # platforma i werdykty testera w localStorage
   pages/
     index.astro
     dates/index.astro
     dates/[slug].astro
-    demo/06/...                  # strony dem randki 6
+    demo/06/...                  # strony dem randki 6 (6a, 6a-fixed, …, 6d)
   styles/global.css
+tests/                           # testy Playwright (pnpm test)
 docs/                            # dokumentacja produktu (nie jest publikowana)
 ```
 
@@ -107,7 +118,10 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 5. **Żadnych pułapek klawiaturowych**, także w złych wersjach.
 6. Strony demo mają `<meta name="robots" content="noindex">`.
 7. **Buduj dokładnie według scenariusza.** Teksty (etykiety, komunikaty, nagłówki) bierz ze scenariusza dosłownie. Nie dodawaj zachowań, których scenariusz nie opisuje.
-8. **Transkrypcje czytnika ekranu** w scenariuszach są przybliżone (oznaczone „≈”). Wyświetlaj je z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki scenariusz nie oznaczy ich jako zweryfikowanych. **Nigdy nie wymyślaj zweryfikowanych odczytów.**
+8. **Po przeładowaniu w wersji do testu** komunikat (np. „Jedziemy: W góry!”) jest zwykłą treścią strony tuż przed formularzem, **nie regionem na żywo** (D-044).
+9. **Komunikaty o stanie** mówią też, co zmieniło się na stronie, jeśli ta zmiana nie jest ogłaszana inaczej (KS 4.1.3, D-044).
+10. **„Co sprawdzić”** w trzech grupach: Mysz, Klawiatura (bez czytnika ekranu), Czytnik ekranu („NVDA:”, „VoiceOver:”, „TalkBack:”), ta sama lista na obu wersjach (D-044).
+11. **Transkrypcje czytnika ekranu** w scenariuszach są przybliżone (oznaczone „≈”). Wyświetlaj je z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki scenariusz nie oznaczy ich jako zweryfikowanych. **Nigdy nie wymyślaj zweryfikowanych odczytów.**
 
 ## Ton i treść
 
@@ -116,12 +130,13 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Użytkownik to „Ty”, bez założeń o płci. Unikaj form rodzajowych w tekstach skierowanych do „Ty”, chyba że scenariusz podaje je dosłownie.
 - Narratorka: **Ally**, swatka (gra słów: a11y).
 - W tekstach dla użytkownika ćwiczenie to „test” („Test 6A”). Słowo „scena” tylko w sekcji „Scena”, czyli w opowieści (D-037).
+- Polskie nazwy kryteriów WCAG z tłumaczenia na https://wcag.irdpl.pl/guidelines/22/ (np. 3.2.2 „Podczas wprowadzania danych”), także gdy scenariusz podaje inne brzmienie (D-045).
 - Numery wewnętrzne (D-…, P-…, O-…) i fragmenty oznaczone „🔧 Notatka dla zespołu” nigdy nie trafiają na stronę (D-027).
 
 ## Git
 
 - Każde zadanie na osobnej gałęzi, np. `feat/date-06-scene-6a`. Małe commity z opisem po angielsku.
-- **Nie wysyłaj zmian bezpośrednio na `main`**, chyba że Product Owner o to poprosi. Preferuj pull request, bo Netlify zbuduje wtedy Deploy Preview do testów.
+- **Scalanie z `main` i pull requesty tylko na wyraźną prośbę Product Ownera (D-046).** Bez takiej prośby zmiany zostają zacommitowane na gałęzi roboczej, a na koniec zadania zapytaj: scalić z `main` czy utworzyć pull request (Netlify zbuduje wtedy Deploy Preview)?
 - Nie commituj `node_modules/`, `dist/`, `.astro/` ani `.env`.
 
 ## Polecenia
@@ -132,6 +147,8 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 | `pnpm dev` | podgląd lokalny pod http://localhost:4321 |
 | `pnpm build` | buduje statyczną stronę do `dist/` |
 | `pnpm preview` | podgląd zbudowanej wersji |
+| `pnpm test` | testy automatyczne (Playwright i axe, na lokalnym Chrome; buduje stronę) |
+| `pnpm test:headed` | to samo, z widocznym oknem przeglądarki |
 
 ## Słowniczek (PL → nazwy w kodzie)
 
@@ -140,7 +157,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 | randka | date |
 | kandydat / kandydatka | candidate |
 | scena (mikro-scena) | scene |
-| zła wersja / dobra wersja | bad / good |
+| wersja do testu / wersja poprawiona (robocze: zła / dobra) | test / fixed |
 | czerwona flaga / żółta flaga / do przegadania | red flag / yellow flag / talk-about |
 | werdykt | verdict |
 | ściąga | cheat sheet |

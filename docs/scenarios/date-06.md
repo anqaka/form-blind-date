@@ -19,7 +19,7 @@ Decyzje: D-010, D-016, D-019, D-036, D-037, D-038, D-040, D-042 · Poprawka wyty
 | Kandydat | Pan Filtr |
 | Kontekst | Pan Filtr planuje z Tobą wspólny weekend |
 | Obszar wytycznych | Podczas wprowadzania danych |
-| KS | 3.2.2 Po wprowadzeniu danych (A) |
+| KS | 3.2.2 Podczas wprowadzania danych (A) |
 | Narzędzia | klawiatura, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (D-021) |
 | Liczba mikro-scen | 4 (6A, 6B, 6C: para zła/dobra; 6D: jedna wersja) |
 
@@ -31,7 +31,7 @@ Decyzje: D-010, D-016, D-019, D-036, D-037, D-038, D-040, D-042 · Poprawka wyty
 - **Kandydat:** Pan Filtr
 - **Kontekst:** planowanie wspólnego weekendu
 - **Obszar:** Podczas wprowadzania danych
-- **Kryterium sukcesu:** 3.2.2 Po wprowadzeniu danych (poziom A)
+- **Kryterium sukcesu:** 3.2.2 Podczas wprowadzania danych (poziom A)
 
 ### 2.2 Scena
 
@@ -83,7 +83,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ### 2.7 Ściąga
 
-- **KS:** 3.2.2 Po wprowadzeniu danych (A): https://www.w3.org/WAI/WCAG22/Understanding/on-input.html
+- **KS:** 3.2.2 Podczas wprowadzania danych (A): https://www.w3.org/WAI/WCAG22/Understanding/on-input.html
 - **Techniki wystarczające (z wytycznych):**
   - G80: przycisk przesyłania uruchamiający zmianę kontekstu
   - G13: opisanie, co się stanie, zanim zmiana w kontrolce spowoduje zmianę kontekstu

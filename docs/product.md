@@ -186,11 +186,13 @@ Strona demo zawiera:
    - wersja poprawiona: **„Wersja poprawiona. Tak powinno to działać.”**,
 3. informację „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
 4. krótki kontekst sceny (1–2 zdania),
-5. formularz demo,
-6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście,
-7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1),
+5. formularz demo. Komunikat, który wersja do testu pokazuje po własnym przeładowaniu (np. „Jedziemy: W góry!”), stoi tuż przed formularzem, po kontekście, i jest **zwykłą treścią strony, nie regionem na żywo** (bez `role="status"` i `aria-live`): po przeładowaniu nic nie jest ogłaszane, tak jak opisuje scenariusz (D-044),
+6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście. Kroki w trzech grupach: **Mysz**, **Klawiatura (bez czytnika ekranu)**, **Czytnik ekranu** (z podpunktami „NVDA:”, „VoiceOver:”, „TalkBack:”). Ta sama lista na obu wersjach, więc nie nazywa przycisku, który ma tylko wersja poprawiona (D-044),
+7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji (kolumna „Zła wersja” albo „Dobra wersja” ze scenariusza), bez tych nazw. Wiersze z „nie dotyczy” pomijamy. Wiersz, który dotyczy jednej platformy, ma dopisek „(Twoja platforma)”, gdy to platforma testera; strona demo tylko odczytuje zapisaną platformę i nigdy jej nie ustawia. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1),
 8. link na dole do drugiej wersji (D-040): na stronie wersji poprawionej **„Zobacz wersję do testu”** z ikoną lupy, na stronie wersji do testu **„Zobacz wersję poprawioną”** z ikoną zaznaczenia w kółku. Pojedynczy test bez wersji poprawionej (np. 6D) nie ma tego linku.
 9. tylko na stronie wersji do testu (także pojedynczej, np. 6D), na samym końcu: link **„Wróć do randki i oceń kandydata”** albo **„Wróć do randki i oceń kandydatkę”** (z pola `candidateLabel`), bez ikony. Prowadzi do grupy „Twój werdykt” tego testu na stronie randki, a fokus trafia na tę grupę. Jeśli platforma nie jest jeszcze wybrana, fokus trafia na „Na czym testujesz?” w „Twojej kolei” (D-042).
+
+**Komunikaty o stanie** (`role="status"`) mówią nie tylko, co wybrano, ale też, co zmieniło się na stronie, jeśli zmiana nie jest ogłaszana inaczej (KS 4.1.3), np. „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.” (D-044).
 
 Zasady dem: patrz `CLAUDE.md` → „Zasady dem”.
 
@@ -236,8 +238,8 @@ Rodzina Formularzowskich, wersja angielska, nagrania audio czytnika, analityka, 
 3. Każda zła wersja rzeczywiście zawiera opisany błąd i **tylko ten błąd**.
 4. Każda dobra wersja przechodzi test klawiaturą (Windows, macOS) oraz z czytnikami: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (D-021).
 5. Odczyty czytnika na 3 zestawach testowych są zapisane, a transkrypcje „≈” zastąpione zweryfikowanymi albo opisane różnice.
-6. Strony poza złymi demami przechodzą automatyczny test (axe/Lighthouse) bez błędów.
-7. Strona jest opublikowana na Netlify, a zmiany idą przez pull request z Deploy Preview.
+6. Strony poza złymi demami przechodzą automatyczny test (axe w testach Playwright, Lighthouse ręcznie) bez błędów (D-043).
+7. Strona jest opublikowana na Netlify. Zmiany trafiają na `main` albo do pull requestu z Deploy Preview tylko na wyraźną prośbę PO (D-046).
 8. Przegląd tonu: żarty dotyczą formularzy, nie ludzi.
 9. **Decyzja PO: go / no-go** dla kolejnych randek.
 
