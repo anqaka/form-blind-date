@@ -3,10 +3,11 @@
  * Frame for every demo page (CLAUDE.md "Zasady dem", docs/product.md section 6, D-036 to D-039).
  * Order: breadcrumbs „Randka 6 › Test 6A” → h1 (from the test's scenario) → „Wróć do testu 6A”
  * → banner → information → context → form (slot; a test may put its message right before the
- * form) → "Co sprawdzić" → „Co mówi czytnik ekranu” → on corrected pages only: „Zobacz wersję do testu”.
+ * form) → "Co sprawdzić" → „Co mówi czytnik ekranu” → link to the other version (D-040):
+ * „Zobacz wersję poprawioną” on test pages, „Zobacz wersję do testu” on corrected pages.
  * Page title: „Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”.
- * - The test page never links to the corrected version: it would give the answer away.
- *   For the same reason the banner, the tab title and the address never say "bad".
+ * - The link to the corrected version is only at the very bottom, after the test (D-040).
+ *   The banner, the tab title and the address never say "bad".
  * - Single tests (6D) are test pages.
  * Always noindex. The form and any <script> come from the page via the default slot.
  */
@@ -32,8 +33,11 @@ interface Props {
   kind: DemoKind;
   /** Tester steps for "Co sprawdzić". */
   steps: TestStep[];
-  /** Corrected pages only: address of the test version („Zobacz wersję do testu”). */
-  testHref?: string;
+  /**
+   * Address of the other version for the bottom link (D-040): on a test page the corrected version,
+   * on a corrected page the test version. Omitted for a single test without a corrected version (6D).
+   */
+  otherHref?: string;
   /** This version's readings (readingsForVersion). */
   readings: DemoReadingRow[];
   readingsVerified: boolean;
@@ -56,14 +60,11 @@ const BANNERS: Record<DemoKind, { title: string; text: string; inTitle: string; 
   },
 };
 
-const { date, sceneId, testTitle, sceneTitle, context, kind, steps, testHref, readings, readingsVerified, description } =
+const { date, sceneId, testTitle, sceneTitle, context, kind, steps, otherHref, readings, readingsVerified, description } =
   Astro.props;
 
-if (kind === 'fixed' && !testHref) {
-  throw new Error(`DemoLayout: the corrected version of ${sceneId} needs testHref.`);
-}
-if (kind === 'test' && testHref) {
-  throw new Error(`DemoLayout: the test version of ${sceneId} links to no other version.`);
+if (kind === 'fixed' && !otherHref) {
+  throw new Error(`DemoLayout: the corrected version of ${sceneId} needs otherHref (the test version).`);
 }
 
 const banner = BANNERS[kind];
@@ -100,11 +101,21 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
     <DemoReadings rows={readings} verified={readingsVerified} />
 
     {
-      testHref && (
-        <p data-demo-test-link>
-          <IconLink href={testHref} icon="search" class="inline-flex min-h-11 items-center font-semibold">
-            Zobacz wersję do testu
-          </IconLink>
+      otherHref && (
+        <p data-demo-other-link>
+          {kind === 'fixed' ? (
+            <IconLink href={otherHref} icon="search" class="inline-flex min-h-11 items-center font-semibold">
+              Zobacz wersję do testu
+            </IconLink>
+          ) : (
+            <IconLink
+              href={otherHref}
+              icon="circle-check"
+              class="inline-flex min-h-11 items-center font-semibold text-link-fixed hover:text-link-fixed-hover"
+            >
+              Zobacz wersję poprawioną
+            </IconLink>
+          )}
         </p>
       )
     }

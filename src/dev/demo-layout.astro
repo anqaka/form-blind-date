@@ -24,7 +24,7 @@ const readings = readingsForVersion(variant === 'single' ? transcript6D : transc
   readings={readings}
   readingsVerified={false}
   steps={scene.steps}
-  testHref={variant === 'fixed' ? '/dev/demo-layout/test' : undefined}
+  otherHref={{ test: '/dev/demo-layout/fixed', fixed: '/dev/demo-layout/test', single: undefined }[variant]}
   description="Podgląd DemoLayout (tylko lokalnie)."
 >
   <p class="rounded-lg border-2 border-dashed border-border p-6 text-muted">

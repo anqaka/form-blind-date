@@ -55,12 +55,19 @@ test.describe('frame of both pages', () => {
     });
   }
 
-  test('test version never links to the corrected version; corrected links back to the test', async ({ page }) => {
+  test('bottom link to the other version, after the readings (D-040)', async ({ page }) => {
     await page.goto(TEST);
-    await expect(page.locator(`a[href="${FIXED}"]`)).toHaveCount(0);
-    await expect(page.locator('[data-demo-test-link]')).toHaveCount(0);
+    const toFixed = page.getByRole('link', { name: 'Zobacz wersję poprawioną' });
+    await expect(toFixed).toHaveAttribute('href', FIXED);
+    await expect(toFixed.locator('svg path').first()).toHaveAttribute('d', 'm9 12 2 2 4-4');
+    // The only link to the corrected version is the last element of the page content.
+    await expect(page.locator(`main a[href="${FIXED}"]`)).toHaveCount(1);
+    expect(await page.evaluate(() => document.querySelector('[data-demo-readings]')!.compareDocumentPosition(document.querySelector('[data-demo-other-link]')!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+
     await page.goto(FIXED);
-    await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', TEST);
+    const toTest = page.getByRole('link', { name: 'Zobacz wersję do testu' });
+    await expect(toTest).toHaveAttribute('href', TEST);
+    await expect(toTest.locator('svg path').first()).toHaveAttribute('d', 'm21 21-4.3-4.3');
   });
 
   test('the list starts on „Nad morze”, „Nasz plan” shows its 4 suggestions, the status region exists and is empty', async ({ page }) => {
@@ -166,8 +173,8 @@ test('only one difference between the two versions („Zasady dem” 1 and 2)', 
     return page.evaluate(() => {
       const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
       // Allowed differences, every one of them part of the frame or of the bug itself:
-      // - the banner, the readings of this version, the „Zobacz wersję do testu” link (frame, product.md 6),
-      main.querySelectorAll('[data-demo-banner], [data-demo-readings], [data-demo-test-link]').forEach((el) => el.remove());
+      // - the banner, the readings of this version, the link to the other version (frame, product.md 6),
+      main.querySelectorAll('[data-demo-banner], [data-demo-readings], [data-demo-other-link]').forEach((el) => el.remove());
       // - the message after the reload exists only in the test version (it is what the bug does),
       main.querySelectorAll('[data-booked]').forEach((el) => el.remove());
       // - the „Wybieram, gdzie chcę jechać” button exists only in the corrected version. This is NOT a second
