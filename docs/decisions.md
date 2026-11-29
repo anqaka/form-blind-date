@@ -42,6 +42,7 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 | D-032 | 2026-11-29 | **Werdykty testera:** pytanie „Twój werdykt” przy każdej złej wersji (w scenach etapowych przy każdym złym etapie), przycisk „Porównaj z Ally”, komunikat bez oceniania. **Platforma testera** wybierana raz (stopka + wskaźnik w „Twoja kolej”), werdykty zapisywane osobno dla każdej platformy. |
 | D-033 | 2026-11-29 | **Zapis werdyktów od razu**, w `localStorage`, od pierwszej zbudowanej randki. Przyciski czyszczenia: dla randki i dla wszystkich. Dane zasilą bilans randek. |
 | D-034 | 2026-11-29 | „Pilot” i „paczki” to tylko etapy budowy. **Zalecana ścieżka użytkownika zaczyna się od randki 1**, a każdą randkę można też otworzyć bezpośrednio. Nazwa sekcji ćwiczeń: „Twoja kolej”, z podtytułem „Przetestuj kandydata samodzielnie” / „Przetestuj kandydatkę samodzielnie”. |
+| D-035 | 2026-11-29 | **Szczegóły „Twojej kolei”** (product.md 5.1–5.4): randka 6 w zwykłym TypeScripcie, bez Vue · wybór platformy bez stron demo · „Zmień” rozwija wybór platformy w miejscu, zsynchronizowany ze stopką · czyszczenie werdyktów randki ze wszystkich platform, bez potwierdzenia · legenda z numerem sceny · jeden przycisk „Porównaj z Ally” na każdą grupę werdyktu · pole `predicted: true` dla przewidywanych werdyktów Ally · **emoji w komunikatach zostają** (z nazwą flagi, `aria-hidden`) i testujemy je w pilocie · teksty komunikatów w product.md 5.4. |
 
 ## Otwarte (do decyzji)
 

@@ -349,5 +349,6 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - [ ] dokładna nazwa roli listy w odczycie TalkBack (4.5) i kolejność słów w odczycie TalkBack (5.5),
 - [ ] czy TalkBack ogłasza przeskok fokusa w 6C (6.5),
 - [ ] potwierdzenie zachowania listy w 6A na VoiceOver + Brave (strzałki otwierają listę czy zmieniają wartość?) i ostateczny werdykt dla macOS,
+- [ ] „Twoja kolej”: czy czytnik pomija emoji wewnątrz komunikatu po „Porównaj z Ally” (NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome). Jeśli je odczytuje, usuwamy emoji tylko z komunikatów,
 - [ ] potwierdzenie werdyktu dla TalkBack w 6A i zachowania klawiatury ekranowej w 6C,
 - [ ] decyzja PO: go / no-go.

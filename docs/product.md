@@ -88,9 +88,9 @@ Od góry do dołu:
 6. **Jak sprawdzić?:** numerowane kroki z wytycznych, z narzędziami
 7. **Jak ocenić?:** skala flag dla tego obszaru (dawny „werdykt ogólny”): co jest czerwoną flagą, żółtą flagą i co jest „do przegadania”
 8. **Twoja kolej:** nagłówek „Twoja kolej”, pod nim „Przetestuj kandydata samodzielnie” albo „Przetestuj kandydatkę samodzielnie” (z pola `candidateLabel`). Zawiera:
-   - wskaźnik platformy: „Testujesz na: NVDA + Chrome” z linkiem „Zmień” (patrz 5.2),
+   - wskaźnik platformy: „Testujesz na: NVDA + Chrome · Zmień” (patrz 5.2),
    - **karty mikro-scen** (patrz 5.1),
-   - przycisk „Wyczyść moje werdykty z tej randki”
+   - przycisk **„Wyczyść moje werdykty z tej randki (wszystkie platformy)”** (patrz 5.3)
 9. **Ściąga:** KS, techniki WCAG, linki
 10. **Nawigacja:** poprzednia i następna randka
 
@@ -98,30 +98,57 @@ Od góry do dołu:
 
 1. Tytuł i jedno zdanie opisu.
 2. Linki do dem: **„Zła wersja”** / **„Dobra wersja”**, w scenach etapowych **„Etap N: Nazwa (zła wersja)”** / **„(dobra wersja)”** (D-028).
-3. **„Twój werdykt”:** przy **każdej złej wersji** (w scenach etapowych przy każdym złym etapie) grupa przycisków opcji z pytaniem, np. „Twój werdykt: Etap 2, Megafon”. Opcje: 🚩 Czerwona flaga · 🟡 Żółta flaga · 💬 Do przegadania · ✅ Zielona flaga (emoji ukryte przed czytnikiem). Dobrej wersji nie oceniamy.
-4. Przycisk **„Porównaj z Ally”**. Po naciśnięciu:
-   - komunikat o stanie (fokus zostaje na przycisku): „Zgadza się z werdyktem Ally” albo „Ally widzi to inaczej: [flaga]. Zobacz dlaczego.” Bez punktów i bez oceniania,
-   - rozwija się sekcja **„Werdykt Ally i co mówi czytnik”**.
-5. Sekcja rozwijana **„Werdykt Ally i co mówi czytnik”** (dostępna też bez wybierania werdyktu):
-   - werdykt Ally, przy scenach zależnych od platformy **dla każdej platformy**, z wyróżnieniem platformy testera,
+3. **„Twój werdykt”:** przy **każdej złej wersji** (w scenach etapowych przy każdym złym etapie) grupa przycisków opcji (`fieldset` i `legend`). Opcje: 🚩 Czerwona flaga · 🟡 Żółta flaga · 💬 Do przegadania · ✅ Zielona flaga (emoji ukryte przed czytnikiem). Dobrej wersji nie oceniamy. Scena tylko z dobrą wersją (np. 6D) nie ma pytania ani przycisku.
+   - legenda w parze: **„Twój werdykt: zła wersja 6A”**,
+   - legenda w scenie etapowej: **„Twój werdykt: 7A, Etap 2, Megafon”**,
+   - wybór opcji tylko zapisuje werdykt: bez przeładowania, bez przeniesienia fokusa i bez automatycznego porównania (nasza strona też musi spełniać 3.2.2).
+4. Przycisk **„Porównaj z Ally”**, **jeden przy każdej grupie werdyktu** (także w scenach etapowych). Po naciśnięciu fokus zostaje na przycisku, a region komunikatu (`role="status"`, obecny od załadowania strony) pokazuje jeden z tekstów z 5.4. Potem rozwija się sekcja **„Werdykt Ally i co mówi czytnik”**. Bez punktów i bez oceniania.
+5. Sekcja rozwijana **„Werdykt Ally i co mówi czytnik”** (`<details>`, dostępna też bez wybierania werdyktu), z nagłówkami `h4` **„Werdykt Ally”** i **„Co mówi czytnik ekranu”**:
+   - werdykt Ally, przy scenach zależnych od platformy **dla każdej platformy**, z dopiskiem **„(Twoja platforma)”** przy platformie testera,
    - odczyty czytnika ekranu dla złej i dobrej wersji („Przybliżony odczyt, do weryfikacji”, dopóki nie zweryfikujemy),
    - ramki przypięte do sceny lub werdyktu (np. „Dlaczego różne werdykty?”, „Z życia audytora”, komentarz Ally).
 
 Odczyty czytnika są w części rozwijanej celowo: widoczne od razu zdradzałyby odpowiedź.
 
+Przy druku skrypt rozwija wszystkie sekcje, a po wydruku zwija je z powrotem.
+
 ### 5.2 Platforma testera (D-032)
 
 - Ustawienie globalne: **„Na czym testujesz?”** (NVDA + Chrome / VoiceOver + Brave / TalkBack + Chrome), zapamiętane w przeglądarce dla wszystkich randek.
-- Gdzie: **w stopce** (stałe miejsce na całej stronie) oraz jako wskaźnik „Testujesz na: … · Zmień” na górze sekcji „Twoja kolej”. Jeśli platforma nie jest jeszcze wybrana, sekcja „Twoja kolej” najpierw o nią pyta.
+- Gdzie: **w stopce** (stałe miejsce na stronach aplikacji, **bez stron demo**) oraz jako wskaźnik **„Testujesz na: … · Zmień”** na górze sekcji „Twoja kolej”.
+- **„Zmień”** to przycisk rozwijający (`aria-expanded`), który pokazuje wybór platformy **w miejscu**, w sekcji „Twoja kolej”. Fokus nie przeskakuje do stopki. Oba miejsca wyboru są zsynchronizowane, także między otwartymi kartami przeglądarki.
+- Jeśli platforma nie jest jeszcze wybrana, w miejscu grup werdyktów pojawia się wybór platformy z tekstem z 5.4.
+- Zmiana platformy aktualizuje stronę bez przenoszenia fokusa: wskaźnik, zaznaczenia w grupach werdyktów i dopisek „(Twoja platforma)”.
 - Werdykty zapisują się **osobno dla każdej platformy**. Po zmianie platformy widać werdykty zapisane dla nowej platformy, a te dla poprzedniej zostają.
-- Porównanie z Ally używa werdyktu Ally dla wybranej platformy. Gdy werdykt nie zależy od platformy, jest taki sam wszędzie.
+- Porównanie z Ally używa werdyktu Ally dla wybranej platformy. Gdy werdykt nie zależy od platformy, jest taki sam wszędzie. Gdy werdykt Ally jest przewidywany (pole `predicted: true`, np. 6A dla macOS i Androida), komunikat to mówi (5.4).
 
 ### 5.3 Zapis werdyktów (D-033)
 
 - Werdykty zapisują się **od razu** po wyborze, w przeglądarce testera (`localStorage`). Bez konta, bez bazy danych i bez wysyłania gdziekolwiek.
 - Zapis: randka, scena, wersja lub etap, platforma, werdykt, data.
-- Przyciski: „Wyczyść moje werdykty z tej randki” (na stronie randki) i „Wyczyść wszystkie moje werdykty” (w bilansie randek).
+- Każdy wybór nadpisuje poprzedni dla tej samej randki, wersji i platformy.
+- **„Wyczyść moje werdykty z tej randki (wszystkie platformy)”** usuwa werdykty tej randki ze wszystkich platform, bez okna potwierdzenia. Fokus zostaje na przycisku. W bilansie randek będzie „Wyczyść wszystkie moje werdykty”.
+- Gdy przeglądarka blokuje zapis (np. w trybie prywatnym), ocenianie działa dalej bez zapisu, z komunikatem z 5.4.
+- Kod zapisu to osobny moduł w zwykłym TypeScripcie (`testerStore`), żeby bilans randek mógł go później użyć bez zmian. Vue dopiero w bilansie (D-030).
 - Te same dane zasilą później **bilans randek**.
+
+### 5.4 Teksty komunikatów w „Twoja kolej” (D-035)
+
+| Sytuacja | Tekst |
+|---|---|
+| werdykt zgodny | „Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.” |
+| werdykt inny | „Ally widzi to inaczej: 🟡 Żółta flaga. Zobacz dlaczego poniżej.” |
+| werdykt Ally przewidywany, zgodny | „Przewidywany werdykt Ally dla tej platformy: 🟡 Żółta flaga (do potwierdzenia). Zgadza się z Twoim.” |
+| werdykt Ally przewidywany, inny | „Ally przewiduje inaczej: 🟡 Żółta flaga (do potwierdzenia). Zobacz dlaczego poniżej.” |
+| „Porównaj” bez wybranego werdyktu | „Najpierw wybierz swój werdykt.” |
+| przed wyborem platformy | „Wybierz najpierw, na czym testujesz. Twoje werdykty zapiszą się osobno dla każdej platformy.” |
+| dopisek przy platformie testera | „(Twoja platforma)” |
+| po wyczyszczeniu | „Wyczyszczono Twoje werdykty z tej randki.” |
+| przeglądarka blokuje zapis | „Ta przeglądarka nie pozwala zapisywać werdyktów. Możesz oceniać dalej, ale po zamknięciu strony werdykty znikną.” |
+
+Flaga w komunikatach to przykład: wstawiamy tę, która wynika z porównania.
+
+**Emoji w komunikatach:** zostają, z tą samą zasadą co wszędzie: zawsze razem z nazwą flagi i ukryte przed czytnikiem (`aria-hidden="true"`). W pilocie sprawdzamy na 3 zestawach, czy czytnik pomija emoji wewnątrz komunikatu. Jeśli na którymś je odczytuje, usuwamy emoji tylko z komunikatów.
 
 ### Słownik flag
 
