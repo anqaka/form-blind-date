@@ -1,15 +1,17 @@
 ---
 /**
- * Renders scenario text verbatim, with two small conveniences:
+ * Renders scenario text verbatim, with small conveniences:
  * - **bold** → <strong> (scenarios use bold mid-sentence),
  * - "≈" stays visible but is hidden from screen readers
- *   (otherwise NVDA reads "almost equal to" before every approximate reading).
+ *   (otherwise NVDA reads "almost equal to" before every approximate reading),
+ * - flag emojis stay visible but are hidden from screen readers (aria-hidden).
  * Produces no other HTML, so it is safe for any string.
  *
- * Guard: flag emojis are not allowed in text. A flag must always be written as words
- * ("czerwoną flagę"); components such as Verdict add the emoji next to the label themselves.
+ * Flag rule (product.md "Słownik flag"): a flag emoji is allowed only when the flag name
+ * follows it, in any grammatical form ("🚩 czerwoną flagę", "🟡 **Żółta flaga**",
+ * "💬 do przegadania"). A screen reader hears only the name. A standalone emoji fails the build.
  */
-import { flags } from '../data/flags';
+import { findStandaloneFlagEmoji, FLAG_EMOJI_PATTERN } from '../data/flags';
 
 interface Props {
   text: string;
@@ -17,23 +19,27 @@ interface Props {
 
 const { text } = Astro.props;
 
-const flagEmoji = Object.values(flags).find((flag) => text.includes(flag.emoji));
-if (flagEmoji) {
+const standalone = findStandaloneFlagEmoji(text);
+if (standalone) {
   throw new Error(
-    `Flag emoji "${flagEmoji.emoji}" found in text. Write the flag in words instead (e.g. "${flagEmoji.label.toLowerCase()}"): ${text}`,
+    `Flag emoji "${standalone}" without the flag name after it. Write e.g. "${standalone} czerwoną flagę": ${text}`,
   );
 }
 
+// "≈" and flag emojis (with an optional variation selector) become aria-hidden spans.
+const HIDDEN = new RegExp(`(≈|(?:${FLAG_EMOJI_PATTERN})\\uFE0F?)`, 'u');
+
 const segments = text.split('**').map((chunk, index) => ({
   bold: index % 2 === 1,
-  pieces: chunk.split('≈'),
+  // split with a capture group: odd indexes are the hidden symbols
+  pieces: chunk.split(HIDDEN),
 }));
 ---
 
 {
   segments.map(({ bold, pieces }) => {
     const content = pieces.map((piece, i) =>
-      i === 0 ? piece : [<span aria-hidden="true">≈</span>, piece],
+      i % 2 === 1 ? <span aria-hidden="true">{piece}</span> : piece,
     );
     return bold ? <strong>{content}</strong> : content;
   })

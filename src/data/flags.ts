@@ -19,6 +19,38 @@ export const flags: Record<FlagType, Flag> = {
   green: { emoji: '✅', label: 'Zielona flaga', severity: null },
 };
 
+/**
+ * Flag names in any grammatical form, as they may follow the emoji in running text
+ * ("czerwona flaga", "czerwoną flagę", "żółtej flagi", "do przegadania", "Zielona flaga").
+ */
+const flagNameAfterEmoji: Record<FlagType, RegExp> = {
+  red: /^️?\s+(?:\*\*)?czerwon\p{L}*\s+flag\p{L}*/iu,
+  yellow: /^️?\s+(?:\*\*)?żółt\p{L}*\s+flag\p{L}*/iu,
+  talk: /^️?\s+(?:\*\*)?do\s+przegadania/iu,
+  green: /^️?\s+(?:\*\*)?zielon\p{L}*\s+flag\p{L}*/iu,
+};
+
+/** Regex alternation of all flag emojis, for building other patterns. */
+export const FLAG_EMOJI_PATTERN = Object.values(flags)
+  .map((flag) => flag.emoji)
+  .join('|');
+
+/**
+ * Returns the first flag emoji that is NOT followed by its own flag name, or null.
+ * "🚩 czerwoną flagę" is fine; "🚩." or "🚩 żółta flaga" is not.
+ */
+export const findStandaloneFlagEmoji = (text: string): string | null => {
+  for (const [type, flag] of Object.entries(flags) as [FlagType, Flag][]) {
+    let index = text.indexOf(flag.emoji);
+    while (index !== -1) {
+      const after = text.slice(index + flag.emoji.length);
+      if (!flagNameAfterEmoji[type].test(after)) return flag.emoji;
+      index = text.indexOf(flag.emoji, index + flag.emoji.length);
+    }
+  }
+  return null;
+};
+
 /** Tailwind classes for the coloured edge of each flag (decorative). */
 export const flagBorderClass: Record<FlagType, string> = {
   red: 'border-flag-red',
