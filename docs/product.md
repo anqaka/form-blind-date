@@ -102,13 +102,12 @@ Od góry do dołu:
    - legenda w parze: **„Twój werdykt: zła wersja 6A”**,
    - legenda w scenie etapowej: **„Twój werdykt: 7A, Etap 2, Megafon”**,
    - wybór opcji tylko zapisuje werdykt: bez przeładowania, bez przeniesienia fokusa i bez automatycznego porównania (nasza strona też musi spełniać 3.2.2).
-4. Przycisk **„Porównaj z Ally”**, **jeden przy każdej grupie werdyktu** (także w scenach etapowych). Po naciśnięciu fokus zostaje na przycisku, a region komunikatu (`role="status"`, obecny od załadowania strony) pokazuje jeden z tekstów z 5.4. Potem rozwija się sekcja **„Werdykt Ally i co mówi czytnik”**. Bez punktów i bez oceniania.
-5. Sekcja rozwijana **„Werdykt Ally i co mówi czytnik”** (`<details>`, dostępna też bez wybierania werdyktu), z nagłówkami `h4` **„Werdykt Ally”** i **„Co mówi czytnik ekranu”**:
+4. Przycisk **„Porównaj z Ally”**, **jeden przy każdej grupie werdyktu** (także w scenach etapowych). Po naciśnięciu fokus zostaje na przycisku, a region komunikatu (`role="status"`, obecny od załadowania strony) pokazuje jeden z tekstów z 5.4. Potem rozwija się sekcja **„Werdykt swatki Ally”**. Bez punktów i bez oceniania.
+5. Sekcja rozwijana **„Werdykt swatki Ally”** (`<details>`, dostępna też bez wybierania werdyktu):
    - werdykt Ally, przy scenach zależnych od platformy **dla każdej platformy**, z dopiskiem **„(Twoja platforma)”** przy platformie testera,
-   - odczyty czytnika ekranu dla złej i dobrej wersji („Przybliżony odczyt, do weryfikacji”, dopóki nie zweryfikujemy),
-   - ramki przypięte do sceny lub werdyktu (np. „Dlaczego różne werdykty?”, „Z życia audytora”, komentarz Ally).
+   - ramki przypięte do sceny lub werdyktu (np. „Dlaczego różne werdykty?”, „Z życia audytora”, komentarz Ally). Ramka „Dlaczego różne werdykty?” zostaje na stronie randki, w tej sekcji, bo wyjaśnia werdykt, a nie odczyt.
 
-Odczyty czytnika są w części rozwijanej celowo: widoczne od razu zdradzałyby odpowiedź.
+Werdykt Ally jest w części rozwijanej celowo: widoczny od razu zdradzałby odpowiedź. Odczyty czytnika ekranu są na stronach demo (patrz 6), też zwinięte.
 
 Przy druku skrypt rozwija wszystkie sekcje, a po wydruku zwija je z powrotem.
 
@@ -175,7 +174,8 @@ Każda wersja (zła i dobra) to osobna, pełna strona `/demo/NN/<scena>-bad` alb
 4. krótki kontekst sceny (1–2 zdania),
 5. formularz demo,
 6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście,
-7. link do drugiej wersji („Zobacz dobrą wersję” / „Zobacz złą wersję”).
+7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji. Odczyt drugiej wersji jest na stronie bliźniaczej (punkt 8),
+8. link do drugiej wersji („Zobacz dobrą wersję” / „Zobacz złą wersję”).
 
 Zasady dem: patrz `CLAUDE.md` → „Zasady dem”.
 
