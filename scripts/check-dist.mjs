@@ -4,7 +4,8 @@
  * - a page or file under dist/dev/,
  * - the dev-only marker or a link to /dev/ in any built file,
  * - an import from src/dev/ in any source file outside src/dev/.
- * Also fails on a demo address ending in -bad or -good (D-038: addresses never give the answer away).
+ * Also fails on a demo address ending in -bad or -good (D-038: addresses never give the answer away)
+ * and on a link to another site that is not an ExternalLink (D-049).
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -28,6 +29,14 @@ for (const file of walk(join(root, 'dist'))) {
   const content = readFileSync(file, 'utf8');
   if (content.includes(DEV_ONLY_MARKER)) problems.push(`dist/${path}: contains the dev-only marker`);
   if (/(href|src|action)=["']?\/dev(\/|["'\s>])/.test(content)) problems.push(`dist/${path}: links to /dev/`);
+  // D-049: every link to another site goes through ExternalLink (new tab, icon, hidden text).
+  if (path.endsWith('.html')) {
+    for (const tag of content.match(/<a\b[^>]*>/g) ?? []) {
+      if (/href=["']?https?:\/\//.test(tag) && !tag.includes('data-external-link')) {
+        problems.push(`dist/${path}: external link without ExternalLink (D-049): ${tag.slice(0, 120)}`);
+      }
+    }
+  }
   // D-038: demo addresses never say "bad" or "good" (they would give the answer away).
   if (/\/demo\/[^"'\s>]*-(bad|good)\b/.test(content)) problems.push(`dist/${path}: demo address with -bad or -good (D-038)`);
 }
