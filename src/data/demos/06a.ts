@@ -63,11 +63,36 @@ export const texts = {
   chosen: (label: string) => `Jedźmy ${label}!`,
 };
 
-/** 4.4 Kroki testera („Co sprawdzić”) */
+/**
+ * 4.4 Kroki testera („Co sprawdzić”): mouse, keyboard, screen reader. The same list on both pages,
+ * so it never names the button that only the corrected version has.
+ */
 export const steps: TestStep[] = [
-  'Przejdź Tabem do listy „Dokąd jedziemy?”.',
-  'Naciśnij **strzałkę w dół** jeden raz.',
-  'Zanotuj, co się stało i gdzie jest fokus.',
-  'Powtórz, otwierając listę: **Alt + strzałka w dół** (Windows) albo **VO + spacja** (macOS). Wybierz „Do Pragi” i zatwierdź Enterem.',
-  '**TalkBack:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus TalkBack.',
+  {
+    text: '**Mysz:**',
+    substeps: [
+      'Kliknij listę „Dokąd jedziemy?” i wybierz „W góry”.',
+      'Zanotuj, czy zmieniło się coś poza wybraną wartością, np. przeładowanie strony albo komunikat.',
+      'Jeśli formularz ma przycisk, kliknij go i zanotuj, co się stało.',
+    ],
+  },
+  {
+    text: '**Klawiatura (bez czytnika ekranu):**',
+    substeps: [
+      'Przejdź Tabem do listy „Dokąd jedziemy?”.',
+      'Naciśnij **strzałkę w dół** jeden raz. Na Windows strzałka od razu zmienia wartość, na macOS otwiera listę.',
+      'Zanotuj, co się stało i gdzie jest fokus.',
+      'Powtórz, otwierając listę: **Alt + strzałka w dół** (Windows) albo **strzałka w dół** (macOS). Wybierz „Do Pragi” i zatwierdź Enterem.',
+      'Jeśli formularz ma przycisk, przejdź do niego Tabem i naciśnij Enter. Zanotuj, gdzie jest fokus.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu:**',
+    substeps: [
+      '**NVDA:** przejdź Tabem do listy, posłuchaj, co czytnik ogłasza, i naciśnij strzałkę w dół. Zanotuj, co słychać i gdzie jest fokus.',
+      '**VoiceOver:** przejdź do listy, otwórz ją **VO + spacja**, wybierz „Do Pragi” i zatwierdź. Zanotuj, co słychać i gdzie jest kursor VoiceOver.',
+      '**TalkBack:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus TalkBack.',
+      'Jeśli formularz ma przycisk, naciśnij go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.',
+    ],
+  },
 ];

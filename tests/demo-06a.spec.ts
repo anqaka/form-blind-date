@@ -245,3 +245,19 @@ test('320 px: no sideways scrolling; controls at least 24 × 24 px', async ({ pa
     expect(small).toBe(0);
   }
 });
+
+test('„Co sprawdzić”: mouse, keyboard and screen reader steps, the same on both pages, no button name', async ({ page }) => {
+  const steps = async (path: string) => {
+    await page.goto(path);
+    const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
+    await expect(details).not.toHaveAttribute('open', '');
+    await details.locator('summary').click();
+    return details.innerText();
+  };
+  const test = await steps(TEST);
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:']) {
+    expect(test).toContain(text);
+  }
+  expect(test).not.toContain('Wybieram, gdzie chcę jechać');
+  expect(await steps(FIXED)).toBe(test);
+});
