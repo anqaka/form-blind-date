@@ -7,6 +7,8 @@
  *   the default „Dlaczego różne werdykty?” box from docs/product.md section 5 is shown.
  * - Items with `subject` (a stage, a version or a variant) show it after the flag, like a platform.
  * - `text` is optional (date 7 gives only a flag for some stages).
+ * - `heading={false}`: no heading of its own (inside „Werdykt swatki Ally”, whose summary names it);
+ *   `headingLevel` is then the level of the enclosing heading, and callouts go one level below it.
  */
 import InlineText from './InlineText.astro';
 import Callout, { type CalloutData } from './Callout.astro';
@@ -27,7 +29,7 @@ export interface VerdictItem {
 
 interface Props {
   items: VerdictItem[];
-  heading?: string;
+  heading?: string | false;
   headingLevel: 2 | 3 | 4;
   callouts?: CalloutData[];
 }
@@ -49,7 +51,9 @@ const allCallouts =
 ---
 
 <section class="flex flex-col gap-4">
-  <Heading class:list={[headingLevel === 2 ? 'text-2xl' : 'text-xl']}>{heading}</Heading>
+  {heading !== false && (
+    <Heading class:list={[headingLevel === 2 ? 'text-2xl' : 'text-xl']}>{heading}</Heading>
+  )}
 
   <ul class="flex flex-col gap-3">
     {

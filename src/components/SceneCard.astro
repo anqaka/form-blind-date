@@ -2,14 +2,14 @@
 /**
  * Scene card in „Twoja kolej” (product.md 5.1):
  * title and summary → demo links → „Twój werdykt” for each bad version or bad stage
- * → collapsible „Werdykt Ally i co mówi czytnik” (Ally's verdict per platform, callouts, readings).
- * The readings are collapsed on purpose: visible at once, they would give the answer away.
+ * → collapsible „Werdykt swatki Ally” (Ally's verdict per platform, callouts such as
+ * „Dlaczego różne werdykty?”). Collapsed on purpose: visible at once, it would give the answer away.
+ * Screen reader readings are on the demo pages, not here (D-036).
  */
 import InlineText from './InlineText.astro';
 import DemoLinkList from './DemoLinkList.astro';
 import TesterVerdict from './TesterVerdict.astro';
 import Verdict, { type VerdictItem } from './Verdict.astro';
-import ScreenReaderTranscript, { type TranscriptRow } from './ScreenReaderTranscript.astro';
 import type { CalloutData } from './Callout.astro';
 import type { DemoScene } from '../data/scenes';
 import type { AllyAnswers } from '../data/allyAnswers';
@@ -24,15 +24,12 @@ interface Props {
   verdictItems: VerdictItem[];
   /** Callouts of the scene verdict and of the scene itself. */
   callouts: CalloutData[];
-  transcriptRows: TranscriptRow[];
-  transcriptsVerified: boolean;
 }
 
-const { date, scene, answers, verdictItems, callouts, transcriptRows, transcriptsVerified } =
-  Astro.props;
+const { date, scene, answers, verdictItems, callouts } = Astro.props;
 const badLinks = scene.links.filter((link) => link.kind === 'bad');
 const detailsId = `ally-${scene.id.toLowerCase()}`;
-const hasAllySection = verdictItems.length > 0 || transcriptRows.length > 0 || callouts.length > 0;
+const hasAllySection = verdictItems.length > 0 || callouts.length > 0;
 ---
 
 <li class="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4">
@@ -56,23 +53,9 @@ const hasAllySection = verdictItems.length > 0 || transcriptRows.length > 0 || c
     hasAllySection && (
       <details id={detailsId} class="rounded-lg border border-border bg-bg p-4">
         <summary class="cursor-pointer py-2 font-bold">{t.allySection}</summary>
-        <div class="mt-3 flex flex-col gap-6">
-          {(verdictItems.length > 0 || callouts.length > 0) && (
-            <Verdict
-              items={verdictItems}
-              heading={t.allyVerdictHeading}
-              headingLevel={4}
-              callouts={callouts}
-            />
-          )}
-          {transcriptRows.length > 0 && (
-            <ScreenReaderTranscript
-              heading={t.readingsHeading}
-              headingLevel={4}
-              rows={transcriptRows}
-              verified={transcriptsVerified}
-            />
-          )}
+        <div class="mt-3">
+          {/* No heading of its own: the summary names the section. Callout headings are h4. */}
+          <Verdict items={verdictItems} heading={false} headingLevel={3} callouts={callouts} />
         </div>
       </details>
     )

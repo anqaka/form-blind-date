@@ -71,7 +71,6 @@ const cards = data.scenes.map((scene) => {
     answers,
     verdictItems: verdictItems(scene.id, sceneVerdict?.items ?? []),
     callouts: [...(sceneVerdict?.callouts ?? []), ...scene.callouts],
-    transcriptRows: data.transcripts.scenes.find((t) => t.scene === scene.id)?.rows ?? [],
   };
 });
 
@@ -131,8 +130,6 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium
             answers={card.answers}
             verdictItems={card.verdictItems}
             callouts={card.callouts}
-            transcriptRows={card.transcriptRows}
-            transcriptsVerified={data.transcripts.verified}
           />
         ))
       }

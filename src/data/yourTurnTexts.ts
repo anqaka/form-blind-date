@@ -17,9 +17,7 @@ export const yourTurnTexts = {
   indicatorPrefix: 'Testujesz na:',
   change: 'Zmień',
   compare: 'Porównaj z Ally',
-  allySection: 'Werdykt Ally i co mówi czytnik',
-  allyVerdictHeading: 'Werdykt Ally',
-  readingsHeading: 'Co mówi czytnik ekranu',
+  allySection: 'Werdykt swatki Ally',
   clear: 'Wyczyść moje werdykty z tej randki (wszystkie platformy)',
   noPlatform:
     'Wybierz najpierw, na czym testujesz. Twoje werdykty zapiszą się osobno dla każdej platformy.',
