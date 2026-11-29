@@ -1,0 +1,23 @@
+/**
+ * What every demo page of a date needs from the date's content (src/content/dates/NN.md):
+ * the test's name (for the page title), its links and this version's readings.
+ */
+import { getEntry } from 'astro:content';
+import { readingsForVersion } from '../readings';
+import type { DemoKind } from '../scenes';
+
+export const demoPageData = async (dateSlug: string, sceneId: string, kind: DemoKind) => {
+  const entry = await getEntry('dates', dateSlug);
+  if (!entry) throw new Error(`No content for date ${dateSlug}`);
+  const scene = entry.data.scenes.find((s) => s.id === sceneId);
+  if (!scene) throw new Error(`Date ${dateSlug} has no test ${sceneId}`);
+  const testLink = scene.links.find((l) => l.kind === 'test' && l.stage === undefined);
+  const rows = entry.data.transcripts.scenes.find((t) => t.scene === sceneId)?.rows ?? [];
+  return {
+    date: entry.data.number,
+    testTitle: scene.title,
+    testHref: testLink?.href,
+    readings: readingsForVersion(rows, kind),
+    readingsVerified: entry.data.transcripts.verified,
+  };
+};
