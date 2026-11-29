@@ -5,8 +5,8 @@
  * Only these colours exist as Tailwind utilities (bg-bg, text-text, border-border…),
  * so every colour on the site has a checked contrast ratio.
  * Contrast (light / dark), checked on both bg and surface:
- *   text, muted, link, link-hover, link-good, link-good-hover >= 4.5:1; border, focus >= 3:1.
- *   link-good (light / dark): 5.38 and 4.86 / 11.07 and 9.84.
+ *   text, muted, link, link-hover, link-fixed, link-fixed-hover >= 4.5:1; border, focus >= 3:1.
+ *   link-fixed (light / dark): 5.38 and 4.86 / 11.07 and 9.84.
  */
 @theme {
   --color-*: initial;
@@ -16,9 +16,9 @@
   --color-muted: #4f4657;
   --color-link: #8f1d4f;
   --color-link-hover: #5e0f32;
-  /* „Dobra wersja” demo links. */
-  --color-link-good: #1e7a3c;
-  --color-link-good-hover: #0f5226;
+  /* „Wersja poprawiona” demo links. */
+  --color-link-fixed: #1e7a3c;
+  --color-link-fixed-hover: #0f5226;
   --color-border: #766c7e;
   --color-focus: #0a58b8;
 
@@ -41,8 +41,8 @@
     --color-muted: #c8bece;
     --color-link: #ff9cc6;
     --color-link-hover: #ffc7de;
-    --color-link-good: #7ddc99;
-    --color-link-good-hover: #b5f0c6;
+    --color-link-fixed: #7ddc99;
+    --color-link-fixed-hover: #b5f0c6;
     --color-border: #9a8fa2;
     --color-focus: #ffd166;
     --color-flag-red: #ff8a80;
@@ -91,6 +91,41 @@
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+}
+
+/*
+ * Link with an icon (IconLink.astro, D-039). The icon is 1.25em, so it grows with the text
+ * (400% zoom), never shrinks when a long label wraps, and is centred on the first line.
+ * Only the text is underlined (the link never relies on colour, KS 1.4.1).
+ */
+@layer components {
+  .icon-link {
+    text-decoration-line: none;
+  }
+
+  .icon-link-inner {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.375em;
+  }
+
+  .icon-link .icon {
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+    margin-top: 0.125em;
+    margin-top: calc((1lh - 1.25em) / 2);
+  }
+
+  .icon-link-text {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .icon-link:hover .icon-link-text {
+    text-decoration-thickness: 2px;
   }
 }
 

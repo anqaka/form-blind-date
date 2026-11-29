@@ -1,0 +1,27 @@
+---
+/**
+ * A link with an icon before its text (D-039). The icon is hidden from screen readers, so the
+ * accessible name is just the text (plus any sr-only text in the slot). Only the text is
+ * underlined, so the link never relies on colour alone (KS 1.4.1). Styles: .icon-link in global.css.
+ */
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  href: string;
+  icon: IconName;
+  /** Extra classes for the <a>, e.g. a box style or a colour. */
+  class?: string;
+  /** Full accessible name; must start with the visible text (KS 2.5.3). */
+  label?: string;
+}
+
+const { href, icon, class: className, label } = Astro.props;
+const visible = (await Astro.slots.render('default')).replace(/<[^>]*>/g, '').trim();
+if (label && !label.startsWith(visible)) {
+  throw new Error(`IconLink: label "${label}" must start with the visible text "${visible}" (KS 2.5.3).`);
+}
+---
+
+<a href={href} class:list={['icon-link', className]} aria-label={label}>
+  <span class="icon-link-inner"><Icon name={icon} /><span class="icon-link-text"><slot /></span></span>
+</a>

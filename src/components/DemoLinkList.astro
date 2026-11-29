@@ -1,11 +1,16 @@
 ---
 /**
- * Demo links of one scene (D-028): visible text says bad or good version, no flag level.
- * „Dobra wersja” links are green (link-good token); the text still says which version it is.
- * Hidden ", test 6A" lets a screen reader's list of links tell the scenes apart (KS 2.5.3:
- * the visible text stays at the start of the name).
+ * Demo links of one test (D-037, D-039). Used twice in a test card:
+ * - test links (kind "test") under the summary, with the magnifying glass,
+ * - corrected links (kind "fixed") inside „Werdykt swatki Ally”, green, with the check-in-circle.
+ * The visible text says which version it is; icon and colour are only extra cues.
+ * The accessible name adds the test number (accessibleLinkName), so a screen reader's list of
+ * links tells the tests apart; the visible text stays at the start of the name (KS 2.5.3).
+ * It is an aria-label, not sr-only text: Chrome puts a space before absolutely positioned text,
+ * which turned „Wersja poprawiona, test 6A” into „Wersja poprawiona , test 6A”.
  */
-import { type DemoLink } from '../data/scenes';
+import IconLink from './IconLink.astro';
+import { accessibleLinkName, type DemoLink } from '../data/scenes';
 
 interface Props {
   sceneId: string;
@@ -19,16 +24,17 @@ const { sceneId, links } = Astro.props;
   {
     links.map((link) => (
       <li>
-        <a
+        <IconLink
           href={link.href}
+          icon={link.kind === 'test' ? 'search' : 'circle-check'}
+          label={accessibleLinkName(sceneId, link)}
           class:list={[
-            'inline-flex min-h-11 items-center rounded-lg border border-border bg-bg px-3 font-semibold',
-            link.kind === 'good' && 'text-link-good hover:text-link-good-hover',
+            'inline-flex min-h-11 items-center rounded-lg border border-border bg-bg px-3 py-2 font-semibold',
+            link.kind === 'fixed' && 'text-link-fixed hover:text-link-fixed-hover',
           ]}
         >
           {link.label}
-          <span class="sr-only">, test {sceneId}</span>
-        </a>
+        </IconLink>
       </li>
     ))
   }

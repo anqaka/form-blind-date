@@ -1,0 +1,76 @@
+---
+/**
+ * Outline icons next to link text (D-039). Never instead of text: always aria-hidden, never focusable.
+ * Stroke is currentColor, so the icon follows the text colour, dark mode, hover and forced colours.
+ * The same icon always means the same thing on the whole site:
+ * - search: any link to a test version („Wersja do testu”, „Zobacz wersję do testu”),
+ * - circle-check: any link to a corrected version („Wersja poprawiona”),
+ * - arrow-left: any back link („Wróć do testu 6A”).
+ * Size (1.25em) and alignment come from .icon-link in global.css.
+ *
+ * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left),
+ * https://lucide.dev. Licence:
+ *
+ * ISC License
+ *
+ * Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+ * All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+ *
+ * Permission to use, copy, modify, and/or distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ */
+export type IconName = 'search' | 'circle-check' | 'arrow-left';
+
+interface Props {
+  name: IconName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class="icon"
+>
+  {
+    name === 'search' && (
+      <>
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </>
+    )
+  }
+  {
+    name === 'circle-check' && (
+      <>
+        <circle cx="12" cy="12" r="10" />
+        <path d="m9 12 2 2 4-4" />
+      </>
+    )
+  }
+  {
+    name === 'arrow-left' && (
+      <>
+        <path d="m12 19-7-7 7-7" />
+        <path d="M19 12H5" />
+      </>
+    )
+  }
+</svg>
