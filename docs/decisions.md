@@ -36,6 +36,12 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 | D-026 | 2026-11-29 | Język pracy z Claude Code: **prompty po angielsku**. Teksty interfejsu i treść aplikacji **po polsku**, w promptach podawane dosłownie w cudzysłowie. |
 | D-027 | 2026-11-29 | Numery wewnętrzne (D-…, P-…, O-…) i notatki oznaczone „🔧 Notatka dla zespołu” nigdy nie trafiają na stronę. |
 | D-028 | 2026-11-29 | **Podpisy linków do dem:** „Zła wersja” / „Dobra wersja”, w scenach etapowych „Etap N: Nazwa (zła wersja)” / „(dobra wersja)”. Tekst widoczny dla wszystkich, bez emoji flag. Poziom flagi tylko w werdykcie. Wewnętrznie: `kind: bad | good` + opcjonalny numer etapu + `label`. |
+| D-029 | 2026-11-29 | **JavaScript jest dozwolony** (zastępuje wymóg „treść stron randek działa bez JS”). Twardy zakaz: **baza danych i backend**. Dane użytkownika tylko w przeglądarce (`localStorage`). |
+| D-030 | 2026-11-29 | **Framework do wysp: Vue**, z umiarem. Domyślnie TypeScript w `<script>` komponentów Astro. Vue tylko dla elementów interfejsu aplikacji ze stanem współdzielonym albo dynamicznie renderowanymi listami (np. werdykty z porównaniem, wybór platformy, bilans randek). **Dema formularzy zawsze bez frameworka**, w czystym DOM, bo muszą dokładnie odtwarzać zachowanie (fokus, regiony live, kolejność w DOM). Walidacja w demach: własny kod, bez bibliotek. Claude Code przed dodaniem Vue przedstawia uzasadnienie. |
+| D-031 | 2026-11-29 | **Nowa anatomia strony randki** (product.md, sekcja 5): Kandydat w skrócie (karta) → Scena → A w formularzu to znaczy… → Jak sprawdzić? → Jak ocenić? → Twoja kolej → Ściąga → Nawigacja. Odczyty czytnika i werdykty scen przenoszą się do kart scen w „Twoja kolej”, do części rozwijanej. |
+| D-032 | 2026-11-29 | **Werdykty testera:** pytanie „Twój werdykt” przy każdej złej wersji (w scenach etapowych przy każdym złym etapie), przycisk „Porównaj z Ally”, komunikat bez oceniania. **Platforma testera** wybierana raz (stopka + wskaźnik w „Twoja kolej”), werdykty zapisywane osobno dla każdej platformy. |
+| D-033 | 2026-11-29 | **Zapis werdyktów od razu**, w `localStorage`, od pierwszej zbudowanej randki. Przyciski czyszczenia: dla randki i dla wszystkich. Dane zasilą bilans randek. |
+| D-034 | 2026-11-29 | „Pilot” i „paczki” to tylko etapy budowy. **Zalecana ścieżka użytkownika zaczyna się od randki 1**, a każdą randkę można też otworzyć bezpośrednio. Nazwa sekcji ćwiczeń: „Twoja kolej”, z podtytułem „Przetestuj kandydata samodzielnie” / „Przetestuj kandydatkę samodzielnie”. |
 
 ## Otwarte (do decyzji)
 
@@ -47,6 +53,7 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 | O-007 | Randka 12, scena 12E: wyjątek od zasady jednego błędu (cały wzorzec w jednym demie) czy trzy osobne mikro-sceny | Wyjątek, z rozpisaniem cech w „Co sprawdzić” | przed budową randki 12 |
 | O-005 | Randka 10 (płatności): pełne demo czy częściowo „Opis przypadku” | Częściowo „Opis przypadku” | paczka C |
 | O-006 | Domena: `*.netlify.app` czy własna | do decyzji | przed publikacją |
+| O-008 | Kiedy strona staje się publiczna: po zbudowaniu wszystkich 12 randek, czy wcześniej, z randkami dodawanymi stopniowo (wtedy start „od randki 1” wymaga gotowej randki 1) | Publicznie dopiero od gotowych randek 1–6; do tego czasu tylko Deploy Preview | po pilocie |
 
 ## Plan etapów
 

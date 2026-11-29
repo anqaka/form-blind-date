@@ -22,10 +22,16 @@ Nie buduj innych randek, dopóki `docs/decisions.md` nie zmieni etapu. Strona st
 
 ## Technologia
 
-- **Astro** (najnowsza stabilna wersja), **TypeScript**, wyłącznie statyczny output. Bez SSR, backendu, bazy danych i kont użytkowników.
+- **Astro** (najnowsza stabilna wersja), **TypeScript**, wyłącznie statyczny output. Bez SSR, backendu, bazy danych i kont użytkowników. **Dane użytkownika tylko w przeglądarce (`localStorage`)**, nic nie jest wysyłane (D-029, D-033).
+- **JavaScript jest dozwolony** (D-029). Twardy zakaz: baza danych i backend.
 - **Menedżer pakietów: pnpm.** Nigdy nie używaj npm ani yarn i nie twórz `package-lock.json` ani `yarn.lock`. W `package.json` ustaw pole `packageManager` (aktualna wersja pnpm).
 - **Node 26** (wersja na komputerze Product Ownera). Wpisz `26` do `.nvmrc` i ustaw tę samą wersję dla Netlify w `netlify.toml` (`NODE_VERSION`), żeby lokalnie i na Netlify budowało się na tym samym Node. Wersję pnpm w polu `packageManager` ustaw na zainstalowaną lokalnie (`pnpm --version`).
-- **Bez frameworków UI** (React, Vue, Svelte…). Czysty HTML + CSS z Tailwind ze zmiennymi, JavaScript tylko w `<script>` i tylko tam, gdzie scenariusz tego wymaga.
+- **Skrypty i wyspy Vue (D-030):**
+  - **Domyślnie TypeScript w `<script>` komponentów Astro.**
+  - **Vue (wyspy) z umiarem**, tylko dla interfejsu aplikacji ze stanem współdzielonym albo dynamicznie renderowanymi listami: werdykty testera z porównaniem, ustawienie platformy, później bilans randek. Inne frameworki (React, Svelte…) nie.
+  - **Dema formularzy zawsze bez frameworka**, w czystym DOM, bo muszą dokładnie odtwarzać zachowanie (fokus, regiony live, kolejność w DOM).
+  - **Walidacja w demach: własny kod**, bez bibliotek.
+  - **Zanim dodasz Vue**, wyjaśnij Product Ownerowi, dlaczego jest potrzebne i dlaczego zwykły `<script>` nie wystarczy.
 - **Style (Tailwind, D-025):**
   - Tailwind 4 przez wtyczkę `@tailwindcss/vite` w `astro.config.mjs` (to instaluje `astro add tailwind`), budowany lokalnie, bez CDN. Nie używaj starej integracji `@astrojs/tailwind` (tylko Tailwind 3).
   - **Kolory tylko z tokenów** w `src/styles/global.css` (`@theme`; domyślna paleta Tailwinda jest wyłączona). Każdy token ma sprawdzony kontrast: 4.5:1 tekst, 3:1 elementy interfejsu i fokus. Nowy kolor = nowy token ze sprawdzonym kontrastem w obu trybach.
@@ -81,7 +87,6 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Wyraźnie widoczny fokus. Kontrast co najmniej 4.5:1 dla tekstu i 3:1 dla elementów interfejsu i fokusa.
 - Działa przy powiększeniu do 400% i szerokości 320 px, bez przewijania w poziomie.
 - Obsługa `prefers-color-scheme` (tryb ciemny) i `prefers-reduced-motion`.
-- Treść stron randek działa bez JavaScriptu.
 - Werdykty (flagi) zawsze mają tekst. Emoji to tylko dodatek, oznaczony `aria-hidden="true"`. Nigdy nie przekazuj znaczenia samym kolorem.
 - `@media print` dla stron randek (czytelny wydruk bez nawigacji).
 
