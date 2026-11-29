@@ -1,7 +1,8 @@
 ---
 /**
  * Demo links of one scene (D-028): visible text says bad or good version, no flag level.
- * Hidden ", scena 6A" lets a screen reader's list of links tell the scenes apart (KS 2.5.3:
+ * „Dobra wersja” links are green (link-good token); the text still says which version it is.
+ * Hidden ", test 6A" lets a screen reader's list of links tell the scenes apart (KS 2.5.3:
  * the visible text stays at the start of the name).
  */
 import { type DemoLink } from '../data/scenes';
@@ -20,10 +21,13 @@ const { sceneId, links } = Astro.props;
       <li>
         <a
           href={link.href}
-          class="inline-flex min-h-11 items-center rounded-lg border border-border bg-bg px-3 font-semibold"
+          class:list={[
+            'inline-flex min-h-11 items-center rounded-lg border border-border bg-bg px-3 font-semibold',
+            link.kind === 'good' && 'text-link-good hover:text-link-good-hover',
+          ]}
         >
           {link.label}
-          <span class="sr-only">, scena {sceneId}</span>
+          <span class="sr-only">, test {sceneId}</span>
         </a>
       </li>
     ))
