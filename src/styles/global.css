@@ -88,6 +88,22 @@
   }
 }
 
+/* Markdown body of a date page ("Scena", "A w formularzu to znaczy…"). */
+@layer components {
+  .date-body h2 {
+    font-size: var(--text-2xl);
+    margin-top: 1rem;
+  }
+
+  .date-body > :first-child {
+    margin-top: 0;
+  }
+
+  .date-body p {
+    max-width: 70ch;
+  }
+}
+
 /* Reduced motion: switch off animations and smooth scrolling everywhere. */
 @media (prefers-reduced-motion: reduce) {
   *,

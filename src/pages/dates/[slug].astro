@@ -1,0 +1,156 @@
+---
+/**
+ * Date page, built from src/content/dates/NN.md (docs/product.md section 5).
+ * Order: breadcrumbs → h1 → Kandydat w skrócie → Scena → A w formularzu to znaczy…
+ * → Mikro-sceny → Co słyszy czytnik ekranu → Jak sprawdzić? → Werdykt Ally (general, then scenes)
+ * → Ściąga → previous / next date. Works without JavaScript.
+ */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DemoLinks from '../../components/DemoLinks.astro';
+import ScreenReaderTranscript from '../../components/ScreenReaderTranscript.astro';
+import TestSteps from '../../components/TestSteps.astro';
+import Verdict, { type VerdictItem } from '../../components/Verdict.astro';
+import Callout from '../../components/Callout.astro';
+import CheatSheet from '../../components/CheatSheet.astro';
+import DateNav from '../../components/DateNav.astro';
+import { dates } from '../../data/dates';
+import { formatCriterion } from '../../data/wcag';
+import { assertPublicText } from '../../data/publicText';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('dates');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+
+// The file name, the number inside it and the list of dates must agree, and the date must be active.
+const date = dates.find((d) => d.slug === entry.id);
+if (!date || date.number !== data.number) {
+  throw new Error(`src/content/dates/${entry.id}.md: number ${data.number} does not match the file name`);
+}
+if (date.status !== 'active') {
+  throw new Error(`Date ${date.number} has content but is not active in src/data/dates.ts`);
+}
+if (data.scenes.some((s) => s.type === 'case-study')) {
+  throw new Error(`Date ${date.number}: case-study scenes are not rendered yet (planned for date 12)`);
+}
+// The Markdown body follows the same rules as the frontmatter (D-027, flag rule).
+assertPublicText(entry.body ?? '', `src/content/dates/${entry.id}.md (body)`);
+
+const { Content } = await render(entry);
+
+const sceneTitle = (id: string) => {
+  const scene = data.scenes.find((s) => s.id === id)!;
+  return `${scene.id}: ${scene.title}`;
+};
+
+/** Resolves `link` to the link's visible label, so the verdict names the stage or version. */
+const verdictItems = (sceneId: string | undefined, items: typeof data.verdict.items): VerdictItem[] =>
+  items.map(({ link, platform, ...item }) => ({
+    ...item,
+    platform: platform as VerdictItem['platform'],
+    subject:
+      item.subject ??
+      (link && sceneId
+        ? data.scenes.find((s) => s.id === sceneId)!.links.find((l) => l.id === link)!.label
+        : undefined),
+  }));
+
+const title = `Randka ${date.number}: „${date.title}”`;
+const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium sukcesu';
+---
+
+<BaseLayout
+  title={title}
+  description={`${title}. ${date.candidate}, ${date.context}. Obszar: ${date.area}.`}
+  breadcrumbs={[
+    { label: 'Start', href: '/' },
+    { label: 'Randki', href: '/dates' },
+    { label: `Randka ${date.number}` },
+  ]}
+>
+  <article class="flex max-w-3xl flex-col gap-12">
+    <h1 class="text-3xl sm:text-4xl">{title}</h1>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-2xl">{date.candidateLabel} w skrócie</h2>
+      <dl class="grid gap-2">
+        <div>
+          <dt class="inline font-semibold">{date.candidateLabel}:</dt>
+          <dd class="inline">{date.candidate}</dd>
+        </div>
+        <div>
+          <dt class="inline font-semibold">Kontekst:</dt>
+          <dd class="inline">{date.context}</dd>
+        </div>
+        <div>
+          <dt class="inline font-semibold">Obszar:</dt>
+          <dd class="inline">{date.area}</dd>
+        </div>
+        <div>
+          <dt class="font-semibold">{criteriaLabel}:</dt>
+          {data.criteria.map((id) => <dd>{formatCriterion(id)}</dd>)}
+        </div>
+      </dl>
+    </section>
+
+    <div class="date-body flex flex-col gap-4">
+      <Content />
+    </div>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-2xl">Mikro-sceny</h2>
+      <DemoLinks scenes={data.scenes} headingLevel={3} />
+    </section>
+
+    {
+      data.transcripts.scenes.length > 0 && (
+        <section class="flex flex-col gap-6">
+          <h2 class="text-2xl">Co słyszy czytnik ekranu</h2>
+          {data.transcripts.scenes.map((t) => (
+            <ScreenReaderTranscript
+              heading={sceneTitle(t.scene)}
+              headingLevel={3}
+              rows={t.rows}
+              verified={data.transcripts.verified}
+            />
+          ))}
+        </section>
+      )
+    }
+
+    <TestSteps steps={data.howToCheck.steps} tools={data.tools} headingLevel={2}>
+      {data.howToCheck.callouts.map((callout) => <Callout callout={callout} headingLevel={3} />)}
+    </TestSteps>
+
+    <Verdict
+      items={verdictItems(undefined, data.verdict.items)}
+      headingLevel={2}
+      callouts={data.verdict.callouts}
+    >
+      {
+        data.sceneVerdicts.map((v) => (
+          <Verdict
+            items={verdictItems(v.scene, v.items)}
+            heading={sceneTitle(v.scene)}
+            headingLevel={3}
+            callouts={v.callouts}
+          />
+        ))
+      }
+    </Verdict>
+
+    <CheatSheet
+      criteria={data.criteria}
+      techniques={data.cheatSheet.techniques}
+      failures={data.cheatSheet.failures}
+      related={data.cheatSheet.related}
+      links={data.cheatSheet.links}
+    />
+
+    <DateNav current={date.number} />
+  </article>
+</BaseLayout>
