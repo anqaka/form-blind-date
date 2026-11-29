@@ -1,0 +1,126 @@
+---
+/**
+ * Test 6A „Dokąd jedziemy?” (docs/scenarios/date-06.md, section 4). One component for both
+ * versions, so they cannot drift apart (CLAUDE.md, "Zasady dem" 2). Plain DOM, no framework.
+ *
+ * Shared: GET form to the same page, the list „Dokąd jedziemy?” (table 3.2, „Nad morze” selected),
+ * a status region present from page load, „Nasz plan” with 4 suggestions. Opening the page with
+ * ?dokad=… restores the list and „Nasz plan” while the page loads (inline script below).
+ *
+ * The one difference (the bug and its fix, 4.2 and 4.3):
+ * - test: a change of the list submits the form, so the page reloads. After the reload the message
+ *   „Jedziemy: …!” with the booking text appears right before the form. Focus is NOT moved:
+ *   it lands where a normal page load puts it (the scenario wants exactly that).
+ * - fixed: changing the list does nothing. The „Pokaż propozycje” button updates „Nasz plan”
+ *   without a reload, the status region says „Pokazano 4 propozycje: …”, focus stays on the button.
+ *   The test version has no button: submitting on change instead of on a button is the bug itself.
+ */
+import { destinations, texts } from '../../../data/demos/06a';
+import type { DemoKind } from '../../../data/scenes';
+
+interface Props {
+  version: DemoKind;
+}
+
+const { version } = Astro.props;
+const [initial] = destinations;
+/** „Jedziemy: W góry!” for every destination, so the inline script below has the finished text. */
+const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, texts.bookedHeading(d.label)]));
+---
+
+<div data-demo-6a data-version={version} class="flex flex-col gap-6">
+  {
+    version === 'test' && (
+      <div data-booked hidden class="flex flex-col gap-1 rounded-lg border-2 border-border p-4">
+        <h2 data-booked-heading class="text-2xl"></h2>
+        <p data-booked-text></p>
+      </div>
+    )
+  }
+
+  <form method="get" data-form class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <label for="dokad" class="font-semibold">{texts.selectLabel}</label>
+      <select
+        id="dokad"
+        name={texts.selectName}
+        class="min-h-11 w-full max-w-xs rounded-lg border-2 border-border bg-bg px-3 text-text"
+      >
+        {destinations.map((d) => <option value={d.value} selected={d === initial}>{d.label}</option>)}
+      </select>
+    </div>
+    {
+      version === 'fixed' && (
+        <p>
+          <button
+            type="submit"
+            class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+          >
+            {texts.button}
+          </button>
+        </p>
+      )
+    }
+  </form>
+
+  <!-- Present from page load, empty at first (4.3). Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+
+  <section aria-labelledby="nasz-plan" class="flex flex-col gap-2">
+    <h2 id="nasz-plan" class="text-2xl">{texts.planHeading}</h2>
+    <ul data-plan class="list-disc pl-6">
+      {initial.plan.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+</div>
+
+<!--
+  Restore ?dokad=… while the page is still loading (before the first paint and before a screen
+  reader starts reading), so the reloaded test page is complete from the start.
+-->
+<script is:inline define:vars={{ destinations, bookedHeadings, name: texts.selectName }}>
+  (() => {
+    const root = document.querySelector('[data-demo-6a]');
+    const value = new URLSearchParams(location.search).get(name);
+    const chosen = destinations.find((d) => d.value === value);
+    if (!root || !chosen) return;
+    root.querySelector('select').value = chosen.value;
+    root.querySelector('[data-plan]').replaceChildren(
+      ...chosen.plan.map((text) => Object.assign(document.createElement('li'), { textContent: text })),
+    );
+    const booked = root.querySelector('[data-booked]');
+    if (booked) {
+      booked.querySelector('[data-booked-heading]').textContent = bookedHeadings[chosen.value];
+      booked.querySelector('[data-booked-text]').textContent = chosen.booking;
+      booked.hidden = false;
+    }
+  })();
+</script>
+
+<script>
+  import { destinations, texts } from '../../../data/demos/06a';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-6a]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const select = form.querySelector<HTMLSelectElement>('select')!;
+    const plan = root.querySelector<HTMLUListElement>('[data-plan]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+
+    if (root.dataset.version === 'test') {
+      // THE BUG (4.2): changing the value sends the form at once, so the page reloads.
+      select.addEventListener('change', () => form.submit());
+    } else {
+      // THE FIX (4.3): only the button acts; no reload, focus stays on the button.
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const chosen = destinations.find((d) => d.value === select.value) ?? destinations[0];
+        plan.replaceChildren(
+          ...chosen.plan.map((text) => Object.assign(document.createElement('li'), { textContent: text })),
+        );
+        announce(status, [texts.shown(chosen.label)]);
+      });
+    }
+  }
+</script>
