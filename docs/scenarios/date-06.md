@@ -51,7 +51,7 @@ Gdy wypełniasz formularz, sama zmiana wartości pola (wybór opcji z listy, zaz
 
 Nagłówek karty: „Test 6A: Dokąd jedziemy?” (tak samo 6B–6D). Pytanie: „Twój werdykt: test 6A” (D-037).
 
-| Scena | Tytuł | Jedno zdanie | „Wersja do testu” (pod opisem) | „Wersja poprawiona” (w „Werdykt swatki Ally”) |
+| Scena | Tytuł | Jedno zdanie | „Wersja do testu” (pod opisem) | „Wersja poprawiona” (na końcu karty, pod „Werdykt swatki Ally”) |
 |---|---|---|---|---|
 | 6A | Dokąd jedziemy? | Lista, która sama decyduje, gdy tylko przejrzysz opcje. | `/demo/06/6a` | `/demo/06/6a-fixed` |
 | 6B | Co musi być na miejscu? | Pole wyboru, które od razu wysyła formularz. | `/demo/06/6b` | `/demo/06/6b-fixed` |

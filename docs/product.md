@@ -108,8 +108,8 @@ W tekstach dla użytkownika ćwiczenie to **„test”** („Test 6A”, „Twó
 5. Sekcja rozwijana **„Werdykt swatki Ally”** (`<details>`, dostępna też bez wybierania werdyktu):
    - werdykt Ally, przy scenach zależnych od platformy **dla każdej platformy**, z dopiskiem **„(Twoja platforma)”** przy platformie testera. Tekst werdyktu to pierwsze, rzeczowe zdanie,
    - **komentarz Ally** (pole `allyComment`): jeden na test, po werdykcie, a przy werdyktach dla platform raz, po wszystkich (D-037),
-   - ramki przypięte do sceny lub werdyktu (np. „Dlaczego różne werdykty?”, „Z życia audytora”). Ramka „Dlaczego różne werdykty?” zostaje na stronie randki, w tej sekcji, bo wyjaśnia werdykt, a nie odczyt,
-   - link **„Wersja poprawiona”**. W scenach etapowych tylko w werdykcie ostatniego złego etapu (prowadzi do końcowego, dobrego etapu). Scena bez wersji poprawionej (np. 6D) nie ma tego linku.
+   - ramki przypięte do sceny lub werdyktu (np. „Dlaczego różne werdykty?”, „Z życia audytora”). Ramka „Dlaczego różne werdykty?” zostaje na stronie randki, w tej sekcji, bo wyjaśnia werdykt, a nie odczyt.
+6. Pod sekcją „Werdykt swatki Ally”, **poza nią** (widoczny bez rozwijania): link **„Wersja poprawiona”**, na końcu karty. W scenach etapowych jeden link do końcowego, dobrego etapu. Scena bez wersji poprawionej (np. 6D) nie ma tego linku.
 
 Werdykt Ally jest w części rozwijanej celowo: widoczny od razu zdradzałby odpowiedź. Odczyty czytnika ekranu są na stronach demo (patrz 6), też zwinięte.
 
@@ -186,7 +186,7 @@ Strona demo zawiera:
 4. krótki kontekst sceny (1–2 zdania),
 5. formularz demo,
 6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście,
-7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” w „Werdykt swatki Ally” (5.1),
+7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1),
 8. tylko na stronie wersji poprawionej: link na dole **„Zobacz wersję do testu”** z ikoną lupy. Strona wersji do testu nie ma linku do wersji poprawionej, bo zdradzałby odpowiedź (D-037).
 
 Zasady dem: patrz `CLAUDE.md` → „Zasady dem”.
