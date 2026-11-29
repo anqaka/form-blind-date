@@ -142,7 +142,7 @@ test('readings: only this version, TalkBack row marked for Android testers', asy
   await page.reload();
   const readings = page.locator('[data-demo-readings]');
   await readings.locator('summary').click();
-  await expect(readings).toContainText('zaraz potem przeładowanie');
+  await expect(readings).toContainText('VoiceOver: przerywa tekst i czyta tytuł strony');
   await expect(readings).not.toContainText('potem Tab i ≈ „Dobre jedzenie, pole wyboru, niezaznaczone”');
   await expect(readings).not.toContainText('Zła wersja');
   await expect(readings.locator('[data-your-platform]:visible').locator('xpath=..')).toContainText('TalkBack (Twoja platforma)');
