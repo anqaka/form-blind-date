@@ -180,7 +180,7 @@ Każda wersja (do testu i poprawiona) to osobna, pełna strona. Adresy nie zdrad
 Tytuł strony (`<title>`) nigdy nie zdradza odpowiedzi: **„Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”**, na wersji poprawionej **„… · Wersja poprawiona · …”**. Nagłówek `h1` jest taki jak w scenariuszu testu (np. „Dokąd jedziemy?”), bo należy do dema i jego odczytu. Na samej górze, nad `h1`, są okruszki **„Randka 6 › Test 6A”**: „Randka 6” to link do strony randki, „Test 6A” to bieżąca strona.
 
 Strona demo zawiera:
-1. link **„Wróć do testu 6A”** ze strzałką w lewo (ikona, ukryta przed czytnikiem), przed formularzem, prowadzi do karty testu na stronie randki (D-037, D-039),
+1. link **„Wróć do randki 6”** ze strzałką w lewo (ikona, ukryta przed czytnikiem), przed formularzem, prowadzi do karty testu na stronie randki (D-039, D-042),
 2. baner:
    - wersja do testu (także pojedyncza, np. 6D): **„Wersja do testu. Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.”**,
    - wersja poprawiona: **„Wersja poprawiona. Tak powinno to działać.”**,
@@ -190,6 +190,7 @@ Strona demo zawiera:
 6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście,
 7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1),
 8. link na dole do drugiej wersji (D-040): na stronie wersji poprawionej **„Zobacz wersję do testu”** z ikoną lupy, na stronie wersji do testu **„Zobacz wersję poprawioną”** z ikoną zaznaczenia w kółku. Pojedynczy test bez wersji poprawionej (np. 6D) nie ma tego linku.
+9. tylko na stronie wersji do testu (także pojedynczej, np. 6D), na samym końcu: link **„Wróć do randki i oceń kandydata”** albo **„Wróć do randki i oceń kandydatkę”** (z pola `candidateLabel`), bez ikony. Prowadzi do grupy „Twój werdykt” tego testu na stronie randki, a fokus trafia na tę grupę. Jeśli platforma nie jest jeszcze wybrana, fokus trafia na „Na czym testujesz?” w „Twojej kolei” (D-042).
 
 Zasady dem: patrz `CLAUDE.md` → „Zasady dem”.
 

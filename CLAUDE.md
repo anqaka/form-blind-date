@@ -99,9 +99,10 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
    - tytuł strony, który nie zdradza odpowiedzi: „Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem” (albo „… · Wersja poprawiona · …”); `h1` jak w scenariuszu testu,
    - okruszki nad `h1`: „Randka 6 › Test 6A” („Randka 6” to link, „Test 6A” to bieżąca strona),
    - baner (tekstem, nie tylko kolorem): „Wersja do testu. Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.” albo „Wersja poprawiona. Tak powinno to działać.” (D-037),
-   - link „Wróć do testu 6A” (ze strzałką w lewo jako ikoną), dostępny z klawiatury **przed** formularzem demo, prowadzi do karty testu na stronie randki,
+   - link „Wróć do randki 6” (ze strzałką w lewo jako ikoną), dostępny z klawiatury **przed** formularzem demo, prowadzi do karty testu na stronie randki (D-042),
    - informację: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
    - na dole link do drugiej wersji (D-040): „Zobacz wersję poprawioną” na wersji do testu, „Zobacz wersję do testu” na wersji poprawionej. Pojedynczy test bez wersji poprawionej (np. 6D) go nie ma.
+   - tylko na wersji do testu, na samym końcu: „Wróć do randki i oceń kandydata” (albo „kandydatkę”, z `candidateLabel`), prowadzi do grupy „Twój werdykt” tego testu (D-042).
 4. **Nic nie opuszcza przeglądarki.** Formularze wysyłają się metodą GET do tej samej strony albo są przechwytywane w JS.
 5. **Żadnych pułapek klawiaturowych**, także w złych wersjach.
 6. Strony demo mają `<meta name="robots" content="noindex">`.

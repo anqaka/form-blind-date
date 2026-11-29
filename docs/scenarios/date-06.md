@@ -1,7 +1,7 @@
 # Scenariusz: Randka 6, „Wychodzi z restauracji w połowie zdania”
 
 Status: **PILOT, gotowy do budowy** · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-010, D-016, D-019, D-036, D-037, D-038, D-040 · Poprawka wytycznych: P-08
+Decyzje: D-010, D-016, D-019, D-036, D-037, D-038, D-040, D-042 · Poprawka wytycznych: P-08
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -102,13 +102,14 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - Tytuł strony (`<title>`), nigdy nie zdradza odpowiedzi: „Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”, na wersji poprawionej „Test 6A: Dokąd jedziemy? · Wersja poprawiona · Randka w ciemno z formularzem” (z numerem i tytułem danego testu).
 - Nagłówek `h1`: jak w scenariuszu danego testu (np. „Dokąd jedziemy?”), bo jest częścią dema i jego odczytu.
 - Okruszki na samej górze, nad `h1` (więc też nad banerem): „Randka 6 › Test 6A”. „Randka 6” to link do strony randki, „Test 6A” to bieżąca strona (bez linku).
-- Link: „Wróć do testu 6A” (z numerem danego testu, ze strzałką w lewo jako ikoną), prowadzi do karty testu na stronie randki
+- Link: „Wróć do randki 6” (ze strzałką w lewo jako ikoną), prowadzi do karty testu na stronie randki (D-042)
 - Baner wersji do testu (6A–6C zła wersja oraz 6D): „**Wersja do testu.** Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.”
 - Baner wersji poprawionej: „**Wersja poprawiona.** Tak powinno to działać.”
 - Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
 - Na dole: zwinięta sekcja `<details>` „Co sprawdzić” z krokami testera danej sceny i zwinięta sekcja „Co mówi czytnik ekranu” z odczytem tej wersji (D-036).
 - Odczyty na stronach demo: wersja do testu pokazuje tylko odczyty z kolumny „Zła wersja”, wersja poprawiona tylko z kolumny „Dobra wersja”, bez tych nazw. 6D ma jedną wersję, więc pokazuje wszystkie swoje odczyty (7.4). Wiersze z „nie dotyczy” pomijamy. Wiersz, który dotyczy jednej platformy, ma tę platformę zapisaną (pole `platform`) i dopisek „(Twoja platforma)”, gdy to platforma testera. Przypisanie wierszy: patrz notatki przy 4.5, 5.5 i 6.5.
 - Na samym dole link do drugiej wersji (D-040): na wersji poprawionej „Zobacz wersję do testu” (z ikoną lupy), na wersji do testu „Zobacz wersję poprawioną” (z ikoną zaznaczenia w kółku). 6D nie ma wersji poprawionej, więc nie ma tego linku.
+- Tylko na wersji do testu (6A–6C i 6D), na samym końcu: link „Wróć do randki i oceń kandydata” (bez ikony). Prowadzi do grupy „Twój werdykt” tego testu na stronie randki (D-042).
 
 ### 3.2 Propozycje weekendu (6A)
 
