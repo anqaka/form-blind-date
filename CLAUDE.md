@@ -96,6 +96,8 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 1. **Jeden błąd na demo.** Zła wersja zawiera wyłącznie błąd opisany w scenariuszu, a wszystko inne jest w niej poprawne.
 2. **Para bliźniaków.** Zła i dobra wersja mają identyczną treść, układ i pola. Różnią się tylko badaną cechą. Wspólne fragmenty wydziel do komponentów, żeby wersje się nie rozjechały.
 3. **Każde demo to osobna, pełna strona** pod `/demo/...`, z `DemoLayout`, który zawiera:
+   - tytuł strony, który nie zdradza odpowiedzi: „Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem” (albo „… · Wersja poprawiona · …”); `h1` jak w scenariuszu testu,
+   - okruszki nad `h1`: „Randka 6 › Test 6A” („Randka 6” to link, „Test 6A” to bieżąca strona),
    - baner (tekstem, nie tylko kolorem): „Wersja do testu. Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.” albo „Wersja poprawiona. Tak powinno to działać.” (D-037),
    - link „Wróć do testu 6A” (ze strzałką w lewo jako ikoną), dostępny z klawiatury **przed** formularzem demo, prowadzi do karty testu na stronie randki,
    - informację: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,

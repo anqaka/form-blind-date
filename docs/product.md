@@ -177,6 +177,8 @@ Każda wersja (do testu i poprawiona) to osobna, pełna strona. Adresy nie zdrad
 - etapy: `/demo/07/7a-1`, `/demo/07/7a-2`, `/demo/07/7a-3`, a końcowy, dobry etap: `/demo/07/7a-fixed`,
 - kilka wersji poprawionych: `/demo/07/7e-fixed-focus`, `/demo/07/7e-fixed-status`.
 
+Tytuł strony (`<title>`) nigdy nie zdradza odpowiedzi: **„Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”**, na wersji poprawionej **„… · Wersja poprawiona · …”**. Nagłówek `h1` jest taki jak w scenariuszu testu (np. „Dokąd jedziemy?”), bo należy do dema i jego odczytu. Na samej górze, nad `h1`, są okruszki **„Randka 6 › Test 6A”**: „Randka 6” to link do strony randki, „Test 6A” to bieżąca strona.
+
 Strona demo zawiera:
 1. link **„Wróć do testu 6A”** ze strzałką w lewo (ikona, ukryta przed czytnikiem), przed formularzem, prowadzi do karty testu na stronie randki (D-037, D-039),
 2. baner:

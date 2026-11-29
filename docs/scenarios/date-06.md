@@ -99,11 +99,15 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 ## 3. Wspólne dane dla dem
 
 ### 3.1 Teksty w każdym demie (z `DemoLayout`)
+- Tytuł strony (`<title>`), nigdy nie zdradza odpowiedzi: „Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”, na wersji poprawionej „Test 6A: Dokąd jedziemy? · Wersja poprawiona · Randka w ciemno z formularzem” (z numerem i tytułem danego testu).
+- Nagłówek `h1`: jak w scenariuszu danego testu (np. „Dokąd jedziemy?”), bo jest częścią dema i jego odczytu.
+- Okruszki na samej górze, nad `h1` (więc też nad banerem): „Randka 6 › Test 6A”. „Randka 6” to link do strony randki, „Test 6A” to bieżąca strona (bez linku).
 - Link: „Wróć do testu 6A” (z numerem danego testu, ze strzałką w lewo jako ikoną), prowadzi do karty testu na stronie randki
 - Baner wersji do testu (6A–6C zła wersja oraz 6D): „**Wersja do testu.** Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.”
 - Baner wersji poprawionej: „**Wersja poprawiona.** Tak powinno to działać.”
 - Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
 - Na dole: zwinięta sekcja `<details>` „Co sprawdzić” z krokami testera danej sceny i zwinięta sekcja „Co mówi czytnik ekranu” z odczytem tej wersji (D-036).
+- Odczyty na stronach demo: wersja do testu pokazuje tylko odczyty z kolumny „Zła wersja”, wersja poprawiona tylko z kolumny „Dobra wersja”, bez tych nazw. 6D ma jedną wersję, więc pokazuje wszystkie swoje odczyty (7.4). Wiersze z „nie dotyczy” pomijamy. Wiersz, który dotyczy jednej platformy, ma tę platformę zapisaną (pole `platform`) i dopisek „(Twoja platforma)”, gdy to platforma testera. Przypisanie wierszy: patrz notatki przy 4.5, 5.5 i 6.5.
 - Tylko na wersji poprawionej, na samym dole: link „Zobacz wersję do testu” (z ikoną lupy). Wersja do testu nie ma linku do wersji poprawionej (D-037).
 
 ### 3.2 Propozycje weekendu (6A)
@@ -158,9 +162,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ### 4.3 Dobra wersja (`/demo/06/6a-fixed`)
 - Zmiana wartości listy **niczego nie robi**.
-- Przycisk „Pokaż propozycje”:
-  - z JS: aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Pokazano 4 propozycje: W góry”**,
-  - bez JS: wysyła formularz GET i strona się przeładowuje. To akceptowalne, bo to świadoma akcja użytkownika.
+- Przycisk „Pokaż propozycje” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Pokazano 4 propozycje: W góry”**.
 
 ### 4.4 Kroki testera
 1. Przejdź Tabem do listy „Dokąd jedziemy?”.
@@ -178,6 +180,8 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 | Po „Pokaż propozycje” | nie dotyczy | ≈ „Pokazano 4 propozycje: W góry”, fokus zostaje na przycisku |
 | Otwarcie listy i Enter (Windows, macOS) | przeładowanie po zatwierdzeniu wyboru, skok na górę | zmiana wartości, nic więcej |
 | TalkBack: wybór w oknie wyboru | po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu) | ≈ „Do Pragi, lista rozwijana”, nic więcej |
+
+> 🔧 Notatka dla zespołu: platformy wierszy (pole `platform`): „Po strzałce w dół (Windows)” → Windows, „TalkBack: wybór w oknie wyboru” → Android. Pozostałe wiersze bez platformy („Otwarcie listy i Enter” dotyczy dwóch platform). Wiersz „Po „Pokaż propozycje”” na wersji do testu pomijamy („nie dotyczy”).
 
 ### 4.6 Werdykt (osobny dla każdej platformy, D-016)
 - 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
@@ -219,7 +223,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 ### 5.2 Zła wersja (`/demo/06/6b`)
 - **Błąd:** zdarzenie `change` na każdym polu wyboru **automatycznie wysyła formularz**, więc strona się przeładowuje.
 - Po przeładowaniu:
-  - na górze treści komunikat `h2`: **„Pan Filtr zmienił rezerwację!”** i tekst „Teraz: z sauną.” (lista wybranych w formie naturalnej, np. „z sauną i dobrym jedzeniem”),
+  - na górze treści komunikat `h2`: **„Pan Filtr zmienił rezerwację!”** i tekst „Teraz: z sauną.” (lista wybranych w formie naturalnej, np. „z sauną i dobrym jedzeniem”). Po odznaczeniu ostatniego pola: **„Pan Filtr zmienił rezerwację!”** i tekst „Teraz: bez udogodnień.”,
   - pola wyboru mają odtworzony stan z parametrów adresu,
   - fokus jest na początku dokumentu (naturalny skutek przeładowania).
 - Przycisk „Pokaż propozycje” działa tak samo jak w dobrej wersji, ale użytkownik rzadko do niego dociera.
@@ -228,7 +232,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ### 5.3 Dobra wersja (`/demo/06/6b-fixed`)
 - Zaznaczenie zmienia tylko stan pola.
-- „Pokaż propozycje”: z JS aktualizuje „Twoje wybory” i region statusu: **„Pokazano propozycje: z sauną i dobrym jedzeniem”**. Fokus zostaje na przycisku. Bez JS: GET i przeładowanie (akceptowalne).
+- „Pokaż propozycje” aktualizuje „Twoje wybory” i region statusu: **„Pokazano propozycje: z sauną i dobrym jedzeniem”**. Fokus zostaje na przycisku. Gdy nic nie jest zaznaczone: **„Pokazano propozycje bez dodatkowych udogodnień.”**
 
 ### 5.4 Kroki testera
 1. Przejdź Tabem do „Sauna” i naciśnij **spację**.
@@ -240,6 +244,8 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - **Dobra:** ≈ „Sauna, pole wyboru, zaznaczone”, potem Tab i ≈ „Dobre jedzenie, pole wyboru, niezaznaczone”.
 - **TalkBack, zła:** po dwukrotnym stuknięciu przeładowanie, a fokus TalkBack wraca na początek strony. Do „Dobre jedzenie” trzeba przejść od góry.
 - **TalkBack, dobra:** ≈ „Zaznaczone, Sauna, pole wyboru”, a kolejne przesunięcie prowadzi do „Dobre jedzenie”.
+
+> 🔧 Notatka dla zespołu: platformy wierszy: „TalkBack, zła” i „TalkBack, dobra” → Android. Pozostałe bez platformy.
 
 ### 5.6 Werdykt
 - 🟡 **Żółta flaga:** da się to obsłużyć, ale każdy wybór kosztuje powrót przez stronę.
@@ -272,7 +278,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
     - **„Rok”**: `name="rok"`, `inputmode="numeric"`, szerokość na 4 znaki,
   - **bez** atrybutu `maxlength` (żeby nie blokować poprawiania), **bez** `type="number"`,
   - przycisk **„Zapisz termin”**.
-- Po „Zapisz termin” region statusu (obecny od początku): **„Zapisano termin: 12.12.2026”**. Fokus zostaje na przycisku. Walidacji poprawności daty w tej scenie **nie robimy** (to temat randek 8 i 9). Jeśli któreś pole jest puste: „Uzupełnij dzień, miesiąc i rok.”
+- Po „Zapisz termin” region statusu (obecny od początku): **„Zapisano termin: 12.12.2026”**. Data dokładnie tak, jak ją wpisano, połączona kropkami, bez dopisywania zer i bez sprawdzania (np. „5”, „12”, „2026” → „Zapisano termin: 5.12.2026”). Fokus zostaje na przycisku. Walidacji poprawności daty w tej scenie **nie robimy** (to temat randek 8 i 9). Jeśli któreś pole jest puste: „Uzupełnij dzień, miesiąc i rok.”
 
 ### 6.2 Zła wersja (`/demo/06/6c`)
 - **Błąd:**
@@ -295,6 +301,8 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - **Dobra:** ≈ „Kiedy jedziemy?, grupa. Na przykład 12 12 2026. Dzień, pole edycji”. Po „13” nic się nie dzieje, Backspace poprawia, a Tab przenosi do ≈ „Miesiąc, pole edycji”.
 - **TalkBack, zła:** po „13” fokus przechodzi do „Miesiąc”. TalkBack może to ogłosić albo nie. Poprawka wymaga wyjścia z klawiatury i odszukania pola „Dzień”.
 - **TalkBack, dobra:** po „13” fokus zostaje w „Dzień”, a klawisz usuwania na klawiaturze ekranowej poprawia wartość.
+
+> 🔧 Notatka dla zespołu: platformy wierszy: „TalkBack, zła” i „TalkBack, dobra” → Android. Pozostałe bez platformy.
 
 ### 6.6 Werdykt
 - 🟡 **Żółta flaga:** przeszkadza w wypełnianiu i prowokuje błędy, ale nie blokuje całkowicie.
@@ -323,10 +331,9 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - Region statusu (obecny od początku).
 
 ### 7.2 Zachowanie
-- Zmiana wartości listy od razu, bez przycisku, aktualizuje „Miejsca po drodze” (z JS, bez przeładowania).
+- Zmiana wartości listy od razu, bez przycisku, aktualizuje „Miejsca po drodze” bez przeładowania.
 - Fokus **zostaje na liście**.
 - Region statusu dostaje: **„Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”**.
-- Bez JS: pod listą pokazuje się przycisk „Pokaż miejsca” (`<noscript>` albo przycisk ukrywany przez JS).
 
 ### 7.3 Kroki testera
 1. Przejdź Tabem (albo na TalkBack przesunięciem palca) do listy i posłuchaj, czy uprzedzenie zostało odczytane.
