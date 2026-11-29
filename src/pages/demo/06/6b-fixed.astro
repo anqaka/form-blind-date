@@ -1,0 +1,25 @@
+---
+/** Test 6B „Co musi być na miejscu?”, wersja poprawiona (docs/scenarios/date-06.md, sections 3.3 and 5). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import AmenitiesForm from '../../../components/demos/06/AmenitiesForm.astro';
+import { texts, steps } from '../../../data/demos/06b';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('06', '6B', 'fixed');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="6B"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="fixed"
+  steps={steps}
+  otherHref={page.testHref}
+  readings={page.readings}
+  readingsVerified={page.readingsVerified}
+  description="Test 6B „Co musi być na miejscu?”: wersja poprawiona."
+>
+  <AmenitiesForm version="fixed" />
+</DemoLayout>
