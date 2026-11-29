@@ -268,7 +268,7 @@ Ta sama lista na obu stronach. Przycisk „Zapisz wybory” mają obie wersje, w
    4. Naciśnij „Zapisz wybory” i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
 
 ### 5.5 Oczekiwany wynik (≈)
-- **Zła:** ≈ „Sauna, pole wyboru, zaznaczone”, zaraz potem przeładowanie i odczyt od góry: ≈ „Pan Filtr zmienił rezerwację!, nagłówek poziom 2”. Do „Dobre jedzenie” trzeba wracać kilkoma naciśnięciami Tab.
+- **Zła:** Po wyborze opcji czytnik zaczyna anonsować: „Sauna, zaznaczone, pole wyboru”, VoiceOver: przerywa tekst i czyta tytuł strony: „Test 6B Co musi być na miejscu? Wersja do testu...”. Do opcji „Dobre jedzenie” trzeba wracać kilkoma naciśnięciami „Tab”.
 - **Dobra:** ≈ „Sauna, pole wyboru, zaznaczone”, potem Tab i ≈ „Dobre jedzenie, pole wyboru, niezaznaczone”.
 - **TalkBack, zła:** po dwukrotnym stuknięciu przeładowanie, a fokus TalkBack wraca na początek strony. Do „Dobre jedzenie” trzeba przejść od góry.
 - **TalkBack, dobra:** ≈ „Zaznaczone, Sauna, pole wyboru”, a kolejne przesunięcie prowadzi do „Dobre jedzenie”.
