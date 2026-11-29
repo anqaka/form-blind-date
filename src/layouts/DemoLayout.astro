@@ -1,68 +1,64 @@
 ---
 /**
- * Frame for every demo page (CLAUDE.md "Zasady dem", docs/product.md section 6, scenario 3.1).
- * Order (PO decision): h1 → back link → banner → information → context → form (slot)
- * → "Co sprawdzić" (<details>) → link to the twin version.
+ * Frame for every demo page (CLAUDE.md "Zasady dem", docs/product.md section 6, D-037 to D-039).
+ * Order: h1 → „Wróć do testu 6A” → banner → information → context → form (slot)
+ * → "Co sprawdzić" (<details>) → on corrected pages only: „Zobacz wersję do testu”.
+ * - The test page never links to the corrected version: it would give the answer away.
+ *   For the same reason the banner, the tab title and the address never say "bad".
+ * - Single tests (6D) are test pages.
  * Always noindex. The form and any <script> come from the page via the default slot.
  */
 import BaseLayout from './BaseLayout.astro';
 import TestSteps, { type TestStep } from '../components/TestSteps.astro';
 import InlineText from '../components/InlineText.astro';
-
-type Variant = 'bad' | 'good' | 'single';
-
-interface Banner {
-  /** Bold opening, e.g. "Zła wersja: celowy błąd." */
-  title: string;
-  text: string;
-  /** Version name for the browser tab, e.g. "zła wersja" */
-  inTitle: string;
-}
+import IconLink from '../components/IconLink.astro';
+import { testCardId, type DemoKind } from '../data/scenes';
 
 interface Props {
-  /** Date number, e.g. 6 → back link to /dates/06 */
+  /** Date number, e.g. 6 → back link to /dates/06#test-6a */
   date: number;
-  /** Scene h1, verbatim from the scenario. */
+  /** e.g. "6A" */
+  sceneId: string;
+  /** Test h1, verbatim from the scenario. */
   sceneTitle: string;
-  /** 1–2 sentences of scene context. */
+  /** 1–2 sentences of context. */
   context: string;
-  variant: Variant;
+  kind: DemoKind;
   /** Tester steps for "Co sprawdzić". */
   steps: TestStep[];
-  /** Link to the twin page (paired scenes only). */
-  twinHref?: string;
-  /** Required for single-version scenes; overrides the default banner otherwise. */
-  banner?: Banner;
+  /** Corrected pages only: address of the test version („Zobacz wersję do testu”). */
+  testHref?: string;
   description: string;
 }
 
-const DEFAULT_BANNERS: Record<'bad' | 'good', Banner> = {
-  bad: {
-    title: 'Zła wersja: celowy błąd.',
-    text: 'Ta strona zawiera błąd opisany w scenie. Reszta formularza jest poprawna.',
-    inTitle: 'zła wersja',
+const BANNERS: Record<DemoKind, { title: string; text: string; inTitle: string; border: string }> = {
+  test: {
+    title: 'Wersja do testu.',
+    text: 'Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.',
+    inTitle: 'wersja do testu',
+    // Neutral on purpose: a red edge would hint at the answer.
+    border: 'border-border',
   },
-  good: {
-    title: 'Dobra wersja.',
+  fixed: {
+    title: 'Wersja poprawiona.',
     text: 'Tak powinno to działać.',
-    inTitle: 'dobra wersja',
+    inTitle: 'wersja poprawiona',
+    border: 'border-flag-green',
   },
 };
 
-const { date, sceneTitle, context, variant, steps, twinHref, banner, description } = Astro.props;
+const { date, sceneId, sceneTitle, context, kind, steps, testHref, description } = Astro.props;
 
-const activeBanner = banner ?? (variant === 'single' ? undefined : DEFAULT_BANNERS[variant]);
-if (!activeBanner) {
-  throw new Error(`DemoLayout: a single-version scene ("${sceneTitle}") needs a banner.`);
+if (kind === 'fixed' && !testHref) {
+  throw new Error(`DemoLayout: the corrected version of ${sceneId} needs testHref.`);
 }
-if (variant !== 'single' && !twinHref) {
-  throw new Error(`DemoLayout: a paired scene ("${sceneTitle}") needs twinHref.`);
+if (kind === 'test' && testHref) {
+  throw new Error(`DemoLayout: the test version of ${sceneId} links to no other version.`);
 }
 
+const banner = BANNERS[kind];
 const slug = String(date).padStart(2, '0');
-const pageTitle = `${sceneTitle} (${activeBanner.inTitle}) · Randka ${date}`;
-const twinLabel = variant === 'bad' ? 'Zobacz dobrą wersję' : 'Zobacz złą wersję';
-const bannerBorder = variant === 'bad' ? 'border-flag-red' : 'border-flag-green';
+const pageTitle = `${sceneTitle} (${banner.inTitle}) · Randka ${date}`;
 ---
 
 <BaseLayout title={pageTitle} description={description} noindex platformSetting={false}>
@@ -70,13 +66,13 @@ const bannerBorder = variant === 'bad' ? 'border-flag-red' : 'border-flag-green'
     <h1 class="text-3xl sm:text-4xl">{sceneTitle}</h1>
 
     <p>
-      <a href={`/dates/${slug}`} class="inline-flex min-h-11 items-center">
-        <span aria-hidden="true">←&nbsp;</span>Wróć do randki {date}
-      </a>
+      <IconLink href={`/dates/${slug}#${testCardId(sceneId)}`} icon="arrow-left" class="inline-flex min-h-11 items-center">
+        Wróć do testu {sceneId}
+      </IconLink>
     </p>
 
-    <p class:list={['rounded-r-lg border-l-4 bg-surface p-4', bannerBorder]}>
-      <strong>{activeBanner.title}</strong>{' '}{activeBanner.text}
+    <p class:list={['rounded-r-lg border-l-4 bg-surface p-4', banner.border]}>
+      <strong>{banner.title}</strong>{' '}{banner.text}
     </p>
 
     <p class="text-muted">Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.</p>
@@ -90,11 +86,11 @@ const bannerBorder = variant === 'bad' ? 'border-flag-red' : 'border-flag-green'
     <TestSteps steps={steps} collapsible />
 
     {
-      twinHref && (
+      testHref && (
         <p>
-          <a href={twinHref} class="inline-flex min-h-11 items-center font-semibold">
-            {twinLabel}
-          </a>
+          <IconLink href={testHref} icon="search" class="inline-flex min-h-11 items-center font-semibold">
+            Zobacz wersję do testu
+          </IconLink>
         </p>
       )
     }
