@@ -1,0 +1,45 @@
+/**
+ * Runs after `astro build` (package.json "build"), locally and on Netlify.
+ * Fails the build if anything from the dev-only preview (src/dev/) reaches production:
+ * - a page or file under dist/dev/,
+ * - the dev-only marker or a link to /dev/ in any built file,
+ * - an import from src/dev/ in any source file outside src/dev/.
+ */
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+
+const DEV_ONLY_MARKER = 'dev-only-preview';
+const root = process.cwd();
+const problems = [];
+
+const walk = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+
+const textFile = /\.(html|js|mjs|css|json|xml|txt|svg)$/;
+
+for (const file of walk(join(root, 'dist'))) {
+  const path = relative(join(root, 'dist'), file);
+  if (path === 'dev' || path.startsWith(`dev${sep}`)) problems.push(`dist/${path}: dev page in production`);
+  if (!textFile.test(file)) continue;
+  const content = readFileSync(file, 'utf8');
+  if (content.includes(DEV_ONLY_MARKER)) problems.push(`dist/${path}: contains the dev-only marker`);
+  if (/(href|src|action)=["']?\/dev(\/|["'\s>])/.test(content)) problems.push(`dist/${path}: links to /dev/`);
+}
+
+for (const file of walk(join(root, 'src'))) {
+  const path = relative(root, file);
+  if (path.startsWith(`src${sep}dev${sep}`) || !/\.(astro|ts|mjs|js|md)$/.test(file)) continue;
+  if (/from\s+['"][^'"]*\/dev\//.test(readFileSync(file, 'utf8'))) {
+    problems.push(`${path}: imports from src/dev/ (dev-only)`);
+  }
+}
+
+if (problems.length > 0) {
+  console.error('\ncheck-dist: dev-only content found in the production build:');
+  for (const problem of problems) console.error(`  - ${problem}`);
+  process.exit(1);
+}
+console.log('check-dist: no dev-only content in dist/.');
