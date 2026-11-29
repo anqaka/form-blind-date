@@ -1,0 +1,133 @@
+---
+/**
+ * „Twój werdykt” for one bad version or bad stage, with its own „Porównaj z Ally” button
+ * (product.md 5.1, D-035).
+ * - Choosing a flag only saves it (testerStore): no reload, no focus move, no comparison (3.2.2).
+ * - „Porównaj z Ally”: focus stays on the button, the status region (present from page load)
+ *   gets a 5.4 message, then the scene's „Werdykt Ally i co mówi czytnik” opens.
+ * - Hidden until the tester has chosen a platform (data-requires-platform, global.css).
+ */
+import Button from './Button.astro';
+import { flags, type FlagType } from '../data/flags';
+import type { DemoLink } from '../data/scenes';
+import type { AllyAnswers } from '../data/allyAnswers';
+import { yourTurnTexts as t, verdictLegend } from '../data/yourTurnTexts';
+
+interface Props {
+  /** "06" */
+  date: string;
+  sceneId: string;
+  link: DemoLink;
+  answers: AllyAnswers;
+  /** id of the scene's <details> „Werdykt Ally i co mówi czytnik” */
+  detailsId: string;
+}
+
+const { date, sceneId, link, answers, detailsId } = Astro.props;
+const flagOrder = Object.keys(flags) as FlagType[];
+const name = `verdict-${date}-${link.id}`;
+---
+
+<div
+  data-tester-verdict
+  data-requires-platform
+  data-date={date}
+  data-scene={sceneId}
+  data-link={link.id}
+  data-stage={link.stage}
+  data-details={detailsId}
+  data-answers={JSON.stringify(answers)}
+  class="flex flex-col gap-3 rounded-lg border border-border bg-bg p-4"
+>
+  <fieldset class="flex flex-col gap-1">
+    <legend class="font-semibold">{verdictLegend(sceneId, link)}</legend>
+    <div class="flex flex-wrap gap-x-6">
+      {
+        flagOrder.map((flag) => (
+          <label class="inline-flex min-h-11 cursor-pointer items-center gap-2">
+            <input type="radio" name={name} value={flag} class="size-5 accent-link" />
+            <span>
+              <span aria-hidden="true">{flags[flag].emoji}</span> {flags[flag].label}
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div class="flex flex-col gap-2">
+    <p><Button data-compare>{t.compare}</Button></p>
+    <!-- Never hidden with display:none: a live region must stay in the accessibility tree. -->
+    <p role="status" data-compare-status class="font-semibold"></p>
+  </div>
+</div>
+
+<script>
+  import { testerStore } from '../scripts/testerStore';
+  import { flags, type FlagType } from '../data/flags';
+  import type { AllyAnswers } from '../data/allyAnswers';
+  import { announce, clearRegion } from '../scripts/announce';
+  import { compareMessage, yourTurnTexts } from '../data/yourTurnTexts';
+
+  const isFlag = (value: string): value is FlagType => Object.hasOwn(flags, value);
+
+  document.querySelectorAll<HTMLElement>('[data-tester-verdict]').forEach((root) => {
+    const { date = '', scene = '', link = '', stage, details: detailsId = '' } = root.dataset;
+    const answers = JSON.parse(root.dataset.answers ?? '{}') as AllyAnswers;
+    const radios = [...root.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    const button = root.querySelector<HTMLButtonElement>('[data-compare]')!;
+    const status = root.querySelector<HTMLElement>('[data-compare-status]')!;
+
+    const savedFlag = () => {
+      const platform = testerStore.getPlatform();
+      return platform ? testerStore.getVerdict(date, link, platform)?.flag : undefined;
+    };
+
+    const restore = () => {
+      const flag = savedFlag();
+      radios.forEach((radio) => (radio.checked = radio.value === flag));
+    };
+
+    // Choosing a flag: save only. The old comparison no longer applies, so clear it.
+    root.addEventListener('change', (event) => {
+      const radio = event.target as HTMLInputElement;
+      const platform = testerStore.getPlatform();
+      if (!radio.checked || !platform || !isFlag(radio.value)) return;
+      clearRegion(status);
+      testerStore.setVerdict({
+        date,
+        scene,
+        link,
+        stage: stage === undefined ? undefined : Number(stage),
+        platform,
+        flag: radio.value,
+      });
+    });
+
+    // „Porównaj z Ally”: message in the status region, focus stays on the button, then open details.
+    button.addEventListener('click', () => {
+      const platform = testerStore.getPlatform();
+      if (!platform) return;
+      const chosen = radios.find((radio) => radio.checked)?.value;
+      if (!chosen || !isFlag(chosen)) {
+        announce(status, [yourTurnTexts.noChoice]);
+        return;
+      }
+      announce(status, compareMessage(chosen, answers[platform]));
+      const details = document.getElementById(detailsId);
+      if (details instanceof HTMLDetailsElement) details.open = true;
+    });
+
+    testerStore.subscribe((change) => {
+      if (change === 'platform') {
+        restore();
+        clearRegion(status);
+      }
+      if (change === 'verdicts') {
+        restore();
+        // Cleared (this date) or changed in another tab: an old comparison would be wrong.
+        if (savedFlag() === undefined) clearRegion(status);
+      }
+    });
+    restore();
+  });
+</script>
