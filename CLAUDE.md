@@ -17,7 +17,7 @@ Nie buduj innych randek, dopóki `docs/decisions.md` nie zmieni etapu. Strona st
 1. Przeczytaj ten plik, `docs/product.md`, `docs/decisions.md` i scenariusz, którego dotyczy zadanie.
 2. **Najpierw przedstaw plan** i poczekaj na akceptację. Dopiero potem zmieniaj pliki. Wyjątek: drobne poprawki, o które poproszono wprost.
 3. Product Owner pracuje z Claude Code pierwszy raz. **Tłumacz prostym językiem**, co robisz i dlaczego. Zanim uruchomisz polecenie w terminalu, powiedz w jednym zdaniu, co ono zrobi.
-4. Po zakończeniu: krótko podsumuj zmiany i **podaj listę kroków do ręcznego przetestowania** (klawiatura, NVDA + Chrome, VoiceOver + Brave, TalkBack), z adresami stron w podglądzie lokalnym.
+4. Po zakończeniu: krótko podsumuj zmiany i **podaj listę kroków do ręcznego przetestowania** (klawiatura, NVDA + Chrome, VoiceOver + Chrome, TalkBack), z adresami stron w podglądzie lokalnym.
 5. Jeśli scenariusz jest niejasny, sprzeczny albo coś jest technicznie niewykonalne: **zapytaj, nie zgaduj**.
 
 ## Technologia

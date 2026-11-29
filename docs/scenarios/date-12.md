@@ -18,7 +18,7 @@ Decyzje: D-012, D-014, D-015, D-016, D-019, D-021, D-023 · Poprawki wytycznych:
 | Kontekst | logowanie do wspólnego albumu „Nasze zdjęcia” |
 | Obszar wytycznych | Dostępne uwierzytelnianie (minimum) |
 | KS | 3.3.8 Dostępne uwierzytelnianie (minimum) (AA). Pomocniczo: 1.1.1, 3.2.2, 3.3.7 |
-| Narzędzia | klawiatura, menedżer haseł przeglądarki, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (D-021) |
+| Narzędzia | klawiatura, menedżer haseł przeglądarki, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021) |
 | Liczba scen | 5: 12A, 12B, 12D, 12E jako pary zła/dobra; 12C jako **opis przypadku** na stronie randki (D-014) |
 
 ---
@@ -102,7 +102,7 @@ Karta `CaseStudy` na stronie randki, bez dema:
 - **KS 3.3.8 (AA):** https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html
 - **Techniki (z wytycznych):** uwierzytelnianie linkiem w e-mailu · odpowiednio sformatowane pola e-mail i hasła (autouzupełnianie) · WebAuthn jako alternatywa dla loginu i hasła · logowanie przez zewnętrzny serwis (OAuth) · uwierzytelnianie dwuskładnikowe
 - **Powiązane:** 3.3.7 (wyjątek: ponowne wpisanie wygasłego kodu jest dozwolone), 3.2.2 (automatyczne przeskakiwanie fokusa w polach kodu), 1.1.1 (teksty alternatywne w łamigłówkach obrazkowych)
-- **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Brave (macOS), TalkBack + Chrome (Android)
+- **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android)
 
 ---
 
@@ -183,8 +183,7 @@ Ten widok jest identyczny we wszystkich dobrych i złych wersjach, które pozwal
 
 ### 5.1 Przygotowanie testera (tekst na stronie demo, w `<details>` „Zanim zaczniesz”)
 „Zapisz dane z notatki w menedżerze haseł przeglądarki dla tej strony:
-- Brave: Ustawienia → Autouzupełnianie i hasła → Menedżer haseł → Dodaj,
-- Chrome (Windows, Android): Menedżer haseł Google → Dodaj.
+- Chrome (Windows, macOS, Android): Menedżer haseł Google → Dodaj.
 Możesz też zalogować się raz w dobrej wersji i zgodzić się na zapisanie hasła.”
 
 > 🔧 Notatka dla zespołu: nazwy menu mogą się różnić między wersjami przeglądarek. Do potwierdzenia w pilocie.
@@ -325,7 +324,7 @@ Werdykt końcowy dla złej wersji: 🚩 Czerwona flaga, bo liczy się najwyższa
 
 - [ ] zweryfikowane transkrypcje dla 3 zestawów (zastępują „≈”), w tym dokładne brzmienie pustego pola hasła (4.5) i czy „Kod wygasł.” jest ogłaszany (7.5),
 - [ ] czy przeglądarki proponują zapisanie hasła po logowaniu w 12B (dobra wersja),
-- [ ] nazwy menu menedżera haseł w Brave i Chrome (5.1),
+- [ ] nazwy menu menedżera haseł w Chrome (5.1),
 - [ ] zachowanie klawiatury ekranowej TalkBack przy przeskakiwaniu w 12E,
 - [ ] decyzja PO: wyjątek od zasady jednego błędu w 12E czy trzy osobne mikro-sceny,
 - [ ] brzmienie werdyktu ogólnego po decyzji o P-06 i P-07.

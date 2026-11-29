@@ -35,7 +35,7 @@ Poniżej pełna specyfikacja wariantu A, a w sekcji 9 zmiany potrzebne dla waria
 | Kontekst | Pan Rejestracja zapisuje Was na kurs tańca dla par |
 | Obszar wytycznych | Identyfikacja błędów |
 | KS | 3.3.1 Identyfikacja błędów (A). Pomocniczo: 1.4.1 Użycie koloru (A), 4.1.2, 1.3.1 |
-| Narzędzia | DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome |
+| Narzędzia | DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome |
 | Liczba mikro-scen | wariant A: 5 par (8A–8E) |
 
 🔧 Notatka dla zespołu: zmiana kontekstu względem czatu. Zamiast „zakładania konta” jest zapis na kurs tańca, bo lepiej pasuje do randek. Granice: **czy błąd jest wskazany i opisany** to ta randka. **Jak go poprawić** to randka 9. **Fokus na podsumowaniu błędów** to randka 7 (7D).
@@ -74,7 +74,7 @@ Gdy formularz wykryje błąd, musi **wskazać pole** i **opisać błąd tekstem*
 
 ### 2.5 Jak sprawdzić?
 
-**Narzędzia:** DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome.
+**Narzędzia:** DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
 
 1. **Wywołaj błędy:** zostaw pola obowiązkowe puste, wpisz dane w złym formacie (np. litery w numerze telefonu, adres e-mail bez @).
 2. **Sprawdź komunikaty.** Upewnij się, że:

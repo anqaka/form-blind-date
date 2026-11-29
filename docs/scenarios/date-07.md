@@ -18,7 +18,7 @@ Decyzje: D-011, D-013, D-016, D-019, D-021, D-023 · Poprawka wytycznych: P-01 (
 | Kontekst | Pani Tajemnicza proponuje wspólne gotowanie |
 | Obszar wytycznych | Walidacja dynamiczna i powiadomienie o zmianach |
 | KS | 4.1.3 Komunikaty o stanie (AA), 4.1.2 Nazwa, rola, wartość (A). Pomocniczo: 1.3.2, 2.4.3, 3.3.1 |
-| Narzędzia | czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (D-021) |
+| Narzędzia | czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021) |
 | Liczba mikro-scen | 5 (7A: 4 etapy; 7B: para; 7C: 3 etapy; 7D: para; 7E: zła + 2 dobre) |
 
 **Szczególna cecha tej randki:** jedna kandydatka przechodzi przemianę. Uczymy nie tylko pierwszego audytu, ale też **retestu po poprawce** (D-011).
@@ -101,7 +101,7 @@ Na podstawie wytycznych, sekcja „Walidacja dynamiczna i powiadomienie o zmiana
   - ARIA22: `role="status"` dla komunikatów o stanie
   - ARIA19: `role="alert"` lub regiony live do identyfikacji błędów
   - z wytycznych: wykorzystanie API dostępności technologii do udostępnienia nazw i powiadomień; komponenty zbudowane w technologii obsługującej powiadomienia o zmianach
-- **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Brave (macOS), TalkBack + Chrome (Android)
+- **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android)
 
 ---
 

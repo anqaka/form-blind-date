@@ -117,7 +117,7 @@ Przy druku skrypt rozwija wszystkie sekcje, a po wydruku zwija je z powrotem.
 
 ### 5.2 Platforma testera (D-032)
 
-- Ustawienie globalne: **„Na czym testujesz?”** (NVDA + Chrome / VoiceOver + Brave / TalkBack + Chrome), zapamiętane w przeglądarce dla wszystkich randek.
+- Ustawienie globalne: **„Na czym testujesz?”** (NVDA + Chrome / VoiceOver + Chrome / TalkBack + Chrome), zapamiętane w przeglądarce dla wszystkich randek.
 - Gdzie: **w stopce** (stałe miejsce na stronach aplikacji, **bez stron demo**) oraz jako wskaźnik **„Testujesz na: … · Zmień”** na górze sekcji „Twoja kolej”.
 - **„Zmień”** to przycisk rozwijający (`aria-expanded`), który pokazuje wybór platformy **w miejscu**, w sekcji „Twoja kolej”. Fokus nie przeskakuje do stopki. Oba miejsca wyboru są zsynchronizowane, także między otwartymi kartami przeglądarki.
 - Jeśli platforma nie jest jeszcze wybrana, w miejscu grup werdyktów pojawia się wybór platformy z tekstem z 5.4.
@@ -217,7 +217,7 @@ Typy scen:
 - JavaScript dozwolony. **Domyślnie TypeScript w `<script>` komponentów Astro**, a **Vue** w wyspach tylko tam, gdzie ma sens (D-030),
 - **brak bazy danych i backendu.** Dane użytkownika tylko w przeglądarce (`localStorage`) (D-029),
 - repozytorium na GitHubie, hosting Netlify z Deploy Preview dla każdego pull requesta (D-002),
-- zestawy testowe: NVDA + Chrome (Windows), VoiceOver + Brave (macOS), TalkBack + Chrome (Android) (D-021).
+- zestawy testowe: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android) (D-021).
 
 ### Niefunkcjonalne
 - strona spełnia WCAG 2.2 AA (z wyjątkiem celowych błędów w złych demach),
@@ -236,7 +236,7 @@ Rodzina Formularzowskich, wersja angielska, nagrania audio czytnika, analityka, 
 1. Działa szkielet: strona startowa, lista randek (6 aktywna, reszta „Wkrótce”), strona randki 6 i 7 stron demo (6A, 6B, 6C: wersja do testu i wersja poprawiona, 6D: jedna wersja do testu).
 2. Strona randki 6 ma strukturę z sekcji 5 (10 elementów), w tym działającą sekcję „Twoja kolej” z wyborem platformy, zapisem werdyktów i porównaniem z Ally.
 3. Każda zła wersja rzeczywiście zawiera opisany błąd i **tylko ten błąd**.
-4. Każda dobra wersja przechodzi test klawiaturą (Windows, macOS) oraz z czytnikami: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (D-021).
+4. Każda dobra wersja przechodzi test klawiaturą (Windows, macOS) oraz z czytnikami: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021).
 5. Odczyty czytnika na 3 zestawach testowych są zapisane, a transkrypcje „≈” zastąpione zweryfikowanymi albo opisane różnice.
 6. Strony poza złymi demami przechodzą automatyczny test (axe w testach Playwright, Lighthouse ręcznie) bez błędów (D-043).
 7. Strona jest opublikowana na Netlify. Zmiany trafiają na `main` albo do pull requestu z Deploy Preview tylko na wyraźną prośbę PO (D-046).
@@ -251,7 +251,7 @@ Rodzina Formularzowskich, wersja angielska, nagrania audio czytnika, analityka, 
 |---|---|
 | Złe dema psują wyniki skanerów | osobne strony `/demo/...` z `noindex`, skanujemy tylko strony randek i dobre wersje |
 | Różnice między czytnikami i przeglądarkami | testy na 3 zestawach (D-021), werdykty per platforma, transkrypcje per czytnik |
-| VoiceOver z przeglądarką Chromium (Brave) działa mniej przewidywalnie niż z Safari, którą Apple traktuje jako podstawową | różnice zapisujemy w transkrypcjach i nie uogólniamy ich na „VoiceOver w ogóle” |
+| VoiceOver z przeglądarką Chromium (Chrome) działa mniej przewidywalnie niż z Safari, którą Apple traktuje jako podstawową | różnice zapisujemy w transkrypcjach i nie uogólniamy ich na „VoiceOver w ogóle” |
 | TalkBack: obsługa gestami i ekranowa klawiatura zmieniają przebieg testu | osobne kroki testera „TalkBack” w każdej scenie |
 | Humor spłyca temat albo kogoś urazi | zasada tonu, przegląd przed publikacją |
 | Rozjazd treści z wytycznymi | jedno źródło danych KS (`src/data/wcag.ts`), rejestr poprawek |

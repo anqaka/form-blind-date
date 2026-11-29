@@ -28,7 +28,7 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 | D-018 | 2026-11-28 | Menedżer pakietów: **pnpm**. |
 | D-019 | 2026-11-28 | Nazwy folderów, plików i kodu po angielsku, treść po polsku. Adresy URL oparte na numerach: `/dates/06`, ~~`/demo/06/6a-bad`, `/demo/06/6a-good`~~. **Adresy dem zastąpione przez D-038.** |
 | D-020 | 2026-11-28 | Nazwa techniczna projektu (repozytorium, folder, projekt Netlify): **`form-blind-date`**. Tytuł na stronie zostaje po polsku: „Randka w ciemno z formularzem”. |
-| D-021 | 2026-11-28 | **Zestawy testowe:** (1) **NVDA + Chrome** (Windows), (2) **VoiceOver + Brave** (macOS, silnik Chromium), (3) **TalkBack + Chrome** (Android). Testy klawiaturą na zestawach 1 i 2, testy gestami na zestawie 3. Firefox i Safari poza zakresem. |
+| D-021 | 2026-11-28 | **Zestawy testowe:** (1) **NVDA + Chrome** (Windows), (2) ~~**VoiceOver + Brave** (macOS, silnik Chromium)~~ **zastąpione przez D-047: VoiceOver + Chrome**, (3) **TalkBack + Chrome** (Android). Testy klawiaturą na zestawach 1 i 2, testy gestami na zestawie 3. Firefox i Safari poza zakresem. |
 | D-022 | 2026-11-28 | Środowisko: **macOS, Node 26, pnpm 12**. Ta sama wersja Node lokalnie i na Netlify (`.nvmrc`, `NODE_VERSION`). |
 | D-023 | 2026-11-28 | **Reguła raportu:** gdy krytyczność zależy od platformy, zgłaszamy **najwyższą** i podajemy platformę (zamyka O-001). Na stronach randek nadal pokazujemy werdykt dla każdej platformy (D-016). |
 | D-024 | 2026-11-28 | Scenariusze kolejnych randek powstają **równolegle** z budową pilota. Budowa kolejnych randek dopiero po decyzji go/no-go. Kolejność: paczka D (7, 12), potem A, B, C. |
@@ -53,6 +53,7 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 | D-044 | 2026-11-30 | **Zasady stron demo z pilotu:** (1) komunikat po własnym przeładowaniu wersji do testu stoi tuż przed formularzem i jest zwykłą treścią, nie regionem na żywo; (2) komunikaty o stanie mówią też, co zmieniło się na stronie (KS 4.1.3); (3) „Co sprawdzić” w trzech grupach: Mysz, Klawiatura (bez czytnika ekranu), Czytnik ekranu („NVDA:”, „VoiceOver:”, „TalkBack:”), ta sama lista na obu wersjach; (4) odczyty na stronie demo tylko dla tej wersji, bez nazw wersji, bez wierszy „nie dotyczy”, z „(Twoja platforma)” tylko do odczytu. |
 | D-045 | 2026-11-30 | **Polskie nazwy kryteriów WCAG** z tłumaczenia https://wcag.irdpl.pl/guidelines/22/ (np. 3.2.2 „Podczas wprowadzania danych”), także gdy scenariusz podaje inne brzmienie. |
 | D-046 | 2026-11-30 | **Scalanie i pull requesty tylko na prośbę PO.** Claude Code commituje na gałęzi roboczej. Scala z `main` albo tworzy pull request tylko, gdy PO wyraźnie o to poprosi; w przeciwnym razie na koniec zadania pyta, co zrobić. Zmienia kryterium 7 pilota (product.md 8). |
+| D-047 | 2026-11-30 | **Zestaw testowy macOS: VoiceOver + Chrome** zamiast VoiceOver + Brave (zastępuje tę część D-021). Zestawy: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android). Identyfikator platformy w kodzie zostaje `macos`, więc zapisane werdykty działają dalej. Wyniki sprawdzone wcześniej na VoiceOver + Brave zostają zapisane jako takie i trzeba je potwierdzić na Chrome. |
 
 ## Otwarte (do decyzji)
 

@@ -18,7 +18,7 @@ Decyzje: D-005, D-006, D-016, D-019, D-021, D-023, D-027 · Proponowana poprawka
 | Kontekst | Pan Kontakt prosi o wiadomość (formularz kontaktowy) |
 | Obszar wytycznych | Etykieta obecna |
 | KS | 1.3.1 Informacje i relacje (A), 3.3.2 Etykiety lub instrukcje (A), 4.1.2 Nazwa, rola, wartość (A) |
-| Narzędzia | skanery dostępności, drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome |
+| Narzędzia | skanery dostępności, drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome |
 | Liczba mikro-scen | 5 par (1A–1E) |
 
 🔧 Notatka dla zespołu: to pierwsza randka, więc działa jak wprowadzenie. Sceny są proste, a ton łagodniejszy. Granica z randką 4 („Catfishing”): tutaj sprawdzamy, **czy etykieta istnieje i jest widoczna**. Randka 4 sprawdza, **czy widoczna etykieta jest poprawnie powiązana w kodzie**.
@@ -57,7 +57,7 @@ Każde pole formularza (pole tekstowe, lista, obszar tekstowy, pole wyboru, przy
 
 ### 2.5 Jak sprawdzić?
 
-**Narzędzia:** skanery dostępności, drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome.
+**Narzędzia:** skanery dostępności, drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
 
 1. **Czy etykieta jest widoczna?** Sprawdź wszystkie formularze na stronie. Każde pole, lista, obszar tekstowy i kontrolka niestandardowa ma wyraźnie widoczną etykietę, która:
    1. jest blisko pola i wyraźnie z nim związana (zwykle nad nim albo po lewej),

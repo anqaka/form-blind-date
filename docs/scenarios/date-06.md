@@ -1,7 +1,7 @@
 # Scenariusz: Randka 6, „Wychodzi z restauracji w połowie zdania”
 
 Status: **PILOT, gotowy do budowy** · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-010, D-016, D-019, D-036, D-037, D-038, D-040, D-042 · Poprawka wytycznych: P-08
+Decyzje: D-010, D-016, D-019, D-036, D-037, D-038, D-040, D-042, D-047 · Poprawka wytycznych: P-08
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -20,7 +20,7 @@ Decyzje: D-010, D-016, D-019, D-036, D-037, D-038, D-040, D-042 · Poprawka wyty
 | Kontekst | Pan Filtr planuje z Tobą wspólny weekend |
 | Obszar wytycznych | Podczas wprowadzania danych |
 | KS | 3.2.2 Podczas wprowadzania danych (A) |
-| Narzędzia | klawiatura, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (D-021) |
+| Narzędzia | klawiatura, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021) |
 | Liczba mikro-scen | 4 (6A, 6B, 6C: para zła/dobra; 6D: jedna wersja) |
 
 ---
@@ -92,7 +92,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
   - F36: automatyczne wysłanie formularza po wypełnieniu ostatniego pola
   - F37: otwarcie nowego okna bez uprzedzenia po zmianie przycisku opcji, pola wyboru lub listy
 - **Wzorzec dobrej daty w trzech polach:** GOV.UK Design System, „Date input”: https://design-system.service.gov.uk/components/date-input/
-- **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Brave (macOS), TalkBack + Chrome (Android)
+- **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android)
 
 ---
 
@@ -199,7 +199,7 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
 
 ### 4.6 Werdykt (osobny dla każdej platformy, D-016)
 - 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
-- 🟡 **Żółta flaga:** macOS (VoiceOver + Brave). Strzałki otwierają listę, więc wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa.
+- 🟡 **Żółta flaga:** macOS (VoiceOver + Chrome). Strzałki otwierają listę, więc wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa.
 - 🟡 **Żółta flaga (przewidywana, do potwierdzenia):** Android (TalkBack + Chrome). Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.
 
 **Komentarz Ally** (raz, po wszystkich werdyktach platform): „Pan Filtr kupił bilety, zanim skończyliście rozmawiać o kierunku. Z takim pośpiechem trudno cokolwiek zaplanować razem.”
@@ -208,7 +208,7 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
 
 🔧 Notatka dla zespołu: cała sekcja 4.7 to wiedza dla testujących, nie tekst na stronę.
 - Windows, Chrome: strzałka na zamkniętej liście zmienia wartość i uruchamia `change`.
-- macOS, Brave (Chromium): **sprawdzone w pilocie (2026-11-29, VoiceOver + Brave):** strzałki otwierają listę (jak natywne listy macOS), a nie zmieniają od razu wartości. Stąd 🟡 żółta flaga.
+- macOS (Chromium): **sprawdzone w pilocie (2026-11-29, VoiceOver + Brave):** strzałki otwierają listę (jak natywne listy macOS), a nie zmieniają od razu wartości. Stąd 🟡 żółta flaga. Zestaw dla macOS to od 2026-11-30 VoiceOver + Chrome (D-047): do potwierdzenia na Chrome.
 - Android, TalkBack: lista otwiera systemowe okno wyboru, a zdarzenie `change` pada dopiero po wyborze opcji. Błąd nadal jest odczuwalny przez przeładowanie i utratę miejsca na stronie.
 - Alt + strzałka w dół to obejście znane niewielu użytkownikom. Opisujemy je jako ciekawostkę, nie usprawiedliwienie.
 
@@ -418,10 +418,11 @@ Strona ma jedną wersję (wersja do testu) i nie ma przycisku.
 
 ## 9. Po pilocie: do uzupełnienia
 
-- [ ] zweryfikowane transkrypcje dla 3 zestawów testowych: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (zastępują „≈”),
+- [ ] zweryfikowane transkrypcje dla 3 zestawów testowych: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (zastępują „≈”),
 - [ ] dokładna nazwa roli listy w odczycie TalkBack (4.5) i kolejność słów w odczycie TalkBack (5.5),
 - [ ] czy TalkBack ogłasza przeskok fokusa w 6C (6.5),
 - [x] potwierdzenie zachowania listy w 6A na VoiceOver + Brave: strzałki otwierają listę, werdykt dla macOS: 🟡 żółta flaga (2026-11-29),
-- [ ] „Twoja kolej”: czy czytnik pomija emoji wewnątrz komunikatu po „Porównaj z Ally” (NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome). Jeśli je odczytuje, usuwamy emoji tylko z komunikatów,
+- [ ] to samo na nowym zestawie VoiceOver + Chrome (D-047): czy strzałki też otwierają listę,
+- [ ] „Twoja kolej”: czy czytnik pomija emoji wewnątrz komunikatu po „Porównaj z Ally” (NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome). Jeśli je odczytuje, usuwamy emoji tylko z komunikatów,
 - [ ] potwierdzenie werdyktu dla TalkBack w 6A i zachowania klawiatury ekranowej w 6C,
 - [ ] decyzja PO: go / no-go.

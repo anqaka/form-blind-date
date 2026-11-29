@@ -18,7 +18,7 @@ Decyzje: D-005, D-006, D-016, D-019, D-021, D-023, D-027
 | Kontekst | Pani Rezerwacja rezerwuje stolik na Waszą kolejną randkę |
 | Obszar wytycznych | Pole posiada instrukcje (jeśli jest potrzebna) |
 | KS | 3.3.2 Etykiety lub instrukcje (A) |
-| Narzędzia | czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome |
+| Narzędzia | czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome |
 | Liczba mikro-scen | 3 pary (2A–2C), po jednej na każdy poziom krytyczności |
 
 🔧 Notatka dla zespołu: zmiana kontekstu względem pierwszego opisu w czacie. Zamiast „rezerwacji wizyty” jest rezerwacja stolika na randkę, bo lepiej pasuje do serii. Granice: instrukcja **przed** wpisaniem danych to ta randka. Wskazówka **po** błędzie to randka 9. Jasność samej etykiety to randka 3.
@@ -57,7 +57,7 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 
 ### 2.5 Jak sprawdzić?
 
-**Narzędzia:** czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome.
+**Narzędzia:** czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
 
 1. **Kontrola wizualna:** przejrzyj formularze i sprawdź, czy pola nie wymagają dodatkowych informacji, w szczególności:
    1. formatu danych (data, numer telefonu, wymagania hasła),
