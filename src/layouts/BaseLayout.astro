@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
+import PlatformSetting from '../components/PlatformSetting.astro';
+import { PLATFORM_KEY } from '../scripts/testerStore';
+import { platformOrder } from '../data/platforms';
 
 interface Props {
   /** Page name; the site name is appended automatically (except on the home page). */
@@ -9,9 +12,11 @@ interface Props {
   breadcrumbs?: Crumb[];
   /** For demo pages (CLAUDE.md, "Zasady dem" 6). */
   noindex?: boolean;
+  /** „Na czym testujesz?” in the footer. Off on demo pages (product.md 5.2). */
+  platformSetting?: boolean;
 }
 
-const { title, description, breadcrumbs, noindex = false } = Astro.props;
+const { title, description, breadcrumbs, noindex = false, platformSetting = true } = Astro.props;
 
 const siteName = 'Randka w ciemno z formularzem';
 const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
@@ -37,6 +42,17 @@ const currentPath = normalise(Astro.url.pathname);
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
+    {
+      platformSetting && (
+        // Before first paint: mark the saved platform on <html>, so „Twoja kolej” does not flash.
+        <script is:inline define:vars={{ key: PLATFORM_KEY, ids: platformOrder }}>
+          try {
+            const saved = localStorage.getItem(key);
+            if (ids.includes(saved)) document.documentElement.dataset.testerPlatform = saved;
+          } catch {}
+        </script>
+      )
+    }
   </head>
   <body class="flex min-h-screen flex-col">
     <a
@@ -79,10 +95,30 @@ const currentPath = normalise(Astro.url.pathname);
     </main>
 
     <footer class="border-t border-border print:hidden">
+      {
+        platformSetting && (
+          <div class="mx-auto max-w-5xl px-4 pt-6">
+            <PlatformSetting name="footer" />
+          </div>
+        )
+      }
       <p class="mx-auto max-w-5xl px-4 py-6 text-muted">
         Randka w ciemno z formularzem: strona edukacyjna o testowaniu dostępności formularzy. Bez
         cookies i analityki.
       </p>
     </footer>
+    <script>
+      // Print: open every collapsible section, close the ones we opened afterwards (product.md 5.1).
+      const openedForPrint: HTMLDetailsElement[] = [];
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll<HTMLDetailsElement>('details:not([open])').forEach((details) => {
+          details.open = true;
+          openedForPrint.push(details);
+        });
+      });
+      window.addEventListener('afterprint', () => {
+        openedForPrint.splice(0).forEach((details) => (details.open = false));
+      });
+    </script>
   </body>
 </html>

@@ -65,7 +65,7 @@ const twinLabel = variant === 'bad' ? 'Zobacz dobrą wersję' : 'Zobacz złą we
 const bannerBorder = variant === 'bad' ? 'border-flag-red' : 'border-flag-green';
 ---
 
-<BaseLayout title={pageTitle} description={description} noindex>
+<BaseLayout title={pageTitle} description={description} noindex platformSetting={false}>
   <div class="flex max-w-3xl flex-col gap-6">
     <h1 class="text-3xl sm:text-4xl">{sceneTitle}</h1>
 
