@@ -1,0 +1,62 @@
+---
+/**
+ * Test 6D „Co zjemy po drodze?” (docs/scenarios/date-06.md, section 7): a single test page, the
+ * green flag with a warning. A change of context is allowed here because the user is told first.
+ * Plain DOM, no framework.
+ *
+ * - Label „Co zjemy po drodze?”, right under it and above the list the warning
+ *   „Zmiana wyboru odświeży listę miejsc poniżej.”, linked to the list with aria-describedby.
+ * - Changing the list updates „Miejsca po drodze” at once (no button, no reload); focus stays on the
+ *   list; the status region (present from page load) says „Lista miejsc zaktualizowana: …”.
+ * - On Windows every arrow press updates the list: that is the 💬 remark in the verdict, on purpose.
+ */
+import { categories, texts } from '../../../data/demos/06d';
+
+const [initial] = categories;
+---
+
+<div data-demo-6d class="flex flex-col gap-6">
+  <div class="flex flex-col gap-1">
+    <label for="jedzenie" class="font-semibold">{texts.selectLabel}</label>
+    <p id="jedzenie-uprzedzenie">{texts.warning}</p>
+    <select
+      id="jedzenie"
+      name={texts.selectName}
+      aria-describedby="jedzenie-uprzedzenie"
+      class="min-h-11 w-full max-w-xs rounded-lg border-2 border-border bg-bg px-3 text-text"
+    >
+      {categories.map((c) => <option value={c.value} selected={c === initial}>{c.label}</option>)}
+    </select>
+  </div>
+
+  <!-- Present from page load, empty at first (7.1). Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+
+  <section aria-labelledby="miejsca-po-drodze" class="flex flex-col gap-2">
+    <h2 id="miejsca-po-drodze" class="text-2xl">{texts.placesHeading}</h2>
+    <ul data-places class="list-disc pl-6">
+      {initial.places.map((place) => <li>{place}</li>)}
+    </ul>
+  </section>
+</div>
+
+<script>
+  import { categories, texts } from '../../../data/demos/06d';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-6d]');
+  if (root) {
+    const select = root.querySelector<HTMLSelectElement>('select')!;
+    const places = root.querySelector<HTMLUListElement>('[data-places]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+
+    // 7.2: the announced change of context. No reload, focus stays on the list.
+    select.addEventListener('change', () => {
+      const chosen = categories.find((c) => c.value === select.value) ?? categories[0];
+      places.replaceChildren(
+        ...chosen.places.map((text) => Object.assign(document.createElement('li'), { textContent: text })),
+      );
+      announce(status, [texts.updated(chosen.label)]);
+    });
+  }
+</script>
