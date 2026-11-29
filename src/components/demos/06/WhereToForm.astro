@@ -3,10 +3,9 @@
  * Test 6A „Dokąd jedziemy?” (docs/scenarios/date-06.md, section 4). One component for both
  * versions, so they cannot drift apart (CLAUDE.md, "Zasady dem" 2). Plain DOM, no framework.
  *
- * Shared: GET form to the same page, the list „Dokąd jedziemy?” starting on the empty
- * „Wybierz kierunek”, then table 3.2; a status region present from page load; „Nasz plan” with
- * „Nic jeszcze nie wybrano.” until a destination is chosen, then its 4 suggestions. Opening the page
- * with ?dokad=… restores the list and „Nasz plan” while the page loads (inline script below).
+ * Shared: GET form to the same page, the list „Dokąd jedziemy?” (table 3.2, „Nad morze” selected),
+ * a status region present from page load, „Nasz plan” with 4 suggestions. Opening the page with
+ * ?dokad=… restores the list and „Nasz plan” while the page loads (inline script below).
  *
  * The one difference (the bug and its fix, 4.2 and 4.3):
  * - test: a change of the list submits the form, so the page reloads. After the reload the message
@@ -15,8 +14,7 @@
  *   has role="status" aria-atomic="true" on purpose: screen readers usually stay silent anyway,
  *   because the text arrives with the new page, not as a change. That is part of the lesson.
  * - fixed: changing the list does nothing. The „Wybieram, gdzie chcę jechać” button updates
- *   „Nasz plan” without a reload, the status region says „Jedźmy W góry!” (nothing chosen:
- *   „Najpierw wybierz, dokąd jedziemy.” and „Nic jeszcze nie wybrano.”), focus stays on the button.
+ *   „Nasz plan” without a reload, the status region says „Jedźmy W góry!”, focus stays on the button.
  *   The test version has no button: submitting on change instead of on a button is the bug itself.
  */
 import { destinations, texts } from '../../../data/demos/06a';
@@ -27,6 +25,7 @@ interface Props {
 }
 
 const { version } = Astro.props;
+const [initial] = destinations;
 /** „Jedziemy: W góry!” for every destination, so the inline script below has the finished text. */
 const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, texts.bookedHeading(d.label)]));
 ---
@@ -49,8 +48,7 @@ const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, text
         name={texts.selectName}
         class="min-h-11 w-full max-w-xs rounded-lg border-2 border-border bg-bg px-3 text-text"
       >
-        <option value="" selected>{texts.placeholder}</option>
-        {destinations.map((d) => <option value={d.value}>{d.label}</option>)}
+        {destinations.map((d) => <option value={d.value} selected={d === initial}>{d.label}</option>)}
       </select>
     </div>
     {
@@ -72,8 +70,9 @@ const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, text
 
   <section aria-labelledby="nasz-plan" class="flex flex-col gap-2">
     <h2 id="nasz-plan" class="text-2xl">{texts.planHeading}</h2>
-    <p data-plan-empty>{texts.planEmpty}</p>
-    <ul data-plan hidden class="list-disc pl-6"></ul>
+    <ul data-plan class="list-disc pl-6">
+      {initial.plan.map((item) => <li>{item}</li>)}
+    </ul>
   </section>
 </div>
 
@@ -88,12 +87,9 @@ const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, text
     const chosen = destinations.find((d) => d.value === value);
     if (!root || !chosen) return;
     root.querySelector('select').value = chosen.value;
-    const plan = root.querySelector('[data-plan]');
-    plan.replaceChildren(
+    root.querySelector('[data-plan]').replaceChildren(
       ...chosen.plan.map((text) => Object.assign(document.createElement('li'), { textContent: text })),
     );
-    plan.hidden = false;
-    root.querySelector('[data-plan-empty]').hidden = true;
     const booked = root.querySelector('[data-booked]');
     if (booked) {
       booked.querySelector('[data-booked-heading]').textContent = bookedHeadings[chosen.value];
@@ -112,7 +108,6 @@ const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, text
     const form = root.querySelector<HTMLFormElement>('[data-form]')!;
     const select = form.querySelector<HTMLSelectElement>('select')!;
     const plan = root.querySelector<HTMLUListElement>('[data-plan]')!;
-    const planEmpty = root.querySelector<HTMLElement>('[data-plan-empty]')!;
     const status = root.querySelector<HTMLElement>('[data-status]')!;
 
     if (root.dataset.version === 'test') {
@@ -122,13 +117,11 @@ const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, text
       // THE FIX (4.3): only the button acts; no reload, focus stays on the button.
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        const chosen = destinations.find((d) => d.value === select.value);
+        const chosen = destinations.find((d) => d.value === select.value) ?? destinations[0];
         plan.replaceChildren(
-          ...(chosen?.plan ?? []).map((text) => Object.assign(document.createElement('li'), { textContent: text })),
+          ...chosen.plan.map((text) => Object.assign(document.createElement('li'), { textContent: text })),
         );
-        plan.hidden = !chosen;
-        planEmpty.hidden = !!chosen;
-        announce(status, [chosen ? texts.chosen(chosen.label) : texts.noChoice]);
+        announce(status, [texts.chosen(chosen.label)]);
       });
     }
   }

@@ -63,14 +63,13 @@ test.describe('frame of both pages', () => {
     await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', TEST);
   });
 
-  test('the list starts empty on „Wybierz kierunek”, „Nasz plan” says „Nic jeszcze nie wybrano.”, the status region exists and is empty', async ({ page }) => {
+  test('the list starts on „Nad morze”, „Nasz plan” shows its 4 suggestions, the status region exists and is empty', async ({ page }) => {
     for (const path of [TEST, FIXED]) {
       await page.goto(path);
       const select = page.getByLabel('Dokąd jedziemy?');
-      await expect(select).toHaveValue('');
-      await expect(select.locator('option')).toHaveText(['Wybierz kierunek', 'Nad morze', 'W góry', 'Na Mazury', 'Do Krakowa', 'Do Pragi']);
-      await expect(page.getByText('Nic jeszcze nie wybrano.')).toBeVisible();
-      await expect(page.locator('[data-plan]')).toBeHidden();
+      await expect(select).toHaveValue('morze');
+      await expect(select.locator('option')).toHaveText(['Nad morze', 'W góry', 'Na Mazury', 'Do Krakowa', 'Do Pragi']);
+      await expect(page.locator('[data-plan] li')).toHaveText(['Spacer po molo', 'Gofry o zachodzie słońca', 'Wejście na latarnię morską', 'Rejs statkiem po zatoce']);
       await expect(page.getByRole('status')).toHaveCount(1);
       await expect(page.getByRole('status')).toBeEmpty();
     }
@@ -89,7 +88,6 @@ test.describe('test version: the bug (4.2)', () => {
     // Shown as a status region on purpose (4.2); it is usually not announced after a reload.
     await expect(booked).toHaveAttribute('role', 'status');
     await expect(booked).toHaveAttribute('aria-atomic', 'true');
-    await expect(page.getByText('Nic jeszcze nie wybrano.')).toBeHidden();
     await expect(booked).toContainText('Pan Filtr już zarezerwował pensjonat w Zakopanem.');
     await expect(page.getByLabel('Dokąd jedziemy?')).toHaveValue('gory');
     await expect(page.locator('[data-plan] li')).toHaveText(['Schronisko z widokiem', 'Szlak na Gęsią Szyję', 'Kolacja w karczmie', 'Sauna z widokiem na Tatry']);
@@ -103,7 +101,7 @@ test.describe('test version: the bug (4.2)', () => {
     test.skip(!arrowChangesValue, 'macOS: the arrow opens the native list; checked by hand');
     await page.goto(TEST);
     await page.getByLabel('Dokąd jedziemy?').focus();
-    await Promise.all([page.waitForURL(/\?dokad=morze$/), page.keyboard.press('ArrowDown')]);
+    await Promise.all([page.waitForURL(/\?dokad=gory$/), page.keyboard.press('ArrowDown')]);
     expect(await activeElementTag(page)).toBe('BODY');
   });
 
@@ -119,8 +117,7 @@ test.describe('test version: the bug (4.2)', () => {
     await expect(page.locator('[data-booked]')).toBeHidden();
     await page.goto(`${TEST}?dokad=ksiezyc`);
     await expect(page.locator('[data-booked]')).toBeHidden();
-    await expect(page.getByLabel('Dokąd jedziemy?')).toHaveValue('');
-    await expect(page.getByText('Nic jeszcze nie wybrano.')).toBeVisible();
+    await expect(page.getByLabel('Dokąd jedziemy?')).toHaveValue('morze');
   });
 });
 
@@ -134,7 +131,7 @@ test.describe('corrected version (4.3)', () => {
     expect(new URL(page.url()).search).toBe('');
     await expect(select).toHaveValue('gory');
     await expect(select).toBeFocused();
-    await expect(page.getByText('Nic jeszcze nie wybrano.')).toBeVisible();
+    await expect(page.locator('[data-plan] li').first()).toHaveText('Spacer po molo');
     await expect(page.getByRole('status')).toBeEmpty();
   });
 
@@ -146,19 +143,8 @@ test.describe('corrected version (4.3)', () => {
     await page.keyboard.press('ArrowDown');
     await page.waitForTimeout(500);
     expect(new URL(page.url()).search).toBe('');
-    await expect(select).toHaveValue('morze');
+    await expect(select).toHaveValue('gory');
     await expect(select).toBeFocused();
-  });
-
-  test('button with nothing chosen: „Najpierw wybierz, dokąd jedziemy.”, no plan, focus stays', async ({ page }) => {
-    await page.goto(FIXED);
-    const button = page.getByRole('button', { name: 'Wybieram, gdzie chcę jechać' });
-    await button.focus();
-    await page.keyboard.press('Enter');
-    await expect(page.getByRole('status')).toHaveText('Najpierw wybierz, dokąd jedziemy.');
-    await expect(page.getByText('Nic jeszcze nie wybrano.')).toBeVisible();
-    await expect(page.locator('[data-plan]')).toBeHidden();
-    await expect(button).toBeFocused();
   });
 
   test('„Wybieram, gdzie chcę jechać” updates „Nasz plan” without a reload, announces „Jedźmy W góry!”, keeps focus on the button', async ({ page }) => {

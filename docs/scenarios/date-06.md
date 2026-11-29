@@ -148,9 +148,9 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - Nagłówek `h1`: „Dokąd jedziemy?”
 - Kontekst: „Pan Filtr pyta, gdzie chcesz jechać na weekend. Przejrzyj spokojnie wszystkie opcje.”
 - Formularz (GET do tej samej strony):
-  - lista `<select>` z etykietą **„Dokąd jedziemy?”**, `name="dokad"`. Na początku pierwsza opcja **„Wybierz kierunek”** (pusta wartość, wybrana na start), potem opcje z tabeli 3.2 w podanej kolejności,
+  - lista `<select>` z etykietą **„Dokąd jedziemy?”**, `name="dokad"`, opcje z tabeli 3.2 w podanej kolejności, domyślnie wybrana „Nad morze”,
   - (tylko dobra wersja) przycisk **„Wybieram, gdzie chcę jechać”**.
-- Sekcja „Nasz plan” (`h2`) pod formularzem: lista 4 propozycji dla wybranego kierunku. Dopóki nic nie wybrano, pod nagłówkiem jest tekst **„Nic jeszcze nie wybrano.”**
+- Sekcja „Nasz plan” (`h2`) pod formularzem: lista 4 propozycji dla wybranego kierunku. Przy pierwszym wejściu bez parametru pokazuje propozycje dla „Nad morze”.
 
 ### 4.2 Zła wersja (`/demo/06/6a`)
 - **Błąd:** zdarzenie `change` na liście **automatycznie wysyła formularz** (GET, `?dokad=…`), więc strona się przeładowuje.
@@ -162,7 +162,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ### 4.3 Dobra wersja (`/demo/06/6a-fixed`)
 - Zmiana wartości listy **niczego nie robi**.
-- Przycisk „Wybieram, gdzie chcę jechać” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu pod przyciskiem (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Jedźmy W góry!”** (nazwa kierunku dokładnie jak na liście). Gdy nic nie wybrano („Wybierz kierunek”): **„Najpierw wybierz, dokąd jedziemy.”**, a „Nasz plan” pokazuje „Nic jeszcze nie wybrano.”
+- Przycisk „Wybieram, gdzie chcę jechać” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu pod przyciskiem (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Jedźmy W góry!”** (nazwa kierunku dokładnie jak na liście).
 
 ### 4.4 Kroki testera
 1. Przejdź Tabem do listy „Dokąd jedziemy?”.

@@ -15,7 +15,7 @@ export interface Destination {
   booking: string;
 }
 
-/** Table 3.2, in this order (after the empty „Wybierz kierunek”). */
+/** Table 3.2, in this order. The first one is selected by default. */
 export const destinations: Destination[] = [
   {
     value: 'morze',
@@ -55,14 +55,8 @@ export const texts = {
   context: 'Pan Filtr pyta, gdzie chcesz jechać na weekend. Przejrzyj spokojnie wszystkie opcje.',
   selectLabel: 'Dokąd jedziemy?',
   selectName: 'dokad',
-  /** First option, empty value, selected at the start */
-  placeholder: 'Wybierz kierunek',
   button: 'Wybieram, gdzie chcę jechać',
   planHeading: 'Nasz plan',
-  /** Under „Nasz plan” while nothing is chosen */
-  planEmpty: 'Nic jeszcze nie wybrano.',
-  /** Corrected version: the button pressed with nothing chosen */
-  noChoice: 'Najpierw wybierz, dokąd jedziemy.',
   /** 4.2: h2 after the reload, e.g. „Jedziemy: W góry!” */
   bookedHeading: (label: string) => `Jedziemy: ${label}!`,
   /** 4.3: status message under the button, the label exactly as in the list, e.g. „Jedźmy W góry!” */
