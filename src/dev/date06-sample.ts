@@ -11,15 +11,15 @@ import type { TechniqueRef, CheatSheetLink } from '../components/CheatSheet.astr
 
 // 2.4
 const pair = (id: string) => [
-  { id: `${id}-bad`, kind: 'bad' as const, label: 'Zła wersja', href: `/demo/06/${id}-bad` },
-  { id: `${id}-good`, kind: 'good' as const, label: 'Dobra wersja', href: `/demo/06/${id}-good` },
+  { id, kind: 'test' as const, label: 'Wersja do testu', href: `/demo/06/${id}` },
+  { id: `${id}-fixed`, kind: 'fixed' as const, label: 'Wersja poprawiona', href: `/demo/06/${id}-fixed` },
 ];
 
 export const scenes: DemoScene[] = [
   { id: '6A', title: 'Dokąd jedziemy?', summary: 'Lista, która sama decyduje, gdy tylko przejrzysz opcje.', links: pair('6a') },
   { id: '6B', title: 'Co musi być na miejscu?', summary: 'Pole wyboru, które od razu wysyła formularz.', links: pair('6b') },
   { id: '6C', title: 'Kiedy jedziemy?', summary: 'Data, która kończy zdanie za Ciebie.', links: pair('6c') },
-  { id: '6D', title: 'Co zjemy po drodze?', summary: 'Zmiana, o której wiesz z wyprzedzeniem.', links: [{ id: '6d', kind: 'good', label: 'Dobra wersja z uprzedzeniem', href: '/demo/06/6d' }] },
+  { id: '6D', title: 'Co zjemy po drodze?', summary: 'Zmiana, o której wiesz z wyprzedzeniem.', links: [{ id: '6d', kind: 'test', label: 'Wersja do testu', href: '/demo/06/6d' }] },
 ];
 
 // 2.5
@@ -116,7 +116,6 @@ export const scene6A = {
 export const scene6D = {
   title: 'Co zjemy po drodze?',
   context: 'Pan Filtr pyta, na co masz ochotę w trasie. Tym razem uprzedza, co się stanie.',
-  banner: { title: 'Dobra wersja z uprzedzeniem.', text: 'Tak można, choć da się jeszcze wygodniej.', inTitle: 'dobra wersja z uprzedzeniem' },
   steps: [
     'Przejdź Tabem (albo na TalkBack przesunięciem palca) do listy i posłuchaj, czy uprzedzenie zostało odczytane.',
     'Zmień wybór strzałką.',

@@ -16,7 +16,7 @@ import { wcag, type CriterionId } from './data/wcag';
 import { flags, type FlagType } from './data/flags';
 import { platformOrder } from './data/platforms';
 import { dates } from './data/dates';
-import { validateSceneLinks, type DemoScene } from './data/scenes';
+import { validateSceneLinks, demoAddressProblems, type DemoScene } from './data/scenes';
 import { publicTextProblem } from './data/publicText';
 import { resolveAllyAnswers } from './data/allyAnswers';
 
@@ -78,7 +78,7 @@ const verdictItem = z
 
 const demoLink = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, 'link id: lowercase letters, digits and dashes'),
-  kind: z.enum(['bad', 'good']),
+  kind: z.enum(['test', 'fixed']),
   stage: z.number().int().positive().optional(),
   label: text,
   href: z.string().startsWith('/demo/'),
@@ -153,8 +153,21 @@ const dateSchema = z
       verified: z.boolean().default(false),
       scenes: z.array(z.object({ scene: z.string(), rows: z.array(transcriptRow).min(1) })).default([]),
     }),
+    /**
+     * Ally's verdict per test. `allyComment`: one comment per test, shown after the verdict(s)
+     * in „Werdykt swatki Ally” (D-037). Written without the quotation marks; the page adds „…”.
+     */
     sceneVerdicts: z
-      .array(z.object({ scene: z.string(), items: z.array(verdictItem).min(1), callouts }))
+      .array(
+        z.object({
+          scene: z.string(),
+          items: z.array(verdictItem).min(1),
+          allyComment: text
+            .refine((t) => !/^[„"»]/.test(t), { message: 'allyComment is written without the opening quotation mark' })
+            .optional(),
+          callouts,
+        }),
+      )
       .default([]),
     cheatSheet: z.object({
       techniques: z.array(z.object({ code: z.string().optional(), text })).default([]),
@@ -185,6 +198,7 @@ const dateSchema = z
         if (linkIds.has(l.id)) issue(`duplicate link id "${l.id}"`);
         linkIds.add(l.id);
       }
+      demoAddressProblems(d.number, s as DemoScene).forEach(issue);
     }
 
     // Readings and verdicts point to scenes (and links) that exist.
@@ -210,13 +224,13 @@ const dateSchema = z
       }
     }
 
-    // „Porównaj z Ally”: every bad version / bad stage has exactly one Ally flag per platform.
+    // „Porównaj z Ally”: every test version / test stage has exactly one Ally flag per platform.
     for (const s of d.scenes) {
-      const badLinks = s.links.filter((l) => l.kind === 'bad');
-      if (badLinks.length === 0) continue;
+      const testLinks = s.links.filter((l) => l.kind === 'test');
+      if (testLinks.length === 0) continue;
       const items = d.sceneVerdicts.find((v) => v.scene === s.id)?.items ?? [];
-      for (const link of badLinks) {
-        const result = resolveAllyAnswers(link.id, badLinks.length, items);
+      for (const link of testLinks) {
+        const result = resolveAllyAnswers(link.id, testLinks.length, items);
         if (typeof result === 'string') issue(`scene ${s.id}: ${result}`);
       }
     }

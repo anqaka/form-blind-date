@@ -4,6 +4,7 @@
  * - a page or file under dist/dev/,
  * - the dev-only marker or a link to /dev/ in any built file,
  * - an import from src/dev/ in any source file outside src/dev/.
+ * Also fails on a demo address ending in -bad or -good (D-038: addresses never give the answer away).
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -27,6 +28,8 @@ for (const file of walk(join(root, 'dist'))) {
   const content = readFileSync(file, 'utf8');
   if (content.includes(DEV_ONLY_MARKER)) problems.push(`dist/${path}: contains the dev-only marker`);
   if (/(href|src|action)=["']?\/dev(\/|["'\s>])/.test(content)) problems.push(`dist/${path}: links to /dev/`);
+  // D-038: demo addresses never say "bad" or "good" (they would give the answer away).
+  if (/\/demo\/[^"'\s>]*-(bad|good)\b/.test(content)) problems.push(`dist/${path}: demo address with -bad or -good (D-038)`);
 }
 
 for (const file of walk(join(root, 'src'))) {

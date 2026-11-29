@@ -20,7 +20,7 @@ export interface VerdictRecord {
   date: string;
   /** "6A" */
   scene: string;
-  /** Demo link id of the bad version or stage, e.g. "6a-bad" */
+  /** Demo link id of the test version or stage, e.g. "6a", "7a-2" */
   link: string;
   stage?: number;
   platform: PlatformId;

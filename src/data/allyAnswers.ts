@@ -1,11 +1,11 @@
 /**
- * Ally's answer for "Porównaj z Ally" (product.md 5.1, 5.2): for every bad version or bad stage,
+ * Ally's answer for "Porównaj z Ally" (product.md 5.1, 5.2): for every test version or test stage,
  * exactly one flag per platform.
  *
- * Rule, per bad link:
- * 1. candidates = scene verdict items for this link (`link`); if the scene has only one bad link,
+ * Rule, per test link:
+ * 1. candidates = scene verdict items for this link (`link`); if the scene has only one test link,
  *    items without `link` count too. Items with `subject` (a variant without a demo) never count.
- * 2. if any candidate has `answer: true`, only those count (for scenes with several flags per version).
+ * 2. if any candidate has `answer: true`, only those count (for tests with several flags, e.g. 6D).
  * 3. per platform: the candidate for that platform, otherwise the one without a platform.
  * Anything else (none or several) is an error, so the build stops.
  */
@@ -28,14 +28,14 @@ export interface AllyAnswer {
 
 export type AllyAnswers = Record<PlatformId, AllyAnswer>;
 
-/** Returns Ally's answers per platform for one bad link, or an error message. */
+/** Returns Ally's answers per platform for one test link, or an error message. */
 export const resolveAllyAnswers = (
   linkId: string,
-  badLinkCount: number,
+  testLinkCount: number,
   items: AnswerSourceItem[],
 ): AllyAnswers | string => {
   let candidates = items.filter(
-    (item) => !item.subject && (item.link === linkId || (!item.link && badLinkCount === 1)),
+    (item) => !item.subject && (item.link === linkId || (!item.link && testLinkCount === 1)),
   );
   if (candidates.some((item) => item.answer)) candidates = candidates.filter((item) => item.answer);
 

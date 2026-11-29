@@ -6,7 +6,7 @@
  * A flag piece renders as the emoji (aria-hidden) followed by the flag name.
  */
 import { flags, type FlagType } from './flags';
-import type { DemoLink } from './scenes';
+import { parseStageLabel, type DemoLink } from './scenes';
 
 export const yourTurnTexts = {
   heading: 'Twoja kolej',
@@ -52,12 +52,12 @@ export const messageText = (parts: MessagePart[]): string =>
   parts.map((p) => (typeof p === 'string' ? p : `${flags[p.flag].emoji} ${flags[p.flag].label}`)).join('');
 
 /**
- * Legend of a „Twój werdykt” group (product.md 5.1):
- * pair → „Twój werdykt: zła wersja 6A”, stage → „Twój werdykt: 7A, Etap 2, Megafon”.
+ * Legend of a „Twój werdykt” group (product.md 5.1, D-037):
+ * test → „Twój werdykt: test 6A”, stage → „Twój werdykt: test 7A, Etap 2, Megafon”.
  */
 export const verdictLegend = (sceneId: string, link: DemoLink): string => {
-  if (link.stage === undefined) return `Twój werdykt: zła wersja ${sceneId}`;
-  const match = link.label.match(/^Etap (\d+): (.+) \(zła wersja\)$/u);
-  if (!match) throw new Error(`Stage label "${link.label}" does not look like "Etap N: Nazwa (zła wersja)"`);
-  return `Twój werdykt: ${sceneId}, Etap ${match[1]}, ${match[2]}`;
+  if (link.stage === undefined) return `Twój werdykt: test ${sceneId}`;
+  const parsed = parseStageLabel(link.label);
+  if (!parsed) throw new Error(`Stage label "${link.label}" does not look like "Wersja do testu: Etap N, Nazwa"`);
+  return `Twój werdykt: test ${sceneId}, Etap ${parsed.stage}, ${parsed.name}`;
 };

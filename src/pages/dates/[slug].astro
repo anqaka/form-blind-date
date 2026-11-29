@@ -59,10 +59,10 @@ const verdictItems = (sceneId: string | undefined, items: SourceItem[]): Verdict
 /** Everything a scene card needs: Ally's answers, verdict, callouts, readings. */
 const cards = data.scenes.map((scene) => {
   const sceneVerdict = data.sceneVerdicts.find((v) => v.scene === scene.id);
-  const badLinks = scene.links.filter((l) => l.kind === 'bad');
+  const testLinks = scene.links.filter((l) => l.kind === 'test');
   const answers: Record<string, AllyAnswers> = {};
-  for (const link of badLinks) {
-    const result = resolveAllyAnswers(link.id, badLinks.length, sceneVerdict?.items ?? []);
+  for (const link of testLinks) {
+    const result = resolveAllyAnswers(link.id, testLinks.length, sceneVerdict?.items ?? []);
     if (typeof result === 'string') throw new Error(`Scene ${scene.id}: ${result}`);
     answers[link.id] = result;
   }
@@ -71,6 +71,7 @@ const cards = data.scenes.map((scene) => {
     answers,
     verdictItems: verdictItems(scene.id, sceneVerdict?.items ?? []),
     callouts: [...(sceneVerdict?.callouts ?? []), ...scene.callouts],
+    allyComment: sceneVerdict?.allyComment,
   };
 });
 
@@ -130,6 +131,7 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
             answers={card.answers}
             verdictItems={card.verdictItems}
             callouts={card.callouts}
+            allyComment={card.allyComment}
           />
         ))
       }
