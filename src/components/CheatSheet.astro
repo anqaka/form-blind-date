@@ -3,6 +3,7 @@
  * "Ściąga": success criteria, techniques, failures, links, test sets.
  * Criteria names come from src/data/wcag.ts (single source).
  */
+import ExternalLink from './ExternalLink.astro';
 import InlineText from './InlineText.astro';
 import { type CriterionId, wcag, formatCriterion, techniqueUrl } from '../data/wcag';
 import { platformOrder, formatTestSet } from '../data/platforms';
@@ -74,18 +75,14 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
             <p class="font-semibold">{formatCriterion(id)}</p>
             <ul class="flex flex-wrap gap-x-4">
               <li>
-                <a href={wcag[id].translationUrl} class="inline-flex min-h-6 items-center">
-                  Treść po polsku<span class="sr-only">: {id}</span>
-                </a>
+                <ExternalLink href={wcag[id].translationUrl} class="inline-flex min-h-6 items-center">
+                  Treść po polsku<span class="sr-only-inline"> dla {id}</span>
+                </ExternalLink>
               </li>
               <li>
-                <a
-                  href={wcag[id].understandingUrl}
-                  hreflang="en"
-                  class="inline-flex min-h-6 items-center"
-                >
-                  Wyjaśnienie W3C (po angielsku)<span class="sr-only">: {id}</span>
-                </a>
+                <ExternalLink href={wcag[id].understandingUrl} hreflang="en" class="inline-flex min-h-6 items-center">
+                  Wyjaśnienie W3C (po angielsku)<span class="sr-only-inline"> dla {id}</span>
+                </ExternalLink>
               </li>
             </ul>
           </li>
@@ -103,9 +100,7 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
             <li>
               {t.code ? (
                 <>
-                  <a href={techniqueUrl(t.code)} hreflang="en">
-                    {t.code}
-                  </a>
+                  <ExternalLink href={techniqueUrl(t.code)} hreflang="en">{t.code}</ExternalLink>
                   : <InlineText text={t.text} />
                 </>
               ) : (
@@ -125,9 +120,7 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
         <ul class="flex list-disc flex-col gap-1 pl-6">
           {failures.map((t) => (
             <li>
-              <a href={techniqueUrl(t.code)} hreflang="en">
-                {t.code}
-              </a>
+              <ExternalLink href={techniqueUrl(t.code)} hreflang="en">{t.code}</ExternalLink>
               : <InlineText text={t.text} />
             </li>
           ))}
@@ -143,9 +136,9 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
         <ul class="flex list-disc flex-col gap-1 pl-6">
           {related.map((r) => (
             <li>
-              <a href={wcag[r.criterion].understandingUrl} hreflang="en">
+              <ExternalLink href={wcag[r.criterion].understandingUrl} hreflang="en">
                 {formatCriterion(r.criterion)}
-              </a>{' '}
+              </ExternalLink>{' '}
               <InlineText text={r.note} />
             </li>
           ))}
@@ -162,9 +155,7 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
           {links.map((link) => (
             <li>
               {link.intro && <>{link.intro}: </>}
-              <a href={link.href} hreflang={link.hreflang}>
-                {link.label}
-              </a>
+              <ExternalLink href={link.href} hreflang={link.hreflang}>{link.label}</ExternalLink>
             </li>
           ))}
         </ul>
