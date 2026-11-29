@@ -18,6 +18,7 @@ import { platformOrder } from './data/platforms';
 import { dates } from './data/dates';
 import { validateSceneLinks, type DemoScene } from './data/scenes';
 import { publicTextProblem } from './data/publicText';
+import { resolveAllyAnswers } from './data/allyAnswers';
 
 /** Text shown on the page: no internal numbers, no team notes, no standalone flag emoji. */
 const text = z
@@ -58,7 +59,9 @@ const callouts = z.array(callout).default([]);
 
 /**
  * One flag in a verdict. Optional: platform (6A), link (one flag per stage or version, 7A),
- * subject (free text for a case with no demo, 12D), text (7A and 7C give only the flag).
+ * subject (free text for a case with no demo, 12D), text (7A and 7C give only the flag),
+ * predicted (Ally's verdict is a prediction, 6A macOS and Android: product.md 5.2, 5.4),
+ * answer (this is the flag "Porównaj z Ally" compares with, when a version has several flags).
  */
 const verdictItem = z
   .object({
@@ -68,6 +71,8 @@ const verdictItem = z
     note: text.optional(),
     link: z.string().optional(),
     subject: text.optional(),
+    predicted: z.boolean().optional(),
+    answer: z.boolean().optional(),
   })
   .refine((i) => !(i.platform && i.link), { message: 'use either platform or link, not both' });
 
@@ -142,7 +147,8 @@ const dateSchema = z
     tools: text,
     scenes: z.array(scene).min(1),
     howToCheck: z.object({ steps: z.array(step).min(1), callouts }),
-    verdict: z.object({ items: z.array(verdictItem).min(1), callouts }),
+    /** „Jak ocenić?”: the flag scale for this area (the former general verdict, D-031). */
+    howToRate: z.object({ items: z.array(verdictItem).min(1), callouts }),
     transcripts: z.object({
       verified: z.boolean().default(false),
       scenes: z.array(z.object({ scene: z.string(), rows: z.array(transcriptRow).min(1) })).default([]),
@@ -198,8 +204,21 @@ const dateSchema = z
         }
       }
     }
-    for (const item of d.verdict.items) {
-      if (item.link || item.platform) issue('the general verdict has no platform or link');
+    for (const item of d.howToRate.items) {
+      if (item.link || item.platform || item.predicted || item.answer) {
+        issue('„Jak ocenić?” items have no platform, link, predicted or answer');
+      }
+    }
+
+    // „Porównaj z Ally”: every bad version / bad stage has exactly one Ally flag per platform.
+    for (const s of d.scenes) {
+      const badLinks = s.links.filter((l) => l.kind === 'bad');
+      if (badLinks.length === 0) continue;
+      const items = d.sceneVerdicts.find((v) => v.scene === s.id)?.items ?? [];
+      for (const link of badLinks) {
+        const result = resolveAllyAnswers(link.id, badLinks.length, items);
+        if (typeof result === 'string') issue(`scene ${s.id}: ${result}`);
+      }
     }
   });
 

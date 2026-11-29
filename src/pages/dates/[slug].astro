@@ -48,7 +48,7 @@ const sceneTitle = (id: string) => {
 };
 
 /** Resolves `link` to the link's visible label, so the verdict names the stage or version. */
-const verdictItems = (sceneId: string | undefined, items: typeof data.verdict.items): VerdictItem[] =>
+const verdictItems = (sceneId: string | undefined, items: typeof data.howToRate.items): VerdictItem[] =>
   items.map(({ link, platform, ...item }) => ({
     ...item,
     platform: platform as VerdictItem['platform'],
@@ -127,9 +127,9 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium
     </TestSteps>
 
     <Verdict
-      items={verdictItems(undefined, data.verdict.items)}
+      items={verdictItems(undefined, data.howToRate.items)}
       headingLevel={2}
-      callouts={data.verdict.callouts}
+      callouts={data.howToRate.callouts}
     >
       {
         data.sceneVerdicts.map((v) => (
