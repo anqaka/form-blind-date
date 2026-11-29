@@ -5,10 +5,11 @@
  * The same icon always means the same thing on the whole site:
  * - search: any link to a test version („Wersja do testu”, „Zobacz wersję do testu”),
  * - circle-check: any link to a corrected version („Wersja poprawiona”),
- * - arrow-left: any back link („Wróć do randki 6”).
+ * - arrow-left: any back link („Wróć do randki 6”),
+ * - external-link: any link that leaves the site (ExternalLink, D-049).
  * Size (1.25em) and alignment come from .icon-link in global.css.
  *
- * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left),
+ * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left, external-link),
  * https://lucide.dev. Licence:
  *
  * ISC License
@@ -28,7 +29,7 @@
  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
-export type IconName = 'search' | 'circle-check' | 'arrow-left';
+export type IconName = 'search' | 'circle-check' | 'arrow-left' | 'external-link';
 
 interface Props {
   name: IconName;
@@ -62,6 +63,15 @@ const { name } = Astro.props;
       <>
         <circle cx="12" cy="12" r="10" />
         <path d="m9 12 2 2 4-4" />
+      </>
+    )
+  }
+  {
+    name === 'external-link' && (
+      <>
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
       </>
     )
   }

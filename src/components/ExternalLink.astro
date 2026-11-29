@@ -1,0 +1,51 @@
+---
+/**
+ * Every link that leaves the site (D-049). Never use a plain <a> to another domain.
+ * - Opens in a new tab: target="_blank" rel="noopener".
+ * - Icon „link zewnętrzny” at the start (Icon external-link, aria-hidden, not focusable).
+ * - Hidden text „ (otwiera się w nowej karcie)” after the visible text, so the accessible name
+ *   starts with the visible label (KS 2.5.3) and says what will happen (G201).
+ * - Tooltip „Otwiera się w nowej karcie” for sighted users on hover and keyboard focus (KS 1.4.13):
+ *   below the link (never over it), hoverable, hidden with Esc, hidden from screen readers
+ *   (they get the hidden text) and in print. No tooltip on touch screens; the icon stays.
+ * Only the text is underlined (.icon-link, global.css).
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  hreflang?: string;
+  class?: string;
+}
+
+const { href, hreflang, class: className } = Astro.props;
+if (!/^https?:\/\//.test(href)) {
+  throw new Error(`ExternalLink: "${href}" is not an external address; use a normal link.`);
+}
+---
+
+<a
+  href={href}
+  hreflang={hreflang}
+  target="_blank"
+  rel="noopener"
+  data-external-link
+  class:list={['icon-link external-link', className]}
+><span class="icon-link-inner"><Icon name="external-link" /><span class="icon-link-text"><slot /><span class="sr-only-inline"> (otwiera się w nowej karcie)</span></span></span><span class="external-tooltip print:hidden" aria-hidden="true">Otwiera się w nowej karcie</span></a>
+
+<script>
+  // Esc hides the tooltip of the link under the pointer or in focus (KS 1.4.13: dismissible).
+  // It comes back after the pointer leaves or focus moves away.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document
+      .querySelectorAll<HTMLElement>('[data-external-link]:hover, [data-external-link]:focus')
+      .forEach((link) => (link.dataset.tooltipDismissed = ''));
+  });
+  const reset = (event: Event) => {
+    const link = (event.target as Element | null)?.closest<HTMLElement>('[data-external-link]');
+    if (link) delete link.dataset.tooltipDismissed;
+  };
+  document.addEventListener('focusout', reset);
+  document.addEventListener('mouseout', reset);
+</script>

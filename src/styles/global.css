@@ -130,6 +130,81 @@
 }
 
 /*
+ * External links (ExternalLink.astro, D-049).
+ * - .sr-only-inline: visually hidden text that stays inline. Chrome adds a space before any
+ *   visually hidden text in the accessible name, so hidden text must start with a space
+ *   („ (otwiera się w nowej karcie)”, „ dla 3.2.2”), never with punctuation.
+ * - .external-tooltip: „Otwiera się w nowej karcie” under the link on hover and keyboard focus.
+ *   The transparent top border bridges the gap, so the pointer can move onto the tooltip (1.4.13).
+ */
+@layer components {
+  .sr-only-inline {
+    display: inline-block;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* One box (not an inline that may break across lines), so the tooltip below never covers
+     the second line of a wrapped link. */
+  .external-link {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .external-tooltip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    display: none;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    border-top: 0.375rem solid transparent;
+    background-clip: padding-box;
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .external-link:hover .external-tooltip,
+  .external-link:focus-visible .external-tooltip {
+    display: block;
+  }
+
+  .external-link[data-tooltip-dismissed] .external-tooltip {
+    display: none;
+  }
+}
+
+/* A wide data table: scrolls inside its own box at narrow widths, never the page (KS 1.4.10). */
+@layer components {
+  .table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
+
+/* A value the PO still has to give (e.g. a link on /about): visible, never a link. */
+@layer components {
+  .placeholder {
+    border: 2px dashed var(--color-border);
+    border-radius: 4px;
+    padding: 0 0.25rem;
+    font-style: italic;
+  }
+}
+
+/*
  * Radio or checkbox option (control + label): „Twój werdykt”, „Na czym testujesz?”, demo checkboxes.
  * Keyboard focus draws the shared focus ring around the whole option instead of the circle only.
  * The circle's own ring is removed only where :has() works, so there is always a visible ring.
