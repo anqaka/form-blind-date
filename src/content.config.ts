@@ -60,7 +60,7 @@ const callouts = z.array(callout).default([]);
 /**
  * One flag in a verdict. Optional: platform (6A), link (one flag per stage or version, 7A),
  * subject (free text for a case with no demo, 12D), text (7A and 7C give only the flag),
- * predicted (Ally's verdict is a prediction, 6A macOS and Android: product.md 5.2, 5.4),
+ * predicted (Ally's verdict is a prediction, 6A Android: product.md 5.2, 5.4),
  * answer (this is the flag "Porównaj z Ally" compares with, when a version has several flags).
  */
 const verdictItem = z

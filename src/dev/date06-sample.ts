@@ -59,7 +59,7 @@ export const generalVerdict: VerdictItem[] = [
 // 4.6
 export const verdict6A: VerdictItem[] = [
   { flag: 'red', platform: 'windows', text: 'Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.' },
-  { flag: 'yellow', platform: 'macos', note: 'przewidywana, do potwierdzenia', text: 'Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na 🚩 czerwoną flagę.' },
+  { flag: 'yellow', platform: 'macos', text: 'Strzałki otwierają listę, więc wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa.' },
   { flag: 'yellow', platform: 'android', note: 'przewidywana, do potwierdzenia', text: 'Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.' },
 ];
 
@@ -73,7 +73,7 @@ const good = 'Dobra wersja';
 export const transcript6A: TranscriptRow[] = [
   { situation: 'Po strzałce w dół (Windows)', readings: [{ label: bad, text: 'od razu przeładowanie na „W góry”. Do „Do Pragi” nie da się dojść strzałkami' }, { label: good, text: '≈ „W góry”, nic więcej się nie dzieje' }] },
   { situation: 'Po przeładowaniu', readings: [{ label: bad, text: '≈ „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu' }, { label: good, text: 'brak przeładowania' }] },
-  { situation: 'Po „Pokaż propozycje”', readings: [{ label: bad, text: 'nie dotyczy' }, { label: good, text: '≈ „Pokazano 4 propozycje: W góry”, fokus zostaje na przycisku' }] },
+  { situation: 'Po „Wybieram, gdzie chcę jechać”', readings: [{ label: bad, text: 'nie dotyczy' }, { label: good, text: '≈ „Jedźmy W góry!”, fokus zostaje na przycisku' }] },
   { situation: 'Otwarcie listy i Enter (Windows, macOS)', readings: [{ label: bad, text: 'przeładowanie po zatwierdzeniu wyboru, skok na górę' }, { label: good, text: 'zmiana wartości, nic więcej' }] },
   { situation: 'TalkBack: wybór w oknie wyboru', readings: [{ label: bad, text: 'po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu)' }, { label: good, text: '≈ „Do Pragi, lista rozwijana”, nic więcej' }] },
 ];

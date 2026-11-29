@@ -11,8 +11,8 @@
  * - test: a change of the list submits the form, so the page reloads. After the reload the message
  *   „Jedziemy: …!” with the booking text appears right before the form. Focus is NOT moved:
  *   it lands where a normal page load puts it (the scenario wants exactly that).
- * - fixed: changing the list does nothing. The „Pokaż propozycje” button updates „Nasz plan”
- *   without a reload, the status region says „Pokazano 4 propozycje: …”, focus stays on the button.
+ * - fixed: changing the list does nothing. The „Wybieram, gdzie chcę jechać” button updates
+ *   „Nasz plan” without a reload, the status region says „Jedźmy W góry!”, focus stays on the button.
  *   The test version has no button: submitting on change instead of on a button is the bug itself.
  */
 import { destinations, texts } from '../../../data/demos/06a';
@@ -119,7 +119,7 @@ const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, text
         plan.replaceChildren(
           ...chosen.plan.map((text) => Object.assign(document.createElement('li'), { textContent: text })),
         );
-        announce(status, [texts.shown(chosen.label)]);
+        announce(status, [texts.chosen(chosen.label)]);
       });
     }
   }

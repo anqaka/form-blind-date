@@ -144,13 +144,13 @@ test.describe('corrected version (4.3)', () => {
     await expect(select).toBeFocused();
   });
 
-  test('„Pokaż propozycje” updates „Nasz plan” without a reload, announces, keeps focus on the button', async ({ page }) => {
+  test('„Wybieram, gdzie chcę jechać” updates „Nasz plan” without a reload, announces „Jedźmy W góry!”, keeps focus on the button', async ({ page }) => {
     await page.goto(FIXED);
     await page.getByLabel('Dokąd jedziemy?').selectOption('gory');
-    const button = page.getByRole('button', { name: 'Pokaż propozycje' });
+    const button = page.getByRole('button', { name: 'Wybieram, gdzie chcę jechać' });
     await button.focus();
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('status')).toHaveText('Pokazano 4 propozycje: W góry');
+    await expect(page.getByRole('status')).toHaveText('Jedźmy W góry!');
     await expect(page.locator('[data-plan] li')).toHaveText(['Schronisko z widokiem', 'Szlak na Gęsią Szyję', 'Kolacja w karczmie', 'Sauna z widokiem na Tatry']);
     await expect(button).toBeFocused();
     expect(new URL(page.url()).search).toBe('');
@@ -167,7 +167,7 @@ test('only one difference between the two versions („Zasady dem” 1 and 2)', 
       main.querySelectorAll('[data-demo-banner], [data-demo-readings], [data-demo-test-link]').forEach((el) => el.remove());
       // - the message after the reload exists only in the test version (it is what the bug does),
       main.querySelectorAll('[data-booked]').forEach((el) => el.remove());
-      // - the „Pokaż propozycje” button exists only in the corrected version. This is NOT a second
+      // - the „Wybieram, gdzie chcę jechać” button exists only in the corrected version. This is NOT a second
       //   difference: it is the same bug. The test version submits the form on change, the corrected
       //   one submits it with a button (scenario 4.1–4.3). Remove the button's paragraph.
       main.querySelectorAll('form button').forEach((el) => el.closest('p')?.remove());
@@ -189,12 +189,12 @@ test.describe('„Co mówi czytnik ekranu” (D-036)', () => {
     await expect(readings).toContainText('od razu przeładowanie na „W góry”');
     await expect(readings).not.toContainText('nic więcej się nie dzieje');
     await expect(readings).not.toContainText('nie dotyczy');
-    await expect(readings).not.toContainText('Po „Pokaż propozycje”');
+    await expect(readings).not.toContainText('Po „Wybieram, gdzie chcę jechać”');
     await expect(readings).not.toContainText('Zła wersja');
 
     await page.goto(FIXED);
     await page.locator('[data-demo-readings] summary').click();
-    await expect(page.locator('[data-demo-readings]')).toContainText('≈ „Pokazano 4 propozycje: W góry”, fokus zostaje na przycisku');
+    await expect(page.locator('[data-demo-readings]')).toContainText('≈ „Jedźmy W góry!”, fokus zostaje na przycisku');
     await expect(page.locator('[data-demo-readings]')).not.toContainText('od razu przeładowanie');
     await expect(page.locator('[data-demo-readings]')).not.toContainText('Dobra wersja');
   });

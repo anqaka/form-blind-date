@@ -55,12 +55,12 @@ export const texts = {
   context: 'Pan Filtr pyta, gdzie chcesz jechać na weekend. Przejrzyj spokojnie wszystkie opcje.',
   selectLabel: 'Dokąd jedziemy?',
   selectName: 'dokad',
-  button: 'Pokaż propozycje',
+  button: 'Wybieram, gdzie chcę jechać',
   planHeading: 'Nasz plan',
   /** 4.2: h2 after the reload, e.g. „Jedziemy: W góry!” */
   bookedHeading: (label: string) => `Jedziemy: ${label}!`,
-  /** 4.3: status message, e.g. „Pokazano 4 propozycje: W góry” */
-  shown: (label: string) => `Pokazano 4 propozycje: ${label}`,
+  /** 4.3: status message under the button, the label exactly as in the list, e.g. „Jedźmy W góry!” */
+  chosen: (label: string) => `Jedźmy ${label}!`,
 };
 
 /** 4.4 Kroki testera („Co sprawdzić”) */
