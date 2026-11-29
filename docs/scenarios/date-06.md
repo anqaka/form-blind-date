@@ -155,7 +155,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 ### 4.2 Zła wersja (`/demo/06/6a`)
 - **Błąd:** zdarzenie `change` na liście **automatycznie wysyła formularz** (GET, `?dokad=…`), więc strona się przeładowuje.
 - Po przeładowaniu z parametrem:
-  - na samej górze treści (przed formularzem) pojawia się komunikat z nagłówkiem `h2`: **„Jedziemy: W góry!”**, a pod nim tekst rezerwacji z tabeli 3.2 (np. „Pan Filtr już zarezerwował pensjonat w Zakopanem.”). Kontener komunikatu ma `role="status"` i `aria-atomic="true"`. Mimo to czytnik zwykle go nie ogłasza, bo treść przychodzi razem z nową stroną, a nie jako zmiana na otwartej stronie. Zostawiamy go celowo: pokazuje, że region statusu nie ratuje przeładowania,
+  - na samej górze treści (przed formularzem) pojawia się komunikat z nagłówkiem `h2`: **„Jedziemy: W góry!”**, a pod nim tekst rezerwacji z tabeli 3.2 (np. „Pan Filtr już zarezerwował pensjonat w Zakopanem.”). To zwykła treść strony (nagłówek i akapit), **nie region na żywo** (bez `role="status"` i `aria-live`): po przeładowaniu czytnik niczego nie ogłasza,
   - lista ma ustawioną wybraną wartość, a „Nasz plan” pokazuje jej propozycje,
   - fokus jest tam, gdzie po zwykłym załadowaniu strony (na początku dokumentu). **Nie przenosimy go sztucznie, to naturalny skutek przeładowania.**
 - Wszystko inne (etykiety, kolejność, struktura) identyczne jak w dobrej wersji.
@@ -230,27 +230,42 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
 - Formularz (GET):
   - `fieldset` z `legend` **„Co musi być na miejscu?”**,
   - pola wyboru z tabeli 3.3 (`name="udogodnienia"`, wiele wartości),
-  - przycisk **„Pokaż propozycje”** (w obu wersjach).
-- Sekcja „Twoje wybory” (`h2`): „Wybrano: …” albo „Nic jeszcze nie wybrano.”
+  - ukryte pole `zmiana=1` (w obu wersjach), żeby po przeładowaniu było wiadomo, że formularz wysłano, także gdy nic nie jest zaznaczone,
+  - przycisk **„Zapisz wybory”** (w obu wersjach).
+- Region statusu pod przyciskiem (`role="status"`, obecny od załadowania strony, początkowo pusty).
+- Sekcja „Twoje wybory” (`h2`): **„Wybrano: sauna, dobre jedzenie i rowery.”** albo **„Nic jeszcze nie wybrano.”**
+- Lista wybranych we wszystkich komunikatach: etykiety z tabeli 3.3 małymi literami, w kolejności z listy, oddzielone przecinkami, z „i” przed ostatnią (np. „sauna”, „sauna i dobre jedzenie”, „sauna, dobre jedzenie i rowery”).
 
 ### 5.2 Zła wersja (`/demo/06/6b`)
 - **Błąd:** zdarzenie `change` na każdym polu wyboru **automatycznie wysyła formularz**, więc strona się przeładowuje.
 - Po przeładowaniu:
-  - na górze treści komunikat `h2`: **„Pan Filtr zmienił rezerwację!”** i tekst „Teraz: z sauną.” (lista wybranych w formie naturalnej, np. „z sauną i dobrym jedzeniem”). Po odznaczeniu ostatniego pola: **„Pan Filtr zmienił rezerwację!”** i tekst „Teraz: bez udogodnień.”,
-  - pola wyboru mają odtworzony stan z parametrów adresu,
+  - na górze treści (przed formularzem) komunikat: nagłówek `h2` **„Pan Filtr zmienił rezerwację!”** i akapit **„Teraz: sauna, dobre jedzenie i rowery.”**. Po odznaczeniu ostatniego pola: **„Teraz: bez udogodnień.”** To zwykła treść strony, **nie region na żywo** (bez `role="status"` i `aria-live`): po przeładowaniu czytnik niczego nie ogłasza,
+  - pola wyboru mają odtworzony stan z parametrów adresu, a „Twoje wybory” pokazuje wybrane,
   - fokus jest na początku dokumentu (naturalny skutek przeładowania).
-- Przycisk „Pokaż propozycje” działa tak samo jak w dobrej wersji, ale użytkownik rzadko do niego dociera.
-
-> 🔧 Notatka dla zespołu: formy w komunikacie: sauna → „z sauną”, jedzenie → „z dobrym jedzeniem”, psy → „z psami mile widzianymi”, rowery → „z rowerami”.
+- Przycisk „Zapisz wybory” działa tak samo jak w dobrej wersji, ale użytkownik rzadko do niego dociera.
 
 ### 5.3 Dobra wersja (`/demo/06/6b-fixed`)
 - Zaznaczenie zmienia tylko stan pola.
-- „Pokaż propozycje” aktualizuje „Twoje wybory” i region statusu: **„Pokazano propozycje: z sauną i dobrym jedzeniem”**. Fokus zostaje na przycisku. Gdy nic nie jest zaznaczone: **„Pokazano propozycje bez dodatkowych udogodnień.”**
+- „Zapisz wybory” aktualizuje „Twoje wybory” i region statusu: **„Zapisano wybory: sauna i dobre jedzenie.”** Fokus zostaje na przycisku. Gdy nic nie jest zaznaczone: **„Zapisano wybory: bez udogodnień.”**
 
 ### 5.4 Kroki testera
-1. Przejdź Tabem do „Sauna” i naciśnij **spację**.
-2. Spróbuj zaznaczyć jeszcze „Dobre jedzenie”.
-3. **TalkBack:** przesuń palcem do „Sauna”, stuknij dwukrotnie, a potem spróbuj dojść przesunięciem w prawo do „Dobre jedzenie”.
+
+Ta sama lista na obu stronach. Przycisk „Zapisz wybory” mają obie wersje, więc lista może go nazwać.
+
+1. **Mysz:**
+   1. Kliknij „Sauna”. Zanotuj, czy zmieniło się coś poza zaznaczeniem pola.
+   2. Spróbuj zaznaczyć jeszcze „Dobre jedzenie”.
+   3. Kliknij „Zapisz wybory” i zanotuj, co się stało.
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Przejdź Tabem do „Sauna” i naciśnij **spację**.
+   2. Zanotuj, co się stało i gdzie jest fokus.
+   3. Spróbuj zaznaczyć jeszcze „Dobre jedzenie”.
+   4. Przejdź Tabem do „Zapisz wybory” i naciśnij Enter. Zanotuj, gdzie jest fokus.
+3. **Czytnik ekranu:**
+   1. **NVDA:** przejdź Tabem do „Sauna” i naciśnij spację. Zanotuj, co słychać i gdzie jest fokus.
+   2. **VoiceOver:** przejdź do „Sauna” i zaznacz pole **VO + spacja**. Zanotuj, co słychać i gdzie jest kursor VoiceOver.
+   3. **TalkBack:** przesuń palcem do „Sauna”, stuknij dwukrotnie, a potem spróbuj dojść przesunięciem w prawo do „Dobre jedzenie”.
+   4. Naciśnij „Zapisz wybory” i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
 
 ### 5.5 Oczekiwany wynik (≈)
 - **Zła:** ≈ „Sauna, pole wyboru, zaznaczone”, zaraz potem przeładowanie i odczyt od góry: ≈ „Pan Filtr zmienił rezerwację!, nagłówek poziom 2”. Do „Dobre jedzenie” trzeba wracać kilkoma naciśnięciami Tab.
@@ -267,7 +282,7 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
 
 ### 5.7 Kryteria akceptacji sceny
 - [ ] Zła wersja przeładowuje stronę przy każdej zmianie pola wyboru i odtwarza stan wszystkich pól.
-- [ ] Komunikat po przeładowaniu poprawnie odmienia wybrane udogodnienia.
+- [ ] Komunikat po przeładowaniu wymienia wybrane udogodnienia w kolejności z listy (albo „bez udogodnień”).
 - [ ] Dobra wersja reaguje tylko na przycisk.
 - [ ] Obie wersje mają `fieldset` i `legend`.
 
