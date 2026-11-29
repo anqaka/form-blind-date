@@ -47,7 +47,7 @@ export const howToCheck: TestStep[] = [
 ];
 
 export const tools =
-  'klawiatura, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome';
+  'klawiatura, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome';
 
 // 2.6
 export const generalVerdict: VerdictItem[] = [

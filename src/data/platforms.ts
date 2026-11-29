@@ -1,5 +1,6 @@
 /**
- * Test sets (D-021). Single source for verdicts, transcripts and cheat sheets.
+ * Test sets (D-021, D-047). Single source for verdicts, transcripts and cheat sheets.
+ * The id "macos" stays when the browser changes, so saved verdicts keep working.
  */
 
 export type PlatformId = 'windows' | 'macos' | 'android';
@@ -12,7 +13,7 @@ export interface Platform {
 
 export const platforms: Record<PlatformId, Platform> = {
   windows: { system: 'Windows', screenReader: 'NVDA', browser: 'Chrome' },
-  macos: { system: 'macOS', screenReader: 'VoiceOver', browser: 'Brave' },
+  macos: { system: 'macOS', screenReader: 'VoiceOver', browser: 'Chrome' },
   android: { system: 'Android', screenReader: 'TalkBack', browser: 'Chrome' },
 };
 

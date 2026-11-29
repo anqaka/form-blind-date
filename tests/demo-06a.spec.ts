@@ -14,7 +14,7 @@ const activeElementTag = (page: Page) => page.evaluate(() => document.activeElem
  * Keyboard on a closed list differs per system (the difference behind the 6A verdicts, 4.6–4.7):
  * on Windows the down arrow changes the value at once; on macOS it opens the native list, which
  * headless Chrome cannot draw, so arrow tests run only on Windows and Linux. On a Mac this part is
- * checked by hand (manual checklist, VoiceOver + Brave).
+ * checked by hand (manual checklist, VoiceOver + Chrome).
  */
 const arrowChangesValue = process.platform !== 'darwin';
 
