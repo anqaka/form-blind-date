@@ -1,0 +1,31 @@
+---
+/**
+ * Demo links of one scene (D-028): visible text says bad or good version, no flag level.
+ * Hidden ", scena 6A" lets a screen reader's list of links tell the scenes apart (KS 2.5.3:
+ * the visible text stays at the start of the name).
+ */
+import { type DemoLink } from '../data/scenes';
+
+interface Props {
+  sceneId: string;
+  links: DemoLink[];
+}
+
+const { sceneId, links } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-3">
+  {
+    links.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          class="inline-flex min-h-11 items-center rounded-lg border border-border bg-bg px-3 font-semibold"
+        >
+          {link.label}
+          <span class="sr-only">, scena {sceneId}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

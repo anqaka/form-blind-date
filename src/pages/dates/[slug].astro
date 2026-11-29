@@ -1,22 +1,22 @@
 ---
 /**
- * Date page, built from src/content/dates/NN.md (docs/product.md section 5).
- * Order: breadcrumbs → h1 → Kandydat w skrócie → Scena → A w formularzu to znaczy…
- * → Mikro-sceny → Co słyszy czytnik ekranu → Jak sprawdzić? → Werdykt Ally (general, then scenes)
- * → Ściąga → previous / next date. Works without JavaScript.
+ * Date page, built from src/content/dates/NN.md (docs/product.md section 5, D-031).
+ * Order: breadcrumbs → h1 → Kandydat w skrócie (card) → Scena → A w formularzu to znaczy…
+ * → Jak sprawdzić? → Jak ocenić? → Twoja kolej (scene cards) → Ściąga → previous / next date.
  */
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import DemoLinks from '../../components/DemoLinks.astro';
-import ScreenReaderTranscript from '../../components/ScreenReaderTranscript.astro';
 import TestSteps from '../../components/TestSteps.astro';
 import Verdict, { type VerdictItem } from '../../components/Verdict.astro';
 import Callout from '../../components/Callout.astro';
+import YourTurn from '../../components/YourTurn.astro';
+import SceneCard from '../../components/SceneCard.astro';
 import CheatSheet from '../../components/CheatSheet.astro';
 import DateNav from '../../components/DateNav.astro';
 import { dates } from '../../data/dates';
 import { formatCriterion } from '../../data/wcag';
 import { assertPublicText } from '../../data/publicText';
+import { resolveAllyAnswers, type AllyAnswers } from '../../data/allyAnswers';
 
 export async function getStaticPaths() {
   const entries = await getCollection('dates');
@@ -42,14 +42,11 @@ assertPublicText(entry.body ?? '', `src/content/dates/${entry.id}.md (body)`);
 
 const { Content } = await render(entry);
 
-const sceneTitle = (id: string) => {
-  const scene = data.scenes.find((s) => s.id === id)!;
-  return `${scene.id}: ${scene.title}`;
-};
+type SourceItem = (typeof data.howToRate.items)[number];
 
 /** Resolves `link` to the link's visible label, so the verdict names the stage or version. */
-const verdictItems = (sceneId: string | undefined, items: typeof data.howToRate.items): VerdictItem[] =>
-  items.map(({ link, platform, ...item }) => ({
+const verdictItems = (sceneId: string | undefined, items: SourceItem[]): VerdictItem[] =>
+  items.map(({ link, platform, predicted: _predicted, answer: _answer, ...item }) => ({
     ...item,
     platform: platform as VerdictItem['platform'],
     subject:
@@ -58,6 +55,25 @@ const verdictItems = (sceneId: string | undefined, items: typeof data.howToRate.
         ? data.scenes.find((s) => s.id === sceneId)!.links.find((l) => l.id === link)!.label
         : undefined),
   }));
+
+/** Everything a scene card needs: Ally's answers, verdict, callouts, readings. */
+const cards = data.scenes.map((scene) => {
+  const sceneVerdict = data.sceneVerdicts.find((v) => v.scene === scene.id);
+  const badLinks = scene.links.filter((l) => l.kind === 'bad');
+  const answers: Record<string, AllyAnswers> = {};
+  for (const link of badLinks) {
+    const result = resolveAllyAnswers(link.id, badLinks.length, sceneVerdict?.items ?? []);
+    if (typeof result === 'string') throw new Error(`Scene ${scene.id}: ${result}`);
+    answers[link.id] = result;
+  }
+  return {
+    scene,
+    answers,
+    verdictItems: verdictItems(scene.id, sceneVerdict?.items ?? []),
+    callouts: [...(sceneVerdict?.callouts ?? []), ...scene.callouts],
+    transcriptRows: data.transcripts.scenes.find((t) => t.scene === scene.id)?.rows ?? [],
+  };
+});
 
 const title = `Randka ${date.number}: „${date.title}”`;
 const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium sukcesu';
@@ -75,7 +91,7 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium
   <article class="flex max-w-3xl flex-col gap-12">
     <h1 class="text-3xl sm:text-4xl">{title}</h1>
 
-    <section class="flex flex-col gap-3">
+    <section class="flex flex-col gap-3 rounded-lg border-2 border-border bg-surface p-5">
       <h2 class="text-2xl">{date.candidateLabel} w skrócie</h2>
       <dl class="grid gap-2">
         <div>
@@ -101,47 +117,32 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium
       <Content />
     </div>
 
-    <section class="flex flex-col gap-4">
-      <h2 class="text-2xl">Mikro-sceny</h2>
-      <DemoLinks scenes={data.scenes} headingLevel={3} />
-    </section>
-
-    {
-      data.transcripts.scenes.length > 0 && (
-        <section class="flex flex-col gap-6">
-          <h2 class="text-2xl">Co słyszy czytnik ekranu</h2>
-          {data.transcripts.scenes.map((t) => (
-            <ScreenReaderTranscript
-              heading={sceneTitle(t.scene)}
-              headingLevel={3}
-              rows={t.rows}
-              verified={data.transcripts.verified}
-            />
-          ))}
-        </section>
-      )
-    }
-
     <TestSteps steps={data.howToCheck.steps} tools={data.tools} headingLevel={2}>
       {data.howToCheck.callouts.map((callout) => <Callout callout={callout} headingLevel={3} />)}
     </TestSteps>
 
     <Verdict
       items={verdictItems(undefined, data.howToRate.items)}
+      heading="Jak ocenić?"
       headingLevel={2}
       callouts={data.howToRate.callouts}
-    >
+    />
+
+    <YourTurn date={date.slug} candidateLabel={date.candidateLabel}>
       {
-        data.sceneVerdicts.map((v) => (
-          <Verdict
-            items={verdictItems(v.scene, v.items)}
-            heading={sceneTitle(v.scene)}
-            headingLevel={3}
-            callouts={v.callouts}
+        cards.map((card) => (
+          <SceneCard
+            date={date.slug}
+            scene={card.scene}
+            answers={card.answers}
+            verdictItems={card.verdictItems}
+            callouts={card.callouts}
+            transcriptRows={card.transcriptRows}
+            transcriptsVerified={data.transcripts.verified}
           />
         ))
       }
-    </Verdict>
+    </YourTurn>
 
     <CheatSheet
       criteria={data.criteria}

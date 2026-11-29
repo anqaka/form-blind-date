@@ -46,9 +46,9 @@ const name = `verdict-${date}-${link.id}`;
         flagOrder.map((flag) => (
           <label class="inline-flex min-h-11 cursor-pointer items-center gap-2">
             <input type="radio" name={name} value={flag} class="size-5 accent-link" />
-            <span>
-              <span aria-hidden="true">{flags[flag].emoji}</span> {flags[flag].label}
-            </span>
+            {/* The gap comes from CSS, not a space, so the accessible name has no leading space. */}
+            <span aria-hidden="true">{flags[flag].emoji}</span>
+            <span>{flags[flag].label}</span>
           </label>
         ))
       }
