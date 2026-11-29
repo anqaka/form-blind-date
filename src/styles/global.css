@@ -88,6 +88,34 @@
   }
 }
 
+/*
+ * Radio option (circle + emoji + label) in „Twój werdykt” and „Na czym testujesz?”.
+ * Keyboard focus draws the shared focus ring around the whole option instead of the circle only.
+ * The circle's own ring is removed only where :has() works, so there is always a visible ring.
+ */
+@layer components {
+  .radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .radio-option:has(input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @supports selector(:has(*)) {
+    .radio-option input:focus-visible {
+      outline: none;
+    }
+  }
+}
+
 /* Markdown body of a date page ("Scena", "A w formularzu to znaczy…"). */
 @layer components {
   .date-body h2 {

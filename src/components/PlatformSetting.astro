@@ -19,10 +19,10 @@ const { name } = Astro.props;
 
 <fieldset data-platform-setting class="flex flex-col gap-1">
   <legend class="font-semibold">Na czym testujesz?</legend>
-  <div class="flex flex-wrap gap-x-6">
+  <div class="-ml-2 flex flex-wrap gap-x-4 gap-y-1">
     {
       platformOrder.map((id) => (
-        <label class="inline-flex min-h-11 cursor-pointer items-center gap-2">
+        <label class="radio-option">
           <input type="radio" name={`platform-${name}`} value={id} class="size-5 accent-link" />
           {formatSetShort(id)}
         </label>
