@@ -1,10 +1,11 @@
 ---
 /**
  * Frame for every demo page (CLAUDE.md "Zasady dem", docs/product.md section 6, D-036 to D-039).
- * Order: breadcrumbs „Randka 6 › Test 6A” → h1 (from the test's scenario) → „Wróć do testu 6A”
+ * Order: breadcrumbs „Randka 6 › Test 6A” → h1 (from the test's scenario) → „Wróć do randki 6”
  * → banner → information → context → form (slot; a test may put its message right before the
  * form) → "Co sprawdzić" → „Co mówi czytnik ekranu” → link to the other version (D-040):
- * „Zobacz wersję poprawioną” on test pages, „Zobacz wersję do testu” on corrected pages.
+ * „Zobacz wersję poprawioną” on test pages, „Zobacz wersję do testu” on corrected pages
+ * → test pages only: „Wróć do randki i oceń kandydata” (D-042), to the test's „Twój werdykt” group.
  * Page title: „Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”.
  * - The link to the corrected version is only at the very bottom, after the test (D-040).
  *   The banner, the tab title and the address never say "bad".
@@ -38,6 +39,10 @@ interface Props {
    * on a corrected page the test version. Omitted for a single test without a corrected version (6D).
    */
   otherHref?: string;
+  /** Test pages: address of the test's „Twój werdykt” group on the date page (D-042). */
+  rateHref?: string;
+  /** From src/data/dates.ts: „Wróć do randki i oceń kandydata” / „…kandydatkę”. */
+  candidateLabel: 'Kandydat' | 'Kandydatka';
   /** This version's readings (readingsForVersion). */
   readings: DemoReadingRow[];
   readingsVerified: boolean;
@@ -60,9 +65,13 @@ const BANNERS: Record<DemoKind, { title: string; text: string; inTitle: string; 
   },
 };
 
-const { date, sceneId, testTitle, sceneTitle, context, kind, steps, otherHref, readings, readingsVerified, description } =
+const { date, sceneId, testTitle, sceneTitle, context, kind, steps, otherHref, rateHref, candidateLabel, readings, readingsVerified, description } =
   Astro.props;
 
+if (kind === 'test' && !rateHref) {
+  throw new Error(`DemoLayout: the test version of ${sceneId} needs rateHref (D-042).`);
+}
+const rateText = `Wróć do randki i oceń ${candidateLabel === 'Kandydatka' ? 'kandydatkę' : 'kandydata'}`;
 if (kind === 'fixed' && !otherHref) {
   throw new Error(`DemoLayout: the corrected version of ${sceneId} needs otherHref (the test version).`);
 }
@@ -80,7 +89,7 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
 
     <p>
       <IconLink href={`/dates/${slug}#${testCardId(sceneId)}`} icon="arrow-left" class="inline-flex min-h-11 items-center">
-        Wróć do testu {sceneId}
+        Wróć do randki {date}
       </IconLink>
     </p>
 
@@ -116,6 +125,14 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
               Zobacz wersję poprawioną
             </IconLink>
           )}
+        </p>
+      )
+    }
+
+    {
+      kind === 'test' && rateHref && (
+        <p data-demo-rate-link>
+          <a href={rateHref} class="inline-flex min-h-11 items-center font-semibold">{rateText}</a>
         </p>
       )
     }

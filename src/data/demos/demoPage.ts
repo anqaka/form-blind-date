@@ -4,7 +4,8 @@
  */
 import { getEntry } from 'astro:content';
 import { readingsForVersion } from '../readings';
-import type { DemoKind } from '../scenes';
+import { verdictAnchorId, type DemoKind } from '../scenes';
+import { dates } from '../dates';
 
 export const demoPageData = async (dateSlug: string, sceneId: string, kind: DemoKind) => {
   const entry = await getEntry('dates', dateSlug);
@@ -14,8 +15,12 @@ export const demoPageData = async (dateSlug: string, sceneId: string, kind: Demo
   const testLink = scene.links.find((l) => l.kind === 'test' && l.stage === undefined);
   const fixedLinks = scene.links.filter((l) => l.kind === 'fixed');
   const rows = entry.data.transcripts.scenes.find((t) => t.scene === sceneId)?.rows ?? [];
+  const date = dates.find((d) => d.number === entry.data.number)!;
   return {
     date: entry.data.number,
+    candidateLabel: date.candidateLabel,
+    /** Test pages: „Wróć do randki i oceń kandydata” → this test's „Twój werdykt” group (D-042). */
+    rateHref: testLink ? `/dates/${dateSlug}#${verdictAnchorId(testLink.id)}` : undefined,
     testTitle: scene.title,
     testHref: testLink?.href,
     /** The one corrected version, if there is exactly one (several variants are linked from the card). */

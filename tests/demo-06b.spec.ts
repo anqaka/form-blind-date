@@ -22,7 +22,7 @@ test.describe('frame and shared form', () => {
       await expect(page).toHaveTitle(title);
       await expect(page.getByRole('navigation', { name: 'Ścieżka nawigacyjna' }).locator('[aria-current="page"]')).toHaveText('Test 6B');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Co musi być na miejscu?');
-      await expect(page.getByRole('link', { name: 'Wróć do testu 6B', exact: true })).toHaveAttribute('href', '/dates/06#test-6b');
+      await expect(page.getByRole('link', { name: 'Wróć do randki 6', exact: true })).toHaveAttribute('href', '/dates/06#test-6b');
       const group = page.getByRole('group', { name: 'Co musi być na miejscu?' });
       await expect(group.getByRole('checkbox')).toHaveCount(4);
       for (const name of ['Sauna', 'Dobre jedzenie', 'Psy mile widziane', 'Rowery']) await expect(box(page, name)).not.toBeChecked();
@@ -128,7 +128,7 @@ test('only one difference between the two versions („Zasady dem” 1 and 2)', 
       // Allowed differences: the frame (banner, this version's readings, link to the other version)
       // and the message after the reload, which exists only in the test version because it is what
       // the bug does. Both versions have the same button here, so nothing else may differ.
-      main.querySelectorAll('[data-demo-banner], [data-demo-readings], [data-demo-other-link], [data-reload-notice]').forEach((el) => el.remove());
+      main.querySelectorAll('[data-demo-banner], [data-demo-readings], [data-demo-other-link], [data-demo-rate-link], [data-reload-notice]').forEach((el) => el.remove());
       main.querySelectorAll('[data-version]').forEach((el) => el.removeAttribute('data-version'));
       return main.innerHTML.replace(/\s+/g, ' ');
     });

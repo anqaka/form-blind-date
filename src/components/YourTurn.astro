@@ -104,6 +104,24 @@ const { date, candidateLabel } = Astro.props;
       announce(clearStatus, [yourTurnTexts.cleared]);
     });
 
+    // Arrival from a test page's „Wróć do randki i oceń kandydata” (#werdykt-6b, D-042): focus the
+    // test's „Twój werdykt” group. Without a platform the groups are hidden, so focus
+    // „Na czym testujesz?” instead. Moving focus is fine here: the user chose that link.
+    const focusVerdictTarget = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id.startsWith('werdykt-')) return;
+      const target = testerStore.getPlatform()
+        ? document.getElementById(id)
+        : panel.querySelector<HTMLElement>('fieldset');
+      if (!target) return;
+      target.setAttribute('tabindex', '-1');
+      target.focus();
+    };
+    // After the browser has handled the #fragment itself (it would otherwise reset focus when the
+    // fragment's element is hidden, i.e. before a platform is chosen).
+    window.addEventListener('load', () => requestAnimationFrame(focusVerdictTarget), { once: true });
+    window.addEventListener('hashchange', focusVerdictTarget);
+
     // Already blocked on load: show the message as plain text (it is there from the start).
     if (!testerStore.isPersistent()) notice.textContent = yourTurnTexts.storageBlocked;
     showPlatform();

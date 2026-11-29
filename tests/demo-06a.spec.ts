@@ -33,7 +33,7 @@ test.describe('frame of both pages', () => {
       await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Test 6A');
 
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dokąd jedziemy?');
-      const back = page.getByRole('link', { name: 'Wróć do testu 6A', exact: true });
+      const back = page.getByRole('link', { name: 'Wróć do randki 6', exact: true });
       await expect(back).toHaveAttribute('href', '/dates/06#test-6a');
       await expect(page.locator('[data-demo-banner]')).toHaveText(banner);
       await expect(page.getByText('Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.')).toBeVisible();
@@ -174,7 +174,7 @@ test('only one difference between the two versions („Zasady dem” 1 and 2)', 
       const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
       // Allowed differences, every one of them part of the frame or of the bug itself:
       // - the banner, the readings of this version, the link to the other version (frame, product.md 6),
-      main.querySelectorAll('[data-demo-banner], [data-demo-readings], [data-demo-other-link]').forEach((el) => el.remove());
+      main.querySelectorAll('[data-demo-banner], [data-demo-readings], [data-demo-other-link], [data-demo-rate-link]').forEach((el) => el.remove());
       // - the message after the reload exists only in the test version (it is what the bug does),
       main.querySelectorAll('[data-reload-notice]').forEach((el) => el.remove());
       // - the „Wybieram, gdzie chcę jechać” button exists only in the corrected version. This is NOT a second

@@ -32,6 +32,12 @@ export interface DemoScene {
 /** Anchor of a test card on the date page, e.g. "test-6a" (the demo pages link back to it). */
 export const testCardId = (sceneId: string): string => `test-${sceneId.toLowerCase()}`;
 
+/**
+ * Anchor of the „Twój werdykt” group of one test link on the date page, e.g. "werdykt-6b",
+ * "werdykt-7a-2". The test page's „Wróć do randki i oceń kandydata” leads there (D-042).
+ */
+export const verdictAnchorId = (linkId: string): string => `werdykt-${linkId}`;
+
 export const TEST_LABEL = 'Wersja do testu';
 export const FIXED_LABEL = 'Wersja poprawiona';
 
