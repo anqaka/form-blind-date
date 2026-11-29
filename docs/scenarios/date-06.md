@@ -300,14 +300,14 @@ Ta sama lista na obu stronach. Przycisk „Zapisz wybory” mają obie wersje, w
 - Kontekst: „Pan Filtr pyta o datę wyjazdu. Powiedz mu to w swoim tempie.”
 - Formularz:
   - `fieldset` z `legend` **„Kiedy jedziemy?”**,
-  - podpowiedź powiązana z grupą (`aria-describedby` na `fieldset`): **„Na przykład 12 12 2026”**,
+  - podpowiedź powiązana z grupą (`aria-describedby` na `fieldset`): **„Na przykład 12 06 2026”** (w obu wersjach),
   - trzy pola tekstowe w jednej linii, każde z widoczną etykietą nad polem:
     - **„Dzień”**: `name="dzien"`, `inputmode="numeric"`, szerokość na 2 znaki,
     - **„Miesiąc”**: `name="miesiac"`, `inputmode="numeric"`, szerokość na 2 znaki,
     - **„Rok”**: `name="rok"`, `inputmode="numeric"`, szerokość na 4 znaki,
   - **bez** atrybutu `maxlength` (żeby nie blokować poprawiania), **bez** `type="number"`,
   - przycisk **„Zapisz termin”**.
-- Po „Zapisz termin” region statusu (obecny od początku): **„Zapisano termin: 12.12.2026”**. Data dokładnie tak, jak ją wpisano, połączona kropkami, bez dopisywania zer i bez sprawdzania (np. „5”, „12”, „2026” → „Zapisano termin: 5.12.2026”). Fokus zostaje na przycisku. Walidacji poprawności daty w tej scenie **nie robimy** (to temat randek 8 i 9). Jeśli któreś pole jest puste: „Uzupełnij dzień, miesiąc i rok.”
+- Po „Zapisz termin” region statusu (obecny od początku): **„Zapisano termin: 12.06.2026”**. Data dokładnie tak, jak ją wpisano (bez spacji na początku i końcu pola), połączona kropkami, bez dopisywania zer i bez sprawdzania (np. „5”, „06”, „2026” → „Zapisano termin: 5.06.2026”). Fokus zostaje na przycisku. Walidacji poprawności daty w tej scenie **nie robimy** (to temat randek 8 i 9). Jeśli któreś pole jest puste: „Uzupełnij dzień, miesiąc i rok.”
 
 ### 6.2 Zła wersja (`/demo/06/6c`)
 - **Błąd:**
@@ -320,14 +320,25 @@ Ta sama lista na obu stronach. Przycisk „Zapisz wybory” mają obie wersje, w
 - Brak automatycznego przeskakiwania. Między polami przechodzi się Tabem, kiedy użytkownik chce.
 
 ### 6.4 Kroki testera
-1. Przejdź Tabem do „Dzień” i wpisz „13”.
-2. Zorientuj się, że miało być „12”, i spróbuj to poprawić.
-3. Z czytnikiem zwróć uwagę, czy wiesz, w którym polu jesteś.
-4. **TalkBack:** stuknij dwukrotnie w pole „Dzień”, wpisz „13” na klawiaturze ekranowej i spróbuj poprawić. Zwróć uwagę, czy klawiatura ekranowa się nie zamyka i czy TalkBack informuje o zmianie pola.
+
+Ta sama lista na obu stronach. Przycisk „Zapisz termin” mają obie wersje, więc lista może go nazwać. Pola są tekstowe, więc także przy myszy trzeba coś wpisać.
+
+1. **Mysz:**
+   1. Kliknij pole „Dzień” i wpisz „13”. Zanotuj, w którym polu jest kursor.
+   2. Kliknij z powrotem w „Dzień” i popraw na „12”.
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Przejdź Tabem do „Dzień” i wpisz „13”.
+   2. Zorientuj się, że miało być „12”, i spróbuj to poprawić. Zanotuj, gdzie jest fokus.
+   3. Wpisz cały termin, przejdź do „Zapisz termin” i naciśnij Enter. Zanotuj, gdzie jest fokus.
+3. **Czytnik ekranu:**
+   1. **NVDA:** przejdź Tabem do „Dzień”, posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 12 06 2026”, i wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.
+   2. **VoiceOver:** przejdź do „Dzień”, posłuchaj podpowiedzi i wpisz „13”. Zanotuj, w którym polu jest kursor VoiceOver.
+   3. **TalkBack:** stuknij dwukrotnie w pole „Dzień”, wpisz „13” na klawiaturze ekranowej i spróbuj poprawić. Zwróć uwagę, czy klawiatura ekranowa się nie zamyka i czy TalkBack informuje o zmianie pola.
+   4. Naciśnij „Zapisz termin” i sprawdź, czy czytnik ogłasza komunikat, a fokus zostaje na przycisku.
 
 ### 6.5 Oczekiwany wynik (≈)
 - **Zła:** po „13” od razu ≈ „Miesiąc, pole edycji”. Użytkownik czytnika może nie zauważyć przeskoku i wpisać miesiąc jako ciąg dalszy dnia. Poprawka wymaga Shift+Tab.
-- **Dobra:** ≈ „Kiedy jedziemy?, grupa. Na przykład 12 12 2026. Dzień, pole edycji”. Po „13” nic się nie dzieje, Backspace poprawia, a Tab przenosi do ≈ „Miesiąc, pole edycji”.
+- **Dobra:** ≈ „Kiedy jedziemy?, grupa. Na przykład 12 06 2026. Dzień, pole edycji”. Po „13” nic się nie dzieje, Backspace poprawia, a Tab przenosi do ≈ „Miesiąc, pole edycji”.
 - **TalkBack, zła:** po „13” fokus przechodzi do „Miesiąc”. TalkBack może to ogłosić albo nie. Poprawka wymaga wyjścia z klawiatury i odszukania pola „Dzień”.
 - **TalkBack, dobra:** po „13” fokus zostaje w „Dzień”, a klawisz usuwania na klawiaturze ekranowej poprawia wartość.
 
