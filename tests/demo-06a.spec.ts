@@ -154,13 +154,13 @@ test.describe('corrected version (4.3)', () => {
     await expect(select).toBeFocused();
   });
 
-  test('„Wybieram, gdzie chcę jechać” updates „Nasz plan” without a reload, announces „Jedźmy W góry!”, keeps focus on the button', async ({ page }) => {
+  test('„Wybieram, gdzie chcę jechać” updates „Nasz plan” without a reload, announces the choice and the updated plan, keeps focus on the button', async ({ page }) => {
     await page.goto(FIXED);
     await page.getByLabel('Dokąd jedziemy?').selectOption('gory');
     const button = page.getByRole('button', { name: 'Wybieram, gdzie chcę jechać' });
     await button.focus();
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('status')).toHaveText('Jedźmy W góry!');
+    await expect(page.getByRole('status')).toHaveText('Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.');
     await expect(page.locator('[data-plan] li')).toHaveText(['Schronisko z widokiem', 'Szlak na Gęsią Szyję', 'Kolacja w karczmie', 'Sauna z widokiem na Tatry']);
     await expect(button).toBeFocused();
     expect(new URL(page.url()).search).toBe('');
@@ -204,7 +204,7 @@ test.describe('„Co mówi czytnik ekranu” (D-036)', () => {
 
     await page.goto(FIXED);
     await page.locator('[data-demo-readings] summary').click();
-    await expect(page.locator('[data-demo-readings]')).toContainText('≈ „Jedźmy W góry!”, fokus zostaje na przycisku');
+    await expect(page.locator('[data-demo-readings]')).toContainText('≈ „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”, fokus zostaje na przycisku');
     await expect(page.locator('[data-demo-readings]')).not.toContainText('od razu przeładowanie');
     await expect(page.locator('[data-demo-readings]')).not.toContainText('Dobra wersja');
   });

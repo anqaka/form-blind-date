@@ -73,7 +73,7 @@ const good = 'Dobra wersja';
 export const transcript6A: TranscriptRow[] = [
   { situation: 'Po strzałce w dół (Windows)', readings: [{ label: bad, text: 'od razu przeładowanie na „W góry”. Do „Do Pragi” nie da się dojść strzałkami' }, { label: good, text: '≈ „W góry”, nic więcej się nie dzieje' }] },
   { situation: 'Po przeładowaniu', readings: [{ label: bad, text: '≈ „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu' }, { label: good, text: 'brak przeładowania' }] },
-  { situation: 'Po „Wybieram, gdzie chcę jechać”', readings: [{ label: bad, text: 'nie dotyczy' }, { label: good, text: '≈ „Jedźmy W góry!”, fokus zostaje na przycisku' }] },
+  { situation: 'Po „Wybieram, gdzie chcę jechać”', readings: [{ label: bad, text: 'nie dotyczy' }, { label: good, text: '≈ „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”, fokus zostaje na przycisku' }] },
   { situation: 'Otwarcie listy i Enter (Windows, macOS)', readings: [{ label: bad, text: 'przeładowanie po zatwierdzeniu wyboru, skok na górę' }, { label: good, text: 'zmiana wartości, nic więcej' }] },
   { situation: 'TalkBack: wybór w oknie wyboru', readings: [{ label: bad, text: 'po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu)' }, { label: good, text: '≈ „Do Pragi, lista rozwijana”, nic więcej' }] },
 ];

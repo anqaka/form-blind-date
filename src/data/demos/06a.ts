@@ -59,8 +59,12 @@ export const texts = {
   planHeading: 'Nasz plan',
   /** 4.2: h2 after the reload, e.g. „Jedziemy: W góry!” */
   bookedHeading: (label: string) => `Jedziemy: ${label}!`,
-  /** 4.3: status message under the button, the label exactly as in the list, e.g. „Jedźmy W góry!” */
-  chosen: (label: string) => `Jedźmy ${label}!`,
+  /**
+   * 4.3: status message under the button, the label exactly as in the list. It also says that
+   * „Nasz plan” changed, which would otherwise not be announced (KS 4.1.3), e.g.
+   * „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”
+   */
+  chosen: (label: string) => `Jedźmy ${label}! Plan zaktualizowany: 4 propozycje poniżej.`,
 };
 
 /**
