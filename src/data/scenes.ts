@@ -3,7 +3,7 @@
  * - kind "test": the version to test. Label „Wersja do testu”, in staged scenes
  *   „Wersja do testu: Etap N, Nazwa”. Shown in the test card, each one with its own verdict question.
  * - kind "fixed": the corrected version. Label „Wersja poprawiona” (several variants:
- *   „Wersja poprawiona: …”). Shown only inside „Werdykt swatki Ally”, never next to the test link.
+ *   „Wersja poprawiona: …”). Shown at the end of the card, below „Werdykt swatki Ally”, never next to the test link.
  * The flag level is never shown on a link (it may depend on the platform), only in the verdict.
  */
 
