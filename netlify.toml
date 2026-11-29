@@ -7,6 +7,8 @@
 [build.environment]
   # Same Node major version as locally (.nvmrc), see D-022.
   NODE_VERSION = "26"
+  # Playwright (dev dependency, local tests only) must never download browsers on Netlify.
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
 
 # Demo pages contain deliberate errors: keep them out of search engines.
 # (The pages also have <meta name="robots" content="noindex">.)

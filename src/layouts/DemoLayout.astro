@@ -83,7 +83,7 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
       </IconLink>
     </p>
 
-    <p class:list={['rounded-r-lg border-l-4 bg-surface p-4', banner.border]}>
+    <p data-demo-banner class:list={['rounded-r-lg border-l-4 bg-surface p-4', banner.border]}>
       <strong>{banner.title}</strong>{' '}{banner.text}
     </p>
 
@@ -101,7 +101,7 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
 
     {
       testHref && (
-        <p>
+        <p data-demo-test-link>
           <IconLink href={testHref} icon="search" class="inline-flex min-h-11 items-center font-semibold">
             Zobacz wersję do testu
           </IconLink>

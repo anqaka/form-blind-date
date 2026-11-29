@@ -1,0 +1,244 @@
+/**
+ * Test 6A „Dokąd jedziemy?” (docs/scenarios/date-06.md, sections 3 and 4; product.md 6).
+ * Run: pnpm test
+ */
+import { test, expect, type Page } from '@playwright/test';
+
+const TEST = '/demo/06/6a';
+const FIXED = '/demo/06/6a-fixed';
+const PLATFORM_KEY = 'form-blind-date:v1:platform';
+
+const activeElementTag = (page: Page) => page.evaluate(() => document.activeElement?.tagName);
+
+/**
+ * Keyboard on a closed list differs per system (the difference behind the 6A verdicts, 4.6–4.7):
+ * on Windows the down arrow changes the value at once; on macOS it opens the native list, which
+ * headless Chrome cannot draw, so arrow tests run only on Windows and Linux. On a Mac this part is
+ * checked by hand (manual checklist, VoiceOver + Brave).
+ */
+const arrowChangesValue = process.platform !== 'darwin';
+
+test.describe('frame of both pages', () => {
+  for (const [path, version, banner, title] of [
+    [TEST, 'test', 'Wersja do testu. Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.', 'Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem'],
+    [FIXED, 'fixed', 'Wersja poprawiona. Tak powinno to działać.', 'Test 6A: Dokąd jedziemy? · Wersja poprawiona · Randka w ciemno z formularzem'],
+  ] as const) {
+    test(`${version}: title, breadcrumbs, h1, back link, banner, information, context`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page).toHaveTitle(title);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+
+      const crumbs = page.getByRole('navigation', { name: 'Ścieżka nawigacyjna' });
+      await expect(crumbs.getByRole('link', { name: 'Randka 6' })).toHaveAttribute('href', '/dates/06');
+      await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Test 6A');
+
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dokąd jedziemy?');
+      const back = page.getByRole('link', { name: 'Wróć do testu 6A', exact: true });
+      await expect(back).toHaveAttribute('href', '/dates/06#test-6a');
+      await expect(page.locator('[data-demo-banner]')).toHaveText(banner);
+      await expect(page.getByText('Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.')).toBeVisible();
+      await expect(page.getByText('Pan Filtr pyta, gdzie chcesz jechać na weekend. Przejrzyj spokojnie wszystkie opcje.')).toBeVisible();
+
+      // Fixed order: breadcrumbs → h1 → back link → banner → information → context → form.
+      const order = await page.evaluate(() => {
+        const main = document.querySelector('main')!;
+        const pick = (el: Element | null) => (el ? [...main.querySelectorAll('*')].indexOf(el) : -1);
+        return [
+          pick(main.querySelector('nav')),
+          pick(main.querySelector('h1')),
+          pick(main.querySelector('a[href="/dates/06#test-6a"]')),
+          pick(main.querySelector('[data-demo-banner]')),
+          pick(main.querySelector('form')),
+        ];
+      });
+      expect(order.every((n, i) => n >= 0 && (i === 0 || n > order[i - 1]))).toBe(true);
+    });
+  }
+
+  test('test version never links to the corrected version; corrected links back to the test', async ({ page }) => {
+    await page.goto(TEST);
+    await expect(page.locator(`a[href="${FIXED}"]`)).toHaveCount(0);
+    await expect(page.locator('[data-demo-test-link]')).toHaveCount(0);
+    await page.goto(FIXED);
+    await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', TEST);
+  });
+
+  test('the list starts on „Nad morze”, „Nasz plan” shows its 4 suggestions, the status region exists and is empty', async ({ page }) => {
+    for (const path of [TEST, FIXED]) {
+      await page.goto(path);
+      const select = page.getByLabel('Dokąd jedziemy?');
+      await expect(select).toHaveValue('morze');
+      await expect(select.locator('option')).toHaveText(['Nad morze', 'W góry', 'Na Mazury', 'Do Krakowa', 'Do Pragi']);
+      await expect(page.locator('[data-plan] li')).toHaveText(['Spacer po molo', 'Gofry o zachodzie słońca', 'Wejście na latarnię morską', 'Rejs statkiem po zatoce']);
+      await expect(page.getByRole('status')).toHaveCount(1);
+      await expect(page.getByRole('status')).toBeEmpty();
+    }
+  });
+});
+
+test.describe('test version: the bug (4.2)', () => {
+  test('changing the value reloads the page with ?dokad=gory; message before the form; focus not moved', async ({ page }) => {
+    await page.goto(TEST);
+    const select = page.getByLabel('Dokąd jedziemy?');
+    await select.focus();
+    await Promise.all([page.waitForURL(/\?dokad=gory$/), select.selectOption('gory')]);
+
+    const booked = page.locator('[data-booked]');
+    await expect(booked.getByRole('heading', { level: 2 })).toHaveText('Jedziemy: W góry!');
+    await expect(booked).toContainText('Pan Filtr już zarezerwował pensjonat w Zakopanem.');
+    await expect(page.getByLabel('Dokąd jedziemy?')).toHaveValue('gory');
+    await expect(page.locator('[data-plan] li')).toHaveText(['Schronisko z widokiem', 'Szlak na Gęsią Szyję', 'Kolacja w karczmie', 'Sauna z widokiem na Tatry']);
+    // Right before the form, after the context sentence.
+    expect(await page.evaluate(() => document.querySelector('[data-booked]')!.nextElementSibling?.tagName)).toBe('FORM');
+    // Focus lands where a normal page load puts it: nothing moved it (the scenario wants exactly that).
+    expect(await activeElementTag(page)).toBe('BODY');
+  });
+
+  test('Windows: one down arrow on the closed list already reloads the page', async ({ page }) => {
+    test.skip(!arrowChangesValue, 'macOS: the arrow opens the native list; checked by hand');
+    await page.goto(TEST);
+    await page.getByLabel('Dokąd jedziemy?').focus();
+    await Promise.all([page.waitForURL(/\?dokad=gory$/), page.keyboard.press('ArrowDown')]);
+    expect(await activeElementTag(page)).toBe('BODY');
+  });
+
+  test('choosing „Do Pragi” reloads too', async ({ page }) => {
+    await page.goto(TEST);
+    await Promise.all([page.waitForURL(/\?dokad=praga$/), page.getByLabel('Dokąd jedziemy?').selectOption('praga')]);
+    await expect(page.locator('[data-booked] h2')).toHaveText('Jedziemy: Do Pragi!');
+    await expect(page.locator('[data-booked]')).toContainText('Pan Filtr już kupił bilety na pociąg do Pragi.');
+  });
+
+  test('no message without ?dokad, and an unknown value is ignored', async ({ page }) => {
+    await page.goto(TEST);
+    await expect(page.locator('[data-booked]')).toBeHidden();
+    await page.goto(`${TEST}?dokad=ksiezyc`);
+    await expect(page.locator('[data-booked]')).toBeHidden();
+    await expect(page.getByLabel('Dokąd jedziemy?')).toHaveValue('morze');
+  });
+});
+
+test.describe('corrected version (4.3)', () => {
+  test('changing the value does nothing else: no reload, no message, focus stays', async ({ page }) => {
+    await page.goto(FIXED);
+    const select = page.getByLabel('Dokąd jedziemy?');
+    await select.focus();
+    await select.selectOption('gory');
+    await page.waitForTimeout(500);
+    expect(new URL(page.url()).search).toBe('');
+    await expect(select).toHaveValue('gory');
+    await expect(select).toBeFocused();
+    await expect(page.locator('[data-plan] li').first()).toHaveText('Spacer po molo');
+    await expect(page.getByRole('status')).toBeEmpty();
+  });
+
+  test('Windows: the down arrow only changes the value', async ({ page }) => {
+    test.skip(!arrowChangesValue, 'macOS: the arrow opens the native list; checked by hand');
+    await page.goto(FIXED);
+    const select = page.getByLabel('Dokąd jedziemy?');
+    await select.focus();
+    await page.keyboard.press('ArrowDown');
+    await page.waitForTimeout(500);
+    expect(new URL(page.url()).search).toBe('');
+    await expect(select).toHaveValue('gory');
+    await expect(select).toBeFocused();
+  });
+
+  test('„Pokaż propozycje” updates „Nasz plan” without a reload, announces, keeps focus on the button', async ({ page }) => {
+    await page.goto(FIXED);
+    await page.getByLabel('Dokąd jedziemy?').selectOption('gory');
+    const button = page.getByRole('button', { name: 'Pokaż propozycje' });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('status')).toHaveText('Pokazano 4 propozycje: W góry');
+    await expect(page.locator('[data-plan] li')).toHaveText(['Schronisko z widokiem', 'Szlak na Gęsią Szyję', 'Kolacja w karczmie', 'Sauna z widokiem na Tatry']);
+    await expect(button).toBeFocused();
+    expect(new URL(page.url()).search).toBe('');
+  });
+});
+
+test('only one difference between the two versions („Zasady dem” 1 and 2)', async ({ page }) => {
+  const mainHtml = async (path: string) => {
+    await page.goto(path);
+    return page.evaluate(() => {
+      const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
+      // Allowed differences, every one of them part of the frame or of the bug itself:
+      // - the banner, the readings of this version, the „Zobacz wersję do testu” link (frame, product.md 6),
+      main.querySelectorAll('[data-demo-banner], [data-demo-readings], [data-demo-test-link]').forEach((el) => el.remove());
+      // - the message after the reload exists only in the test version (it is what the bug does),
+      main.querySelectorAll('[data-booked]').forEach((el) => el.remove());
+      // - the „Pokaż propozycje” button exists only in the corrected version. This is NOT a second
+      //   difference: it is the same bug. The test version submits the form on change, the corrected
+      //   one submits it with a button (scenario 4.1–4.3). Remove the button's paragraph.
+      main.querySelectorAll('form button').forEach((el) => el.closest('p')?.remove());
+      // - which version the shared component is (data-version) drives the script, not the markup.
+      main.querySelectorAll('[data-version]').forEach((el) => el.removeAttribute('data-version'));
+      return main.innerHTML.replace(/\s+/g, ' ');
+    });
+  };
+  expect(await mainHtml(TEST)).toBe(await mainHtml(FIXED));
+});
+
+test.describe('„Co mówi czytnik ekranu” (D-036)', () => {
+  test('collapsed; only this version; „nie dotyczy” skipped; no version labels', async ({ page }) => {
+    await page.goto(TEST);
+    const readings = page.locator('[data-demo-readings]');
+    await expect(readings).not.toHaveAttribute('open', '');
+    await readings.locator('summary').click();
+    await expect(readings).toContainText('Przybliżony odczyt, do weryfikacji');
+    await expect(readings).toContainText('od razu przeładowanie na „W góry”');
+    await expect(readings).not.toContainText('nic więcej się nie dzieje');
+    await expect(readings).not.toContainText('nie dotyczy');
+    await expect(readings).not.toContainText('Po „Pokaż propozycje”');
+    await expect(readings).not.toContainText('Zła wersja');
+
+    await page.goto(FIXED);
+    await page.locator('[data-demo-readings] summary').click();
+    await expect(page.locator('[data-demo-readings]')).toContainText('≈ „Pokazano 4 propozycje: W góry”, fokus zostaje na przycisku');
+    await expect(page.locator('[data-demo-readings]')).not.toContainText('od razu przeładowanie');
+    await expect(page.locator('[data-demo-readings]')).not.toContainText('Dobra wersja');
+  });
+
+  test('„(Twoja platforma)” only on the tester platform row, read-only, and none without a platform', async ({ page }) => {
+    await page.goto(TEST);
+    await page.locator('[data-demo-readings] summary').click();
+    await expect(page.locator('[data-demo-readings] [data-your-platform]:visible')).toHaveCount(0);
+
+    await page.evaluate((key) => localStorage.setItem(key, 'windows'), PLATFORM_KEY);
+    await page.reload();
+    await page.locator('[data-demo-readings] summary').click();
+    const visible = page.locator('[data-demo-readings] [data-your-platform]:visible');
+    await expect(visible).toHaveCount(1);
+    await expect(visible.locator('xpath=..')).toContainText('Po strzałce w dół (Windows) (Twoja platforma)');
+
+    await page.evaluate((key) => localStorage.setItem(key, 'android'), PLATFORM_KEY);
+    await page.reload();
+    await page.locator('[data-demo-readings] summary').click();
+    await expect(visible.locator('xpath=..')).toContainText('TalkBack: wybór w oknie wyboru (Twoja platforma)');
+    // Demo pages never offer the platform choice.
+    await expect(page.getByRole('group', { name: 'Na czym testujesz?' })).toHaveCount(0);
+  });
+});
+
+test('date page links lead to both pages', async ({ page }) => {
+  await page.goto('/dates/06');
+  await page.getByRole('link', { name: 'Wersja do testu 6A' }).click();
+  await expect(page).toHaveURL(TEST);
+  await page.goto('/dates/06');
+  await page.getByRole('link', { name: 'Wersja poprawiona, test 6A' }).click();
+  await expect(page).toHaveURL(FIXED);
+});
+
+test('320 px: no sideways scrolling; controls at least 24 × 24 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const path of [TEST, FIXED]) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll('main a, main select, main button, main summary')]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 0 && (r.width < 24 || r.height < 24)).length,
+    );
+    expect(small).toBe(0);
+  }
+});

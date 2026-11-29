@@ -28,3 +28,7 @@ pnpm-debug.log*
 
 # editor settings
 .idea/
+
+# Playwright output (local tests)
+test-results/
+playwright-report/
