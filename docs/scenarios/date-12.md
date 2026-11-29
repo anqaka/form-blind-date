@@ -49,11 +49,11 @@ Logowanie nie może wymagać testu funkcji poznawczych (zapamiętania hasła, pr
 
 | Scena | Tytuł | Jedno zdanie | Linki |
 |---|---|---|---|
-| 12A | Wklej hasło | Pole hasła, które nie pozwala wkleić hasła z notatki. | `/demo/12/12a-bad` · `/demo/12/12a-good` |
-| 12B | Podaj 2., 5. i 9. znak | Hasło maskowane, przy którym menedżer haseł jest bezradny. | `/demo/12/12b-bad` · `/demo/12/12b-good` |
+| 12A | Wklej hasło | Pole hasła, które nie pozwala wkleić hasła z notatki. | `/demo/12/12a` · `/demo/12/12a-fixed` |
+| 12B | Podaj 2., 5. i 9. znak | Hasło maskowane, przy którym menedżer haseł jest bezradny. | `/demo/12/12b` · `/demo/12/12b-fixed` |
 | 12C | Przepisz literki | CAPTCHA, opis przypadku z audytu. | sekcja na tej stronie (2.8) |
-| 12D | Gdzie byliśmy na pierwszej randce? | Pytanie zabezpieczające jako jedyna droga albo z alternatywami. | `/demo/12/12d-bad` · `/demo/12/12d-good` |
-| 12E | Kod z SMS-a | Kod jednorazowy w sześciu polach albo w jednym. | `/demo/12/12e-bad` · `/demo/12/12e-good` |
+| 12D | Gdzie byliśmy na pierwszej randce? | Pytanie zabezpieczające jako jedyna droga albo z alternatywami. | `/demo/12/12d` · `/demo/12/12d-fixed` |
+| 12E | Kod z SMS-a | Kod jednorazowy w sześciu polach albo w jednym. | `/demo/12/12e` · `/demo/12/12e-fixed` |
 
 ### 2.5 Jak sprawdzić? (kroki na stronie randki)
 
@@ -150,11 +150,11 @@ Ten widok jest identyczny we wszystkich dobrych i złych wersjach, które pozwal
   - przycisk przełączający **„Pokaż hasło”** (`aria-pressed`; tekst zmienia się na „Ukryj hasło”), typ pola zmienia się na `text`,
   - przycisk **„Zaloguj się”**.
 
-### 4.2 Zła wersja (`/demo/12/12a-bad`)
+### 4.2 Zła wersja (`/demo/12/12a`)
 - **Błąd:** w polu „Hasło do albumu” **wklejanie jest zablokowane** (`paste` z `preventDefault`), po cichu i bez komunikatu. Pole e-mail pozwala wklejać.
 - Wpisanie hasła ręcznie działa, więc logowanie jest możliwe.
 
-### 4.3 Dobra wersja (`/demo/12/12a-good`)
+### 4.3 Dobra wersja (`/demo/12/12a-fixed`)
 - Wklejanie działa w obu polach.
 
 ### 4.4 Kroki testera
@@ -189,7 +189,7 @@ Możesz też zalogować się raz w dobrej wersji i zgodzić się na zapisanie ha
 
 > 🔧 Notatka dla zespołu: nazwy menu mogą się różnić między wersjami przeglądarek. Do potwierdzenia w pilocie.
 
-### 5.2 Zła wersja (`/demo/12/12b-bad`)
+### 5.2 Zła wersja (`/demo/12/12b`)
 - Nagłówek `h1`: „Zaloguj się do albumu Nasze zdjęcia”
 - Kontekst: „Ze względu na prywatność zdjęć Pan Logowanie prosi tylko o wybrane znaki hasła.”
 - Krok 1: pole **„E-mail”** (`autocomplete="username"`) i przycisk **„Dalej”**.
@@ -202,7 +202,7 @@ Możesz też zalogować się raz w dobrej wersji i zgodzić się na zapisanie ha
 - Poprawna odpowiedź dla `Rower-Plaza-42`: znak 2 = `o`, znak 5 = `r`, znak 9 = `a` (wielkość liter ma znaczenie).
 - **Błąd:** wzorzec jako całość, czyli test poznawczy (zapamiętaj i przelicz), przy którym menedżer haseł nie pomoże.
 
-### 5.3 Dobra wersja (`/demo/12/12b-good`)
+### 5.3 Dobra wersja (`/demo/12/12b-fixed`)
 - Ten sam nagłówek i kontekst: „Ze względu na prywatność zdjęć Pan Logowanie prosi o hasło.”
 - Jeden formularz: „E-mail” (`autocomplete="username"`), „Hasło do albumu” (`autocomplete="current-password"`), „Pokaż hasło”, „Zaloguj się”.
 - 🔧 Notatka dla zespołu: menedżery haseł rozpoznają udane logowanie po wysłaniu formularza i zniknięciu go ze strony. Po sukcesie usuń formularz z DOM i pokaż widok „Nasze zdjęcia”. Czy przeglądarka zaproponuje zapisanie hasła, sprawdzamy w pilocie.
@@ -241,10 +241,10 @@ Możesz też zalogować się raz w dobrej wersji i zgodzić się na zapisanie ha
 - Błędna odpowiedź: „Odpowiedź nieprawidłowa.” (powiązana z polem i ogłoszona w regionie statusu). Poprawna: widok „Nasze zdjęcia”.
 - W `<details>` „Co sprawdzić”: kroki testera i odpowiedź.
 
-### 6.2 Zła wersja (`/demo/12/12d-bad`)
+### 6.2 Zła wersja (`/demo/12/12d`)
 - **Błąd:** pytanie zabezpieczające jest **jedyną drogą**. Nie ma innych metod.
 
-### 6.3 Dobra wersja (`/demo/12/12d-good`)
+### 6.3 Dobra wersja (`/demo/12/12d-fixed`)
 - Ten sam formularz pytania, a pod nim `h2` **„Albo zaloguj się bez pamiętania czegokolwiek”** i dwa przyciski:
   - **„Wyślij mi link do albumu”**,
   - **„Użyj klucza dostępu”**.
@@ -287,14 +287,14 @@ Możesz też zalogować się raz w dobrej wersji i zgodzić się na zapisanie ha
 - Przycisk **„Zaloguj się”**, a po poprawnym kodzie widok „Nasze zdjęcia”.
 - Błędny kod: „Kod jest nieprawidłowy.” (powiązany i ogłoszony).
 
-### 7.2 Zła wersja (`/demo/12/12e-bad`)
+### 7.2 Zła wersja (`/demo/12/12e`)
 - `fieldset` z `legend` **„Kod z SMS-a”**, 6 pól jednocyfrowych, `inputmode="numeric"`, `maxlength="1"`, z etykietami dostępnymi „Cyfra 1 z 6”…„Cyfra 6 z 6”.
 - **Błędy wzorca:**
   1. po wpisaniu cyfry fokus **sam przeskakuje** do następnego pola,
   2. **wklejanie zablokowane** we wszystkich polach,
   3. kod **wygasa po 30 sekundach** od załadowania strony, **bez wcześniejszej informacji**. Pola się czyszczą i pojawia się komunikat „Kod wygasł.” z przyciskiem „Wyślij nowy kod” (resetuje licznik, kod w demie ten sam).
 
-### 7.3 Dobra wersja (`/demo/12/12e-good`)
+### 7.3 Dobra wersja (`/demo/12/12e-fixed`)
 - Jedno pole: etykieta **„Kod z SMS-a”**, `inputmode="numeric"`, `autocomplete="one-time-code"`.
 - Podpowiedź powiązana z polem: **„Kod ma 6 cyfr i jest ważny 5 minut.”**
 - Wklejanie działa, nie ma przeskakiwania. Wygaśnięcia w demie nie symulujemy.

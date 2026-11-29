@@ -1,9 +1,11 @@
 # Scenariusz: Randka 6, „Wychodzi z restauracji w połowie zdania”
 
 Status: **PILOT, gotowy do budowy** · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-010, D-016, D-019 · Poprawka wytycznych: P-08
+Decyzje: D-010, D-016, D-019, D-036, D-037, D-038 · Poprawka wytycznych: P-08
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
+>
+> **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 
 ---
 
@@ -39,18 +41,22 @@ Decyzje: D-010, D-016, D-019 · Poprawka wytycznych: P-08
 
 **Ally:** „Entuzjazm to zaleta. Podejmowanie decyzji za Ciebie, w połowie zdania, już nie”.
 
+„Pan Filtr? Raczej Pan Flirt. Tylko że flirtuje z przyciskiem »Wyślij«, a nie z Tobą.”
+
 ### 2.3 A w formularzu to znaczy…
 
 Gdy wypełniasz formularz, sama zmiana wartości pola (wybór opcji z listy, zaznaczenie pola wyboru, wpisanie tekstu) nie może niespodziewanie zmieniać kontekstu: przeładowywać strony, przenosić na inną stronę, otwierać okien ani przenosić fokusa w inne miejsce. Zmiana kontekstu jest dozwolona, jeśli użytkownik sam ją uruchamia (np. przyciskiem) albo został o niej wyraźnie uprzedzony, zanim zmienił wartość.
 
 ### 2.4 Mikro-sceny (lista na stronie randki)
 
-| Scena | Tytuł | Jedno zdanie | Linki |
-|---|---|---|---|
-| 6A | Dokąd jedziemy? | Lista, która sama decyduje, gdy tylko przejrzysz opcje. | Zła wersja: `/demo/06/6a-bad` · Dobra wersja: `/demo/06/6a-good` |
-| 6B | Co musi być na miejscu? | Pole wyboru, które od razu wysyła formularz. | `/demo/06/6b-bad` · `/demo/06/6b-good` |
-| 6C | Kiedy jedziemy? | Data, która kończy zdanie za Ciebie. | `/demo/06/6c-bad` · `/demo/06/6c-good` |
-| 6D | Co zjemy po drodze? | Zmiana, o której wiesz z wyprzedzeniem. | Dobra wersja z uprzedzeniem: `/demo/06/6d` |
+Nagłówek karty: „Test 6A: Dokąd jedziemy?” (tak samo 6B–6D). Pytanie: „Twój werdykt: test 6A” (D-037).
+
+| Scena | Tytuł | Jedno zdanie | „Wersja do testu” (pod opisem) | „Wersja poprawiona” (w „Werdykt swatki Ally”) |
+|---|---|---|---|---|
+| 6A | Dokąd jedziemy? | Lista, która sama decyduje, gdy tylko przejrzysz opcje. | `/demo/06/6a` | `/demo/06/6a-fixed` |
+| 6B | Co musi być na miejscu? | Pole wyboru, które od razu wysyła formularz. | `/demo/06/6b` | `/demo/06/6b-fixed` |
+| 6C | Kiedy jedziemy? | Data, która kończy zdanie za Ciebie. | `/demo/06/6c` | `/demo/06/6c-fixed` |
+| 6D | Co zjemy po drodze? | Zmiana, o której wiesz z wyprzedzeniem. | `/demo/06/6d` | brak |
 
 ### 2.5 Jak sprawdzić? (kroki na stronie randki)
 
@@ -93,11 +99,12 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 ## 3. Wspólne dane dla dem
 
 ### 3.1 Teksty w każdym demie (z `DemoLayout`)
-- Link: „← Wróć do randki 6”
-- Baner zła wersja: „**Zła wersja: celowy błąd.** Ta strona zawiera błąd opisany w scenie. Reszta formularza jest poprawna.”
-- Baner dobra wersja: „**Dobra wersja.** Tak powinno to działać.”
+- Link: „Wróć do testu 6A” (z numerem danego testu, ze strzałką w lewo jako ikoną), prowadzi do karty testu na stronie randki
+- Baner wersji do testu (6A–6C zła wersja oraz 6D): „**Wersja do testu.** Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.”
+- Baner wersji poprawionej: „**Wersja poprawiona.** Tak powinno to działać.”
 - Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
-- Na dole: link do bliźniaczej wersji („Zobacz dobrą wersję” / „Zobacz złą wersję”) oraz zwinięta sekcja `<details>` „Co sprawdzić” z krokami testera danej sceny.
+- Na dole: zwinięta sekcja `<details>` „Co sprawdzić” z krokami testera danej sceny i zwinięta sekcja „Co mówi czytnik ekranu” z odczytem tej wersji (D-036).
+- Tylko na wersji poprawionej, na samym dole: link „Zobacz wersję do testu” (z ikoną lupy). Wersja do testu nie ma linku do wersji poprawionej (D-037).
 
 ### 3.2 Propozycje weekendu (6A)
 
@@ -141,7 +148,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
   - (tylko dobra wersja) przycisk **„Pokaż propozycje”**.
 - Sekcja „Nasz plan” (`h2`) pod formularzem: lista 4 propozycji dla wybranego kierunku. Przy pierwszym wejściu bez parametru pokazuje propozycje dla „Nad morze”.
 
-### 4.2 Zła wersja (`/demo/06/6a-bad`)
+### 4.2 Zła wersja (`/demo/06/6a`)
 - **Błąd:** zdarzenie `change` na liście **automatycznie wysyła formularz** (GET, `?dokad=…`), więc strona się przeładowuje.
 - Po przeładowaniu z parametrem:
   - na samej górze treści (przed formularzem) pojawia się komunikat z nagłówkiem `h2`: **„Jedziemy: W góry!”**, a pod nim tekst rezerwacji z tabeli 3.2 (np. „Pan Filtr już zarezerwował pensjonat w Zakopanem.”),
@@ -149,7 +156,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
   - fokus jest tam, gdzie po zwykłym załadowaniu strony (na początku dokumentu). **Nie przenosimy go sztucznie, to naturalny skutek przeładowania.**
 - Wszystko inne (etykiety, kolejność, struktura) identyczne jak w dobrej wersji.
 
-### 4.3 Dobra wersja (`/demo/06/6a-good`)
+### 4.3 Dobra wersja (`/demo/06/6a-fixed`)
 - Zmiana wartości listy **niczego nie robi**.
 - Przycisk „Pokaż propozycje”:
   - z JS: aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Pokazano 4 propozycje: W góry”**,
@@ -176,6 +183,8 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
 - 🟡 **Żółta flaga (przewidywana, do potwierdzenia):** macOS (VoiceOver + Brave). Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na 🚩 czerwoną flagę.
 - 🟡 **Żółta flaga (przewidywana, do potwierdzenia):** Android (TalkBack + Chrome). Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.
+
+**Komentarz Ally** (raz, po wszystkich werdyktach platform): „Pan Filtr kupił bilety, zanim skończyliście rozmawiać o kierunku. Z takim pośpiechem trudno cokolwiek zaplanować razem.”
 
 ### 4.7 Uwagi platformowe
 
@@ -207,7 +216,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
   - przycisk **„Pokaż propozycje”** (w obu wersjach).
 - Sekcja „Twoje wybory” (`h2`): „Wybrano: …” albo „Nic jeszcze nie wybrano.”
 
-### 5.2 Zła wersja (`/demo/06/6b-bad`)
+### 5.2 Zła wersja (`/demo/06/6b`)
 - **Błąd:** zdarzenie `change` na każdym polu wyboru **automatycznie wysyła formularz**, więc strona się przeładowuje.
 - Po przeładowaniu:
   - na górze treści komunikat `h2`: **„Pan Filtr zmienił rezerwację!”** i tekst „Teraz: z sauną.” (lista wybranych w formie naturalnej, np. „z sauną i dobrym jedzeniem”),
@@ -217,7 +226,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 > 🔧 Notatka dla zespołu: formy w komunikacie: sauna → „z sauną”, jedzenie → „z dobrym jedzeniem”, psy → „z psami mile widzianymi”, rowery → „z rowerami”.
 
-### 5.3 Dobra wersja (`/demo/06/6b-good`)
+### 5.3 Dobra wersja (`/demo/06/6b-fixed`)
 - Zaznaczenie zmienia tylko stan pola.
 - „Pokaż propozycje”: z JS aktualizuje „Twoje wybory” i region statusu: **„Pokazano propozycje: z sauną i dobrym jedzeniem”**. Fokus zostaje na przycisku. Bez JS: GET i przeładowanie (akceptowalne).
 
@@ -234,6 +243,8 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ### 5.6 Werdykt
 - 🟡 **Żółta flaga:** da się to obsłużyć, ale każdy wybór kosztuje powrót przez stronę.
+
+**Komentarz Ally:** „Każde »a może sauna?« kończy się jego wyjściem z restauracji. Ile razy można zaczynać rozmowę od nowa?”
 
 ### 5.7 Kryteria akceptacji sceny
 - [ ] Zła wersja przeładowuje stronę przy każdej zmianie pola wyboru i odtwarza stan wszystkich pól.
@@ -263,14 +274,14 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
   - przycisk **„Zapisz termin”**.
 - Po „Zapisz termin” region statusu (obecny od początku): **„Zapisano termin: 12.12.2026”**. Fokus zostaje na przycisku. Walidacji poprawności daty w tej scenie **nie robimy** (to temat randek 8 i 9). Jeśli któreś pole jest puste: „Uzupełnij dzień, miesiąc i rok.”
 
-### 6.2 Zła wersja (`/demo/06/6c-bad`)
+### 6.2 Zła wersja (`/demo/06/6c`)
 - **Błąd:**
   - po wpisaniu 2 znaków w „Dzień” fokus **sam przeskakuje** do „Miesiąc”,
   - po wpisaniu 2 znaków w „Miesiąc” fokus **sam przeskakuje** do „Rok”,
   - Backspace w pustym polu **nie cofa** do poprzedniego pola (zwykłe zachowanie przeglądarki, nic nie dodajemy).
 - Wszystko inne identyczne jak w dobrej wersji.
 
-### 6.3 Dobra wersja (`/demo/06/6c-good`)
+### 6.3 Dobra wersja (`/demo/06/6c-fixed`)
 - Brak automatycznego przeskakiwania. Między polami przechodzi się Tabem, kiedy użytkownik chce.
 
 ### 6.4 Kroki testera
@@ -288,6 +299,8 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 ### 6.6 Werdykt
 - 🟡 **Żółta flaga:** przeszkadza w wypełnianiu i prowokuje błędy, ale nie blokuje całkowicie.
 
+**Komentarz Ally:** „Kończenie zdań za kogoś bywa urocze tylko w filmach. Tu kończy się pomyłką w dacie wyjazdu.”
+
 ### 6.7 Kryteria akceptacji sceny
 - [ ] Zła wersja przenosi fokus po 2 znakach w polach „Dzień” i „Miesiąc”, także przy wklejaniu.
 - [ ] Obie wersje mają identyczną grupę, podpowiedź i etykiety.
@@ -299,7 +312,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 **Cel:** pokazać, że zmiana kontekstu nie jest zakazana, jeśli użytkownik jest uprzedzony, a fokus i komunikaty są dobrze obsłużone.
 
-**Typ:** pojedyncza wersja (`/demo/06/6d`), baner: „**Dobra wersja z uprzedzeniem.** Tak można, choć da się jeszcze wygodniej.”
+**Typ:** pojedyncza wersja (`/demo/06/6d`), czyli wersja do testu, z banerem wersji do testu (3.1). Bez wersji poprawionej. Na stronie randki ma pytanie „Twój werdykt: test 6D” i przycisk „Porównaj z Ally” (D-037).
 
 ### 7.1 Elementy
 - Nagłówek `h1`: „Co zjemy po drodze?”
@@ -328,7 +341,9 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - ✅ **Zielona flaga:** zgodne z 3.2.2, bo użytkownik wie z wyprzedzeniem, co się stanie.
 - 💬 **Do przegadania:** na Windows strzałki odświeżają listę przy każdej opcji. Przycisk „Pokaż miejsca” byłby wygodniejszy. Na TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.
 
-**Ally:** „Widzisz? Zapytał, uprzedził, poczekał na Ciebie. Z takim można jechać na weekend”.
+> 🔧 Notatka dla zespołu: w porównaniu „Porównaj z Ally” odpowiedzią Ally jest ✅ Zielona flaga. 💬 Do przegadania to uwaga do werdyktu, nie odpowiedź.
+
+**Komentarz Ally:** „Widzisz? Zapytał, uprzedził, poczekał na Ciebie. Z takim można jechać na weekend.”
 
 ### 7.6 Kryteria akceptacji sceny
 - [ ] Uprzedzenie jest widoczne przed listą i odczytywane razem z nią.
@@ -339,7 +354,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ## 8. Ramka „Dlaczego różne werdykty?” (na stronie randki, przy 6A)
 
-> Ten sam kod może działać inaczej w różnych systemach, przeglądarkach i czytnikach ekranu. W scenie 6A ta sama lista na Windows blokuje wybór, a na telefonie z TalkBack tylko przeszkadza. Dlatego testujemy na więcej niż jednym zestawie, a w raporcie podajemy, gdzie występuje problem.
+> Ten sam kod może działać inaczej w różnych systemach, przeglądarkach i czytnikach ekranu. W teście 6A ta sama lista na Windows blokuje wybór, a na telefonie z TalkBack tylko przeszkadza. Dlatego testujemy na więcej niż jednym zestawie, a w raporcie podajemy, gdzie występuje problem.
 
 ---
 

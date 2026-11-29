@@ -34,7 +34,7 @@ W Netlify wybierz Add new project → Import an existing project → GitHub → 
 
 ## Krok 7: Dema, każda scena osobno
 
-> Na gałęzi feat/date-06-scene-6a zbuduj dema /demo/06/6a-bad i /demo/06/6a-good dokładnie według docs/scenarios/date-06.md, sekcje 3 i 4. Zła wersja ma zawierać tylko opisany błąd. Na koniec podaj mi kroki testu.
+> Na gałęzi feat/date-06-scene-6a zbuduj dema /demo/06/6a i /demo/06/6a-fixed dokładnie według docs/scenarios/date-06.md, sekcje 3 i 4. Zła wersja ma zawierać tylko opisany błąd. Na koniec podaj mi kroki testu.
 
 Powtórz ten prompt dla 6B (sekcja 5), 6C (sekcja 6) i 6D (sekcja 7), zmieniając nazwę gałęzi i numery sekcji.
 

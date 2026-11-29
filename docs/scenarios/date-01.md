@@ -49,11 +49,11 @@ Każde pole formularza (pole tekstowe, lista, obszar tekstowy, pole wyboru, przy
 
 | Scena | Tytuł | Jedno zdanie | Linki |
 |---|---|---|---|
-| 1A | Jak masz na imię? | Pola bez żadnej etykiety. | `/demo/01/1a-bad` · `/demo/01/1a-good` |
-| 1B | Placeholder znika | Placeholder w roli etykiety. | `/demo/01/1b-bad` · `/demo/01/1b-good` |
-| 1C | Trzy kółka | Przyciski opcji bez podpisów. | `/demo/01/1c-bad` · `/demo/01/1c-good` |
-| 1D | „To kiedy?” | Grupa opcji bez pytania. | `/demo/01/1d-bad` · `/demo/01/1d-good` |
-| 1E | Tajemnicze gwiazdki | Gwiazdki bez wyjaśnienia. | `/demo/01/1e-bad` · `/demo/01/1e-good` |
+| 1A | Jak masz na imię? | Pola bez żadnej etykiety. | `/demo/01/1a` · `/demo/01/1a-fixed` |
+| 1B | Placeholder znika | Placeholder w roli etykiety. | `/demo/01/1b` · `/demo/01/1b-fixed` |
+| 1C | Trzy kółka | Przyciski opcji bez podpisów. | `/demo/01/1c` · `/demo/01/1c-fixed` |
+| 1D | „To kiedy?” | Grupa opcji bez pytania. | `/demo/01/1d` · `/demo/01/1d-fixed` |
+| 1E | Tajemnicze gwiazdki | Gwiazdki bez wyjaśnienia. | `/demo/01/1e` · `/demo/01/1e-fixed` |
 
 ### 2.5 Jak sprawdzić?
 
@@ -119,10 +119,10 @@ Opcje: Rano · Po południu · Wieczorem. Pytanie: **„Kiedy możemy się spotk
 - Kontekst: „Pan Kontakt prosi o wiadomość. Spróbuj zgadnąć, czego od Ciebie chce.” (dobra wersja: „Pan Kontakt prosi o wiadomość.”)
 - Formularz z 3.1.
 
-### 4.2 Zła wersja (`/demo/01/1a-bad`)
+### 4.2 Zła wersja (`/demo/01/1a`)
 - **Błąd:** trzy pola **bez etykiet**: brak `label`, `aria-label`, `aria-labelledby`, `title` i `placeholder`. Wizualnie trzy puste ramki jedna pod drugą.
 
-### 4.3 Dobra wersja (`/demo/01/1a-good`)
+### 4.3 Dobra wersja (`/demo/01/1a-fixed`)
 - Widoczne etykiety z 3.1 nad polami, powiązane przez `<label for>`.
 
 ### 4.4 Kroki testera
@@ -153,11 +153,11 @@ Opcje: Rano · Po południu · Wieczorem. Pytanie: **„Kiedy możemy się spotk
 - Kontekst: „Pan Kontakt przysłał kolegę, Placeholdera, żeby się za niego przedstawił.”
 - Formularz z 3.1.
 
-### 5.2 Zła wersja (`/demo/01/1b-bad`)
+### 5.2 Zła wersja (`/demo/01/1b`)
 - **Błąd:** brak `label`. Każde pole ma tylko `placeholder` o treści etykiety: „Twoje imię”, „Twój e-mail”, „Wiadomość”.
 - Kolor placeholdera: domyślny przeglądarki (bez podnoszenia kontrastu), bo tak zwykle wygląda w praktyce.
 
-### 5.3 Dobra wersja (`/demo/01/1b-good`)
+### 5.3 Dobra wersja (`/demo/01/1b-fixed`)
 - Widoczne etykiety nad polami (jak 1A dobra), bez placeholderów.
 
 ### 5.4 Kroki testera
@@ -192,10 +192,10 @@ Opcje: Rano · Po południu · Wieczorem. Pytanie: **„Kiedy możemy się spotk
 - `fieldset` z `legend` **„Jak wolisz się kontaktować?”** (w obu wersjach, bo grupa to temat 1D).
 - Trzy przyciski opcji z 3.2, przycisk **„Zapisz”**, region statusu: „Zapisano: [opcja]” (dobra) / „Zapisano: opcja [numer]” (zła, bo nie ma nazwy).
 
-### 6.2 Zła wersja (`/demo/01/1c-bad`)
+### 6.2 Zła wersja (`/demo/01/1c`)
 - **Błąd:** opcje **bez tekstu**. Przy każdym kółku tylko ikona (`aria-hidden="true"`), brak `label` i jakiejkolwiek nazwy.
 
-### 6.3 Dobra wersja (`/demo/01/1c-good`)
+### 6.3 Dobra wersja (`/demo/01/1c-fixed`)
 - Każda opcja ma `label` z tekstem („Telefon”, „E-mail”, „SMS”) i ikonę obok (dekoracyjną).
 
 ### 6.4 Kroki testera
@@ -224,10 +224,10 @@ Opcje: Rano · Po południu · Wieczorem. Pytanie: **„Kiedy możemy się spotk
 - Kontekst: „Pan Kontakt rzuca: »To kiedy?«. Zgadnij, o co pyta.” (dobra wersja: „Pan Kontakt pyta, kiedy możecie się spotkać.”)
 - Trzy przyciski opcji z 3.3, **każda z podpisem**, przycisk „Zapisz”, region statusu: „Zapisano: [opcja]”.
 
-### 7.2 Zła wersja (`/demo/01/1d-bad`)
+### 7.2 Zła wersja (`/demo/01/1d`)
 - **Błąd:** brak widocznego pytania, brak `fieldset`/`legend` i brak `role="group"` z nazwą. Same trzy podpisane opcje.
 
-### 7.3 Dobra wersja (`/demo/01/1d-good`)
+### 7.3 Dobra wersja (`/demo/01/1d-fixed`)
 - `fieldset` z widoczną `legend` **„Kiedy możemy się spotkać?”**
 
 ### 7.4 Kroki testera
@@ -259,10 +259,10 @@ Opcje: Rano · Po południu · Wieczorem. Pytanie: **„Kiedy możemy się spotk
 - Formularz z 3.1. Pola „Twoje imię” i „Twój e-mail” są obowiązkowe: gwiazdka w etykiecie („Twoje imię *”) i atrybut `required` w obu wersjach. „Wiadomość” jest opcjonalna.
 - Walidacja: natywna przeglądarki (`required`), identycznie w obu wersjach.
 
-### 8.2 Zła wersja (`/demo/01/1e-bad`)
+### 8.2 Zła wersja (`/demo/01/1e`)
 - **Błąd:** brak wyjaśnienia, co oznacza gwiazdka.
 
-### 8.3 Dobra wersja (`/demo/01/1e-good`)
+### 8.3 Dobra wersja (`/demo/01/1e-fixed`)
 - Nad formularzem, przed pierwszym polem: **„* oznacza pole obowiązkowe”**.
 
 ### 8.4 Kroki testera

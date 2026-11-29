@@ -51,9 +51,9 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 
 | Scena | Tytuł | Jedno zdanie | Linki |
 |---|---|---|---|
-| 2A | Podaj mi datę | Pole daty bez żadnej informacji o formacie. | `/demo/02/2a-bad` · `/demo/02/2a-good` |
-| 2B | Mignęło i zniknęło | Wymagania tylko w placeholderze. | `/demo/02/2b-bad` · `/demo/02/2b-good` |
-| 2C | Na samym dole strony | Instrukcja daleko od pola. | `/demo/02/2c-bad` · `/demo/02/2c-good` |
+| 2A | Podaj mi datę | Pole daty bez żadnej informacji o formacie. | `/demo/02/2a` · `/demo/02/2a-fixed` |
+| 2B | Mignęło i zniknęło | Wymagania tylko w placeholderze. | `/demo/02/2b` · `/demo/02/2b-fixed` |
+| 2C | Na samym dole strony | Instrukcja daleko od pola. | `/demo/02/2c` · `/demo/02/2c-fixed` |
 
 ### 2.5 Jak sprawdzić?
 
@@ -107,10 +107,10 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 | Poprawny format | DD.MM.RRRR, np. 12.12.2026 (dwie cyfry dnia, dwie miesiąca, cztery roku, kropki) |
 | Komunikat błędu | „Wpisz datę w formacie DD.MM.RRRR, np. 12.12.2026.” |
 
-### 4.1 Zła wersja (`/demo/02/2a-bad`)
+### 4.1 Zła wersja (`/demo/02/2a`)
 - **Błąd:** brak jakiejkolwiek informacji o formacie: bez instrukcji, przykładu i placeholdera.
 
-### 4.2 Dobra wersja (`/demo/02/2a-good`)
+### 4.2 Dobra wersja (`/demo/02/2a-fixed`)
 - Pod etykietą, nad polem, instrukcja powiązana przez `aria-describedby`: **„Format: DD.MM.RRRR, np. 12.12.2026”**.
 
 ### 4.3 Kroki testera
@@ -142,10 +142,10 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 | Poprawny format | dokładnie 9 cyfr, bez spacji i bez +48 |
 | Komunikat błędu | „Numer musi mieć 9 cyfr, bez spacji i bez +48.” |
 
-### 5.1 Zła wersja (`/demo/02/2b-bad`)
+### 5.1 Zła wersja (`/demo/02/2b`)
 - **Błąd:** wymaganie jest **tylko w placeholderze**: „9 cyfr, bez spacji, bez +48”. Etykieta jest (to nie randka 1), ale instrukcji poza placeholderem nie ma. Kolor placeholdera domyślny.
 
-### 5.2 Dobra wersja (`/demo/02/2b-good`)
+### 5.2 Dobra wersja (`/demo/02/2b-fixed`)
 - Instrukcja pod etykietą, powiązana przez `aria-describedby`: **„9 cyfr, bez spacji i bez +48, np. 600100200”**. Bez placeholdera.
 
 ### 5.3 Kroki testera
@@ -179,11 +179,11 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 | Zasada | od 1 do 6 osób. Większe grupy rezerwują telefonicznie |
 | Komunikat błędu | „Online rezerwujemy stoliki dla 1–6 osób. Większą grupę zarezerwuj telefonicznie.” |
 
-### 6.1 Zła wersja (`/demo/02/2c-bad`)
+### 6.1 Zła wersja (`/demo/02/2c`)
 - **Błąd:** zasada jest tylko w stopce strony, pod sekcją „Regulamin rezerwacji” (`h2`), po kilku akapitach innego tekstu regulaminu (3 krótkie akapity wypełniacza, np. o godzinach otwarcia i odwoływaniu rezerwacji): „Rezerwacje online przyjmujemy dla 1–6 osób. Większe grupy prosimy o kontakt telefoniczny.”
 - Przy polu brak instrukcji.
 
-### 6.2 Dobra wersja (`/demo/02/2c-good`)
+### 6.2 Dobra wersja (`/demo/02/2c-fixed`)
 - Ta sama stopka z regulaminem **i** instrukcja przy polu, powiązana przez `aria-describedby`: **„Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.”**
 
 ### 6.3 Kroki testera

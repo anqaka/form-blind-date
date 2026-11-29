@@ -49,7 +49,7 @@ Nie buduj innych randek, dopóki `docs/decisions.md` nie zmieni etapu. Strona st
 
 - Foldery, pliki, komponenty, zmienne, klasy CSS, nazwy gałęzi i opisy commitów: **po angielsku**.
 - Cała treść widoczna dla użytkownika: **po polsku**. `<html lang="pl">`.
-- Adresy URL oparte na numerach: `/dates/06`, `/demo/06/6a-bad` (decyzja D-019).
+- Adresy URL oparte na numerach: `/dates/06`, wersja do testu `/demo/06/6a`, wersja poprawiona `/demo/06/6a-fixed` (decyzje D-019, D-038). Adresy dem nie zdradzają odpowiedzi.
 
 ### Docelowa struktura
 
@@ -88,6 +88,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Działa przy powiększeniu do 400% i szerokości 320 px, bez przewijania w poziomie.
 - Obsługa `prefers-color-scheme` (tryb ciemny) i `prefers-reduced-motion`.
 - Werdykty (flagi) zawsze mają tekst. Emoji to tylko dodatek, oznaczony `aria-hidden="true"`. Nigdy nie przekazuj znaczenia samym kolorem.
+- Ikony (D-039): SVG w obrysie, w kolorze tekstu, `aria-hidden="true"` i `focusable="false"`, zawsze obok tekstu, nigdy zamiast niego; emoji tylko dla flag. Ta sama ikona zawsze znaczy to samo: lupa = link do wersji do testu, zaznaczenie w kółku = link do wersji poprawionej, strzałka w lewo = link powrotu.
 - `@media print` dla stron randek (czytelny wydruk bez nawigacji).
 
 ## Zasady dem (najważniejsze)
@@ -95,9 +96,10 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 1. **Jeden błąd na demo.** Zła wersja zawiera wyłącznie błąd opisany w scenariuszu, a wszystko inne jest w niej poprawne.
 2. **Para bliźniaków.** Zła i dobra wersja mają identyczną treść, układ i pola. Różnią się tylko badaną cechą. Wspólne fragmenty wydziel do komponentów, żeby wersje się nie rozjechały.
 3. **Każde demo to osobna, pełna strona** pod `/demo/...`, z `DemoLayout`, który zawiera:
-   - baner „Zła wersja: celowy błąd” albo „Dobra wersja” (tekstem, nie tylko kolorem),
-   - link „Wróć do randki”, dostępny z klawiatury **przed** formularzem demo,
-   - informację: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
+   - baner (tekstem, nie tylko kolorem): „Wersja do testu. Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.” albo „Wersja poprawiona. Tak powinno to działać.” (D-037),
+   - link „Wróć do testu 6A” (ze strzałką w lewo jako ikoną), dostępny z klawiatury **przed** formularzem demo, prowadzi do karty testu na stronie randki,
+   - informację: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
+   - tylko na wersji poprawionej: link „Zobacz wersję do testu” na dole. Wersja do testu nie linkuje do wersji poprawionej, bo zdradzałaby odpowiedź.
 4. **Nic nie opuszcza przeglądarki.** Formularze wysyłają się metodą GET do tej samej strony albo są przechwytywane w JS.
 5. **Żadnych pułapek klawiaturowych**, także w złych wersjach.
 6. Strony demo mają `<meta name="robots" content="noindex">`.
@@ -110,6 +112,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Śmiejemy się z formularzy, nigdy z ludzi ani z niepełnosprawności.
 - Użytkownik to „Ty”, bez założeń o płci. Unikaj form rodzajowych w tekstach skierowanych do „Ty”, chyba że scenariusz podaje je dosłownie.
 - Narratorka: **Ally**, swatka (gra słów: a11y).
+- W tekstach dla użytkownika ćwiczenie to „test” („Test 6A”). Słowo „scena” tylko w sekcji „Scena”, czyli w opowieści (D-037).
 - Numery wewnętrzne (D-…, P-…, O-…) i fragmenty oznaczone „🔧 Notatka dla zespołu” nigdy nie trafiają na stronę (D-027).
 
 ## Git

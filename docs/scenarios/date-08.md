@@ -66,11 +66,11 @@ Gdy formularz wykryje błąd, musi **wskazać pole** i **opisać błąd tekstem*
 
 | Scena | Tytuł | Jedno zdanie | Linki |
 |---|---|---|---|
-| 8A | Foch | Błąd zaznaczony tylko kolorem. | `/demo/08/8a-bad` · `/demo/08/8a-good` |
-| 8B | „Nieprawidłowe dane” | Ogólny komunikat bez wskazania pola. | `/demo/08/8b-bad` · `/demo/08/8b-good` |
-| 8C | Zapominalski | Błąd znika, zanim zostanie poprawiony. | `/demo/08/8c-bad` · `/demo/08/8c-good` |
-| 8D | Pamiętliwy | Błąd zostaje po poprawieniu. | `/demo/08/8d-bad` · `/demo/08/8d-good` |
-| 8E | Obrażony z góry | Pole „nieprawidłowe”, zanim cokolwiek wpiszesz. | `/demo/08/8e-bad` · `/demo/08/8e-good` |
+| 8A | Foch | Błąd zaznaczony tylko kolorem. | `/demo/08/8a` · `/demo/08/8a-fixed` |
+| 8B | „Nieprawidłowe dane” | Ogólny komunikat bez wskazania pola. | `/demo/08/8b` · `/demo/08/8b-fixed` |
+| 8C | Zapominalski | Błąd znika, zanim zostanie poprawiony. | `/demo/08/8c` · `/demo/08/8c-fixed` |
+| 8D | Pamiętliwy | Błąd zostaje po poprawieniu. | `/demo/08/8d` · `/demo/08/8d-fixed` |
+| 8E | Obrażony z góry | Pole „nieprawidłowe”, zanim cokolwiek wpiszesz. | `/demo/08/8e` · `/demo/08/8e-fixed` |
 
 ### 2.5 Jak sprawdzić?
 
@@ -150,8 +150,8 @@ Każda zła wersja odbiera **jeden** z tych elementów (opis w scenach).
 ## 4. Scena 8A: „Foch”
 
 - Kontekst: „Pan Rejestracja czerwienieje. Ale nie mówi, o co chodzi.”
-- **Zła (`/demo/08/8a-bad`). Błąd:** po wysłaniu pola z błędem mają **tylko czerwoną ramkę**: bez tekstu, ikony, `aria-invalid` i `aria-describedby`. Fokus przechodzi na pierwsze pole z błędem (jak w bazie).
-- **Dobra (`/demo/08/8a-good`):** zachowanie bazowe.
+- **Zła (`/demo/08/8a`). Błąd:** po wysłaniu pola z błędem mają **tylko czerwoną ramkę**: bez tekstu, ikony, `aria-invalid` i `aria-describedby`. Fokus przechodzi na pierwsze pole z błędem (jak w bazie).
+- **Dobra (`/demo/08/8a-fixed`):** zachowanie bazowe.
 
 **Kroki testera:**
 1. Wpisz e-mail bez „@”, zostaw imię puste i naciśnij „Zapisz nas”.
@@ -173,8 +173,8 @@ Każda zła wersja odbiera **jeden** z tych elementów (opis w scenach).
 ## 5. Scena 8B: „Nieprawidłowe dane”
 
 - Kontekst: „Pan Rejestracja mówi tylko: »Nieprawidłowe dane«. Które?”
-- **Zła (`/demo/08/8b-bad`). Błąd:** po wysłaniu z błędami nad formularzem pojawia się jeden komunikat w `role="alert"`: **„Nieprawidłowe dane. Popraw formularz.”** Przy polach nie ma żadnych oznaczeń (bez ramek, tekstów i `aria-invalid`). Fokus zostaje na przycisku.
-- **Dobra (`/demo/08/8b-good`):** zachowanie bazowe.
+- **Zła (`/demo/08/8b`). Błąd:** po wysłaniu z błędami nad formularzem pojawia się jeden komunikat w `role="alert"`: **„Nieprawidłowe dane. Popraw formularz.”** Przy polach nie ma żadnych oznaczeń (bez ramek, tekstów i `aria-invalid`). Fokus zostaje na przycisku.
+- **Dobra (`/demo/08/8b-fixed`):** zachowanie bazowe.
 
 🔧 Notatka dla zespołu: tu zła wersja różni się od bazy także fokusem (zostaje na przycisku), bo nie ma pola, na które można by go przenieść. To naturalna konsekwencja tego wzorca, a nie drugi błąd.
 
@@ -193,8 +193,8 @@ Każda zła wersja odbiera **jeden** z tych elementów (opis w scenach).
 ## 6. Scena 8C: „Zapominalski”
 
 - Kontekst: „Pan Rejestracja zapomina o problemie, gdy tylko odwrócisz wzrok.”
-- **Zła (`/demo/08/8c-bad`). Błąd:** jak w bazie, ale tekst błędu, ramka i `aria-invalid` **znikają przy wyjściu z pola** (blur), nawet jeśli wartość nadal jest błędna.
-- **Dobra (`/demo/08/8c-good`):** zachowanie bazowe.
+- **Zła (`/demo/08/8c`). Błąd:** jak w bazie, ale tekst błędu, ramka i `aria-invalid` **znikają przy wyjściu z pola** (blur), nawet jeśli wartość nadal jest błędna.
+- **Dobra (`/demo/08/8c-fixed`):** zachowanie bazowe.
 
 **Kroki testera:**
 1. Zostaw wszystkie pola puste i naciśnij „Zapisz nas”. Fokus trafi na „Twoje imię”.
@@ -214,8 +214,8 @@ Każda zła wersja odbiera **jeden** z tych elementów (opis w scenach).
 ## 7. Scena 8D: „Pamiętliwy”
 
 - Kontekst: „Pan Rejestracja długo pamięta Ci błąd, nawet gdy już wszystko naprawisz.”
-- **Zła (`/demo/08/8d-bad`). Błąd:** jak w bazie, ale po poprawieniu wartości **tekst błędu, ramka i `aria-invalid` zostają** aż do kolejnego naciśnięcia „Zapisz nas”.
-- **Dobra (`/demo/08/8d-good`):** zachowanie bazowe.
+- **Zła (`/demo/08/8d`). Błąd:** jak w bazie, ale po poprawieniu wartości **tekst błędu, ramka i `aria-invalid` zostają** aż do kolejnego naciśnięcia „Zapisz nas”.
+- **Dobra (`/demo/08/8d-fixed`):** zachowanie bazowe.
 
 **Kroki testera:**
 1. Wpisz e-mail „ola” i naciśnij „Zapisz nas”.
@@ -232,8 +232,8 @@ Każda zła wersja odbiera **jeden** z tych elementów (opis w scenach).
 ## 8. Scena 8E: „Obrażony z góry”
 
 - Kontekst: „Pan Rejestracja obraża się, zanim w ogóle cokolwiek powiesz.”
-- **Zła (`/demo/08/8e-bad`). Błąd:** od załadowania strony wszystkie trzy pola mają **`aria-invalid="true"`**, choć niczego jeszcze nie wpisano. Wizualnie nic tego nie zdradza. Reszta jak w bazie.
-- **Dobra (`/demo/08/8e-good`):** zachowanie bazowe.
+- **Zła (`/demo/08/8e`). Błąd:** od załadowania strony wszystkie trzy pola mają **`aria-invalid="true"`**, choć niczego jeszcze nie wpisano. Wizualnie nic tego nie zdradza. Reszta jak w bazie.
+- **Dobra (`/demo/08/8e-fixed`):** zachowanie bazowe.
 
 **Kroki testera:**
 1. Wejdź na stronę i przejdź Tabem do pierwszego pola, nic nie wpisując.
@@ -255,9 +255,9 @@ Każda zła wersja odbiera **jeden** z tych elementów (opis w scenach).
 
 | Etap | URL | Kontekst | Zachowanie | Werdykt |
 |---|---|---|---|---|
-| 1. Foch | `/demo/08/8a-sulk` | „Pan Rejestracja czerwienieje. Ale nie mówi, o co chodzi.” | jak 8A zła | 🚩 Czerwona flaga |
-| 2. Po prośbie | `/demo/08/8a-generic` | „Po prośbie, żeby powiedział, o co chodzi.” | czerwone ramki jak w etapie 1 **plus** komunikat nad formularzem w `role="alert"`: „Nieprawidłowe dane. Popraw formularz.” Bez tekstów przy polach i bez `aria-invalid`. Fokus zostaje na przycisku | 🚩 Czerwona flaga |
-| 3. Idealnie | `/demo/08/8a-good` | „Za trzecim razem: mówi, co i gdzie.” | zachowanie bazowe | ✅ Zielona flaga |
+| 1. Foch | `/demo/08/8a-1` | „Pan Rejestracja czerwienieje. Ale nie mówi, o co chodzi.” | jak 8A zła | 🚩 Czerwona flaga |
+| 2. Po prośbie | `/demo/08/8a-2` | „Po prośbie, żeby powiedział, o co chodzi.” | czerwone ramki jak w etapie 1 **plus** komunikat nad formularzem w `role="alert"`: „Nieprawidłowe dane. Popraw formularz.” Bez tekstów przy polach i bez `aria-invalid`. Fokus zostaje na przycisku | 🚩 Czerwona flaga |
+| 3. Idealnie | `/demo/08/8a-fixed` | „Za trzecim razem: mówi, co i gdzie.” | zachowanie bazowe | ✅ Zielona flaga |
 
    Linki „dalej” na dole stron: „Poproś, żeby powiedział, o co chodzi” · „Daj mu jeszcze jedną szansę” · „Wróć do randki 8”.
 
@@ -270,10 +270,10 @@ Każda zła wersja odbiera **jeden** z tych elementów (opis w scenach).
 
 | Scena | Tytuł | Jedno zdanie | Linki |
 |---|---|---|---|
-| 8A | Foch i „Nieprawidłowe dane” | Historia poprawki w trzech etapach. | Etap 1: `/demo/08/8a-sulk` · Etap 2: `/demo/08/8a-generic` · Etap 3: `/demo/08/8a-good` |
-| 8B | Zapominalski | Błąd znika, zanim zostanie poprawiony. | `/demo/08/8b-bad` · `/demo/08/8b-good` |
-| 8C | Pamiętliwy | Błąd zostaje po poprawieniu. | `/demo/08/8c-bad` · `/demo/08/8c-good` |
-| 8D | Obrażony z góry | Pole „nieprawidłowe”, zanim cokolwiek wpiszesz. | `/demo/08/8d-bad` · `/demo/08/8d-good` |
+| 8A | Foch i „Nieprawidłowe dane” | Historia poprawki w trzech etapach. | Etap 1: `/demo/08/8a-1` · Etap 2: `/demo/08/8a-2` · Etap 3: `/demo/08/8a-fixed` |
+| 8B | Zapominalski | Błąd znika, zanim zostanie poprawiony. | `/demo/08/8b` · `/demo/08/8b-fixed` |
+| 8C | Pamiętliwy | Błąd zostaje po poprawieniu. | `/demo/08/8c` · `/demo/08/8c-fixed` |
+| 8D | Obrażony z góry | Pole „nieprawidłowe”, zanim cokolwiek wpiszesz. | `/demo/08/8d` · `/demo/08/8d-fixed` |
 
 ---
 

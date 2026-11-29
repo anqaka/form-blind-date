@@ -96,16 +96,20 @@ Od góry do dołu:
 
 ### 5.1 Karta mikro-sceny (D-032)
 
-1. Tytuł i jedno zdanie opisu.
-2. Linki do dem: **„Zła wersja”** / **„Dobra wersja”**, w scenach etapowych **„Etap N: Nazwa (zła wersja)”** / **„(dobra wersja)”** (D-028).
-3. **„Twój werdykt”:** przy **każdej złej wersji** (w scenach etapowych przy każdym złym etapie) grupa przycisków opcji (`fieldset` i `legend`). Opcje: 🚩 Czerwona flaga · 🟡 Żółta flaga · 💬 Do przegadania · ✅ Zielona flaga (emoji ukryte przed czytnikiem). Dobrej wersji nie oceniamy. Scena tylko z dobrą wersją (np. 6D) nie ma pytania ani przycisku.
-   - legenda w parze: **„Twój werdykt: zła wersja 6A”**,
-   - legenda w scenie etapowej: **„Twój werdykt: 7A, Etap 2, Megafon”**,
+W tekstach dla użytkownika ćwiczenie to **„test”** („Test 6A”, „Twój werdykt: test 6A”). Słowo „scena” zostaje tylko w sekcji „Scena”, czyli w opowieści (D-037). W dokumentacji i w kodzie „scena” (`scene`) zostaje.
+
+1. Tytuł w formie **„Test 6A: Dokąd jedziemy?”** i jedno zdanie opisu (D-037).
+2. Pod opisem jeden link: **„Wersja do testu”**. Bez linku do wersji poprawionej, bo zdradzałby odpowiedź. W scenach etapowych (randki 7 i 8) każdy zły etap ma własny link **„Wersja do testu: Etap N, Nazwa”** (D-037). Przy linkach do dem ikony (SVG w obrysie, w kolorze tekstu, ukryte przed czytnikiem): lupa przy „Wersja do testu”, zaznaczenie w kółku przy „Wersja poprawiona”. Ikona stoi zawsze obok tekstu, nigdy zamiast niego. Linki pozostają podkreślone (D-039).
+3. **„Twój werdykt”:** przy **każdej wersji do testu** (w scenach etapowych przy każdym złym etapie) grupa przycisków opcji (`fieldset` i `legend`). Opcje: 🚩 Czerwona flaga · 🟡 Żółta flaga · 💬 Do przegadania · ✅ Zielona flaga (emoji ukryte przed czytnikiem). Wersji poprawionej nie oceniamy. Scena tylko z wersją do testu (np. 6D, zielona flaga z uprzedzeniem) też ma pytanie i przycisk.
+   - legenda: **„Twój werdykt: test 6A”**,
+   - legenda w scenie etapowej: **„Twój werdykt: test 7A, Etap 2, Megafon”**,
    - wybór opcji tylko zapisuje werdykt: bez przeładowania, bez przeniesienia fokusa i bez automatycznego porównania (nasza strona też musi spełniać 3.2.2).
 4. Przycisk **„Porównaj z Ally”**, **jeden przy każdej grupie werdyktu** (także w scenach etapowych). Po naciśnięciu fokus zostaje na przycisku, a region komunikatu (`role="status"`, obecny od załadowania strony) pokazuje jeden z tekstów z 5.4. Potem rozwija się sekcja **„Werdykt swatki Ally”**. Bez punktów i bez oceniania.
 5. Sekcja rozwijana **„Werdykt swatki Ally”** (`<details>`, dostępna też bez wybierania werdyktu):
-   - werdykt Ally, przy scenach zależnych od platformy **dla każdej platformy**, z dopiskiem **„(Twoja platforma)”** przy platformie testera,
-   - ramki przypięte do sceny lub werdyktu (np. „Dlaczego różne werdykty?”, „Z życia audytora”, komentarz Ally). Ramka „Dlaczego różne werdykty?” zostaje na stronie randki, w tej sekcji, bo wyjaśnia werdykt, a nie odczyt.
+   - werdykt Ally, przy scenach zależnych od platformy **dla każdej platformy**, z dopiskiem **„(Twoja platforma)”** przy platformie testera. Tekst werdyktu to pierwsze, rzeczowe zdanie,
+   - **komentarz Ally** (pole `allyComment`): jeden na test, po werdykcie, a przy werdyktach dla platform raz, po wszystkich (D-037),
+   - ramki przypięte do sceny lub werdyktu (np. „Dlaczego różne werdykty?”, „Z życia audytora”). Ramka „Dlaczego różne werdykty?” zostaje na stronie randki, w tej sekcji, bo wyjaśnia werdykt, a nie odczyt,
+   - link **„Wersja poprawiona”**. W scenach etapowych tylko w werdykcie ostatniego złego etapu (prowadzi do końcowego, dobrego etapu). Scena bez wersji poprawionej (np. 6D) nie ma tego linku.
 
 Werdykt Ally jest w części rozwijanej celowo: widoczny od razu zdradzałby odpowiedź. Odczyty czytnika ekranu są na stronach demo (patrz 6), też zwinięte.
 
@@ -167,21 +171,29 @@ Gdy ten sam kod daje różne skutki na różnych platformach, pokazujemy werdykt
 
 ## 6. Strona demo (mikro-scena)
 
-Każda wersja (zła i dobra) to osobna, pełna strona `/demo/NN/<scena>-bad` albo `-good`. Zawiera:
-1. link „Wróć do randki” (przed formularzem),
-2. baner: „Zła wersja: celowy błąd” albo „Dobra wersja”,
+Każda wersja (do testu i poprawiona) to osobna, pełna strona. Adresy nie zdradzają odpowiedzi (D-038):
+- wersja do testu: `/demo/06/6a` (bez przyrostka), wersja poprawiona: `/demo/06/6a-fixed`,
+- pojedynczy test: `/demo/06/6d`,
+- etapy: `/demo/07/7a-1`, `/demo/07/7a-2`, `/demo/07/7a-3`, a końcowy, dobry etap: `/demo/07/7a-fixed`,
+- kilka wersji poprawionych: `/demo/07/7e-fixed-focus`, `/demo/07/7e-fixed-status`.
+
+Strona demo zawiera:
+1. link **„Wróć do testu 6A”** ze strzałką w lewo (ikona, ukryta przed czytnikiem), przed formularzem, prowadzi do karty testu na stronie randki (D-037, D-039),
+2. baner:
+   - wersja do testu (także pojedyncza, np. 6D): **„Wersja do testu. Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.”**,
+   - wersja poprawiona: **„Wersja poprawiona. Tak powinno to działać.”**,
 3. informację „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
 4. krótki kontekst sceny (1–2 zdania),
 5. formularz demo,
 6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście,
-7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji. Odczyt drugiej wersji jest na stronie bliźniaczej (punkt 8),
-8. link do drugiej wersji („Zobacz dobrą wersję” / „Zobacz złą wersję”).
+7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” w „Werdykt swatki Ally” (5.1),
+8. tylko na stronie wersji poprawionej: link na dole **„Zobacz wersję do testu”** z ikoną lupy. Strona wersji do testu nie ma linku do wersji poprawionej, bo zdradzałby odpowiedź (D-037).
 
 Zasady dem: patrz `CLAUDE.md` → „Zasady dem”.
 
 Typy scen:
-- **interaktywna:** para zła/dobra,
-- **pojedyncza:** jedna wersja (np. 6D, „zielona flaga z uprzedzeniem”),
+- **interaktywna:** para: wersja do testu (zła) i wersja poprawiona (dobra),
+- **pojedyncza:** tylko wersja do testu (np. 6D, „zielona flaga z uprzedzeniem”), z pytaniem „Twój werdykt”,
 - **opis przypadku:** karta bez dema (D-014): co zastaliśmy → dlaczego to problem → jak sprawdzić w prawdziwym serwisie → werdykt → co by pomogło.
 
 ---
@@ -216,7 +228,7 @@ Rodzina Formularzowskich, wersja angielska, nagrania audio czytnika, analityka, 
 
 ## 8. Kryteria akceptacji pilota (randka 6)
 
-1. Działa szkielet: strona startowa, lista randek (6 aktywna, reszta „Wkrótce”), strona randki 6 i 7 stron demo (6A, 6B, 6C: zła i dobra wersja, 6D: jedna).
+1. Działa szkielet: strona startowa, lista randek (6 aktywna, reszta „Wkrótce”), strona randki 6 i 7 stron demo (6A, 6B, 6C: wersja do testu i wersja poprawiona, 6D: jedna wersja do testu).
 2. Strona randki 6 ma strukturę z sekcji 5 (10 elementów), w tym działającą sekcję „Twoja kolej” z wyborem platformy, zapisem werdyktów i porównaniem z Ally.
 3. Każda zła wersja rzeczywiście zawiera opisany błąd i **tylko ten błąd**.
 4. Każda dobra wersja przechodzi test klawiaturą (Windows, macOS) oraz z czytnikami: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (D-021).

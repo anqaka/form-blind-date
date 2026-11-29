@@ -58,11 +58,11 @@ Gdy formularz coś zmienia na stronie (pokazuje wyniki wyszukiwania, dodaje pole
 
 | Scena | Tytuł | Jedno zdanie | Linki |
 |---|---|---|---|
-| 7A | Co ugotujemy? | Wyszukiwanie przepisu w czterech etapach przemiany Pani Tajemniczej. | Etap 1: `/demo/07/7a-silent` · Etap 2: `/demo/07/7a-megaphone` · Etap 3: `/demo/07/7a-distracted` · Etap 4: `/demo/07/7a-good` |
-| 7B | Masz jakieś alergie? | Pole, które pojawia się po wyborze opcji. | `/demo/07/7b-bad` · `/demo/07/7b-good` |
-| 7C | Gdzie wysłać listę zakupów? | Komunikat o błędzie: cichy, natrętny i w sam raz. | `/demo/07/7c-silent` · `/demo/07/7c-megaphone` · `/demo/07/7c-good` |
-| 7D | Umówmy się | Podsumowanie błędów po wysłaniu formularza. | `/demo/07/7d-bad` · `/demo/07/7d-good` |
-| 7E | Umówione! | Komunikat sukcesu: zgubiony i dwa dobre sposoby. | `/demo/07/7e-bad` · `/demo/07/7e-good-focus` · `/demo/07/7e-good-status` |
+| 7A | Co ugotujemy? | Wyszukiwanie przepisu w czterech etapach przemiany Pani Tajemniczej. | Etap 1: `/demo/07/7a-1` · Etap 2: `/demo/07/7a-2` · Etap 3: `/demo/07/7a-3` · Etap 4: `/demo/07/7a-fixed` |
+| 7B | Masz jakieś alergie? | Pole, które pojawia się po wyborze opcji. | `/demo/07/7b` · `/demo/07/7b-fixed` |
+| 7C | Gdzie wysłać listę zakupów? | Komunikat o błędzie: cichy, natrętny i w sam raz. | `/demo/07/7c-1` · `/demo/07/7c-2` · `/demo/07/7c-fixed` |
+| 7D | Umówmy się | Podsumowanie błędów po wysłaniu formularza. | `/demo/07/7d` · `/demo/07/7d-fixed` |
+| 7E | Umówione! | Komunikat sukcesu: zgubiony i dwa dobre sposoby. | `/demo/07/7e` · `/demo/07/7e-fixed-focus` · `/demo/07/7e-fixed-status` |
 
 ### 2.5 Jak sprawdzić? (kroki na stronie randki)
 
@@ -158,10 +158,10 @@ Pierogi ruskie · Placki ziemniaczane · Bigos domowy · Żurek na zakwasie · G
 
 | Etap | URL | Kontekst | Zachowanie komunikatu | Werdykt |
 |---|---|---|---|---|
-| 1. Milczy | `/demo/07/7a-silent` | „Pani Tajemnicza uśmiecha się tajemniczo.” | **brak** regionu komunikatów. Lista się zmienia, czytnik nie dostaje żadnej informacji | 🚩 Czerwona flaga |
-| 2. Megafon | `/demo/07/7a-megaphone` | „Po prośbie, żeby mówiła, co się dzieje.” | region `aria-live="assertive"` obecny od początku. Treść aktualizowana **przy każdym** zdarzeniu `input`, bez opóźnienia: „N przepisów” | 🟡 Żółta flaga |
-| 3. Roztargniona | `/demo/07/7a-distracted` | „Po prośbie, żeby się uspokoiła.” | element z `role="status"` **tworzony i wstawiany do strony dopiero przy pierwszej zmianie** (wcześniej go nie ma), a kolejne aktualizacje podmieniają go na nowy element. Komunikat z opóźnieniem jak w etapie 4 | 🟡 Żółta flaga |
-| 4. Idealnie | `/demo/07/7a-good` | „Za czwartym razem: czeka, aż skończysz.” | region `role="status"` **obecny od załadowania strony**, pusty. Komunikat ok. **500 ms po ostatnim znaku** | ✅ Zielona flaga |
+| 1. Milczy | `/demo/07/7a-1` | „Pani Tajemnicza uśmiecha się tajemniczo.” | **brak** regionu komunikatów. Lista się zmienia, czytnik nie dostaje żadnej informacji | 🚩 Czerwona flaga |
+| 2. Megafon | `/demo/07/7a-2` | „Po prośbie, żeby mówiła, co się dzieje.” | region `aria-live="assertive"` obecny od początku. Treść aktualizowana **przy każdym** zdarzeniu `input`, bez opóźnienia: „N przepisów” | 🟡 Żółta flaga |
+| 3. Roztargniona | `/demo/07/7a-3` | „Po prośbie, żeby się uspokoiła.” | element z `role="status"` **tworzony i wstawiany do strony dopiero przy pierwszej zmianie** (wcześniej go nie ma), a kolejne aktualizacje podmieniają go na nowy element. Komunikat z opóźnieniem jak w etapie 4 | 🟡 Żółta flaga |
+| 4. Idealnie | `/demo/07/7a-fixed` | „Za czwartym razem: czeka, aż skończysz.” | region `role="status"` **obecny od załadowania strony**, pusty. Komunikat ok. **500 ms po ostatnim znaku** | ✅ Zielona flaga |
 
 ### 4.3 Komunikaty (etapy 3 i 4)
 - wyniki: „Znaleźliśmy N przepisów” (odmiana wg 3.3), np. „Znaleźliśmy 4 przepisy”,
@@ -213,14 +213,14 @@ Pierogi ruskie · Placki ziemniaczane · Bigos domowy · Żurek na zakwasie · G
 - Wybór „Nie” po „Tak” usuwa pole warunkowe.
 - Po wysłaniu (obie wersje identycznie): jeśli „Tak” i puste pole, działa natywna walidacja przeglądarki (`required`). W przeciwnym razie region statusu pod przyciskiem pokazuje: „Zapisane. Gotujemy bez: [wpis]” albo „Zapisane. Gotujemy bez ograniczeń.”
 
-### 5.2 Zła wersja (`/demo/07/7b-bad`)
+### 5.2 Zła wersja (`/demo/07/7b`)
 - **Błąd:**
   - pole warunkowe jest w kodzie (DOM) **na końcu formularza, za przyciskiem „Gotujemy!”**, a wizualnie wyświetla się pod pytaniem (np. przez CSS `order` w kontenerze flex lub grid),
   - **brak komunikatu** o pojawieniu się pola,
   - opcja „Tak” **bez** opisu „Zapytamy, na co”.
 - Kolejność Tab: „Tak” → „Gotujemy!” → „Na co masz alergię?”.
 
-### 5.3 Dobra wersja (`/demo/07/7b-good`)
+### 5.3 Dobra wersja (`/demo/07/7b-fixed`)
 - Pole warunkowe jest w DOM **zaraz po grupie**, przed przyciskiem.
 - Opcja „Tak” ma opis powiązany przez `aria-describedby`: **„Zapytamy, na co.”**
 - Po wyborze „Tak” region statusu (obecny od początku) ogłasza: **„Dodano pole: Na co masz alergię?”**. Po wyborze „Nie”: **„Usunięto pole: Na co masz alergię?”**
@@ -266,9 +266,9 @@ Pierogi ruskie · Placki ziemniaczane · Bigos domowy · Żurek na zakwasie · G
 
 | Etap | URL | Zachowanie | Werdykt |
 |---|---|---|---|
-| 1. Milczy | `/demo/07/7c-silent` | po wyjściu z pola e-mail (blur) pod polem pojawia się czerwony tekst błędu **z ikoną ostrzeżenia**, ale **niepowiązany** z polem (bez `aria-describedby`), **bez** `aria-invalid` i **bez** komunikatu dla czytnika | 🚩 Czerwona flaga |
-| 2. Megafon | `/demo/07/7c-megaphone` | od pierwszego znaku, przy **każdym** zdarzeniu `input`, gdy wartość jest niepoprawna: tekst błędu w elemencie `role="alert"` aktualizowany za każdym razem (ogłaszany przy każdej literze). Pole ma `aria-invalid` i `aria-describedby`, tak jak w etapie 3 | 🟡 Żółta flaga |
-| 3. Idealnie | `/demo/07/7c-good` | błąd dopiero po wyjściu z pola (blur): pole dostaje `aria-invalid="true"` i `aria-describedby` wskazujące tekst błędu. Region statusu (obecny od początku) ogłasza krótko: **„E-mail: brakuje znaku @”** | ✅ Zielona flaga |
+| 1. Milczy | `/demo/07/7c-1` | po wyjściu z pola e-mail (blur) pod polem pojawia się czerwony tekst błędu **z ikoną ostrzeżenia**, ale **niepowiązany** z polem (bez `aria-describedby`), **bez** `aria-invalid` i **bez** komunikatu dla czytnika | 🚩 Czerwona flaga |
+| 2. Megafon | `/demo/07/7c-2` | od pierwszego znaku, przy **każdym** zdarzeniu `input`, gdy wartość jest niepoprawna: tekst błędu w elemencie `role="alert"` aktualizowany za każdym razem (ogłaszany przy każdej literze). Pole ma `aria-invalid` i `aria-describedby`, tak jak w etapie 3 | 🟡 Żółta flaga |
+| 3. Idealnie | `/demo/07/7c-fixed` | błąd dopiero po wyjściu z pola (blur): pole dostaje `aria-invalid="true"` i `aria-describedby` wskazujące tekst błędu. Region statusu (obecny od początku) ogłasza krótko: **„E-mail: brakuje znaku @”** | ✅ Zielona flaga |
 
 ### 6.3 Kroki testera
 1. Wpisz „ola” w polu e-mail.
@@ -312,10 +312,10 @@ Pierogi ruskie · Placki ziemniaczane · Bigos domowy · Żurek na zakwasie · G
 - Aktywacja linku w podsumowaniu przenosi fokus do pola.
 - Poprawne wysłanie: region statusu „Umówione!” (szczegóły sukcesu to scena 7E).
 
-### 7.2 Zła wersja (`/demo/07/7d-bad`)
+### 7.2 Zła wersja (`/demo/07/7d`)
 - **Błąd:** po wysłaniu z błędami **fokus zostaje na przycisku**, a podsumowanie **nie jest ogłaszane** (brak regionu live i brak przeniesienia fokusa).
 
-### 7.3 Dobra wersja (`/demo/07/7d-good`)
+### 7.3 Dobra wersja (`/demo/07/7d-fixed`)
 - Po wysłaniu z błędami **fokus przechodzi na kontener podsumowania** (`tabindex="-1"`, z nagłówkiem w środku). Czytnik odczytuje nagłówek i listę.
 
 ### 7.4 Kroki testera
@@ -352,9 +352,9 @@ Pierogi ruskie · Placki ziemniaczane · Bigos domowy · Żurek na zakwasie · G
 
 | Wersja | URL | Zachowanie po „Umówmy się” | KS | Werdykt |
 |---|---|---|---|---|
-| Zła | `/demo/07/7e-bad` | formularz **znika** (usunięty z DOM), w jego miejscu zwykły akapit z tekstem sukcesu. Fokus „ginie” razem z przyciskiem. Brak komunikatu | — | 🟡 Żółta flaga |
-| Dobra: fokus | `/demo/07/7e-good-focus` | formularz znika, w jego miejscu nagłówek `h2` z tekstem sukcesu (`tabindex="-1"`), a **fokus przechodzi na nagłówek** | zarządzanie fokusem (2.4.3) | ✅ Zielona flaga |
-| Dobra: komunikat | `/demo/07/7e-good-status` | formularz **zostaje**, a region statusu pod przyciskiem (obecny od początku) ogłasza tekst sukcesu. **Fokus zostaje na przycisku** | **4.1.3** | ✅ Zielona flaga |
+| Zła | `/demo/07/7e` | formularz **znika** (usunięty z DOM), w jego miejscu zwykły akapit z tekstem sukcesu. Fokus „ginie” razem z przyciskiem. Brak komunikatu | — | 🟡 Żółta flaga |
+| Dobra: fokus | `/demo/07/7e-fixed-focus` | formularz znika, w jego miejscu nagłówek `h2` z tekstem sukcesu (`tabindex="-1"`), a **fokus przechodzi na nagłówek** | zarządzanie fokusem (2.4.3) | ✅ Zielona flaga |
+| Dobra: komunikat | `/demo/07/7e-fixed-status` | formularz **zostaje**, a region statusu pod przyciskiem (obecny od początku) ogłasza tekst sukcesu. **Fokus zostaje na przycisku** | **4.1.3** | ✅ Zielona flaga |
 
 ### 8.3 Kroki testera
 1. Naciśnij „Umówmy się”.
