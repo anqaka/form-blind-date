@@ -1,0 +1,122 @@
+---
+/**
+ * Test 6B „Co musi być na miejscu?” (docs/scenarios/date-06.md, section 5). One component for both
+ * versions, so they cannot drift apart (CLAUDE.md, "Zasady dem" 2). Plain DOM, no framework.
+ *
+ * Shared: GET form to the same page with fieldset + legend, 4 checkboxes (table 3.3), the hidden
+ * field zmiana=1, the button „Zapisz wybory”, a status region present from page load and
+ * „Twoje wybory”. The button works the same in both versions (5.2): it updates „Twoje wybory” and
+ * says „Zapisano wybory: …”, without a reload; focus stays on the button.
+ * Opening the page with ?zmiana=1 restores the checkboxes and „Twoje wybory” while the page loads.
+ *
+ * The one difference (the bug, 5.2): in the test version every change of a checkbox submits the
+ * form, so the page reloads. After the reload „Pan Filtr zmienił rezerwację!” + „Teraz: …” appears
+ * right before the form (ReloadNotice: plain content, not a live region). Focus is NOT moved.
+ */
+import { amenities, listText, texts } from '../../../data/demos/06b';
+import type { DemoKind } from '../../../data/scenes';
+import ReloadNotice from '../ReloadNotice.astro';
+
+interface Props {
+  version: DemoKind;
+}
+
+const { version } = Astro.props;
+
+/**
+ * Every combination of checked boxes (16), keyed by the checked values in list order („sauna,psy”),
+ * with its finished texts, so the inline script below needs no grammar of its own.
+ */
+const combos: Record<string, { choices: string; changed: string }> = {};
+for (let mask = 0; mask < 1 << amenities.length; mask++) {
+  const picked = amenities.filter((_, i) => mask & (1 << i));
+  const list = listText(picked.map((a) => a.label));
+  combos[picked.map((a) => a.value).join(',')] = { choices: texts.choices(list), changed: texts.changedText(list) };
+}
+---
+
+<div data-demo-6b data-version={version} class="flex flex-col gap-6">
+  {version === 'test' && <ReloadNotice />}
+
+  <form method="get" data-form class="flex flex-col gap-4">
+    <input type="hidden" name={texts.sentName} value={texts.sentValue} />
+    <fieldset class="flex flex-col gap-1">
+      <legend class="font-semibold">{texts.legend}</legend>
+      {
+        amenities.map((a) => (
+          <label class="choice-option self-start">
+            <input type="checkbox" name={texts.name} value={a.value} class="size-5 accent-link" />
+            <span>{a.label}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {texts.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first (5.1). Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+
+  <section aria-labelledby="twoje-wybory" class="flex flex-col gap-2">
+    <h2 id="twoje-wybory" class="text-2xl">{texts.choicesHeading}</h2>
+    <p data-choices>{texts.choices(undefined)}</p>
+  </section>
+</div>
+
+<!--
+  Restore ?zmiana=1&udogodnienia=… while the page is still loading (before the first paint and
+  before a screen reader starts reading), so the reloaded test page is complete from the start.
+-->
+<script is:inline define:vars={{ combos, order: amenities.map((a) => a.value), name: texts.name, sentName: texts.sentName, sentValue: texts.sentValue, changedHeading: texts.changedHeading }}>
+  (() => {
+    const root = document.querySelector('[data-demo-6b]');
+    const params = new URLSearchParams(location.search);
+    if (!root || params.get(sentName) !== sentValue) return;
+    const picked = params.getAll(name);
+    const checked = order.filter((value) => picked.includes(value));
+    root.querySelectorAll('input[type="checkbox"]').forEach((box) => (box.checked = checked.includes(box.value)));
+    const combo = combos[checked.join(',')];
+    root.querySelector('[data-choices]').textContent = combo.choices;
+    const notice = root.querySelector('[data-reload-notice]');
+    if (notice) {
+      notice.querySelector('[data-reload-heading]').textContent = changedHeading;
+      notice.querySelector('[data-reload-text]').textContent = combo.changed;
+      notice.hidden = false;
+    }
+  })();
+</script>
+
+<script>
+  import { amenities, listText, texts } from '../../../data/demos/06b';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-6b]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const boxes = [...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    const choices = root.querySelector<HTMLElement>('[data-choices]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+
+    // Both versions (5.2, 5.3): „Zapisz wybory” updates „Twoje wybory” and the status region,
+    // without a reload; focus stays on the button.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const list = listText(amenities.filter((a) => boxes.find((b) => b.value === a.value)?.checked).map((a) => a.label));
+      choices.textContent = texts.choices(list);
+      announce(status, [texts.saved(list)]);
+    });
+
+    if (root.dataset.version === 'test') {
+      // THE BUG (5.2): every change of a checkbox sends the form at once, so the page reloads.
+      // form.submit() skips the submit handler above, so this really reloads.
+      boxes.forEach((box) => box.addEventListener('change', () => form.submit()));
+    }
+  }
+</script>
