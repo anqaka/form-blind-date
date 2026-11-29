@@ -165,11 +165,24 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - Przycisk „Wybieram, gdzie chcę jechać” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu pod przyciskiem (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Jedźmy W góry!”** (nazwa kierunku dokładnie jak na liście).
 
 ### 4.4 Kroki testera
-1. Przejdź Tabem do listy „Dokąd jedziemy?”.
-2. Naciśnij **strzałkę w dół** jeden raz.
-3. Zanotuj, co się stało i gdzie jest fokus.
-4. Powtórz, otwierając listę: **Alt + strzałka w dół** (Windows) albo **VO + spacja** (macOS). Wybierz „Do Pragi” i zatwierdź Enterem.
-5. **TalkBack:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus TalkBack.
+
+Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie nazywa przycisku, który ma tylko wersja poprawiona.
+
+1. **Mysz:**
+   1. Kliknij listę „Dokąd jedziemy?” i wybierz „W góry”.
+   2. Zanotuj, czy zmieniło się coś poza wybraną wartością, np. przeładowanie strony albo komunikat.
+   3. Jeśli formularz ma przycisk, kliknij go i zanotuj, co się stało.
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Przejdź Tabem do listy „Dokąd jedziemy?”.
+   2. Naciśnij **strzałkę w dół** jeden raz. Na Windows strzałka od razu zmienia wartość, na macOS otwiera listę.
+   3. Zanotuj, co się stało i gdzie jest fokus.
+   4. Powtórz, otwierając listę: **Alt + strzałka w dół** (Windows) albo **strzałka w dół** (macOS). Wybierz „Do Pragi” i zatwierdź Enterem.
+   5. Jeśli formularz ma przycisk, przejdź do niego Tabem i naciśnij Enter. Zanotuj, gdzie jest fokus.
+3. **Czytnik ekranu:**
+   1. **NVDA:** przejdź Tabem do listy, posłuchaj, co czytnik ogłasza, i naciśnij strzałkę w dół. Zanotuj, co słychać i gdzie jest fokus.
+   2. **VoiceOver:** przejdź do listy, otwórz ją **VO + spacja**, wybierz „Do Pragi” i zatwierdź. Zanotuj, co słychać i gdzie jest kursor VoiceOver.
+   3. **TalkBack:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus TalkBack.
+   4. Jeśli formularz ma przycisk, naciśnij go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
 
 ### 4.5 Oczekiwany wynik (≈)
 
