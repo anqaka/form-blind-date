@@ -96,6 +96,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Śmiejemy się z formularzy, nigdy z ludzi ani z niepełnosprawności.
 - Użytkownik to „Ty”, bez założeń o płci. Unikaj form rodzajowych w tekstach skierowanych do „Ty”, chyba że scenariusz podaje je dosłownie.
 - Narratorka: **Ally**, swatka (gra słów: a11y).
+- Numery wewnętrzne (D-…, P-…, O-…) i uwagi redakcyjne ze scenariuszy nigdy nie trafiają na stronę.
 
 ## Git
 
