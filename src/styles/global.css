@@ -130,12 +130,12 @@
 }
 
 /*
- * Radio option (circle + emoji + label) in „Twój werdykt” and „Na czym testujesz?”.
+ * Radio or checkbox option (control + label): „Twój werdykt”, „Na czym testujesz?”, demo checkboxes.
  * Keyboard focus draws the shared focus ring around the whole option instead of the circle only.
  * The circle's own ring is removed only where :has() works, so there is always a visible ring.
  */
 @layer components {
-  .radio-option {
+  .choice-option {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -145,13 +145,13 @@
     cursor: pointer;
   }
 
-  .radio-option:has(input:focus-visible) {
+  .choice-option:has(input:focus-visible) {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
   }
 
   @supports selector(:has(*)) {
-    .radio-option input:focus-visible {
+    .choice-option input:focus-visible {
       outline: none;
     }
   }
