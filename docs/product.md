@@ -189,7 +189,7 @@ Strona demo zawiera:
 5. formularz demo,
 6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście,
 7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1),
-8. tylko na stronie wersji poprawionej: link na dole **„Zobacz wersję do testu”** z ikoną lupy. Strona wersji do testu nie ma linku do wersji poprawionej, bo zdradzałby odpowiedź (D-037).
+8. link na dole do drugiej wersji (D-040): na stronie wersji poprawionej **„Zobacz wersję do testu”** z ikoną lupy, na stronie wersji do testu **„Zobacz wersję poprawioną”** z ikoną zaznaczenia w kółku. Pojedynczy test bez wersji poprawionej (np. 6D) nie ma tego linku.
 
 Zasady dem: patrz `CLAUDE.md` → „Zasady dem”.
 

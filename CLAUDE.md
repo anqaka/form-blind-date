@@ -101,7 +101,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
    - baner (tekstem, nie tylko kolorem): „Wersja do testu. Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.” albo „Wersja poprawiona. Tak powinno to działać.” (D-037),
    - link „Wróć do testu 6A” (ze strzałką w lewo jako ikoną), dostępny z klawiatury **przed** formularzem demo, prowadzi do karty testu na stronie randki,
    - informację: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
-   - tylko na wersji poprawionej: link „Zobacz wersję do testu” na dole. Wersja do testu nie linkuje do wersji poprawionej, bo zdradzałaby odpowiedź.
+   - na dole link do drugiej wersji (D-040): „Zobacz wersję poprawioną” na wersji do testu, „Zobacz wersję do testu” na wersji poprawionej. Pojedynczy test bez wersji poprawionej (np. 6D) go nie ma.
 4. **Nic nie opuszcza przeglądarki.** Formularze wysyłają się metodą GET do tej samej strony albo są przechwytywane w JS.
 5. **Żadnych pułapek klawiaturowych**, także w złych wersjach.
 6. Strony demo mają `<meta name="robots" content="noindex">`.
