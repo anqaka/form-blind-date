@@ -99,7 +99,8 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Działa przy powiększeniu do 400% i szerokości 320 px, bez przewijania w poziomie.
 - Obsługa `prefers-color-scheme` (tryb ciemny) i `prefers-reduced-motion`.
 - Werdykty (flagi) zawsze mają tekst. Emoji to tylko dodatek, oznaczony `aria-hidden="true"`. Nigdy nie przekazuj znaczenia samym kolorem.
-- Ikony (D-039): SVG w obrysie, w kolorze tekstu, `aria-hidden="true"` i `focusable="false"`, zawsze obok tekstu, nigdy zamiast niego; emoji tylko dla flag. Ta sama ikona zawsze znaczy to samo: lupa = link do wersji do testu, zaznaczenie w kółku = link do wersji poprawionej, strzałka w lewo = link powrotu.
+- Ikony (D-039): SVG w obrysie, w kolorze tekstu, `aria-hidden="true"` i `focusable="false"`, zawsze obok tekstu, nigdy zamiast niego; emoji tylko dla flag. Ta sama ikona zawsze znaczy to samo: lupa = link do wersji do testu, zaznaczenie w kółku = link do wersji poprawionej, strzałka w lewo = link powrotu, kwadrat ze strzałką wychodzącą w prawo w górę (Lucide `external-link`) = link zewnętrzny.
+- **Linki zewnętrzne (D-049):** zawsze przez komponent `ExternalLink`: `target="_blank"` z `rel="noopener"`, ikona „link zewnętrzny” na początku linku (`aria-hidden="true"`, `focusable="false"`), ukryty tekst „ (otwiera się w nowej karcie)” po widocznym tekście (nazwa dostępna zaczyna się od widocznego tekstu) i podpowiedź „Otwiera się w nowej karcie” przy najechaniu i fokusie (znika po Esc, nie zasłania linku). Nigdy zwykłe `<a>` do innej domeny.
 - `@media print` dla stron randek (czytelny wydruk bez nawigacji).
 
 ## Zasady dem (najważniejsze)

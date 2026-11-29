@@ -1,0 +1,47 @@
+# Strona „O stronie” (`/about`)
+
+Status: **do akceptacji PO** · Treść na stronę słowo w słowo, z wyjątkiem pól w nawiasach kwadratowych, które PO uzupełnia przed publikacją.
+
+> **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” nie trafiają na stronę.
+
+🔧 Notatka dla zespołu: strona jest w pierwszej osobie, w formie żeńskiej, bo to głos autorki. Teksty skierowane do czytelnika są neutralne. Adres URL: `/about`. Link w stopce: „O stronie”. Link „Kontakt” w stopce prowadzi do sekcji `#kontakt` na tej stronie.
+
+---
+
+# O stronie
+
+## Po co ta strona
+
+„Randka w ciemno z formularzem” to strona edukacyjna o ręcznym testowaniu dostępności formularzy. Zamiast suchej listy kryteriów masz serię randek: każdy kandydat to formularz, a Twoim zadaniem jest sprawdzić, czy jest taki, za jakiego się podaje.
+
+Strona jest dla testerów i audytorów, ale też dla programistów, projektantów i wszystkich, którzy chcą zrozumieć, jak formularz działa z klawiaturą i czytnikiem ekranu.
+
+## Jak powstała
+
+Stworzyłam ją w wolnym czasie, na podstawie moich własnych wytycznych audytowych. Opracowałam je przez lata pracy przy audytach dostępności, w oparciu o standard WCAG.
+
+Przy scenariuszach i kodzie pomagała mi sztuczna inteligencja (Claude). Treści i dema sprawdzam sama, także z czytnikami ekranu, ale to projekt hobbystyczny, a nie oficjalny standard.
+
+Kod strony jest publiczny: [link do repozytorium na GitHubie].
+
+## Zanim zaczniesz: kilka zastrzeżeń
+
+- Strona może zawierać błędy, zarówno w treści, jak i w demach. Jeśli coś zauważysz, daj znać.
+- Krytyczność błędu (czerwona flaga, żółta flaga, do przegadania) to ocena, a nie wyrok. Zależy od kontekstu, użytkowników i platformy, więc nie wszyscy muszą się z nią zgadzać. Jeśli Twój werdykt różni się od werdyktu Ally, to nie znaczy, że jest zły. Ważne, żeby umieć go uzasadnić.
+- Odczyty czytników ekranu oznaczone „Przybliżony odczyt, do weryfikacji” nie zostały jeszcze sprawdzone na wszystkich zestawach. Czytniki zmieniają się zresztą z każdą aktualizacją.
+- Testuję na trzech zestawach, a nie na wszystkich możliwych. Dlaczego akurat na tych i jak dobrać zestawy do własnego projektu, opisuję na stronie [Na czym testować?](/test-setups).
+- Wersje do testu celowo zawierają błędy. Nie kopiuj z nich kodu.
+- Strona nie zastępuje WCAG ani profesjonalnego audytu.
+
+## Twoje dane
+
+Strona nie używa cookies ani analityki. Twoje werdykty i wybrana platforma zapisują się tylko w Twojej przeglądarce i nigdzie nie są wysyłane. Możesz je w każdej chwili wyczyścić.
+
+## Kontakt {#kontakt}
+
+Widzisz błąd, masz pomysł na nową randkę albo nie zgadzasz się z werdyktem Ally? Odezwij się:
+
+- [LinkedIn: imię i nazwisko] (link do profilu),
+- [zgłoś problem na GitHubie] (link do nowego zgłoszenia w repozytorium; wymaga konta na GitHubie).
+
+🔧 Notatka dla zespołu: link do GitHuba prowadzi do strony nowego zgłoszenia, np. `https://github.com/[nazwa]/form-blind-date/issues/new`. Przy obu linkach widoczny tekst mówi, dokąd prowadzą. Linki otwierają się w nowej karcie, jak wszystkie linki zewnętrzne (D-049).
