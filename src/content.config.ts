@@ -130,10 +130,15 @@ const scene = z
     }
   });
 
-/** A reading: label ("Zła wersja") is optional (7A has one column). */
+/**
+ * A reading: label ("Zła wersja") is optional (7A has one column).
+ * `platform`: the row belongs to one platform (e.g. „Po strzałce w dół (Windows)”), so the demo
+ * page can add „(Twoja platforma)” for the tester's platform. Rows about several platforms have none.
+ */
 const transcriptRow = z
   .object({
     situation: text.optional(),
+    platform: platformId.optional(),
     readings: z.array(z.object({ label: text.optional(), text })).min(1),
   })
   .refine((r) => r.readings.every((x) => x.label) || r.readings.every((x) => !x.label), {
