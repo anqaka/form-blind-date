@@ -1,0 +1,211 @@
+/**
+ * Content of the date pages (src/content/dates/NN.md).
+ *
+ * Frontmatter holds everything that components render (scenes and demo links, readings,
+ * verdicts, "Jak sprawdzić?", cheat sheet, callouts). The Markdown body holds continuous text:
+ * "## Scena" (with Ally's line) and "## A w formularzu to znaczy…".
+ *
+ * Built to fit dates 7 and 12 too: staged scenes, several good versions, case studies,
+ * callouts attached to a scene, a verdict or "Jak sprawdzić?", verdicts with or without a platform.
+ * Any wrong value stops the build with the name of the field.
+ */
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { wcag, type CriterionId } from './data/wcag';
+import { flags, type FlagType } from './data/flags';
+import { platformOrder } from './data/platforms';
+import { dates } from './data/dates';
+import { validateSceneLinks, type DemoScene } from './data/scenes';
+import { publicTextProblem } from './data/publicText';
+
+/** Text shown on the page: no internal numbers, no team notes, no standalone flag emoji. */
+const text = z
+  .string()
+  .trim()
+  .min(1)
+  .superRefine((value, ctx) => {
+    const problem = publicTextProblem(value);
+    if (problem) ctx.addIssue({ code: 'custom', message: problem });
+  });
+
+const criterionId = z.enum(Object.keys(wcag) as [CriterionId, ...CriterionId[]]);
+const flagType = z.enum(Object.keys(flags) as [FlagType, ...FlagType[]]);
+const platformId = z.enum(platformOrder as [string, ...string[]]);
+
+/** A tester step: text, or text with numbered sub-steps. */
+const step = z.union([text, z.object({ text, substeps: z.array(text).min(1) })]);
+
+/**
+ * A box or Ally's line next to a scene, a verdict or "Jak sprawdzić?".
+ * - why-different: „Dlaczego różne werdykty?” (D-016)
+ * - auditor: „Z życia audytora” (date 7)
+ * - ally: „**Ally:** „…”” (text includes the quotation marks)
+ * - note: a box with its own title (date 12, 12D)
+ * `link` attaches it to one demo link of the scene (date 7: next to stage 2 of 7A).
+ */
+const callout = z
+  .object({
+    kind: z.enum(['why-different', 'auditor', 'ally', 'note']),
+    title: text.optional(),
+    text,
+    link: z.string().optional(),
+  })
+  .refine((c) => c.kind !== 'note' || c.title, { message: 'a "note" callout needs a title' })
+  .refine((c) => c.kind !== 'ally' || !c.title, { message: 'an "ally" callout has no title' });
+
+const callouts = z.array(callout).default([]);
+
+/**
+ * One flag in a verdict. Optional: platform (6A), link (one flag per stage or version, 7A),
+ * subject (free text for a case with no demo, 12D), text (7A and 7C give only the flag).
+ */
+const verdictItem = z
+  .object({
+    flag: flagType,
+    text: text.optional(),
+    platform: platformId.optional(),
+    note: text.optional(),
+    link: z.string().optional(),
+    subject: text.optional(),
+  })
+  .refine((i) => !(i.platform && i.link), { message: 'use either platform or link, not both' });
+
+const demoLink = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/, 'link id: lowercase letters, digits and dashes'),
+  kind: z.enum(['bad', 'good']),
+  stage: z.number().int().positive().optional(),
+  label: text,
+  href: z.string().startsWith('/demo/'),
+});
+
+const externalLink = z.object({
+  intro: text.optional(),
+  label: text,
+  href: z.url(),
+  hreflang: z.string().optional(),
+});
+
+/** Case study without a demo (D-014, date 12, 12C). */
+const caseStudy = z.object({
+  found: text,
+  whyProblem: text,
+  howToCheck: z.array(step).min(1),
+  verdict: z.array(verdictItem).min(1),
+  whatWouldHelp: text,
+  links: z.array(externalLink).default([]),
+});
+
+const scene = z
+  .object({
+    id: z.string().regex(/^\d{1,2}[A-Z]$/, 'scene id like "6A"'),
+    title: text,
+    summary: text,
+    type: z.enum(['demo', 'case-study']).default('demo'),
+    links: z.array(demoLink).default([]),
+    caseStudy: caseStudy.optional(),
+    callouts,
+  })
+  .superRefine((s, ctx) => {
+    if (s.type === 'demo') {
+      if (s.caseStudy) ctx.addIssue({ code: 'custom', message: `${s.id}: only case-study scenes have caseStudy` });
+      try {
+        validateSceneLinks(s as DemoScene);
+      } catch (error) {
+        ctx.addIssue({ code: 'custom', message: (error as Error).message });
+      }
+    } else {
+      if (!s.caseStudy) ctx.addIssue({ code: 'custom', message: `${s.id}: a case-study scene needs caseStudy` });
+      if (s.links.length > 0) ctx.addIssue({ code: 'custom', message: `${s.id}: a case-study scene has no demo links` });
+    }
+    for (const c of s.callouts) {
+      if (c.link && !s.links.some((l) => l.id === c.link)) {
+        ctx.addIssue({ code: 'custom', message: `${s.id}: callout points to unknown link "${c.link}"` });
+      }
+    }
+  });
+
+/** A reading: label ("Zła wersja") is optional (7A has one column). */
+const transcriptRow = z
+  .object({
+    situation: text.optional(),
+    readings: z.array(z.object({ label: text.optional(), text })).min(1),
+  })
+  .refine((r) => r.readings.every((x) => x.label) || r.readings.every((x) => !x.label), {
+    message: 'in one row, either every reading has a label or none does',
+  });
+
+const dateSchema = z
+  .object({
+    number: z.number().int().min(1).max(12),
+    criteria: z.array(criterionId).min(1),
+    tools: text,
+    scenes: z.array(scene).min(1),
+    howToCheck: z.object({ steps: z.array(step).min(1), callouts }),
+    verdict: z.object({ items: z.array(verdictItem).min(1), callouts }),
+    transcripts: z.object({
+      verified: z.boolean().default(false),
+      scenes: z.array(z.object({ scene: z.string(), rows: z.array(transcriptRow).min(1) })).default([]),
+    }),
+    sceneVerdicts: z
+      .array(z.object({ scene: z.string(), items: z.array(verdictItem).min(1), callouts }))
+      .default([]),
+    cheatSheet: z.object({
+      techniques: z.array(z.object({ code: z.string().optional(), text })).default([]),
+      failures: z.array(z.object({ code: z.string(), text })).default([]),
+      related: z.array(z.object({ criterion: criterionId, note: text })).default([]),
+      links: z.array(externalLink).default([]),
+    }),
+  })
+  .superRefine((d, ctx) => {
+    const issue = (message: string) => ctx.addIssue({ code: 'custom', message });
+
+    // The date exists in src/data/dates.ts and has the same criteria (as a set).
+    const listed = dates.find((x) => x.number === d.number);
+    if (!listed) return issue(`date ${d.number} is not in src/data/dates.ts`);
+    const same = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+    if (!same(d.criteria, listed.criteria)) {
+      issue(`criteria ${d.criteria.join(', ')} differ from src/data/dates.ts (${listed.criteria.join(', ')})`);
+    }
+
+    // Scene ids are unique; scene ids start with the date number.
+    const sceneIds = new Set<string>();
+    const linkIds = new Set<string>();
+    for (const s of d.scenes) {
+      if (sceneIds.has(s.id)) issue(`duplicate scene id "${s.id}"`);
+      sceneIds.add(s.id);
+      if (!s.id.startsWith(String(d.number))) issue(`scene "${s.id}" does not belong to date ${d.number}`);
+      for (const l of s.links) {
+        if (linkIds.has(l.id)) issue(`duplicate link id "${l.id}"`);
+        linkIds.add(l.id);
+      }
+    }
+
+    // Readings and verdicts point to scenes (and links) that exist.
+    const sceneById = new Map(d.scenes.map((s) => [s.id, s]));
+    for (const t of d.transcripts.scenes) {
+      if (!sceneById.has(t.scene)) issue(`readings point to unknown scene "${t.scene}"`);
+    }
+    for (const v of d.sceneVerdicts) {
+      const s = sceneById.get(v.scene);
+      if (!s) {
+        issue(`verdict points to unknown scene "${v.scene}"`);
+        continue;
+      }
+      for (const item of v.items) {
+        if (item.link && !s.links.some((l) => l.id === item.link)) {
+          issue(`verdict for ${v.scene} points to unknown link "${item.link}"`);
+        }
+      }
+    }
+    for (const item of d.verdict.items) {
+      if (item.link || item.platform) issue('the general verdict has no platform or link');
+    }
+  });
+
+export const collections = {
+  dates: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/dates' }),
+    schema: dateSchema,
+  }),
+};
