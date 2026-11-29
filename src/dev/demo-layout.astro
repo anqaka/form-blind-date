@@ -1,7 +1,8 @@
 ---
 /** DEV PREVIEW ONLY (/dev/demo-layout/test|fixed|single, exists only in `pnpm dev`). */
 import DemoLayout from '../layouts/DemoLayout.astro';
-import { scene6A, scene6D } from './date06-sample';
+import { scene6A, scene6D, transcript6A, transcript6D } from './date06-sample';
+import { readingsForVersion } from '../data/readings';
 
 export function getStaticPaths() {
   return [{ params: { variant: 'test' } }, { params: { variant: 'fixed' } }, { params: { variant: 'single' } }];
@@ -9,14 +10,19 @@ export function getStaticPaths() {
 
 const variant = Astro.params.variant as 'test' | 'fixed' | 'single';
 const scene = variant === 'single' ? scene6D : scene6A;
+const kind = variant === 'fixed' ? 'fixed' : 'test';
+const readings = readingsForVersion(variant === 'single' ? transcript6D : transcript6A, kind);
 ---
 
 <DemoLayout
   date={6}
   sceneId={variant === 'single' ? '6D' : '6A'}
+  testTitle={scene.title}
   sceneTitle={scene.title}
   context={scene.context}
-  kind={variant === 'fixed' ? 'fixed' : 'test'}
+  kind={kind}
+  readings={readings}
+  readingsVerified={false}
   steps={scene.steps}
   testHref={variant === 'fixed' ? '/dev/demo-layout/test' : undefined}
   description="Podgląd DemoLayout (tylko lokalnie)."

@@ -1,8 +1,10 @@
 ---
 /**
- * Frame for every demo page (CLAUDE.md "Zasady dem", docs/product.md section 6, D-037 to D-039).
- * Order: h1 → „Wróć do testu 6A” → banner → information → context → form (slot)
- * → "Co sprawdzić" (<details>) → on corrected pages only: „Zobacz wersję do testu”.
+ * Frame for every demo page (CLAUDE.md "Zasady dem", docs/product.md section 6, D-036 to D-039).
+ * Order: breadcrumbs „Randka 6 › Test 6A” → h1 (from the test's scenario) → „Wróć do testu 6A”
+ * → banner → information → context → form (slot; a test may put its message right before the
+ * form) → "Co sprawdzić" → „Co mówi czytnik ekranu” → on corrected pages only: „Zobacz wersję do testu”.
+ * Page title: „Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”.
  * - The test page never links to the corrected version: it would give the answer away.
  *   For the same reason the banner, the tab title and the address never say "bad".
  * - Single tests (6D) are test pages.
@@ -12,6 +14,8 @@ import BaseLayout from './BaseLayout.astro';
 import TestSteps, { type TestStep } from '../components/TestSteps.astro';
 import InlineText from '../components/InlineText.astro';
 import IconLink from '../components/IconLink.astro';
+import DemoReadings from '../components/DemoReadings.astro';
+import type { DemoReadingRow } from '../data/readings';
 import { testCardId, type DemoKind } from '../data/scenes';
 
 interface Props {
@@ -19,7 +23,9 @@ interface Props {
   date: number;
   /** e.g. "6A" */
   sceneId: string;
-  /** Test h1, verbatim from the scenario. */
+  /** Name of the test, as on its card („Dokąd jedziemy?”), for the page title. */
+  testTitle: string;
+  /** h1 of the demo, verbatim from the test's scenario (part of the demo and its reading). */
   sceneTitle: string;
   /** 1–2 sentences of context. */
   context: string;
@@ -28,6 +34,9 @@ interface Props {
   steps: TestStep[];
   /** Corrected pages only: address of the test version („Zobacz wersję do testu”). */
   testHref?: string;
+  /** This version's readings (readingsForVersion). */
+  readings: DemoReadingRow[];
+  readingsVerified: boolean;
   description: string;
 }
 
@@ -35,19 +44,20 @@ const BANNERS: Record<DemoKind, { title: string; text: string; inTitle: string; 
   test: {
     title: 'Wersja do testu.',
     text: 'Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.',
-    inTitle: 'wersja do testu',
+    inTitle: 'Wersja do testu',
     // Neutral on purpose: a red edge would hint at the answer.
     border: 'border-border',
   },
   fixed: {
     title: 'Wersja poprawiona.',
     text: 'Tak powinno to działać.',
-    inTitle: 'wersja poprawiona',
+    inTitle: 'Wersja poprawiona',
     border: 'border-flag-green',
   },
 };
 
-const { date, sceneId, sceneTitle, context, kind, steps, testHref, description } = Astro.props;
+const { date, sceneId, testTitle, sceneTitle, context, kind, steps, testHref, readings, readingsVerified, description } =
+  Astro.props;
 
 if (kind === 'fixed' && !testHref) {
   throw new Error(`DemoLayout: the corrected version of ${sceneId} needs testHref.`);
@@ -58,10 +68,12 @@ if (kind === 'test' && testHref) {
 
 const banner = BANNERS[kind];
 const slug = String(date).padStart(2, '0');
-const pageTitle = `${sceneTitle} (${banner.inTitle}) · Randka ${date}`;
+// BaseLayout appends „· Randka w ciemno z formularzem”.
+const pageTitle = `Test ${sceneId}: ${testTitle} · ${banner.inTitle}`;
+const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { label: `Test ${sceneId}` }];
 ---
 
-<BaseLayout title={pageTitle} description={description} noindex platformSetting={false}>
+<BaseLayout title={pageTitle} description={description} breadcrumbs={breadcrumbs} noindex platformSetting={false}>
   <div class="flex max-w-3xl flex-col gap-6">
     <h1 class="text-3xl sm:text-4xl">{sceneTitle}</h1>
 
@@ -84,6 +96,8 @@ const pageTitle = `${sceneTitle} (${banner.inTitle}) · Randka ${date}`;
     <slot />
 
     <TestSteps steps={steps} collapsible />
+
+    <DemoReadings rows={readings} verified={readingsVerified} />
 
     {
       testHref && (

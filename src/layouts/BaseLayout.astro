@@ -12,7 +12,7 @@ interface Props {
   breadcrumbs?: Crumb[];
   /** For demo pages (CLAUDE.md, "Zasady dem" 6). */
   noindex?: boolean;
-  /** „Na czym testujesz?” in the footer. Off on demo pages (product.md 5.2). */
+  /** „Na czym testujesz?” in the footer. Off on demo pages (product.md 5.2), which only read the platform. */
   platformSetting?: boolean;
 }
 
@@ -42,17 +42,14 @@ const currentPath = normalise(Astro.url.pathname);
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
-    {
-      platformSetting && (
-        // Before first paint: mark the saved platform on <html>, so „Twoja kolej” does not flash.
-        <script is:inline define:vars={{ key: PLATFORM_KEY, ids: platformOrder }}>
-          try {
-            const saved = localStorage.getItem(key);
-            if (ids.includes(saved)) document.documentElement.dataset.testerPlatform = saved;
-          } catch {}
-        </script>
-      )
-    }
+    {/* Before first paint: mark the saved platform on <html>, so „Twoja kolej” does not flash.
+        Runs on every page, also on demo pages, which only read it („(Twoja platforma)”). */}
+    <script is:inline define:vars={{ key: PLATFORM_KEY, ids: platformOrder }}>
+      try {
+        const saved = localStorage.getItem(key);
+        if (ids.includes(saved)) document.documentElement.dataset.testerPlatform = saved;
+      } catch {}
+    </script>
   </head>
   <body class="flex min-h-screen flex-col">
     <a
