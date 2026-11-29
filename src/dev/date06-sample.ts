@@ -10,11 +10,16 @@ import type { DemoScene } from '../components/DemoLinks.astro';
 import type { TechniqueRef, CheatSheetLink } from '../components/CheatSheet.astro';
 
 // 2.4
+const pair = (id: string) => [
+  { id: `${id}-bad`, kind: 'bad' as const, label: 'Zła wersja', href: `/demo/06/${id}-bad` },
+  { id: `${id}-good`, kind: 'good' as const, label: 'Dobra wersja', href: `/demo/06/${id}-good` },
+];
+
 export const scenes: DemoScene[] = [
-  { id: '6A', title: 'Dokąd jedziemy?', summary: 'Lista, która sama decyduje, gdy tylko przejrzysz opcje.', bad: '/demo/06/6a-bad', good: '/demo/06/6a-good' },
-  { id: '6B', title: 'Co musi być na miejscu?', summary: 'Pole wyboru, które od razu wysyła formularz.', bad: '/demo/06/6b-bad', good: '/demo/06/6b-good' },
-  { id: '6C', title: 'Kiedy jedziemy?', summary: 'Data, która kończy zdanie za Ciebie.', bad: '/demo/06/6c-bad', good: '/demo/06/6c-good' },
-  { id: '6D', title: 'Co zjemy po drodze?', summary: 'Zmiana, o której wiesz z wyprzedzeniem.', single: { href: '/demo/06/6d', label: 'Zielona flaga z uprzedzeniem' } },
+  { id: '6A', title: 'Dokąd jedziemy?', summary: 'Lista, która sama decyduje, gdy tylko przejrzysz opcje.', links: pair('6a') },
+  { id: '6B', title: 'Co musi być na miejscu?', summary: 'Pole wyboru, które od razu wysyła formularz.', links: pair('6b') },
+  { id: '6C', title: 'Kiedy jedziemy?', summary: 'Data, która kończy zdanie za Ciebie.', links: pair('6c') },
+  { id: '6D', title: 'Co zjemy po drodze?', summary: 'Zmiana, o której wiesz z wyprzedzeniem.', links: [{ id: '6d', kind: 'good', label: 'Dobra wersja z uprzedzeniem', href: '/demo/06/6d' }] },
 ];
 
 // 2.5
@@ -42,7 +47,7 @@ export const howToCheck: TestStep[] = [
 ];
 
 export const tools =
-  'klawiatura, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (D-021)';
+  'klawiatura, czytniki ekranu: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome';
 
 // 2.6
 export const generalVerdict: VerdictItem[] = [
@@ -54,8 +59,8 @@ export const generalVerdict: VerdictItem[] = [
 // 4.6
 export const verdict6A: VerdictItem[] = [
   { flag: 'red', platform: 'windows', text: 'Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.' },
-  { flag: 'yellow', platform: 'macos', note: 'przewidywana, do potwierdzenia w pilocie', text: 'Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na czerwoną flagę.' },
-  { flag: 'yellow', platform: 'android', note: 'przewidywana, do potwierdzenia w pilocie', text: 'Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.' },
+  { flag: 'yellow', platform: 'macos', note: 'przewidywana, do potwierdzenia', text: 'Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na 🚩 czerwoną flagę.' },
+  { flag: 'yellow', platform: 'android', note: 'przewidywana, do potwierdzenia', text: 'Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.' },
 ];
 
 // 8
@@ -70,7 +75,7 @@ export const transcript6A: TranscriptRow[] = [
   { situation: 'Po przeładowaniu', readings: [{ label: bad, text: '≈ „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu' }, { label: good, text: 'brak przeładowania' }] },
   { situation: 'Po „Pokaż propozycje”', readings: [{ label: bad, text: 'nie dotyczy' }, { label: good, text: '≈ „Pokazano 4 propozycje: W góry”, fokus zostaje na przycisku' }] },
   { situation: 'Otwarcie listy i Enter (Windows, macOS)', readings: [{ label: bad, text: 'przeładowanie po zatwierdzeniu wyboru, skok na górę' }, { label: good, text: 'zmiana wartości, nic więcej' }] },
-  { situation: 'TalkBack: wybór w oknie wyboru', readings: [{ label: bad, text: 'po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu)' }, { label: good, text: '≈ „Do Pragi, lista rozwijana” (dokładna nazwa roli do zapisania w pilocie), nic więcej' }] },
+  { situation: 'TalkBack: wybór w oknie wyboru', readings: [{ label: bad, text: 'po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu)' }, { label: good, text: '≈ „Do Pragi, lista rozwijana”, nic więcej' }] },
 ];
 
 // 7.4
