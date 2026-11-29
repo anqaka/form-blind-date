@@ -129,7 +129,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ---
 
-## 4. Scena 6A: „Dokąd jedziemy?”
+## 4. Test 6A: „Dokąd jedziemy?”
 
 **Cel:** pokazać najczęstszy błąd 3.2.2, czyli zmianę strony w momencie zmiany wartości listy.
 
@@ -194,7 +194,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ---
 
-## 5. Scena 6B: „Co musi być na miejscu?”
+## 5. Test 6B: „Co musi być na miejscu?”
 
 **Cel:** pokazać, że zmiana stanu pola wyboru nie może wysyłać formularza.
 
@@ -243,7 +243,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ---
 
-## 6. Scena 6C: „Kiedy jedziemy?”
+## 6. Test 6C: „Kiedy jedziemy?”
 
 **Cel:** pokazać mniej oczywistą zmianę kontekstu: **automatyczne przeniesienie fokusa** podczas pisania (P-08).
 
@@ -295,7 +295,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ---
 
-## 7. Scena 6D: „Co zjemy po drodze?” (zielona flaga z uprzedzeniem)
+## 7. Test 6D: „Co zjemy po drodze?” (zielona flaga z uprzedzeniem)
 
 **Cel:** pokazać, że zmiana kontekstu nie jest zakazana, jeśli użytkownik jest uprzedzony, a fokus i komunikaty są dobrze obsłużone.
 

@@ -3,7 +3,7 @@
  * List of micro-scenes with links to their demos (docs/product.md section 5 point 6, D-028).
  * Visible link text says bad or good version ("Zła wersja", "Etap 2: Megafon (zła wersja)").
  * No flag emoji and no flag level on links: the level belongs to the verdict.
- * Hidden context ", scena 6A" lets a screen reader's list of links tell the scenes apart;
+ * Hidden context ", test 6A" lets a screen reader's list of links tell the scenes apart;
  * the visible text stays at the start of the name (KS 2.5.3).
  */
 import InlineText from './InlineText.astro';
@@ -33,7 +33,7 @@ scenes.forEach(validateSceneLinks);
     scenes.map((scene) => (
       <li class="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4">
         <Heading class="text-xl">
-          {scene.id}: {scene.title}
+          Test {scene.id}: {scene.title}
         </Heading>
         <p>
           <InlineText text={scene.summary} />
