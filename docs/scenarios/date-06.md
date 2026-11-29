@@ -162,7 +162,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ### 4.3 Dobra wersja (`/demo/06/6a-fixed`)
 - Zmiana wartości listy **niczego nie robi**.
-- Przycisk „Wybieram, gdzie chcę jechać” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu pod przyciskiem (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Jedźmy W góry!”** (nazwa kierunku dokładnie jak na liście).
+- Przycisk „Wybieram, gdzie chcę jechać” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu pod przyciskiem (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”** (nazwa kierunku dokładnie jak na liście). Komunikat mówi też, że zmienił się „Nasz plan”, bo ta zmiana treści inaczej nie byłaby ogłoszona (4.1.3).
 
 ### 4.4 Kroki testera
 
@@ -190,7 +190,7 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
 |---|---|---|
 | Po strzałce w dół (Windows) | od razu przeładowanie na „W góry”. Do „Do Pragi” nie da się dojść strzałkami | ≈ „W góry”, nic więcej się nie dzieje |
 | Po przeładowaniu | ≈ „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu | brak przeładowania |
-| Po „Wybieram, gdzie chcę jechać” | nie dotyczy | ≈ „Jedźmy W góry!”, fokus zostaje na przycisku |
+| Po „Wybieram, gdzie chcę jechać” | nie dotyczy | ≈ „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”, fokus zostaje na przycisku |
 | Otwarcie listy i Enter (Windows, macOS) | przeładowanie po zatwierdzeniu wyboru, skok na górę | zmiana wartości, nic więcej |
 | TalkBack: wybór w oknie wyboru | po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu) | ≈ „Do Pragi, lista rozwijana”, nic więcej |
 
