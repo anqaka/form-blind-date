@@ -1,0 +1,93 @@
+---
+/**
+ * Test 6C „Kiedy jedziemy?” (docs/scenarios/date-06.md, section 6). One component for both
+ * versions: the HTML is identical, only the script differs (CLAUDE.md, "Zasady dem" 1 and 2).
+ * Plain DOM, no framework.
+ *
+ * Shared: fieldset „Kiedy jedziemy?” with the hint „Na przykład 12 06 2026” (aria-describedby on the
+ * fieldset), three text fields with visible labels above them (Dzień, Miesiąc, Rok), inputmode
+ * numeric, no maxlength and no type="number" (so correcting is never blocked), the button
+ * „Zapisz termin” and a status region present from page load. The button says
+ * „Zapisano termin: 5.06.2026” (values as typed, trimmed, no validation) or
+ * „Uzupełnij dzień, miesiąc i rok.”; focus stays on the button.
+ *
+ * The one difference (the bug, 6.2): in the test version, after 2 characters in „Dzień” focus jumps
+ * to „Miesiąc”, and after 2 characters in „Miesiąc” to „Rok” (typing or pasting). Backspace in an
+ * empty field does nothing special (plain browser behaviour).
+ */
+import { fields, texts } from '../../../data/demos/06c';
+import type { DemoKind } from '../../../data/scenes';
+
+interface Props {
+  version: DemoKind;
+}
+
+const { version } = Astro.props;
+const widthClass = { 2: 'w-16', 4: 'w-24' } as const;
+---
+
+<div data-demo-6c data-version={version} class="flex flex-col gap-6">
+  <form data-form class="flex flex-col gap-4">
+    <fieldset aria-describedby="termin-podpowiedz" class="flex flex-col gap-2">
+      <legend class="font-semibold">{texts.legend}</legend>
+      <p id="termin-podpowiedz" class="text-muted">{texts.hint}</p>
+      <div class="flex flex-wrap gap-4">
+        {
+          fields.map((f) => (
+            <div class="flex flex-col gap-1">
+              <label for={f.name}>{f.label}</label>
+              <input
+                id={f.name}
+                name={f.name}
+                type="text"
+                inputmode="numeric"
+                class:list={['min-h-11 rounded-lg border-2 border-border bg-bg px-3 text-text', widthClass[f.chars]]}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </fieldset>
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {texts.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first (6.1). Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { texts } from '../../../data/demos/06c';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-6c]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const [day, month, year] = [...form.querySelectorAll<HTMLInputElement>('input')];
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+
+    // Both versions (6.1): no validation, values as typed; focus stays on the button.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const [d, m, y] = [day, month, year].map((input) => input.value.trim());
+      announce(status, [d && m && y ? texts.saved(d, m, y) : texts.missing]);
+    });
+
+    if (root.dataset.version === 'test') {
+      // THE BUG (6.2): after 2 characters, focus jumps to the next field by itself
+      // (also when pasting). Nothing is added for Backspace.
+      const jump = (from: HTMLInputElement, to: HTMLInputElement) =>
+        from.addEventListener('input', () => {
+          if (from.value.length >= 2) to.focus();
+        });
+      jump(day, month);
+      jump(month, year);
+    }
+  }
+</script>
