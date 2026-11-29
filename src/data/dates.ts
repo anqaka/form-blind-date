@@ -25,13 +25,13 @@ type DateInput = Omit<BlindDate, 'slug'>;
 
 const entries: DateInput[] = [
   { number: 1, title: 'Nie przedstawił się', candidateLabel: 'Kandydat', candidate: 'Pan Kontakt', context: 'formularz kontaktowy', area: 'Etykieta obecna', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'soon' },
-  { number: 2, title: 'Nie wiem, czego ode mnie oczekujesz', candidateLabel: 'Kandydatka', candidate: 'Pani Rezerwacja', context: 'rezerwacja wizyty', area: 'Pole posiada instrukcje', criteria: ['3.3.2'], status: 'soon' },
+  { number: 2, title: 'Nie wiem, czego ode mnie oczekujesz', candidateLabel: 'Kandydatka', candidate: 'Pani Rezerwacja', context: 'rezerwacja stolika na randkę', area: 'Pole posiada instrukcje', criteria: ['3.3.2'], status: 'soon' },
   { number: 3, title: 'Mówi ogólnikami', candidateLabel: 'Kandydat', candidate: 'Pan Ankieta', context: 'ankieta satysfakcji', area: 'Etykiety i instrukcje są zrozumiałe', criteria: ['3.3.2', '2.4.6'], status: 'soon' },
   { number: 4, title: 'Catfishing', candidateLabel: 'Kandydat', candidate: 'Pan Profil', context: 'edycja profilu', area: 'Etykieta i instrukcje zdefiniowane programistycznie', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'soon' },
   { number: 5, title: 'Pamięta, co lubisz', candidateLabel: 'Kandydatka', candidate: 'Pani Dostawa', context: 'adres wysyłki', area: 'Określenie pożądanej wartości', criteria: ['1.3.5'], status: 'soon' },
   { number: 6, title: 'Wychodzi z restauracji w połowie zdania', candidateLabel: 'Kandydat', candidate: 'Pan Filtr', context: 'planowanie wspólnego weekendu', area: 'Podczas wprowadzania danych', criteria: ['3.2.2'], status: 'active' },
   { number: 7, title: 'Nie mówi, co się zmieniło', candidateLabel: 'Kandydatka', candidate: 'Pani Tajemnicza', context: 'wspólne gotowanie', area: 'Walidacja dynamiczna i powiadomienie o zmianach', criteria: ['4.1.2', '4.1.3'], status: 'soon' },
-  { number: 8, title: 'Ma focha i nie mówi o co', candidateLabel: 'Kandydat', candidate: 'Pan Rejestracja', context: 'zakładanie konta', area: 'Identyfikacja błędów', criteria: ['3.3.1'], status: 'soon' },
+  { number: 8, title: 'Ma focha i nie mówi o co', candidateLabel: 'Kandydat', candidate: 'Pan Rejestracja', context: 'zapis na kurs tańca dla par', area: 'Identyfikacja błędów', criteria: ['3.3.1'], status: 'soon' },
   { number: 9, title: 'Mówi, co możesz poprawić', candidateLabel: 'Kandydatka', candidate: 'Pani Hasło', context: 'ustawianie hasła', area: 'Sugestie korekty błędów', criteria: ['3.3.3'], status: 'soon' },
   { number: 10, title: 'Oświadczyny na pierwszej randce', candidateLabel: 'Kandydat', candidate: 'Pan Zamówienie', context: 'koszyk i płatność', area: 'Zapobieganie błędom prawnym i finansowym', criteria: ['3.3.4'], status: 'soon' },
   { number: 11, title: 'Trzeci raz pyta, jak masz na imię', candidateLabel: 'Kandydatka', candidate: 'Pani Kreator', context: 'wieloetapowy wniosek', area: 'Ponowne wprowadzanie danych', criteria: ['3.3.7'], status: 'soon' },
