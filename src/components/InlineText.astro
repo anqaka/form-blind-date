@@ -5,12 +5,24 @@
  * - "≈" stays visible but is hidden from screen readers
  *   (otherwise NVDA reads "almost equal to" before every approximate reading).
  * Produces no other HTML, so it is safe for any string.
+ *
+ * Guard: flag emojis are not allowed in text. A flag must always be written as words
+ * ("czerwoną flagę"); components such as Verdict add the emoji next to the label themselves.
  */
+import { flags } from '../data/flags';
+
 interface Props {
   text: string;
 }
 
 const { text } = Astro.props;
+
+const flagEmoji = Object.values(flags).find((flag) => text.includes(flag.emoji));
+if (flagEmoji) {
+  throw new Error(
+    `Flag emoji "${flagEmoji.emoji}" found in text. Write the flag in words instead (e.g. "${flagEmoji.label.toLowerCase()}"): ${text}`,
+  );
+}
 
 const segments = text.split('**').map((chunk, index) => ({
   bold: index % 2 === 1,

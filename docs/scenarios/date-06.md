@@ -172,7 +172,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ### 4.6 Werdykt (osobny dla każdej platformy, D-016)
 - 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
-- 🟡 **Żółta flaga (przewidywana, do potwierdzenia w pilocie):** macOS (VoiceOver + Brave). Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na 🚩.
+- 🟡 **Żółta flaga (przewidywana, do potwierdzenia w pilocie):** macOS (VoiceOver + Brave). Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na czerwoną flagę.
 - 🟡 **Żółta flaga (przewidywana, do potwierdzenia w pilocie):** Android (TalkBack + Chrome). Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.
 
 ### 4.7 Uwagi platformowe (do weryfikacji w pilocie)

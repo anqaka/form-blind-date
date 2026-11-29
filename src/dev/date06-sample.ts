@@ -54,7 +54,7 @@ export const generalVerdict: VerdictItem[] = [
 // 4.6
 export const verdict6A: VerdictItem[] = [
   { flag: 'red', platform: 'windows', text: 'Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.' },
-  { flag: 'yellow', platform: 'macos', note: 'przewidywana, do potwierdzenia w pilocie', text: 'Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na 🚩.' },
+  { flag: 'yellow', platform: 'macos', note: 'przewidywana, do potwierdzenia w pilocie', text: 'Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na czerwoną flagę.' },
   { flag: 'yellow', platform: 'android', note: 'przewidywana, do potwierdzenia w pilocie', text: 'Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.' },
 ];
 
