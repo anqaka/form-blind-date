@@ -2,7 +2,7 @@
 /**
  * Every link that leaves the site (D-049). Never use a plain <a> to another domain.
  * - Opens in a new tab: target="_blank" rel="noopener".
- * - Icon „link zewnętrzny” at the start (Icon external-link, aria-hidden, not focusable).
+ * - Icon „link zewnętrzny” at the end, after the text (Icon external-link, aria-hidden, not focusable).
  * - Hidden text „ (otwiera się w nowej karcie)” after the visible text, so the accessible name
  *   starts with the visible label (KS 2.5.3) and says what will happen (G201).
  * - Tooltip „Otwiera się w nowej karcie” for sighted users on hover and keyboard focus (KS 1.4.13):
@@ -31,7 +31,7 @@ if (!/^https?:\/\//.test(href)) {
   rel="noopener"
   data-external-link
   class:list={['icon-link external-link', className]}
-><span class="icon-link-inner"><Icon name="external-link" /><span class="icon-link-text"><slot /><span class="sr-only-inline"> (otwiera się w nowej karcie)</span></span></span><span class="external-tooltip print:hidden" aria-hidden="true">Otwiera się w nowej karcie</span></a>
+><span class="icon-link-inner"><span class="icon-link-text"><slot /><span class="sr-only-inline"> (otwiera się w nowej karcie)</span></span><Icon name="external-link" /></span><span class="external-tooltip print:hidden" aria-hidden="true">Otwiera się w nowej karcie</span></a>
 
 <script>
   // Esc hides the tooltip of the link under the pointer or in focus (KS 1.4.13: dismissible).

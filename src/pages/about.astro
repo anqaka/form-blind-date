@@ -4,11 +4,10 @@
  * First person, feminine: the author's voice (team note in the source). Texts to the reader are neutral.
  * The section „Kontakt” has id="kontakt": the footer link „Kontakt” leads to /about#kontakt.
  *
- * PLACEHOLDERS (marked with .placeholder, filled in by the PO before publishing):
- * - repository link (Jak powstała),
- * - LinkedIn name and profile link, GitHub new-issue link (Kontakt).
+ * Links to GitHub and LinkedIn leave the site, so they are ExternalLinks (D-049).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 
 const breadcrumbs = [{ label: 'Start', href: '/' }, { label: 'O stronie' }];
 const sectionHeading = 'text-2xl';
@@ -45,7 +44,9 @@ const sectionHeading = 'text-2xl';
         Przy scenariuszach i kodzie pomagała mi sztuczna inteligencja (Claude). Treści i dema sprawdzam sama, także z
         czytnikami ekranu, ale to projekt hobbystyczny, a nie oficjalny standard.
       </p>
-      <p>Kod strony jest publiczny: <span class="placeholder">[link do repozytorium na GitHubie]</span>.</p>
+      <p>
+        Kod strony jest publiczny: <ExternalLink href="https://github.com/anqaka/form-blind-date">repozytorium na GitHubie</ExternalLink>.
+      </p>
     </section>
 
     <section class="flex flex-col gap-3" aria-labelledby="zastrzezenia">
@@ -82,9 +83,10 @@ const sectionHeading = 'text-2xl';
       <h2 id="kontakt-heading" class={sectionHeading}>Kontakt</h2>
       <p>Widzisz błąd, masz pomysł na nową randkę albo nie zgadzasz się z werdyktem Ally? Odezwij się:</p>
       <ul class="flex list-disc flex-col gap-2 pl-6">
-        <li><span class="placeholder">[LinkedIn: imię i nazwisko] (link do profilu)</span>,</li>
+        <li><ExternalLink href="https://www.linkedin.com/in/anna-karon/">LinkedIn: Anna Karoń</ExternalLink>,</li>
         <li>
-          <span class="placeholder">[zgłoś problem na GitHubie] (link do nowego zgłoszenia w repozytorium; wymaga konta na GitHubie)</span>.
+          <ExternalLink href="https://github.com/anqaka/form-blind-date/issues/new">zgłoś problem na GitHubie</ExternalLink> (wymaga
+          konta na GitHubie).
         </li>
       </ul>
     </section>

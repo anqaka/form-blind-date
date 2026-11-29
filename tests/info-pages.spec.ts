@@ -25,15 +25,20 @@ const sourceTexts = (file: string): string[] => {
       .replace(/\s*\{#[\w-]+\}$/, '')
       .replace(/^(\d+\.|-)\s+/, '')
       .replace(/\*\*/g, '')
-      .replace(/\[([^\]]+)\]\(\/[^)]*\)/g, '$1')
+      .replace(/\[([^\]]+)\]\((?:\/|https?:\/\/)[^)]*\)/g, '$1')
       .replace(/:\s+https?:\/\/\S+$/, '');
     texts.push(line);
   }
   return texts;
 };
 
-const pageText = async (page: import('@playwright/test').Page) =>
-  (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+/** Visible text only: without the hidden „ (otwiera się w nowej karcie)”, the tooltips and inline scripts. */
+const pageText = async (page: import('@playwright/test').Page, selector = 'main') =>
+  page.locator(selector).evaluate((el) => {
+    const clone = el.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('.sr-only-inline, .external-tooltip, script').forEach((n) => n.remove());
+    return (clone.textContent ?? '').replace(/\s+/g, ' ');
+  });
 
 for (const [path, file] of [
   ['/about', 'docs/pages/about.md'],
@@ -49,12 +54,15 @@ for (const [path, file] of [
   });
 }
 
-test('/about: h1, „Kontakt” at /about#kontakt, placeholders visible and not links', async ({ page }) => {
+test('/about: h1, „Kontakt” at /about#kontakt, GitHub and LinkedIn links, no placeholders left', async ({ page }) => {
   await page.goto('/about');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('O stronie');
   await expect(page.locator('#kontakt').getByRole('heading', { level: 2 })).toHaveText('Kontakt');
-  await expect(page.locator('.placeholder')).toHaveCount(3);
-  await expect(page.locator('.placeholder a')).toHaveCount(0);
+  await expect(page.locator('.placeholder')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'repozytorium na GitHubie (otwiera się w nowej karcie)' })).toHaveAttribute('href', 'https://github.com/anqaka/form-blind-date');
+  await expect(page.getByRole('link', { name: 'LinkedIn: Anna Karoń (otwiera się w nowej karcie)' })).toHaveAttribute('href', 'https://www.linkedin.com/in/anna-karon/');
+  await expect(page.getByRole('link', { name: 'zgłoś problem na GitHubie (otwiera się w nowej karcie)' })).toHaveAttribute('href', 'https://github.com/anqaka/form-blind-date/issues/new');
+  expect(await pageText(page, '#kontakt')).toContain('zgłoś problem na GitHubie (wymaga konta na GitHubie).');
   await expect(page.getByRole('link', { name: 'Na czym testować?', exact: true }).first()).toHaveAttribute('href', '/test-setups');
 });
 
@@ -93,8 +101,8 @@ test('tables: column headers scope="col", row headers scope="row", captions', as
   await expect(page.getByRole('rowheader', { name: 'VoiceOver + Chrome' })).toBeVisible();
 });
 
-test('external links: new tab, rel, icon first, hidden text, name starts with the visible text', async ({ page }) => {
-  for (const path of ['/test-setups', '/dates/06']) {
+test('external links: new tab, rel, icon last, hidden text, name starts with the visible text', async ({ page }) => {
+  for (const path of ['/test-setups', '/dates/06', '/about']) {
     await page.goto(path);
     const links = page.locator('main a[href^="http"]');
     const count = await links.count();
@@ -103,9 +111,9 @@ test('external links: new tab, rel, icon first, hidden text, name starts with th
       const link = links.nth(i);
       await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', 'noopener');
-      const first = link.locator('.icon-link-inner > :first-child');
-      await expect(first).toHaveAttribute('aria-hidden', 'true');
-      await expect(first).toHaveAttribute('focusable', 'false');
+      const icon = link.locator('.icon-link-inner > :last-child');
+      await expect(icon).toHaveAttribute('aria-hidden', 'true');
+      await expect(icon).toHaveAttribute('focusable', 'false');
       const visible = (await link.locator('.icon-link-text').evaluate((el) => {
         const clone = el.cloneNode(true) as HTMLElement;
         clone.querySelectorAll('.sr-only-inline').forEach((s) => s.remove());
@@ -157,6 +165,14 @@ test('tooltip: shown on keyboard focus and hover, below the link, Esc hides it, 
   await expect(tip).toBeVisible();
   await tip.hover();
   await expect(tip).toBeVisible();
+});
+
+test('short external links stay on one line (no wrap caused by the hidden text)', async ({ page }) => {
+  await page.goto('/about');
+  for (const name of [/^LinkedIn: Anna Karoń/, /^zgłoś problem na GitHubie/, /^repozytorium na GitHubie/]) {
+    const lines = await page.getByRole('link', { name }).locator('.icon-link-text').evaluate((el) => new Set([...el.getClientRects()].map((r) => Math.round(r.top))).size);
+    expect(lines).toBe(1);
+  }
 });
 
 test('320 px: no sideways scrolling on the info pages', async ({ page }) => {

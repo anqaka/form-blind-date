@@ -138,11 +138,11 @@
  *   The transparent top border bridges the gap, so the pointer can move onto the tooltip (1.4.13).
  */
 @layer components {
+  /* No negative margin: it made Chrome measure the link text 1px too narrow, so it wrapped. */
   .sr-only-inline {
     display: inline-block;
     width: 1px;
     height: 1px;
-    margin: -1px;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
