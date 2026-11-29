@@ -93,24 +93,18 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium
 
     <section class="flex flex-col gap-3 rounded-lg border-2 border-border bg-surface p-5">
       <h2 class="text-2xl">{date.candidateLabel} w skrócie</h2>
-      <dl class="grid gap-2">
+      {/* Plain text, not <dl>: VoiceOver in Chromium read the inline dt/dd as „puste”. */}
+      <div class="flex flex-col gap-2">
+        <p><strong>{date.candidateLabel}:</strong>{' '}{date.candidate}</p>
+        <p><strong>Kontekst:</strong>{' '}{date.context}</p>
+        <p><strong>Obszar:</strong>{' '}{date.area}</p>
         <div>
-          <dt class="inline font-semibold">{date.candidateLabel}:</dt>
-          <dd class="inline">{date.candidate}</dd>
+          <p><strong>{criteriaLabel}:</strong></p>
+          <ul class="list-disc pl-6">
+            {data.criteria.map((id) => <li>{formatCriterion(id)}</li>)}
+          </ul>
         </div>
-        <div>
-          <dt class="inline font-semibold">Kontekst:</dt>
-          <dd class="inline">{date.context}</dd>
-        </div>
-        <div>
-          <dt class="inline font-semibold">Obszar:</dt>
-          <dd class="inline">{date.area}</dd>
-        </div>
-        <div>
-          <dt class="font-semibold">{criteriaLabel}:</dt>
-          {data.criteria.map((id) => <dd>{formatCriterion(id)}</dd>)}
-        </div>
-      </dl>
+      </div>
     </section>
 
     <div class="date-body flex flex-col gap-4">
