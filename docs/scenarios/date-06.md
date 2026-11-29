@@ -47,10 +47,10 @@ Gdy wypełniasz formularz, sama zmiana wartości pola (wybór opcji z listy, zaz
 
 | Scena | Tytuł | Jedno zdanie | Linki |
 |---|---|---|---|
-| 6A | Dokąd jedziemy? | Lista, która sama decyduje, gdy tylko przejrzysz opcje. | Czerwona flaga: `/demo/06/6a-bad` · Zielona flaga: `/demo/06/6a-good` |
+| 6A | Dokąd jedziemy? | Lista, która sama decyduje, gdy tylko przejrzysz opcje. | Zła wersja: `/demo/06/6a-bad` · Dobra wersja: `/demo/06/6a-good` |
 | 6B | Co musi być na miejscu? | Pole wyboru, które od razu wysyła formularz. | `/demo/06/6b-bad` · `/demo/06/6b-good` |
 | 6C | Kiedy jedziemy? | Data, która kończy zdanie za Ciebie. | `/demo/06/6c-bad` · `/demo/06/6c-good` |
-| 6D | Co zjemy po drodze? | Zmiana, o której wiesz z wyprzedzeniem. | Zielona flaga z uprzedzeniem: `/demo/06/6d` |
+| 6D | Co zjemy po drodze? | Zmiana, o której wiesz z wyprzedzeniem. | Dobra wersja z uprzedzeniem: `/demo/06/6d` |
 
 ### 2.5 Jak sprawdzić? (kroki na stronie randki)
 

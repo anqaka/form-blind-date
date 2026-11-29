@@ -44,14 +44,14 @@ Pod tekstem jest siatka 12 randek oraz przyciski „Zacznij od pierwszej randki�
 
 | # | Tytuł | Kandydat / kontekst | Obszar wytycznych | KS | Status scenariusza |
 |---|---|---|---|---|---|
-| 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | do przygotowania (paczka A) |
-| 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja wizyty | Pole posiada instrukcje | 3.3.2 | do przygotowania (paczka A) |
+| 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | scenariusz: `scenarios/date-01.md` (paczka A, do akceptacji) |
+| 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | scenariusz: `scenarios/date-02.md` (paczka A, do akceptacji) |
 | 3 | Mówi ogólnikami | Pan Ankieta, ankieta satysfakcji | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | do przygotowania (paczka B) |
 | 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | do przygotowania (paczka B) |
 | 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | do przygotowania (paczka C) |
 | **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **gotowy: `scenarios/date-06.md` (PILOT)** |
 | 7 | Nie mówi, co się zmieniło | Pani Tajemnicza, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
-| 8 | Ma focha i nie mówi o co | Pan Rejestracja, zakładanie konta | Identyfikacja błędów | 3.3.1 | do przygotowania (paczka A) |
+| 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | scenariusz: `scenarios/date-08.md` (paczka A, do akceptacji, wariant do wyboru) |
 | 9 | Mówi, co możesz poprawić | Pani Hasło, ustawianie hasła | Sugestie korekty błędów | 3.3.3 | do przygotowania (paczka B) |
 | 10 | Oświadczyny na pierwszej randce | Pan Zamówienie, koszyk i płatność | Zapobieganie błędom prawnym i finansowym | 3.3.4 | do przygotowania (paczka C) |
 | 11 | Trzeci raz pyta, jak masz na imię | Pani Kreator, wieloetapowy wniosek | Ponowne wprowadzanie danych | 3.3.7 | do przygotowania (paczka C) |
@@ -81,7 +81,7 @@ Od góry do dołu:
 3. **Kandydat w skrócie:** imię, kontekst, obszar wytycznych, KS
 4. **Scena:** narracja (ok. 80–150 słów) i komentarz Ally
 5. **A w formularzu to znaczy…:** przełożenie na język techniczny (2–4 zdania)
-6. **Mikro-sceny:** lista scen z linkami do dem „Czerwona flaga” (zła wersja) i „Zielona flaga” (dobra wersja), z jednym zdaniem opisu każdej
+6. **Mikro-sceny:** lista scen z jednym zdaniem opisu każdej i linkami do dem podpisanymi **„Zła wersja”** / **„Dobra wersja”**. W scenach etapowych: **„Etap N: Nazwa (zła wersja)”** / **„Etap N: Nazwa (dobra wersja)”**. Linki mówią, czy wersja jest zła, czy dobra. **Poziom flagi pokazujemy tylko w werdykcie**, bo może zależeć od platformy (np. 6A)
 7. **Co słyszy czytnik ekranu:** transkrypcje obu wersji dla każdej sceny (z oznaczeniem „przybliżony odczyt, do weryfikacji”, dopóki nie zweryfikujemy)
 8. **Jak sprawdzić?:** numerowane kroki z wytycznych, z narzędziami
 9. **Werdykt Ally:** trzy poziomy flag z opisami krytyczności (osobny werdykt dla każdej platformy, gdy wyniki się różnią)
