@@ -7,6 +7,8 @@
  *   the default „Dlaczego różne werdykty?” box from docs/product.md section 5 is shown.
  * - Items with `subject` (a stage, a version or a variant) show it after the flag, like a platform.
  * - `text` is optional (date 7 gives only a flag for some stages).
+ * - `allyComment` (D-037): one comment per test, after all flags and before the callouts,
+ *   shown like Ally's line in „Scena”: **Ally:** „…”.
  * - `heading={false}`: no heading of its own (inside „Werdykt swatki Ally”, whose summary names it);
  *   `headingLevel` is then the level of the enclosing heading, and callouts go one level below it.
  */
@@ -32,6 +34,8 @@ interface Props {
   heading?: string | false;
   headingLevel: 2 | 3 | 4;
   callouts?: CalloutData[];
+  /** Without quotation marks; shown as „…”. */
+  allyComment?: string;
 }
 
 const DEFAULT_WHY_DIFFERENT: CalloutData = {
@@ -39,7 +43,7 @@ const DEFAULT_WHY_DIFFERENT: CalloutData = {
   text: 'Ten sam kod może działać inaczej w różnych systemach, przeglądarkach i czytnikach. Dlatego testujemy na więcej niż jednym zestawie.',
 };
 
-const { items, heading = 'Werdykt Ally', headingLevel, callouts = [] } = Astro.props;
+const { items, heading = 'Werdykt Ally', headingLevel, callouts = [], allyComment } = Astro.props;
 
 const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 const calloutLevel = (headingLevel + 1) as 3 | 4 | 5;
@@ -104,6 +108,8 @@ const allCallouts =
       })
     }
   </ul>
+
+  {allyComment && <Callout callout={{ kind: 'ally', text: `„${allyComment}”` }} headingLevel={calloutLevel} />}
 
   {allCallouts.map((callout) => <Callout callout={callout} headingLevel={calloutLevel} />)}
 
