@@ -373,12 +373,23 @@ Ta sama lista na obu stronach. Przycisk „Zapisz termin” mają obie wersje, w
 ### 7.2 Zachowanie
 - Zmiana wartości listy od razu, bez przycisku, aktualizuje „Miejsca po drodze” bez przeładowania.
 - Fokus **zostaje na liście**.
-- Region statusu dostaje: **„Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”**.
+- Region statusu dostaje: **„Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”**. Nazwa kategorii dokładnie jak na liście (np. „…z kategorii Coś wege”).
 
 ### 7.3 Kroki testera
-1. Przejdź Tabem (albo na TalkBack przesunięciem palca) do listy i posłuchaj, czy uprzedzenie zostało odczytane.
-2. Zmień wybór strzałką.
-3. Sprawdź, czy fokus został na liście i czy komunikat został odczytany.
+
+Strona ma jedną wersję (wersja do testu) i nie ma przycisku.
+
+1. **Mysz:**
+   1. Kliknij listę „Co zjemy po drodze?” i wybierz „Pizza”.
+   2. Zanotuj, co zmieniło się na stronie i czy ta zmiana była zapowiedziana.
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Przejdź Tabem do listy „Co zjemy po drodze?”.
+   2. Zmień wybór strzałką (na macOS strzałka otwiera listę: wybierz „Pizza” i zatwierdź Enterem).
+   3. Sprawdź, czy fokus został na liście.
+3. **Czytnik ekranu:**
+   1. **NVDA:** przejdź Tabem do listy i posłuchaj, czy uprzedzenie zostało odczytane. Zmień wybór strzałką i sprawdź, czy komunikat został odczytany, a fokus został na liście.
+   2. **VoiceOver:** przejdź do listy i posłuchaj uprzedzenia. Otwórz listę **VO + spacja**, wybierz „Pizza” i zatwierdź. Sprawdź, czy komunikat został odczytany i gdzie jest kursor VoiceOver.
+   3. **TalkBack:** przesuń palcem do listy i posłuchaj uprzedzenia. Stuknij dwukrotnie, wybierz „Pizza” i stuknij dwukrotnie. Sprawdź, czy komunikat został odczytany i gdzie jest fokus TalkBack.
 
 ### 7.4 Oczekiwany wynik (≈)
 - ≈ „Co zjemy po drodze?, lista rozwijana, Pierogi. Zmiana wyboru odświeży listę miejsc poniżej.”
