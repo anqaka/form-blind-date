@@ -1,0 +1,46 @@
+/**
+ * Automated accessibility check with axe (product.md 8, criterion 6; D-043).
+ * Every page except the test versions with a deliberate error (6A–6C): those must fail on purpose.
+ * 6D is a test page without an error (a green flag), so it is checked too.
+ * Light and dark mode, all collapsible sections open; the date page also with a platform chosen
+ * and a „Porównaj z Ally” message shown.
+ */
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const PAGES = ['/', '/dates', '/dates/06', '/demo/06/6a-fixed', '/demo/06/6b-fixed', '/demo/06/6c-fixed', '/demo/06/6d'];
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+
+const openAll = (page: Page) => page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+
+const violations = async (page: Page) => {
+  const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  // Sanity check: axe really ran its rules on this page.
+  expect(result.passes.length).toBeGreaterThan(20);
+  return result.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`);
+};
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test.describe(`${colorScheme} mode`, () => {
+    test.use({ colorScheme });
+
+    for (const path of PAGES) {
+      test(`${path}: no axe violations`, async ({ page }) => {
+        await page.goto(path);
+        await openAll(page);
+        expect(await violations(page)).toEqual([]);
+      });
+    }
+
+    test('/dates/06 with a platform and a comparison message: no axe violations', async ({ page }) => {
+      await page.goto('/dates/06');
+      await page.evaluate(() => localStorage.setItem('form-blind-date:v1:platform', 'windows'));
+      await page.reload();
+      await page.locator('#test-6a input[value="yellow"]').check();
+      await page.locator('#test-6a [data-compare]').click();
+      await expect(page.locator('#test-6a [data-compare-status]')).not.toBeEmpty();
+      await openAll(page);
+      expect(await violations(page)).toEqual([]);
+    });
+  });
+}
