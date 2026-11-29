@@ -8,10 +8,22 @@ import { type CriterionId, wcag, formatCriterion, techniqueUrl } from '../data/w
 import { platformOrder, formatTestSet } from '../data/platforms';
 
 export interface TechniqueRef {
-  /** e.g. "G80", "F36" */
-  code: string;
+  /** e.g. "G80". Optional: some techniques in the guidelines have no code (dates 7, 12). */
+  code?: string;
   /** Polish description from the scenario. */
   text: string;
+}
+
+export interface FailureRef {
+  /** e.g. "F36" */
+  code: string;
+  text: string;
+}
+
+export interface RelatedCriterion {
+  criterion: CriterionId;
+  /** Why it is related, verbatim from the scenario. */
+  note: string;
 }
 
 export interface CheatSheetLink {
@@ -26,7 +38,8 @@ export interface CheatSheetLink {
 interface Props {
   criteria: CriterionId[];
   techniques?: TechniqueRef[];
-  failures?: TechniqueRef[];
+  failures?: FailureRef[];
+  related?: RelatedCriterion[];
   links?: CheatSheetLink[];
   showTestSets?: boolean;
   heading?: string;
@@ -37,6 +50,7 @@ const {
   criteria,
   techniques = [],
   failures = [],
+  related = [],
   links = [],
   showTestSets = true,
   heading = 'Ściąga',
@@ -87,10 +101,16 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium su
         <ul class="flex list-disc flex-col gap-1 pl-6">
           {techniques.map((t) => (
             <li>
-              <a href={techniqueUrl(t.code)} hreflang="en">
-                {t.code}
-              </a>
-              : <InlineText text={t.text} />
+              {t.code ? (
+                <>
+                  <a href={techniqueUrl(t.code)} hreflang="en">
+                    {t.code}
+                  </a>
+                  : <InlineText text={t.text} />
+                </>
+              ) : (
+                <InlineText text={t.text} />
+              )}
             </li>
           ))}
         </ul>
@@ -109,6 +129,24 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu' : 'Kryterium su
                 {t.code}
               </a>
               : <InlineText text={t.text} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <div class="flex flex-col gap-2">
+        <SubHeading class="text-lg">Powiązane</SubHeading>
+        <ul class="flex list-disc flex-col gap-1 pl-6">
+          {related.map((r) => (
+            <li>
+              <a href={wcag[r.criterion].understandingUrl} hreflang="en">
+                {formatCriterion(r.criterion)}
+              </a>{' '}
+              <InlineText text={r.note} />
             </li>
           ))}
         </ul>

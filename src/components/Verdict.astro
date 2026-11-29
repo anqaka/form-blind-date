@@ -1,19 +1,26 @@
 ---
 /**
- * Verdict ("Werdykt Ally"): a list of flags.
- * - General verdict: items without `platform`.
- * - Per-platform verdict (D-016): items with `platform`; a "Dlaczego różne werdykty?" box follows.
+ * Verdict ("Werdykt Ally"): a list of flags, then callouts, then the slot
+ * (on the date page: the scene verdicts, as subsections of the general verdict).
+ * - General verdict: items with no platform or subject.
+ * - Per-platform verdict (D-016): items with `platform`. If no "why-different" callout is given,
+ *   the default „Dlaczego różne werdykty?” box from docs/product.md section 5 is shown.
+ * - Items with `subject` (a stage, a version or a variant) show it after the flag, like a platform.
+ * - `text` is optional (date 7 gives only a flag for some stages).
  */
 import InlineText from './InlineText.astro';
+import Callout, { type CalloutData } from './Callout.astro';
 import { type FlagType, flags, flagBorderClass } from '../data/flags';
 import { type PlatformId, formatPlatform } from '../data/platforms';
 
 export interface VerdictItem {
   flag: FlagType;
   /** Scenario text; **bold** allowed. */
-  text: string;
+  text?: string;
   platform?: PlatformId;
-  /** e.g. "przewidywana, do potwierdzenia w pilocie" */
+  /** What the flag is about when it isn't a platform, e.g. "Etap 1: Milczy (zła wersja)". */
+  subject?: string;
+  /** e.g. "przewidywana, do potwierdzenia" */
   note?: string;
 }
 
@@ -21,27 +28,33 @@ interface Props {
   items: VerdictItem[];
   heading?: string;
   headingLevel: 2 | 3 | 4;
-  /** Text of the "Dlaczego różne werdykty?" box. Defaults to docs/product.md, section 5. */
-  whyDifferent?: string;
+  callouts?: CalloutData[];
 }
 
-const DEFAULT_WHY_DIFFERENT =
-  'Ten sam kod może działać inaczej w różnych systemach, przeglądarkach i czytnikach. Dlatego testujemy na więcej niż jednym zestawie.';
+const DEFAULT_WHY_DIFFERENT: CalloutData = {
+  kind: 'why-different',
+  text: 'Ten sam kod może działać inaczej w różnych systemach, przeglądarkach i czytnikach. Dlatego testujemy na więcej niż jednym zestawie.',
+};
 
-const { items, heading = 'Werdykt Ally', headingLevel, whyDifferent } = Astro.props;
+const { items, heading = 'Werdykt Ally', headingLevel, callouts = [] } = Astro.props;
 
 const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
-const SubHeading = `h${headingLevel + 1}` as 'h3' | 'h4' | 'h5';
+const calloutLevel = (headingLevel + 1) as 3 | 4 | 5;
 const isPerPlatform = items.some((item) => item.platform);
+const allCallouts =
+  isPerPlatform && !callouts.some((c) => c.kind === 'why-different')
+    ? [...callouts, DEFAULT_WHY_DIFFERENT]
+    : callouts;
 ---
 
 <section class="flex flex-col gap-4">
-  <Heading class="text-2xl">{heading}</Heading>
+  <Heading class:list={[headingLevel === 2 ? 'text-2xl' : 'text-xl']}>{heading}</Heading>
 
   <ul class="flex flex-col gap-3">
     {
       items.map((item) => {
         const flag = flags[item.flag];
+        const target = item.platform ? formatPlatform(item.platform) : item.subject;
         const label = (
           <>
             <span aria-hidden="true">{flag.emoji}</span> {flag.label}
@@ -50,19 +63,31 @@ const isPerPlatform = items.some((item) => item.platform);
         );
         return (
           <li class:list={['rounded-r-lg border-l-4 bg-surface p-4', flagBorderClass[item.flag]]}>
-            {item.platform ? (
+            {target ? (
               <>
                 <p class="font-bold">
-                  {label}: {formatPlatform(item.platform)}
+                  {label}: <InlineText text={target} />
                 </p>
                 {item.note && <p class="text-muted italic">({item.note})</p>}
-                <p class="mt-1">
-                  <InlineText text={item.text} />
-                </p>
+                {item.text && (
+                  <p class="mt-1">
+                    <InlineText text={item.text} />
+                  </p>
+                )}
               </>
             ) : (
               <p>
-                <strong>{label}:</strong> <InlineText text={item.text} />
+                <strong>
+                  {label}
+                  {item.text && ':'}
+                </strong>
+                {item.note && <span class="text-muted italic"> ({item.note})</span>}
+                {item.text && (
+                  <>
+                    {' '}
+                    <InlineText text={item.text} />
+                  </>
+                )}
               </p>
             )}
           </li>
@@ -71,14 +96,7 @@ const isPerPlatform = items.some((item) => item.platform);
     }
   </ul>
 
-  {
-    isPerPlatform && (
-      <div class="rounded-lg border border-border p-4">
-        <SubHeading class="mb-1 text-lg">Dlaczego różne werdykty?</SubHeading>
-        <p>
-          <InlineText text={whyDifferent ?? DEFAULT_WHY_DIFFERENT} />
-        </p>
-      </div>
-    )
-  }
+  {allCallouts.map((callout) => <Callout callout={callout} headingLevel={calloutLevel} />)}
+
+  <slot />
 </section>

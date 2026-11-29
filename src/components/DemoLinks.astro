@@ -7,17 +7,22 @@
  * the visible text stays at the start of the name (KS 2.5.3).
  */
 import InlineText from './InlineText.astro';
+import Callout, { type CalloutData } from './Callout.astro';
 import { type DemoScene, validateSceneLinks } from '../data/scenes';
 
 export type { DemoScene };
 
+/** A scene with optional callouts, shown after its links (e.g. date 7: next to stage 2 of 7A). */
+export type DemoSceneWithCallouts = DemoScene & { callouts?: CalloutData[] };
+
 interface Props {
-  scenes: DemoScene[];
+  scenes: DemoSceneWithCallouts[];
   headingLevel: 3 | 4;
 }
 
 const { scenes, headingLevel } = Astro.props;
 const Heading = `h${headingLevel}` as 'h3' | 'h4';
+const calloutLevel = (headingLevel + 1) as 4 | 5;
 
 scenes.forEach(validateSceneLinks);
 
@@ -45,6 +50,7 @@ const linkClass =
             </li>
           ))}
         </ul>
+        {scene.callouts?.map((callout) => <Callout callout={callout} headingLevel={calloutLevel} />)}
       </li>
     ))
   }

@@ -7,8 +7,8 @@
 import InlineText from './InlineText.astro';
 
 export interface TranscriptReading {
-  /** e.g. "Zła wersja", "Dobra wersja" */
-  label: string;
+  /** e.g. "Zła wersja", "Dobra wersja". Optional: in one row, all readings have a label or none. */
+  label?: string;
   /** Scenario text, "≈" and **bold** allowed. */
   text: string;
 }
@@ -52,16 +52,24 @@ const Heading = `h${headingLevel}` as 'h3' | 'h4';
               <InlineText text={row.situation} />
             </p>
           )}
-          <dl class="flex flex-col gap-2">
-            {row.readings.map((reading) => (
-              <div>
-                <dt class="font-semibold text-muted">{reading.label}:</dt>
-                <dd>
-                  <InlineText text={reading.text} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+          {row.readings.every((reading) => reading.label) ? (
+            <dl class="flex flex-col gap-2">
+              {row.readings.map((reading) => (
+                <div>
+                  <dt class="font-semibold text-muted">{reading.label}:</dt>
+                  <dd>
+                    <InlineText text={reading.text} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            row.readings.map((reading) => (
+              <p>
+                <InlineText text={reading.text} />
+              </p>
+            ))
+          )}
         </li>
       ))
     }

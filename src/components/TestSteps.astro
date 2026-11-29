@@ -3,6 +3,7 @@
  * Tester steps.
  * - On the date page: a section "Jak sprawdzić?" with a heading.
  * - On demo pages: collapsed in <details> "Co sprawdzić" (docs/product.md, section 6).
+ * The slot (section mode only) takes callouts shown after the steps.
  */
 import StepList, { type TestStep } from './StepList.astro';
 
@@ -53,6 +54,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
         </p>
       )}
       <StepList steps={steps} />
+      <slot />
     </section>
   )
 }

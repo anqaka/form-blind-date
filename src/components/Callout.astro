@@ -1,0 +1,48 @@
+---
+/**
+ * A box next to a scene, a verdict or "Jak sprawdzić?", or Ally's line.
+ * - why-different: „Dlaczego różne werdykty?” (D-016)
+ * - auditor: „Z życia audytora”
+ * - note: a box with its own title
+ * - ally: "Ally: „…”" as a paragraph, no box (text includes the quotation marks)
+ */
+import InlineText from './InlineText.astro';
+
+export interface CalloutData {
+  kind: 'why-different' | 'auditor' | 'ally' | 'note';
+  title?: string;
+  text: string;
+}
+
+interface Props {
+  callout: CalloutData;
+  headingLevel: 3 | 4 | 5;
+}
+
+const DEFAULT_TITLES: Partial<Record<CalloutData['kind'], string>> = {
+  'why-different': 'Dlaczego różne werdykty?',
+  auditor: 'Z życia audytora',
+};
+
+const { callout, headingLevel } = Astro.props;
+const Heading = `h${headingLevel}` as 'h3' | 'h4' | 'h5';
+const title = callout.title ?? DEFAULT_TITLES[callout.kind];
+if (callout.kind !== 'ally' && !title) {
+  throw new Error(`Callout "${callout.kind}" needs a title: ${callout.text}`);
+}
+---
+
+{
+  callout.kind === 'ally' ? (
+    <p>
+      <strong>Ally:</strong> <InlineText text={callout.text} />
+    </p>
+  ) : (
+    <div class="rounded-lg border border-border p-4">
+      <Heading class="mb-1 text-lg">{title}</Heading>
+      <p>
+        <InlineText text={callout.text} />
+      </p>
+    </div>
+  )
+}
