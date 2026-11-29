@@ -42,7 +42,7 @@ Powtórz ten prompt dla 6B (sekcja 5), 6C (sekcja 6) i 6D (sekcja 7), zmieniają
 
 - Uruchom podgląd: „Uruchom pnpm dev i powiedz, pod jakim adresem jest randka 6”.
 - Przetestuj na 3 zestawach testowych i zapisz, co słychać: NVDA + Chrome (Windows), VoiceOver + Brave (macOS), TalkBack + Chrome (Android). Na telefon otwórz Deploy Preview z Netlify albo adres podglądu w sieci lokalnej (poproś Claude Code: „Uruchom podgląd dostępny z telefonu w tej samej sieci Wi-Fi”).
-- Opisz różnice objawem, np. „W 6A dobra wersja, VoiceOver nie odczytał komunikatu po naciśnięciu »Pokaż propozycje«”.
+- Opisz różnice objawem, np. „W 6A dobra wersja, VoiceOver nie odczytał komunikatu po naciśnięciu »Wybieram, gdzie chcę jechać«”.
 
 ## Krok 9: Wysyłka
 

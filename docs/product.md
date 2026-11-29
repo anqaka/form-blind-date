@@ -123,7 +123,7 @@ Przy druku skrypt rozwija wszystkie sekcje, a po wydruku zwija je z powrotem.
 - Jeśli platforma nie jest jeszcze wybrana, w miejscu grup werdyktów pojawia się wybór platformy z tekstem z 5.4.
 - Zmiana platformy aktualizuje stronę bez przenoszenia fokusa: wskaźnik, zaznaczenia w grupach werdyktów i dopisek „(Twoja platforma)”.
 - Werdykty zapisują się **osobno dla każdej platformy**. Po zmianie platformy widać werdykty zapisane dla nowej platformy, a te dla poprzedniej zostają.
-- Porównanie z Ally używa werdyktu Ally dla wybranej platformy. Gdy werdykt nie zależy od platformy, jest taki sam wszędzie. Gdy werdykt Ally jest przewidywany (pole `predicted: true`, np. 6A dla macOS i Androida), komunikat to mówi (5.4).
+- Porównanie z Ally używa werdyktu Ally dla wybranej platformy. Gdy werdykt nie zależy od platformy, jest taki sam wszędzie. Gdy werdykt Ally jest przewidywany (pole `predicted: true`, np. 6A dla Androida), komunikat to mówi (5.4).
 
 ### 5.3 Zapis werdyktów (D-033)
 

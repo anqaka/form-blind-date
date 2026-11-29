@@ -149,7 +149,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - Kontekst: „Pan Filtr pyta, gdzie chcesz jechać na weekend. Przejrzyj spokojnie wszystkie opcje.”
 - Formularz (GET do tej samej strony):
   - lista `<select>` z etykietą **„Dokąd jedziemy?”**, `name="dokad"`, opcje z tabeli 3.2 w podanej kolejności, domyślnie wybrana „Nad morze”,
-  - (tylko dobra wersja) przycisk **„Pokaż propozycje”**.
+  - (tylko dobra wersja) przycisk **„Wybieram, gdzie chcę jechać”**.
 - Sekcja „Nasz plan” (`h2`) pod formularzem: lista 4 propozycji dla wybranego kierunku. Przy pierwszym wejściu bez parametru pokazuje propozycje dla „Nad morze”.
 
 ### 4.2 Zła wersja (`/demo/06/6a`)
@@ -162,7 +162,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 ### 4.3 Dobra wersja (`/demo/06/6a-fixed`)
 - Zmiana wartości listy **niczego nie robi**.
-- Przycisk „Pokaż propozycje” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Pokazano 4 propozycje: W góry”**.
+- Przycisk „Wybieram, gdzie chcę jechać” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu pod przyciskiem (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Jedźmy W góry!”** (nazwa kierunku dokładnie jak na liście).
 
 ### 4.4 Kroki testera
 1. Przejdź Tabem do listy „Dokąd jedziemy?”.
@@ -177,15 +177,15 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 |---|---|---|
 | Po strzałce w dół (Windows) | od razu przeładowanie na „W góry”. Do „Do Pragi” nie da się dojść strzałkami | ≈ „W góry”, nic więcej się nie dzieje |
 | Po przeładowaniu | ≈ „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu | brak przeładowania |
-| Po „Pokaż propozycje” | nie dotyczy | ≈ „Pokazano 4 propozycje: W góry”, fokus zostaje na przycisku |
+| Po „Wybieram, gdzie chcę jechać” | nie dotyczy | ≈ „Jedźmy W góry!”, fokus zostaje na przycisku |
 | Otwarcie listy i Enter (Windows, macOS) | przeładowanie po zatwierdzeniu wyboru, skok na górę | zmiana wartości, nic więcej |
 | TalkBack: wybór w oknie wyboru | po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu) | ≈ „Do Pragi, lista rozwijana”, nic więcej |
 
-> 🔧 Notatka dla zespołu: platformy wierszy (pole `platform`): „Po strzałce w dół (Windows)” → Windows, „TalkBack: wybór w oknie wyboru” → Android. Pozostałe wiersze bez platformy („Otwarcie listy i Enter” dotyczy dwóch platform). Wiersz „Po „Pokaż propozycje”” na wersji do testu pomijamy („nie dotyczy”).
+> 🔧 Notatka dla zespołu: platformy wierszy (pole `platform`): „Po strzałce w dół (Windows)” → Windows, „TalkBack: wybór w oknie wyboru” → Android. Pozostałe wiersze bez platformy („Otwarcie listy i Enter” dotyczy dwóch platform). Wiersz „Po „Wybieram, gdzie chcę jechać”” na wersji do testu pomijamy („nie dotyczy”).
 
 ### 4.6 Werdykt (osobny dla każdej platformy, D-016)
 - 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
-- 🟡 **Żółta flaga (przewidywana, do potwierdzenia):** macOS (VoiceOver + Brave). Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na 🚩 czerwoną flagę.
+- 🟡 **Żółta flaga:** macOS (VoiceOver + Brave). Strzałki otwierają listę, więc wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa.
 - 🟡 **Żółta flaga (przewidywana, do potwierdzenia):** Android (TalkBack + Chrome). Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.
 
 **Komentarz Ally** (raz, po wszystkich werdyktach platform): „Pan Filtr kupił bilety, zanim skończyliście rozmawiać o kierunku. Z takim pośpiechem trudno cokolwiek zaplanować razem.”
@@ -194,7 +194,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 🔧 Notatka dla zespołu: cała sekcja 4.7 to wiedza dla testujących, nie tekst na stronę.
 - Windows, Chrome: strzałka na zamkniętej liście zmienia wartość i uruchamia `change`.
-- macOS, Brave (Chromium): **do sprawdzenia w pilocie**, czy strzałki otwierają listę (jak natywne listy macOS), czy od razu zmieniają wartość. Od tego zależy werdykt.
+- macOS, Brave (Chromium): **sprawdzone w pilocie (2026-11-29, VoiceOver + Brave):** strzałki otwierają listę (jak natywne listy macOS), a nie zmieniają od razu wartości. Stąd 🟡 żółta flaga.
 - Android, TalkBack: lista otwiera systemowe okno wyboru, a zdarzenie `change` pada dopiero po wyborze opcji. Błąd nadal jest odczuwalny przez przeładowanie i utratę miejsca na stronie.
 - Alt + strzałka w dół to obejście znane niewielu użytkownikom. Opisujemy je jako ciekawostkę, nie usprawiedliwienie.
 
@@ -370,7 +370,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - [ ] zweryfikowane transkrypcje dla 3 zestawów testowych: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (zastępują „≈”),
 - [ ] dokładna nazwa roli listy w odczycie TalkBack (4.5) i kolejność słów w odczycie TalkBack (5.5),
 - [ ] czy TalkBack ogłasza przeskok fokusa w 6C (6.5),
-- [ ] potwierdzenie zachowania listy w 6A na VoiceOver + Brave (strzałki otwierają listę czy zmieniają wartość?) i ostateczny werdykt dla macOS,
+- [x] potwierdzenie zachowania listy w 6A na VoiceOver + Brave: strzałki otwierają listę, werdykt dla macOS: 🟡 żółta flaga (2026-11-29),
 - [ ] „Twoja kolej”: czy czytnik pomija emoji wewnątrz komunikatu po „Porównaj z Ally” (NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome). Jeśli je odczytuje, usuwamy emoji tylko z komunikatów,
 - [ ] potwierdzenie werdyktu dla TalkBack w 6A i zachowania klawiatury ekranowej w 6C,
 - [ ] decyzja PO: go / no-go.
