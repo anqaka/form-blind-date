@@ -1,0 +1,17 @@
+---
+/**
+ * The message a test version shows after its own reload (6A „Jedziemy: …!”, 6B „Pan Filtr
+ * zmienił rezerwację!”): a heading and a paragraph right before the form.
+ *
+ * Ordinary page content, NOT a live region (no role="status", no aria-live): the scenario expects
+ * nothing to be announced after the reload. A live region filled while the page loads might be
+ * announced by some screen readers, which would make the test version less broken than described.
+ *
+ * Hidden and empty in the HTML; the page's inline script fills it and shows it while loading.
+ */
+---
+
+<div data-reload-notice hidden class="flex flex-col gap-1 rounded-lg border-2 border-border p-4">
+  <h2 data-reload-heading class="text-2xl"></h2>
+  <p data-reload-text></p>
+</div>

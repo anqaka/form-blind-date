@@ -10,9 +10,8 @@
  * The one difference (the bug and its fix, 4.2 and 4.3):
  * - test: a change of the list submits the form, so the page reloads. After the reload the message
  *   „Jedziemy: …!” with the booking text appears right before the form. Focus is NOT moved:
- *   it lands where a normal page load puts it (the scenario wants exactly that). The message box
- *   has role="status" aria-atomic="true" on purpose: screen readers usually stay silent anyway,
- *   because the text arrives with the new page, not as a change. That is part of the lesson.
+ *   it lands where a normal page load puts it (the scenario wants exactly that). The message is
+ *   plain content, not a live region (ReloadNotice): nothing is announced after the reload.
  * - fixed: changing the list does nothing. The „Wybieram, gdzie chcę jechać” button updates
  *   „Nasz plan” without a reload, the status region says „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”,
  *   focus stays on the button.
@@ -20,6 +19,7 @@
  */
 import { destinations, texts } from '../../../data/demos/06a';
 import type { DemoKind } from '../../../data/scenes';
+import ReloadNotice from '../ReloadNotice.astro';
 
 interface Props {
   version: DemoKind;
@@ -32,14 +32,7 @@ const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, text
 ---
 
 <div data-demo-6a data-version={version} class="flex flex-col gap-6">
-  {
-    version === 'test' && (
-      <div data-booked hidden role="status" aria-atomic="true" class="flex flex-col gap-1 rounded-lg border-2 border-border p-4">
-        <h2 data-booked-heading class="text-2xl"></h2>
-        <p data-booked-text></p>
-      </div>
-    )
-  }
+  {version === 'test' && <ReloadNotice />}
 
   <form method="get" data-form class="flex flex-col gap-4">
     <div class="flex flex-col gap-1">
@@ -91,11 +84,11 @@ const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, text
     root.querySelector('[data-plan]').replaceChildren(
       ...chosen.plan.map((text) => Object.assign(document.createElement('li'), { textContent: text })),
     );
-    const booked = root.querySelector('[data-booked]');
-    if (booked) {
-      booked.querySelector('[data-booked-heading]').textContent = bookedHeadings[chosen.value];
-      booked.querySelector('[data-booked-text]').textContent = chosen.booking;
-      booked.hidden = false;
+    const notice = root.querySelector('[data-reload-notice]');
+    if (notice) {
+      notice.querySelector('[data-reload-heading]').textContent = bookedHeadings[chosen.value];
+      notice.querySelector('[data-reload-text]').textContent = chosen.booking;
+      notice.hidden = false;
     }
   })();
 </script>

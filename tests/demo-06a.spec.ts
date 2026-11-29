@@ -90,16 +90,16 @@ test.describe('test version: the bug (4.2)', () => {
     await select.focus();
     await Promise.all([page.waitForURL(/\?dokad=gory$/), select.selectOption('gory')]);
 
-    const booked = page.locator('[data-booked]');
+    const booked = page.locator('[data-reload-notice]');
     await expect(booked.getByRole('heading', { level: 2 })).toHaveText('Jedziemy: W góry!');
-    // Shown as a status region on purpose (4.2); it is usually not announced after a reload.
-    await expect(booked).toHaveAttribute('role', 'status');
-    await expect(booked).toHaveAttribute('aria-atomic', 'true');
+    // Plain content, not a live region (4.2): nothing may be announced after the reload.
+    await expect(booked).not.toHaveAttribute('role');
+    await expect(booked).not.toHaveAttribute('aria-live');
     await expect(booked).toContainText('Pan Filtr już zarezerwował pensjonat w Zakopanem.');
     await expect(page.getByLabel('Dokąd jedziemy?')).toHaveValue('gory');
     await expect(page.locator('[data-plan] li')).toHaveText(['Schronisko z widokiem', 'Szlak na Gęsią Szyję', 'Kolacja w karczmie', 'Sauna z widokiem na Tatry']);
     // Right before the form, after the context sentence.
-    expect(await page.evaluate(() => document.querySelector('[data-booked]')!.nextElementSibling?.tagName)).toBe('FORM');
+    expect(await page.evaluate(() => document.querySelector('[data-reload-notice]')!.nextElementSibling?.tagName)).toBe('FORM');
     // Focus lands where a normal page load puts it: nothing moved it (the scenario wants exactly that).
     expect(await activeElementTag(page)).toBe('BODY');
   });
@@ -115,15 +115,15 @@ test.describe('test version: the bug (4.2)', () => {
   test('choosing „Do Pragi” reloads too', async ({ page }) => {
     await page.goto(TEST);
     await Promise.all([page.waitForURL(/\?dokad=praga$/), page.getByLabel('Dokąd jedziemy?').selectOption('praga')]);
-    await expect(page.locator('[data-booked] h2')).toHaveText('Jedziemy: Do Pragi!');
-    await expect(page.locator('[data-booked]')).toContainText('Pan Filtr już kupił bilety na pociąg do Pragi.');
+    await expect(page.locator('[data-reload-notice] h2')).toHaveText('Jedziemy: Do Pragi!');
+    await expect(page.locator('[data-reload-notice]')).toContainText('Pan Filtr już kupił bilety na pociąg do Pragi.');
   });
 
   test('no message without ?dokad, and an unknown value is ignored', async ({ page }) => {
     await page.goto(TEST);
-    await expect(page.locator('[data-booked]')).toBeHidden();
+    await expect(page.locator('[data-reload-notice]')).toBeHidden();
     await page.goto(`${TEST}?dokad=ksiezyc`);
-    await expect(page.locator('[data-booked]')).toBeHidden();
+    await expect(page.locator('[data-reload-notice]')).toBeHidden();
     await expect(page.getByLabel('Dokąd jedziemy?')).toHaveValue('morze');
   });
 });
@@ -176,7 +176,7 @@ test('only one difference between the two versions („Zasady dem” 1 and 2)', 
       // - the banner, the readings of this version, the link to the other version (frame, product.md 6),
       main.querySelectorAll('[data-demo-banner], [data-demo-readings], [data-demo-other-link]').forEach((el) => el.remove());
       // - the message after the reload exists only in the test version (it is what the bug does),
-      main.querySelectorAll('[data-booked]').forEach((el) => el.remove());
+      main.querySelectorAll('[data-reload-notice]').forEach((el) => el.remove());
       // - the „Wybieram, gdzie chcę jechać” button exists only in the corrected version. This is NOT a second
       //   difference: it is the same bug. The test version submits the form on change, the corrected
       //   one submits it with a button (scenario 4.1–4.3). Remove the button's paragraph.
