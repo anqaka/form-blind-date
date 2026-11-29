@@ -30,16 +30,20 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 | D-020 | 2026-11-28 | Nazwa techniczna projektu (repozytorium, folder, projekt Netlify): **`form-blind-date`**. Tytuł na stronie zostaje po polsku: „Randka w ciemno z formularzem”. |
 | D-021 | 2026-11-28 | **Zestawy testowe:** (1) **NVDA + Chrome** (Windows), (2) **VoiceOver + Brave** (macOS, silnik Chromium), (3) **TalkBack + Chrome** (Android). Testy klawiaturą na zestawach 1 i 2, testy gestami na zestawie 3. Firefox i Safari poza zakresem. |
 | D-022 | 2026-11-28 | Środowisko: **macOS, Node 26, pnpm 12**. Ta sama wersja Node lokalnie i na Netlify (`.nvmrc`, `NODE_VERSION`). |
-| D-023 | 2026-11-28 | Style CSS: **Tailwind**. 
+| D-023 | 2026-11-28 | **Reguła raportu:** gdy krytyczność zależy od platformy, zgłaszamy **najwyższą** i podajemy platformę (zamyka O-001). Na stronach randek nadal pokazujemy werdykt dla każdej platformy (D-016). |
+| D-024 | 2026-11-28 | Scenariusze kolejnych randek powstają **równolegle** z budową pilota. Budowa kolejnych randek dopiero po decyzji go/no-go. Kolejność: paczka D (7, 12), potem A, B, C. |
+| D-025 | 2026-11-28 | Style CSS: **Tailwind** (zastępuje wcześniejsze „bez Tailwind” w `CLAUDE.md`). Instalacja oficjalną integracją Astro, budowanie lokalne (bez CDN). Warunki dostępności: nie usuwać obrysu fokusa bez zamiennika (`focus-visible:` zamiast samego `outline-none`), tryb ciemny przez `prefers-color-scheme` (wariant `dark:`), animacje tylko z wariantem `motion-safe:`, ukrywanie wizualne przez `sr-only`, kolory sprawdzone pod kątem kontrastu (4.5:1 tekst, 3:1 elementy interfejsu i fokus), wersja do druku przez wariant `print:`. |
+| D-026 | 2026-11-29 | Język pracy z Claude Code: **prompty po angielsku**. Teksty interfejsu i treść aplikacji **po polsku**, w promptach podawane dosłownie w cudzysłowie. |
+| D-027 | 2026-11-29 | Numery wewnętrzne (D-…, P-…, O-…) i notatki oznaczone „🔧 Notatka dla zespołu” nigdy nie trafiają na stronę. |
 
 ## Otwarte (do decyzji)
 
 | ID | Temat | Propozycja | Kiedy zdecydować |
 |---|---|---|---|
-| O-001 | Reguła w raporcie z audytu przy różnicach platform | Zgłaszamy najwyższą krytyczność i podajemy platformę | przed paczką A |
 | O-002 | Ilustracje kandydatów | Na start bez ilustracji albo proste SVG. Grafik później | po pilocie |
-| O-003 | Poprawki w wytycznych (`guidelines/proposed-corrections.md`) | Zaakceptować wszystkie | przed paczką A |
-| O-004 | Motyw „poprawki, która psuje coś innego” poza randką 7 (np. w randce 8) | Rozważyć przy scenariuszach paczki A | paczka A |
+| O-003 | Poprawki w wytycznych (`guidelines/proposed-corrections.md`) | **PO przegląda je osobno.** Do czasu decyzji scenariusze używają oryginalnego brzmienia i oznaczają miejsca, których dotyczy poprawka | przed paczką A |
+| O-004 | Motyw „poprawki, która psuje coś innego” poza randką 7 (np. w randce 8) | PO zdecyduje przy scenariuszu randki 8 (rozpisać obie wersje do porównania) | paczka A |
+| O-007 | Randka 12, scena 12E: wyjątek od zasady jednego błędu (cały wzorzec w jednym demie) czy trzy osobne mikro-sceny | Wyjątek, z rozpisaniem cech w „Co sprawdzić” | przed budową randki 12 |
 | O-005 | Randka 10 (płatności): pełne demo czy częściowo „Opis przypadku” | Częściowo „Opis przypadku” | paczka C |
 | O-006 | Domena: `*.netlify.app` czy własna | do decyzji | przed publikacją |
 
@@ -49,6 +53,6 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 2. **Paczka A:** randki 1, 2, 8.
 3. **Paczka B:** randki 3, 4, 9.
 4. **Paczka C:** randki 5, 10, 11.
-5. **Paczka D:** randki 7 i 12 (scenariusze już opisane w czacie, do przeniesienia do `docs/scenarios/`).
+5. **Paczka D:** randki 7 i 12. Scenariusze gotowe (`scenarios/date-07.md`, `date-12.md`), czekają na akceptację PO i decyzję go po pilocie.
 6. **Strony zbiorcze:** start, bilans randek (checklista), finał „Ten jedyny”.
 7. **Audyt własny**, przegląd tonu, publikacja i domena.

@@ -3,9 +3,8 @@
 Gotowe prompty do skopiowania, w tej kolejności. **Jedno zadanie na sesję.** Po zakończeniu każdego zadania wpisz `/clear` i dopiero wtedy wklej kolejny prompt.
 
 ---
-
 ## Zawsze przed zadaniem
-Read CLAUDE.md and [the script file]. Show the plan first.”
+> Read CLAUDE.md and [the script file]. Show the plan first.
 
 ## Krok 1: Projekt Astro
 
@@ -31,7 +30,7 @@ W Netlify wybierz Add new project → Import an existing project → GitHub → 
 
 ## Krok 6: Strona randki 6
 
-> Na gałęzi feat/date-06-page zbuduj stronę /dates/06 dokładnie według docs/scenarios/date-06.md, sekcja 2 i 8. Treść w src/content/dates/06.md. Linki do dem mogą jeszcze prowadzić do nieistniejących stron. Najpierw plan.
+> Na gałęzi feat/date-06-page zbuduj stronę /dates/06 według docs/scenarios/date-06.md. Treść w src/content/dates/06.md. Weź: sekcje 2.1–2.7 i 8, odczyty czytnika z sekcji „Oczekiwany wynik” każdej sceny (oznaczone „Przybliżony odczyt, do weryfikacji”) i werdykty każdej sceny. Nie przenoś danych do dem (sekcja 3), kroków testera ze scen, sekcji „Po pilocie” ani niczego oznaczonego „🔧 Notatka dla zespołu”. Elementy renderowane przez komponenty zapisz jako pola we frontmatterze, teksty ciągłe w treści pliku. Schemat ma pasować też do kolejnych randek: scen z kilkoma etapami lub kilkoma dobrymi wersjami (randka 7), opisu przypadku bez dema (randka 12) i ramek przypiętych do konkretnej sceny lub werdyktu. Linki do dem mogą jeszcze prowadzić do nieistniejących stron. Najpierw pokaż plan schematu.
 
 ## Krok 7: Dema, każda scena osobno
 

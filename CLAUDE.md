@@ -26,6 +26,15 @@ Nie buduj innych randek, dopóki `docs/decisions.md` nie zmieni etapu. Strona st
 - **Menedżer pakietów: pnpm.** Nigdy nie używaj npm ani yarn i nie twórz `package-lock.json` ani `yarn.lock`. W `package.json` ustaw pole `packageManager` (aktualna wersja pnpm).
 - **Node 26** (wersja na komputerze Product Ownera). Wpisz `26` do `.nvmrc` i ustaw tę samą wersję dla Netlify w `netlify.toml` (`NODE_VERSION`), żeby lokalnie i na Netlify budowało się na tym samym Node. Wersję pnpm w polu `packageManager` ustaw na zainstalowaną lokalnie (`pnpm --version`).
 - **Bez frameworków UI** (React, Vue, Svelte…). Czysty HTML + CSS z Tailwind ze zmiennymi, JavaScript tylko w `<script>` i tylko tam, gdzie scenariusz tego wymaga.
+- **Style (Tailwind, D-025):**
+  - Tailwind 4 przez wtyczkę `@tailwindcss/vite` w `astro.config.mjs` (to instaluje `astro add tailwind`), budowany lokalnie, bez CDN. Nie używaj starej integracji `@astrojs/tailwind` (tylko Tailwind 3).
+  - **Kolory tylko z tokenów** w `src/styles/global.css` (`@theme`; domyślna paleta Tailwinda jest wyłączona). Każdy token ma sprawdzony kontrast: 4.5:1 tekst, 3:1 elementy interfejsu i fokus. Nowy kolor = nowy token ze sprawdzonym kontrastem w obu trybach.
+  - **Tryb ciemny:** tokeny zmieniają wartości w `@media (prefers-color-scheme: dark)`, więc komponenty nie potrzebują klas `dark:`. Wariant `dark:` tylko wyjątkowo.
+  - **Fokus:** wspólny obrys `:focus-visible` w `global.css`. Nigdy nie usuwaj obrysu (`outline-none`) bez widocznego zamiennika.
+  - **Ruch:** `prefers-reduced-motion` wyłącza animacje globalnie w `global.css`. Nowe animacje i przejścia dodatkowo tylko z wariantem `motion-safe:`.
+  - Tekst ukryty wizualnie, ale czytany przez czytnik: `sr-only`.
+  - **Druk:** wspólne style w `@media print` w `global.css` (czarno na białym, adresy linków). Elementy do ukrycia na wydruku: `print:hidden`.
+  - Powtarzające się zestawy klas wydzielaj do komponentów Astro zamiast kopiować długie listy klas między plikami.
 - Treść randek w **Content Collections** (`src/content/dates/`), schemat w `src/content.config.ts`.
 - **Hosting: Netlify** (build: `pnpm build`, publish: `dist`). Konfiguracja w `netlify.toml`.
 - **Zero zasobów z zewnątrz:** bez CDN, fontów Google, zewnętrznych skryptów, cookies i analityki. Fonty systemowe.
@@ -96,7 +105,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Śmiejemy się z formularzy, nigdy z ludzi ani z niepełnosprawności.
 - Użytkownik to „Ty”, bez założeń o płci. Unikaj form rodzajowych w tekstach skierowanych do „Ty”, chyba że scenariusz podaje je dosłownie.
 - Narratorka: **Ally**, swatka (gra słów: a11y).
-- Numery wewnętrzne (D-…, P-…, O-…) i uwagi redakcyjne ze scenariuszy nigdy nie trafiają na stronę.
+- Numery wewnętrzne (D-…, P-…, O-…) i fragmenty oznaczone „🔧 Notatka dla zespołu” nigdy nie trafiają na stronę (D-027).
 
 ## Git
 

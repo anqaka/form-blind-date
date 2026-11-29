@@ -1,6 +1,6 @@
 # Randka w ciemno z formularzem: opis produktu
 
-Wersja: 2026-11-28 · Status: **zaakceptowany kierunek, etap PILOT (randka 6)**
+Wersja: 2026-11-29 · Status: **zaakceptowany kierunek, etap PILOT (randka 6)**
 Decyzje szczegółowe: `decisions.md`
 
 ---
@@ -50,12 +50,12 @@ Pod tekstem jest siatka 12 randek oraz przyciski „Zacznij od pierwszej randki�
 | 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | do przygotowania (paczka B) |
 | 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | do przygotowania (paczka C) |
 | **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **gotowy: `scenarios/date-06.md` (PILOT)** |
-| 7 | Nie mówi, co się zmieniło | Pani Tajemnicza, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | opisany w czacie, do przeniesienia (paczka D) |
+| 7 | Nie mówi, co się zmieniło | Pani Tajemnicza, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
 | 8 | Ma focha i nie mówi o co | Pan Rejestracja, zakładanie konta | Identyfikacja błędów | 3.3.1 | do przygotowania (paczka A) |
 | 9 | Mówi, co możesz poprawić | Pani Hasło, ustawianie hasła | Sugestie korekty błędów | 3.3.3 | do przygotowania (paczka B) |
 | 10 | Oświadczyny na pierwszej randce | Pan Zamówienie, koszyk i płatność | Zapobieganie błędom prawnym i finansowym | 3.3.4 | do przygotowania (paczka C) |
 | 11 | Trzeci raz pyta, jak masz na imię | Pani Kreator, wieloetapowy wniosek | Ponowne wprowadzanie danych | 3.3.7 | do przygotowania (paczka C) |
-| 12 | Quiz z pamięci na drugiej randce | Pan Logowanie, album „Nasze zdjęcia” | Dostępne uwierzytelnianie (minimum) | 3.3.8 | opisany w czacie, do przeniesienia (paczka D) |
+| 12 | Quiz z pamięci na drugiej randce | Pan Logowanie, album „Nasze zdjęcia” | Dostępne uwierzytelnianie (minimum) | 3.3.8 | scenariusz: `scenarios/date-12.md` (paczka D, do akceptacji) |
 
 **Finał:** „Ten jedyny”, czyli formularz idealny, oraz **bilans randek** (checklista wszystkich obszarów).
 
@@ -132,12 +132,17 @@ Typy scen:
 - (po pilocie) finał „Ten jedyny”,
 - stałe adresy URL oparte na numerach.
 
+### Technologia (skrót, szczegóły w `CLAUDE.md`)
+- Astro (statyczne pliki), TypeScript, **Tailwind** (D-025), pnpm (D-018), Node 26 (D-022),
+- repozytorium na GitHubie, hosting Netlify z Deploy Preview dla każdego pull requesta (D-002),
+- zestawy testowe: NVDA + Chrome (Windows), VoiceOver + Brave (macOS), TalkBack + Chrome (Android) (D-021).
+
 ### Niefunkcjonalne
 - strona spełnia WCAG 2.2 AA (z wyjątkiem celowych błędów w złych demach),
 - treść stron randek działa bez JS,
 - responsywność, powiększenie do 400%, szerokość 320 px,
 - tryb ciemny, ograniczony ruch, wersja do druku,
-- statyczne pliki, brak zewnętrznych zasobów, cookies i analityki,
+- statyczne pliki, brak zewnętrznych zasobów, cookies i analityki (Tailwind budowany lokalnie, bez CDN),
 - język polski.
 
 ### Poza zakresem (na teraz)

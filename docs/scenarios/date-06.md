@@ -3,6 +3,8 @@
 Status: **PILOT, gotowy do budowy** · Transkrypcje: **niezweryfikowane (≈)**
 Decyzje: D-010, D-016, D-019 · Poprawka wytycznych: P-08
 
+> **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
+
 ---
 
 ## 1. Metadane
@@ -168,14 +170,16 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 | Po przeładowaniu | ≈ „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu | brak przeładowania |
 | Po „Pokaż propozycje” | nie dotyczy | ≈ „Pokazano 4 propozycje: W góry”, fokus zostaje na przycisku |
 | Otwarcie listy i Enter (Windows, macOS) | przeładowanie po zatwierdzeniu wyboru, skok na górę | zmiana wartości, nic więcej |
-| TalkBack: wybór w oknie wyboru | po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu) | ≈ „Do Pragi, lista rozwijana” (dokładna nazwa roli do zapisania w pilocie), nic więcej |
+| TalkBack: wybór w oknie wyboru | po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu) | ≈ „Do Pragi, lista rozwijana”, nic więcej |
 
 ### 4.6 Werdykt (osobny dla każdej platformy, D-016)
 - 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
-- 🟡 **Żółta flaga (przewidywana, do potwierdzenia w pilocie):** macOS (VoiceOver + Brave). Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na czerwoną flagę.
-- 🟡 **Żółta flaga (przewidywana, do potwierdzenia w pilocie):** Android (TalkBack + Chrome). Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.
+- 🟡 **Żółta flaga (przewidywana, do potwierdzenia):** macOS (VoiceOver + Brave). Jeśli strzałki otwierają listę, wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa. Jeśli strzałki od razu zmieniają wartość, jak na Windows, werdykt zmienia się na 🚩 czerwoną flagę.
+- 🟡 **Żółta flaga (przewidywana, do potwierdzenia):** Android (TalkBack + Chrome). Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.
 
-### 4.7 Uwagi platformowe (do weryfikacji w pilocie)
+### 4.7 Uwagi platformowe
+
+🔧 Notatka dla zespołu: cała sekcja 4.7 to wiedza dla testujących, nie tekst na stronę.
 - Windows, Chrome: strzałka na zamkniętej liście zmienia wartość i uruchamia `change`.
 - macOS, Brave (Chromium): **do sprawdzenia w pilocie**, czy strzałki otwierają listę (jak natywne listy macOS), czy od razu zmieniają wartość. Od tego zależy werdykt.
 - Android, TalkBack: lista otwiera systemowe okno wyboru, a zdarzenie `change` pada dopiero po wyborze opcji. Błąd nadal jest odczuwalny przez przeładowanie i utratę miejsca na stronie.
@@ -211,7 +215,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
   - fokus jest na początku dokumentu (naturalny skutek przeładowania).
 - Przycisk „Pokaż propozycje” działa tak samo jak w dobrej wersji, ale użytkownik rzadko do niego dociera.
 
-> Formy w komunikacie: sauna → „z sauną”, jedzenie → „z dobrym jedzeniem”, psy → „z psami mile widzianymi”, rowery → „z rowerami”.
+> 🔧 Notatka dla zespołu: formy w komunikacie: sauna → „z sauną”, jedzenie → „z dobrym jedzeniem”, psy → „z psami mile widzianymi”, rowery → „z rowerami”.
 
 ### 5.3 Dobra wersja (`/demo/06/6b-good`)
 - Zaznaczenie zmienia tylko stan pola.
@@ -226,7 +230,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - **Zła:** ≈ „Sauna, pole wyboru, zaznaczone”, zaraz potem przeładowanie i odczyt od góry: ≈ „Pan Filtr zmienił rezerwację!, nagłówek poziom 2”. Do „Dobre jedzenie” trzeba wracać kilkoma naciśnięciami Tab.
 - **Dobra:** ≈ „Sauna, pole wyboru, zaznaczone”, potem Tab i ≈ „Dobre jedzenie, pole wyboru, niezaznaczone”.
 - **TalkBack, zła:** po dwukrotnym stuknięciu przeładowanie, a fokus TalkBack wraca na początek strony. Do „Dobre jedzenie” trzeba przejść od góry.
-- **TalkBack, dobra:** ≈ „Zaznaczone, Sauna, pole wyboru”, a kolejne przesunięcie prowadzi do „Dobre jedzenie” (kolejność słów w odczycie TalkBack do zapisania w pilocie).
+- **TalkBack, dobra:** ≈ „Zaznaczone, Sauna, pole wyboru”, a kolejne przesunięcie prowadzi do „Dobre jedzenie”.
 
 ### 5.6 Werdykt
 - 🟡 **Żółta flaga:** da się to obsłużyć, ale każdy wybór kosztuje powrót przez stronę.
@@ -278,7 +282,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 ### 6.5 Oczekiwany wynik (≈)
 - **Zła:** po „13” od razu ≈ „Miesiąc, pole edycji”. Użytkownik czytnika może nie zauważyć przeskoku i wpisać miesiąc jako ciąg dalszy dnia. Poprawka wymaga Shift+Tab.
 - **Dobra:** ≈ „Kiedy jedziemy?, grupa. Na przykład 12 12 2026. Dzień, pole edycji”. Po „13” nic się nie dzieje, Backspace poprawia, a Tab przenosi do ≈ „Miesiąc, pole edycji”.
-- **TalkBack, zła:** po „13” fokus przechodzi do „Miesiąc”. TalkBack może to ogłosić albo nie (do zapisania w pilocie). Poprawka wymaga wyjścia z klawiatury i odszukania pola „Dzień”.
+- **TalkBack, zła:** po „13” fokus przechodzi do „Miesiąc”. TalkBack może to ogłosić albo nie. Poprawka wymaga wyjścia z klawiatury i odszukania pola „Dzień”.
 - **TalkBack, dobra:** po „13” fokus zostaje w „Dzień”, a klawisz usuwania na klawiaturze ekranowej poprawia wartość.
 
 ### 6.6 Werdykt
@@ -342,6 +346,8 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 ## 9. Po pilocie: do uzupełnienia
 
 - [ ] zweryfikowane transkrypcje dla 3 zestawów testowych: NVDA + Chrome, VoiceOver + Brave, TalkBack + Chrome (zastępują „≈”),
+- [ ] dokładna nazwa roli listy w odczycie TalkBack (4.5) i kolejność słów w odczycie TalkBack (5.5),
+- [ ] czy TalkBack ogłasza przeskok fokusa w 6C (6.5),
 - [ ] potwierdzenie zachowania listy w 6A na VoiceOver + Brave (strzałki otwierają listę czy zmieniają wartość?) i ostateczny werdykt dla macOS,
 - [ ] potwierdzenie werdyktu dla TalkBack w 6A i zachowania klawiatury ekranowej w 6C,
 - [ ] decyzja PO: go / no-go.
