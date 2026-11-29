@@ -26,6 +26,13 @@ const navItems = [
   { href: '/dates', label: 'Randki' },
 ];
 
+/** Footer links, in this order (D-048). */
+const footerLinks = [
+  { href: '/about', label: 'O stronie' },
+  { href: '/test-setups', label: 'Na czym testować?' },
+  { href: '/about#kontakt', label: 'Kontakt' },
+];
+
 const normalise = (path: string) => (path.length > 1 ? path.replace(/\/$/, '') : path);
 const currentPath = normalise(Astro.url.pathname);
 ---
@@ -99,6 +106,20 @@ const currentPath = normalise(Astro.url.pathname);
           </div>
         )
       }
+      <nav aria-label="Informacje o stronie" class="mx-auto max-w-5xl px-4 pt-6">
+        <ul class="flex flex-wrap items-center gap-x-2">
+          {
+            footerLinks.map((link, index) => (
+              <li class="flex items-center gap-x-2">
+                {index > 0 && <span aria-hidden="true">·</span>}
+                <a href={link.href} class="inline-flex min-h-11 items-center">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
       <p class="mx-auto max-w-5xl px-4 py-6 text-muted">
         Randka w ciemno z formularzem: strona edukacyjna o testowaniu dostępności formularzy. Bez
         cookies i analityki.
