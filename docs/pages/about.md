@@ -1,6 +1,6 @@
 # Strona „O stronie” (`/about`)
 
-Status: **do akceptacji PO** · Treść na stronę słowo w słowo, z wyjątkiem pól w nawiasach kwadratowych, które PO uzupełnia przed publikacją.
+Status: **do akceptacji PO** · Treść na stronę słowo w słowo. Linki w nawiasach kwadratowych to linki zewnętrzne (D-049).
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” nie trafiają na stronę.
 
@@ -22,7 +22,7 @@ Stworzyłam ją w wolnym czasie, na podstawie moich własnych wytycznych audytow
 
 Przy scenariuszach i kodzie pomagała mi sztuczna inteligencja (Claude). Treści i dema sprawdzam sama, także z czytnikami ekranu, ale to projekt hobbystyczny, a nie oficjalny standard.
 
-Kod strony jest publiczny: [link do repozytorium na GitHubie].
+Kod strony jest publiczny: [repozytorium na GitHubie](https://github.com/anqaka/form-blind-date).
 
 ## Zanim zaczniesz: kilka zastrzeżeń
 
@@ -41,7 +41,7 @@ Strona nie używa cookies ani analityki. Twoje werdykty i wybrana platforma zapi
 
 Widzisz błąd, masz pomysł na nową randkę albo nie zgadzasz się z werdyktem Ally? Odezwij się:
 
-- [LinkedIn: imię i nazwisko] (link do profilu),
-- [zgłoś problem na GitHubie] (link do nowego zgłoszenia w repozytorium; wymaga konta na GitHubie).
+- [LinkedIn: Anna Karoń](https://www.linkedin.com/in/anna-karon/),
+- [zgłoś problem na GitHubie](https://github.com/anqaka/form-blind-date/issues/new) (wymaga konta na GitHubie).
 
 🔧 Notatka dla zespołu: link do GitHuba prowadzi do strony nowego zgłoszenia, np. `https://github.com/[nazwa]/form-blind-date/issues/new`. Przy obu linkach widoczny tekst mówi, dokąd prowadzą. Linki otwierają się w nowej karcie, jak wszystkie linki zewnętrzne (D-049).

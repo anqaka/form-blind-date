@@ -79,7 +79,7 @@ Każda randka ma stały adres (`/dates/06`), więc łatwo ją podlinkować.
 
 W stopce każdej strony linki w tej kolejności: **„O stronie · Na czym testować? · Kontakt”** (Kontakt prowadzi do `/about#kontakt`). Na każdej stronie randki, przy linii „Narzędzia” w sekcji „Jak sprawdzić?”, jest link **„Dlaczego te zestawy?”** do `/test-setups`.
 
-**Linki zewnętrzne (D-049):** każdy link prowadzący poza stronę (np. LinkedIn, GitHub, WebAIM, W3C, GOV.UK, linki w „Ściądze”) otwiera się w nowej karcie i jest wyraźnie oznaczony: ikona „link zewnętrzny” na początku linku, ukryty tekst „ (otwiera się w nowej karcie)” po widocznym tekście oraz podpowiedź „Otwiera się w nowej karcie” po najechaniu i przy fokusie.
+**Linki zewnętrzne (D-049):** każdy link prowadzący poza stronę (np. LinkedIn, GitHub, WebAIM, W3C, GOV.UK, linki w „Ściądze”) otwiera się w nowej karcie i jest wyraźnie oznaczony: ikona „link zewnętrzny” na końcu linku (po tekście), ukryty tekst „ (otwiera się w nowej karcie)” po widocznym tekście oraz podpowiedź „Otwiera się w nowej karcie” po najechaniu i przy fokusie.
 
 ---
 
