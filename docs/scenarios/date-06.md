@@ -148,21 +148,21 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - Nagłówek `h1`: „Dokąd jedziemy?”
 - Kontekst: „Pan Filtr pyta, gdzie chcesz jechać na weekend. Przejrzyj spokojnie wszystkie opcje.”
 - Formularz (GET do tej samej strony):
-  - lista `<select>` z etykietą **„Dokąd jedziemy?”**, `name="dokad"`, opcje z tabeli 3.2 w podanej kolejności, domyślnie wybrana „Nad morze”,
+  - lista `<select>` z etykietą **„Dokąd jedziemy?”**, `name="dokad"`. Na początku pierwsza opcja **„Wybierz kierunek”** (pusta wartość, wybrana na start), potem opcje z tabeli 3.2 w podanej kolejności,
   - (tylko dobra wersja) przycisk **„Wybieram, gdzie chcę jechać”**.
-- Sekcja „Nasz plan” (`h2`) pod formularzem: lista 4 propozycji dla wybranego kierunku. Przy pierwszym wejściu bez parametru pokazuje propozycje dla „Nad morze”.
+- Sekcja „Nasz plan” (`h2`) pod formularzem: lista 4 propozycji dla wybranego kierunku. Dopóki nic nie wybrano, pod nagłówkiem jest tekst **„Nic jeszcze nie wybrano.”**
 
 ### 4.2 Zła wersja (`/demo/06/6a`)
 - **Błąd:** zdarzenie `change` na liście **automatycznie wysyła formularz** (GET, `?dokad=…`), więc strona się przeładowuje.
 - Po przeładowaniu z parametrem:
-  - na samej górze treści (przed formularzem) pojawia się komunikat z nagłówkiem `h2`: **„Jedziemy: W góry!”**, a pod nim tekst rezerwacji z tabeli 3.2 (np. „Pan Filtr już zarezerwował pensjonat w Zakopanem.”),
+  - na samej górze treści (przed formularzem) pojawia się komunikat z nagłówkiem `h2`: **„Jedziemy: W góry!”**, a pod nim tekst rezerwacji z tabeli 3.2 (np. „Pan Filtr już zarezerwował pensjonat w Zakopanem.”). Kontener komunikatu ma `role="status"` i `aria-atomic="true"`. Mimo to czytnik zwykle go nie ogłasza, bo treść przychodzi razem z nową stroną, a nie jako zmiana na otwartej stronie. Zostawiamy go celowo: pokazuje, że region statusu nie ratuje przeładowania,
   - lista ma ustawioną wybraną wartość, a „Nasz plan” pokazuje jej propozycje,
   - fokus jest tam, gdzie po zwykłym załadowaniu strony (na początku dokumentu). **Nie przenosimy go sztucznie, to naturalny skutek przeładowania.**
 - Wszystko inne (etykiety, kolejność, struktura) identyczne jak w dobrej wersji.
 
 ### 4.3 Dobra wersja (`/demo/06/6a-fixed`)
 - Zmiana wartości listy **niczego nie robi**.
-- Przycisk „Wybieram, gdzie chcę jechać” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu pod przyciskiem (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Jedźmy W góry!”** (nazwa kierunku dokładnie jak na liście).
+- Przycisk „Wybieram, gdzie chcę jechać” aktualizuje sekcję „Nasz plan” bez przeładowania. Fokus zostaje na przycisku. Region statusu pod przyciskiem (`role="status"`, obecny w DOM od załadowania strony, początkowo pusty) dostaje tekst: **„Jedźmy W góry!”** (nazwa kierunku dokładnie jak na liście). Gdy nic nie wybrano („Wybierz kierunek”): **„Najpierw wybierz, dokąd jedziemy.”**, a „Nasz plan” pokazuje „Nic jeszcze nie wybrano.”
 
 ### 4.4 Kroki testera
 1. Przejdź Tabem do listy „Dokąd jedziemy?”.
