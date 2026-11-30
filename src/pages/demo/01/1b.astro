@@ -1,0 +1,27 @@
+---
+/** Test 1B „Placeholder znika”, wersja do testu (docs/scenarios/date-01.md). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import ContactForm from '../../../components/demos/01/ContactForm.astro';
+import { texts, steps } from '../../../data/demos/01b';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('01', '1B', 'test');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="1B"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="test"
+  steps={steps}
+  otherHref={page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  readingsVerified={page.readingsVerified}
+  description="Test 1B „Placeholder znika”: wersja do testu."
+>
+  <ContactForm labels="placeholder" />
+</DemoLayout>
