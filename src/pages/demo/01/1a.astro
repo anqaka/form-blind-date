@@ -23,5 +23,5 @@ const page = await demoPageData('01', '1A', 'test');
   readingsVerified={page.readingsVerified}
   description="Test 1A „Jak masz na imię?”: wersja do testu."
 >
-  <ContactForm labels="none" />
+  <ContactForm labels="none" emptyMessage={texts.emptyMessage} />
 </DemoLayout>

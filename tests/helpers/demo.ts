@@ -23,7 +23,8 @@ export const mainHtml = (page: Page, path: string, normalize?: (main: HTMLElemen
         main.querySelectorAll(frame).forEach((el) => el.remove());
         main.querySelectorAll('[data-version]').forEach((el) => el.removeAttribute('data-version'));
         if (source) (0, eval)(`(${source})`)(main);
-        return main.innerHTML.replace(/\s+/g, ' ').replace(/> </g, '><');
+        // Tooltip ids are a running number across the whole build (glossary.ts), not part of the demo.
+        return main.innerHTML.replace(/term-tip-\d+/g, 'term-tip-N').replace(/\s+/g, ' ').replace(/> </g, '><');
       },
       [FRAME, normalize?.toString()] as const,
     ),

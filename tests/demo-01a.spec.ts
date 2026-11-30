@@ -17,15 +17,32 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     await expect(page.getByRole('status')).toBeEmpty();
   });
 
-  test(`${path}: sending says „Wiadomość wysłana…”, focus stays on the button`, async ({ page }) => {
+  test(`${path}: sending with something typed says „Wiadomość wysłana…”, focus stays on the button`, async ({ page }) => {
     await page.goto(path);
     const button = page.getByRole('button', { name: 'Wyślij wiadomość' });
+    await page.locator('#wiadomosc').fill('Cześć!');
     await button.click();
     await expect(page.getByRole('status')).toHaveText('Wiadomość wysłana. Pan Kontakt odpisze… kiedyś.');
     await expect(button).toBeFocused();
     expect(page.url()).not.toContain('?');
   });
 }
+
+test('test version (4.2): an empty form says „Pusto? Trudno pisać, gdy nikt się nie przedstawił.” (spaces count as empty)', async ({ page }) => {
+  await page.goto(TEST);
+  await page.locator('#imie').fill('   ');
+  const button = page.getByRole('button', { name: 'Wyślij wiadomość' });
+  await button.click();
+  await expect(page.getByRole('status')).toHaveText('Pusto? Trudno pisać, gdy nikt się nie przedstawił.');
+  await expect(button).toBeFocused();
+});
+
+test('corrected version: an empty form is sent as usual (no validation, no empty-form message)', async ({ page }) => {
+  await page.goto(FIXED);
+  await page.getByRole('button', { name: 'Wyślij wiadomość' }).click();
+  await expect(page.getByRole('status')).toHaveText('Wiadomość wysłana. Pan Kontakt odpisze… kiedyś.');
+  await expect(page.locator('[required]')).toHaveCount(0);
+});
 
 test('test version: the bug (4.2): three fields without any name', async ({ page }) => {
   await page.goto(TEST);
@@ -49,7 +66,8 @@ test('corrected version (4.3): visible labels above the fields, linked with for'
 });
 
 test('only one bug: without the labels, the corrected page is the test page („Zasady dem” 1 and 2)', async ({ page }) => {
-  const test_ = await mainHtml(page, TEST);
+  // The empty-form message is a consequence of the bug (4.2), so it is set aside like the labels.
+  const test_ = await mainHtml(page, TEST, (main) => main.querySelector('[data-empty-message]')?.removeAttribute('data-empty-message'));
   const fixed = await mainHtml(page, FIXED, (main) => main.querySelectorAll('[data-demo-01-contact] label').forEach((l) => l.remove()));
   expect(fixed).toBe(test_);
 });
@@ -59,21 +77,23 @@ test('axe: the test version fails only on labels, the corrected version passes',
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: only this version, including the „Narzędzia (DevTools i skaner)” row', async ({ page }) => {
+test('readings: only this version, only what the screen reader says (no tool results, D-055)', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
   expect(testReadings).toContain('„Pole edycji, puste” trzy razy');
-  expect(testReadings).toContain('Narzędzia (DevTools i skaner)');
-  expect(testReadings).toContain('Skaner zgłasza błąd „Elementy formularza muszą mieć etykiety”');
+  expect(testReadings).not.toContain('Narzędzia');
+  expect(testReadings).not.toContain('Skaner');
   expect(testReadings).toContain('Przybliżony odczyt, do weryfikacji');
   expect(testReadings).not.toContain('„Twoje imię, pole edycji”');
   const fixedReadings = await readingsText(page, FIXED);
   expect(fixedReadings).toContain('„Twoje imię, pole edycji”');
-  expect(fixedReadings).toContain('Skaner nie zgłasza błędu');
+  expect(fixedReadings).not.toContain('Skaner');
   expect(fixedReadings).not.toContain('puste” trzy razy');
 });
 
-test('„Co sprawdzić”: mouse, keyboard, screen reader, tools; the same on both pages', async ({ page }) => {
+test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
   for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', 'Narzędzia:', 'panel Accessibility']) {
     expect(steps).toContain(text);
   }
