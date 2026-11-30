@@ -2,7 +2,7 @@
 
 Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmienione oznaczamy jako „zastąpiona przez D-xxx”.
 
-**Etap projektu: PILOT (randka 6)**
+**Etap projektu: PACZKA A (randki 1, 2, 8).** Pilot (randka 6) zaakceptowany: GO (D-052).
 
 ## Zaakceptowane
 
@@ -24,7 +24,7 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 | D-014 | 2026-11-28 | Nie budujemy własnej CAPTCHA. Scena 12C to **„Opis przypadku”** (karta: co zastaliśmy, dlaczego to problem, jak sprawdzić, werdykt, co by pomogło). |
 | D-015 | 2026-11-28 | Bez symulowanej skrzynki e-mail i SMS-a. Zamiast tego informacja „W prawdziwym serwisie…” i opis, co sprawdzić. Kod SMS podajemy w ramce „Twoja notatka”. |
 | D-016 | 2026-11-28 | Gdy wynik zależy od platformy, pokazujemy **werdykt dla każdej platformy** i ramką „Dlaczego różne werdykty?”. |
-| D-017 | 2026-11-28 | **Pilot = tylko randka 6.** Po akceptacji pilota przygotowujemy kolejne randki w paczkach. |
+| D-017 | 2026-11-28 | **Pilot = tylko randka 6.** Po akceptacji pilota przygotowujemy kolejne randki w paczkach. **Pilot zakończony: GO (D-052).** |
 | D-018 | 2026-11-28 | Menedżer pakietów: **pnpm**. |
 | D-019 | 2026-11-28 | Nazwy folderów, plików i kodu po angielsku, treść po polsku. Adresy URL oparte na numerach: `/dates/06`, ~~`/demo/06/6a-bad`, `/demo/06/6a-good`~~. **Adresy dem zastąpione przez D-038.** |
 | D-020 | 2026-11-28 | Nazwa techniczna projektu (repozytorium, folder, projekt Netlify): **`form-blind-date`**. Tytuł na stronie zostaje po polsku: „Randka w ciemno z formularzem”. |
@@ -52,12 +52,15 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 | D-043 | 2026-11-30 | **Testy automatyczne:** Playwright (`pnpm test`) i axe (`@axe-core/playwright`) tylko jako zależności deweloperskie, na Google Chrome zainstalowanym lokalnie (bez pobierania przeglądarek). Nie trafiają na stronę i nie działają w buildzie Netlify (`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD`). Test axe obejmuje wszystkie strony poza wersjami do testu z celowym błędem. |
 | D-044 | 2026-11-30 | **Zasady stron demo z pilotu:** (1) komunikat po własnym przeładowaniu wersji do testu stoi tuż przed formularzem i jest zwykłą treścią, nie regionem na żywo; (2) komunikaty o stanie mówią też, co zmieniło się na stronie (KS 4.1.3); (3) „Co sprawdzić” w trzech grupach: Mysz, Klawiatura (bez czytnika ekranu), Czytnik ekranu („NVDA:”, „VoiceOver:”, „TalkBack:”), ta sama lista na obu wersjach; (4) odczyty na stronie demo tylko dla tej wersji, bez nazw wersji, bez wierszy „nie dotyczy”, z „(Twoja platforma)” tylko do odczytu. **Uzupełniona przez D-050** (czwarta grupa „Narzędzia”). |
 | D-045 | 2026-11-30 | **Polskie nazwy kryteriów WCAG** z tłumaczenia https://wcag.irdpl.pl/guidelines/22/ (np. 3.2.2 „Podczas wprowadzania danych”), także gdy scenariusz podaje inne brzmienie. |
-| D-046 | 2026-11-30 | **Scalanie i pull requesty tylko na prośbę PO.** Claude Code commituje na gałęzi roboczej. Scala z `main` albo tworzy pull request tylko, gdy PO wyraźnie o to poprosi; w przeciwnym razie na koniec zadania pyta, co zrobić. Zmienia kryterium 7 pilota (product.md 8). |
+| D-046 | 2026-11-30 | **Scalanie i pull requesty tylko na prośbę PO** (pull requesty: zmienione przez D-054). Claude Code commituje na gałęzi roboczej. Scala z `main` albo tworzy pull request tylko, gdy PO wyraźnie o to poprosi; w przeciwnym razie na koniec zadania pyta, co zrobić. Zmienia kryterium 7 pilota (product.md 8). |
 | D-047 | 2026-11-30 | **Zestaw testowy macOS: VoiceOver + Chrome** zamiast VoiceOver + Brave (zastępuje tę część D-021). Zestawy: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android). Identyfikator platformy w kodzie zostaje `macos`, więc zapisane werdykty działają dalej. Wyniki sprawdzone wcześniej na VoiceOver + Brave zostają zapisane jako takie i trzeba je potwierdzić na Chrome. |
 | D-048 | 2026-11-30 | **Strony informacyjne:** „O stronie” (`/about`, z sekcją „Kontakt” pod `/about#kontakt`) i „Na czym testować?” (`/test-setups`), treść słowo w słowo z `docs/pages/`. Linki w stopce: „O stronie · Na czym testować? · Kontakt”. Na stronach randek przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups`. Tabele z nagłówkami `th` i `scope`. |
 | D-049 | 2026-11-30 | **Linki zewnętrzne:** jeden komponent `ExternalLink` dla każdego linku poza stronę (także w „Ściądze”). Otwiera się w nowej karcie (`target="_blank"`, `rel="noopener"`). Ikona „link zewnętrzny” (Lucide `external-link`) na końcu linku (po tekście), ukryta przed czytnikiem. Po widocznym tekście ukryty tekst „ (otwiera się w nowej karcie)”, więc nazwa dostępna zaczyna się od widocznego tekstu. Podpowiedź „Otwiera się w nowej karcie” przy najechaniu i fokusie: nie zasłania linku, można na nią najechać, znika po Esc (KS 1.4.13), ukryta przed czytnikiem. Na ekranie dotykowym podpowiedzi nie ma, zostaje ikona. |
 | D-050 | 2026-11-30 | **Strony etapów, grupa „Narzędzia” i karta opisu przypadku** (dla randek 7, 8, 12; product.md 5.1 i 6). (1) **Strony etapów:** zwykłe banery wersji do testu / wersji poprawionej (bez „zła wersja (celowy błąd)” i bez opisu błędu), pod banerem neutralna linia „Etap 2 z 4: Megafon”, tytuł strony „Test 7A: Co ugotujemy? · Wersja do testu: Etap 2, Megafon · …”, okruszki „Randka 7 › Test 7A, Etap 2”. Na dole złego etapu: link do kolejnego etapu („Poproś, żeby…”), „Zobacz wersję poprawioną” (tylko gdy kolejny etap nie jest już końcowym) i „Wróć do randki i oceń kandydatkę” do grupy werdyktu tego etapu. Etap końcowy ma „Zobacz wersję do testu” (do etapu 1). Link „Wróć do randki 7” tylko na górze (D-042). (2) **Kilka wersji poprawionych** (7E): linki „Wersja poprawiona: fokus” / „Wersja poprawiona: komunikat” na karcie i „Zobacz wersję poprawioną: fokus” / „…: komunikat” na wersji do testu. (3) **„Co sprawdzić”:** w testach, które tego wymagają, czwarta grupa **„Narzędzia”** (DevTools, skaner, menedżer haseł, filtry kolorów, kontrast), po „Czytnik ekranu”. (4) **Opis przypadku** (12C): karta z pytaniem „Twój werdykt” i „Porównaj z Ally”; werdykt i „Co by pomogło” w zwiniętej sekcji „Werdykt swatki Ally”; bez linków do dem. |
 | D-051 | 2026-11-30 | **Randka 7: kandydatka „Pani Wyszukiwarka”** zamiast „Pani Tajemnicza” (zmienia imię w D-011). Kontekst bez zmian: wspólne gotowanie, ta sama przemiana (milczy → megafon → roztargniona → idealnie). Nowa treść sceny (2.2), kontekst etapu 1 testu 7A „Pani Wyszukiwarka szuka w milczeniu.”, komentarz Ally do 7A (etap 1) w `scenarios/date-07.md`. |
+| D-052 | 2026-11-30 | **Pilot: GO.** Randka 6 jest zaakceptowana i budujemy kolejne randki, zaczynając od paczki A (randka 1, potem 2 i 8). Ręczne testy klawiaturą i czytnikami na pozostałych zestawach robimy później. Do tego czasu wszystkie odczyty mają dopisek „Przybliżony odczyt, do weryfikacji” (`transcripts.verified: false`). Kryteria 4 i 5 pilota (product.md 8) zostają otwarte do tych testów. |
+| D-053 | 2026-11-30 | **Test 1E: 🟡 żółta flaga** (przyjęta poprawka P-10). W „Jak ocenić?” randki 1 obok 🚩 czerwonej flagi stoi 🟡 żółta flaga z widocznym dopiskiem „(do weryfikacji)”: „brakuje informacji o tym, co oznacza oznaczenie pól obowiązkowych.”, a zdanie pod flagami mówi o tym wyjątku. Pozostałe poprawki (P-02 do P-12) nadal czekają na przegląd PO (O-003). |
+| D-054 | 2026-11-30 | **Sposób pracy po pilocie:** jedna gałąź i jeden pull request na randkę (np. `feat/date-01`), jeden commit na test (1A, 1B…). Wspólne zmiany (strona randki, komponenty) i dokumentacja w osobnych commitach na tej samej gałęzi. Na koniec randki Claude Code uruchamia `pnpm test`, wysyła gałąź, otwiera pull request i podaje listę ręcznych testów oraz link do Deploy Preview. Zmienia D-046 w części o pull requestach; scalanie z `main` nadal tylko na prośbę PO. |
 
 ## Otwarte (do decyzji)
 
@@ -73,8 +76,8 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 
 ## Plan etapów
 
-1. **Pilot:** randka 6, szkielet strony, wspólne komponenty, testy na 3 zestawach, decyzja go/no-go.
-2. **Paczka A:** randki 1, 2, 8. Scenariusze gotowe (`scenarios/date-01.md`, `date-02.md`, `date-08.md`), czekają na akceptację PO.
+1. **Pilot:** randka 6, szkielet strony, wspólne komponenty, testy na 3 zestawach, decyzja go/no-go. **Zakończony: GO (D-052).**
+2. **Paczka A (bieżąca):** randki 1, 2, 8. Scenariusze gotowe (`scenarios/date-01.md`, `date-02.md`, `date-08.md`). Randka 1 w budowie.
 3. **Paczka B:** randki 3, 4, 9.
 4. **Paczka C:** randki 5, 10, 11.
 5. **Paczka D:** randki 7 i 12. Scenariusze gotowe (`scenarios/date-07.md`, `date-12.md`), czekają na akceptację PO i decyzję go po pilocie.

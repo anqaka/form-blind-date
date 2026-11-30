@@ -1,6 +1,6 @@
 # Randka w ciemno z formularzem: opis produktu
 
-Wersja: 2026-11-29 · Status: **zaakceptowany kierunek, etap PILOT (randka 6)**
+Wersja: 2026-11-30 · Status: **zaakceptowany kierunek, etap PACZKA A (randki 1, 2, 8)**; pilot (randka 6) zaakceptowany: GO (D-052)
 Decyzje szczegółowe: `decisions.md`
 
 ---
@@ -44,12 +44,12 @@ Pod tekstem jest siatka 12 randek oraz przyciski „Zacznij od pierwszej randki�
 
 | # | Tytuł | Kandydat / kontekst | Obszar wytycznych | KS | Status scenariusza |
 |---|---|---|---|---|---|
-| 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | scenariusz: `scenarios/date-01.md` (paczka A, do akceptacji) |
+| 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | scenariusz: `scenarios/date-01.md` (paczka A, w budowie) |
 | 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | scenariusz: `scenarios/date-02.md` (paczka A, do akceptacji) |
 | 3 | Mówi ogólnikami | Pan Ankieta, ankieta satysfakcji | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | do przygotowania (paczka B) |
 | 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | do przygotowania (paczka B) |
 | 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | do przygotowania (paczka C) |
-| **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **gotowy: `scenarios/date-06.md` (PILOT)** |
+| **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **zbudowana: `scenarios/date-06.md` (pilot, GO)** |
 | 7 | Nie mówi, co się zmieniło | Pani Wyszukiwarka, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
 | 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | scenariusz: `scenarios/date-08.md` (paczka A, do akceptacji, wariant do wyboru) |
 | 9 | Mówi, co możesz poprawić | Pani Hasło, ustawianie hasła | Sugestie korekty błędów | 3.3.3 | do przygotowania (paczka B) |
@@ -242,6 +242,8 @@ Rodzina Formularzowskich, wersja angielska, nagrania audio czytnika, analityka, 
 ---
 
 ## 8. Kryteria akceptacji pilota (randka 6)
+
+**Decyzja: GO (D-052).** Kryteria 4 i 5 (ręczne testy na zestawach i zweryfikowane odczyty) zostają otwarte do późniejszych testów.
 
 1. Działa szkielet: strona startowa, lista randek (6 aktywna, reszta „Wkrótce”), strona randki 6 i 7 stron demo (6A, 6B, 6C: wersja do testu i wersja poprawiona, 6D: jedna wersja do testu).
 2. Strona randki 6 ma strukturę z sekcji 5 (10 elementów), w tym działającą sekcję „Twoja kolej” z wyborem platformy, zapisem werdyktów i porównaniem z Ally.

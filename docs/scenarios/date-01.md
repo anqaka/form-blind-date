@@ -1,7 +1,7 @@
 # Scenariusz: Randka 1, „Nie przedstawił się”
 
-Status: **PACZKA A, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050 · Proponowana poprawka wytycznych: P-10 (w przeglądzie PO)
+Status: **PACZKA A, w budowie** (gałąź `feat/date-01`) · Transkrypcje: **niezweryfikowane (≈)**
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-052, D-053 · Poprawka wytycznych: P-10 (przyjęta, D-053)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -77,10 +77,11 @@ Nagłówek karty: „Test 1A: Jak masz na imię?” (tak samo 1B–1E). Pytanie:
 ### 2.6 Werdykt Ally (ogólny)
 
 - 🚩 **Czerwona flaga:** pole nie ma etykiety, opcja do wyboru nie ma etykiety, etykieta nie jest widoczna albo jako etykieta służy placeholder.
+- 🟡 **Żółta flaga (do weryfikacji):** brakuje informacji o tym, co oznacza oznaczenie pól obowiązkowych.
 
-Według wytycznych każdy problem w tym obszarze jest krytyczny. Żółtych flag i spraw „do przegadania” tu nie ma.
+Według wytycznych prawie każdy problem w tym obszarze jest krytyczny. Wyjątek to brak wyjaśnienia oznaczenia pól obowiązkowych.
 
-🔧 Notatka dla zespołu: wyjątek to test 1E (gwiazdki). Wytyczne nie przypisują mu krytyczności w tym obszarze. Proponujemy 🟡 żółtą flagę zgodnie z randką 4 („brakuje informacji o polach obowiązkowych” = Znaczący), patrz P-10.
+🔧 Notatka dla zespołu: żółta flaga to przyjęta poprawka P-10 (D-053), zgodna z randką 4 („brakuje informacji o polach obowiązkowych” = Znaczący). Dopisek „(do weryfikacji)” jest widoczny na stronie, na prośbę PO.
 
 ### 2.7 Ściąga
 
@@ -172,7 +173,7 @@ Ta sama lista na obu stronach.
 | | Zła wersja | Dobra wersja |
 |---|---|---|
 | Przejście przez pola | ≈ „Pole edycji, puste” trzy razy (przy obszarze tekstowym ≈ „Pole edycji, wiele wierszy”) | ≈ „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wiele wierszy” |
-| DevTools i skaner | „Nazwa” w drzewie dostępności jest pusta. Skaner zgłasza błąd „Elementy formularza muszą mieć etykiety” | „Nazwa” każdego pola to tekst etykiety. Skaner nie zgłasza błędu |
+| Narzędzia (DevTools i skaner) | „Nazwa” w drzewie dostępności jest pusta. Skaner zgłasza błąd „Elementy formularza muszą mieć etykiety” | „Nazwa” każdego pola to tekst etykiety. Skaner nie zgłasza błędu |
 
 ### 4.6 Werdykt
 - 🚩 **Czerwona flaga:** pole wprowadzania danych nie ma etykiety.
@@ -231,7 +232,7 @@ Ta sama lista na obu stronach.
 
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** jako etykieta używany jest placeholder.
-- Ramka przy werdykcie (w sekcji „Werdykt swatki Ally”): **„Czytnik może tu brzmieć poprawnie, bo przeglądarka użyje placeholdera jako nazwy. Dlatego ten błąd łatwo przeoczyć, testując tylko ze słuchu. Patrz też na ekran.”**
+- Ramka „Z życia audytora” przy werdykcie (w sekcji „Werdykt swatki Ally”): **„Czytnik może tu brzmieć poprawnie, bo przeglądarka użyje placeholdera jako nazwy. Dlatego ten błąd łatwo przeoczyć, testując tylko ze słuchu. Patrz też na ekran.”**
 
 **Komentarz Ally:** „Placeholder zniknął przy pierwszym słowie. Ghosting w formularzach boli tak samo jak na randkach.”
 
@@ -249,7 +250,7 @@ Ta sama lista na obu stronach.
 - `h1`: „Jak wolisz się kontaktować?”
 - Kontekst: „Pan Kontakt pyta, jak się z Tobą kontaktować, i pokazuje trzy kółka.”
 - `fieldset` z `legend` **„Jak wolisz się kontaktować?”** (w obu wersjach, bo grupa to temat 1D).
-- Trzy przyciski opcji z 3.3, przycisk **„Zapisz”**, region statusu (obecny od załadowania strony): „Zapisano: [opcja]” (dobra) / „Zapisano: opcja [numer]” (zła, bo opcja nie ma nazwy). Fokus zostaje na przycisku.
+- Trzy przyciski opcji z 3.3, przycisk **„Zapisz”**, region statusu (obecny od załadowania strony): „Zapisano: [opcja]” (dobra) / „Zapisano: opcja [numer]” (zła, bo opcja nie ma nazwy). Fokus zostaje na przycisku. Bez wybranej opcji (obie wersje): **„Najpierw wybierz opcję.”**
 
 ### 6.2 Zła wersja (`/demo/01/1c`)
 - **Błąd:** opcje **bez tekstu**. Przy każdym kółku tylko ikona (`aria-hidden="true"`), brak `label` i jakiejkolwiek nazwy.
@@ -296,7 +297,7 @@ Ta sama lista na obu stronach.
 ### 7.1 Wspólne elementy
 - `h1`: „Umówmy się”
 - Kontekst (obie wersje): „Pan Kontakt rzuca: »To kiedy?«.”
-- Trzy przyciski opcji z 3.4, **każda z podpisem**, przycisk „Zapisz”, region statusu (obecny od załadowania strony): „Zapisano: [opcja]”. Fokus zostaje na przycisku.
+- Trzy przyciski opcji z 3.4, **każda z podpisem**, przycisk „Zapisz”, region statusu (obecny od załadowania strony): „Zapisano: [opcja]”. Fokus zostaje na przycisku. Bez wybranej opcji (obie wersje): **„Najpierw wybierz opcję.”**
 
 > 🔧 Notatka dla zespołu: wcześniej kontekst różnił się między wersjami (zła: „…Zgadnij, o co pyta.”, dobra: „Pan Kontakt pyta, kiedy możecie się spotkać.”). Kontekst dobrej wersji podawał brakujące pytanie, a para bliźniaków ma identyczną treść, więc obie wersje dostały ten sam, krótszy kontekst. Zaakceptowane przez PO (2026-11-30).
 
@@ -390,4 +391,4 @@ Ta sama lista na obu stronach.
 - [ ] zweryfikowane transkrypcje dla 3 zestawów,
 - [ ] jak każdy zestaw odczytuje placeholder w 1B (jako nazwę, opis, czy wcale),
 - [ ] czy czytniki odczytują znak „*” w etykiecie i jak,
-- [ ] decyzja o P-10 (krytyczność 1E).
+- [x] decyzja o P-10 (krytyczność 1E): 🟡 żółta flaga, D-053.

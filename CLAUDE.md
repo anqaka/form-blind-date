@@ -9,8 +9,8 @@ Statyczna strona edukacyjna zbudowana w Astro. Uczy ręcznego testowania dostęp
 - Scenariusze randek (specyfikacja do budowy): `docs/scenarios/`
 - Wytyczne źródłowe: `docs/guidelines/forms-audit.md` + `docs/guidelines/proposed-corrections.md`
 
-**Obecny etap: PILOT, czyli tylko randka 6 (Pan Filtr).**
-Nie buduj innych randek, dopóki `docs/decisions.md` nie zmieni etapu. Strona startowa i lista randek mogą pokazywać pozostałe randki jako nieklikalne „wkrótce”.
+**Obecny etap: PACZKA A, randki 1, 2 i 8** (pilot z randką 6 zakończony: GO, D-052).
+Buduj tylko randki z bieżącej paczki i tylko tę, o którą prosi PO. Kolejną paczkę zaczynamy, gdy `docs/decisions.md` zmieni etap. Strona startowa i lista randek mogą pokazywać pozostałe randki jako nieklikalne „wkrótce”.
 
 ## Zawsze, przy każdym zadaniu
 
@@ -136,8 +136,9 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 
 ## Git
 
-- Każde zadanie na osobnej gałęzi, np. `feat/date-06-scene-6a`. Małe commity z opisem po angielsku.
-- **Scalanie z `main` i pull requesty tylko na wyraźną prośbę Product Ownera (D-046).** Bez takiej prośby zmiany zostają zacommitowane na gałęzi roboczej, a na koniec zadania zapytaj: scalić z `main` czy utworzyć pull request (Netlify zbuduje wtedy Deploy Preview)?
+- **Jedna gałąź i jeden pull request na randkę** (D-054), np. `feat/date-01`, **jeden commit na test** (1A, 1B…). Wspólne zmiany i dokumentacja w osobnych commitach. Inne zadania: osobna gałąź, małe commity. Opisy commitów po angielsku.
+- Na koniec randki: `pnpm test`, wysłanie gałęzi, pull request (Netlify zbuduje Deploy Preview), lista ręcznych testów i link do Deploy Preview.
+- **Scalanie z `main` tylko na wyraźną prośbę Product Ownera (D-046).** Pull request randki otwierasz sam (D-054). Przy zadaniach spoza randek zapytaj na koniec: scalić z `main` czy utworzyć pull request?
 - Nie commituj `node_modules/`, `dist/`, `.astro/` ani `.env`.
 
 ## Polecenia
