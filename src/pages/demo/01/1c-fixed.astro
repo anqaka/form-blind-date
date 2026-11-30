@@ -1,0 +1,27 @@
+---
+/** Test 1C „Trzy kółka”, wersja poprawiona (docs/scenarios/date-01.md). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import ChoiceForm from '../../../components/demos/01/ChoiceForm.astro';
+import { texts, steps, options } from '../../../data/demos/01c';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('01', '1C', 'fixed');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="1C"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="fixed"
+  steps={steps}
+  otherHref={page.testHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  readingsVerified={page.readingsVerified}
+  description="Test 1C „Trzy kółka”: wersja poprawiona."
+>
+  <ChoiceForm name="kontakt" options={options} legend={texts.legend} optionLabels />
+</DemoLayout>

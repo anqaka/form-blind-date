@@ -1,0 +1,89 @@
+---
+/**
+ * Date 1, a group of radio buttons with „Zapisz” (docs/scenarios/date-01.md, tests 1C and 1D),
+ * one component for both versions of both tests, so the versions cannot drift apart. Plain DOM.
+ *
+ * - `legend`: the question. With it, the options are in a <fieldset> with a visible <legend>;
+ *   without it (1D, test version), the options sit in a plain <div>: no question, no group name.
+ * - `optionLabels`: each option is a <label> with its text (every corrected version, both versions
+ *   of 1D). Without it (1C, test version), the option is a radio button next to its icon only:
+ *   no <label> and no name of any kind.
+ * - Icons are decorative (aria-hidden, Icon.astro).
+ * - Radio buttons are 24 × 24 px themselves, so the test version of 1C, where the bare button is
+ *   the only target, still meets KS 2.5.8 (one bug only).
+ *
+ * „Zapisz” (both versions, intercepted, focus stays on the button) puts into the status region,
+ * present from page load: „Zapisano: Telefon”, or „Zapisano: opcja 2” when the option has no name
+ * (6.1), or „Najpierw wybierz opcję.” when nothing is chosen.
+ */
+import Icon, { type IconName } from '../../Icon.astro';
+
+export interface ChoiceOption {
+  value: string;
+  label: string;
+  icon?: IconName;
+}
+
+interface Props {
+  /** `name` of the radio buttons */
+  name: string;
+  options: ChoiceOption[];
+  legend?: string;
+  optionLabels: boolean;
+}
+
+const { name, options, legend, optionLabels } = Astro.props;
+const Group = legend ? 'fieldset' : 'div';
+---
+
+<div data-demo-01-choice class="flex flex-col gap-6">
+  <form data-form class="flex flex-col gap-4">
+    <Group class="flex flex-col gap-2">
+      {legend && <legend class="font-semibold">{legend}</legend>}
+      {
+        options.map((o) => {
+          const Option = optionLabels ? 'label' : 'span';
+          return (
+            <Option class="choice-option">
+              <input type="radio" name={name} value={o.value} class="size-6" />
+              {o.icon && (
+                <span class="inline-flex [&>svg]:size-6">
+                  <Icon name={o.icon} />
+                </span>
+              )}
+              {optionLabels && <span data-option-text>{o.label}</span>}
+            </Option>
+          );
+        })
+      }
+    </Group>
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        Zapisz
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { announce } from '../../../scripts/announce';
+
+  document.querySelectorAll<HTMLElement>('[data-demo-01-choice]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const radios = [...form.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const index = radios.findIndex((r) => r.checked);
+      if (index === -1) return announce(status, ['Najpierw wybierz opcję.']);
+      const text = radios[index].closest('.choice-option')?.querySelector('[data-option-text]')?.textContent;
+      announce(status, [`Zapisano: ${text ?? `opcja ${index + 1}`}`]);
+    });
+  });
+</script>
