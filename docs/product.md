@@ -50,7 +50,7 @@ Pod tekstem jest siatka 12 randek oraz przyciski „Zacznij od pierwszej randki�
 | 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | do przygotowania (paczka B) |
 | 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | do przygotowania (paczka C) |
 | **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **gotowy: `scenarios/date-06.md` (PILOT)** |
-| 7 | Nie mówi, co się zmieniło | Pani Tajemnicza, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
+| 7 | Nie mówi, co się zmieniło | Pani Wyszukiwarka, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
 | 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | scenariusz: `scenarios/date-08.md` (paczka A, do akceptacji, wariant do wyboru) |
 | 9 | Mówi, co możesz poprawić | Pani Hasło, ustawianie hasła | Sugestie korekty błędów | 3.3.3 | do przygotowania (paczka B) |
 | 10 | Oświadczyny na pierwszej randce | Pan Zamówienie, koszyk i płatność | Zapobieganie błędom prawnym i finansowym | 3.3.4 | do przygotowania (paczka C) |
@@ -195,10 +195,12 @@ Strona demo zawiera:
 3. informację „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
 4. krótki kontekst sceny (1–2 zdania),
 5. formularz demo. Komunikat, który wersja do testu pokazuje po własnym przeładowaniu (np. „Jedziemy: W góry!”), stoi tuż przed formularzem, po kontekście, i jest **zwykłą treścią strony, nie regionem na żywo** (bez `role="status"` i `aria-live`): po przeładowaniu nic nie jest ogłaszane, tak jak opisuje scenariusz (D-044),
-6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście. Kroki w trzech grupach: **Mysz**, **Klawiatura (bez czytnika ekranu)**, **Czytnik ekranu** (z podpunktami „NVDA:”, „VoiceOver:”, „TalkBack:”). Ta sama lista na obu wersjach, więc nie nazywa przycisku, który ma tylko wersja poprawiona (D-044),
+6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście. Kroki w trzech grupach: **Mysz**, **Klawiatura (bez czytnika ekranu)**, **Czytnik ekranu** (z podpunktami „NVDA:”, „VoiceOver:”, „TalkBack:”). W testach, które tego wymagają, czwarta grupa **Narzędzia** (DevTools, skaner, menedżer haseł, filtry kolorów), po „Czytnik ekranu” (D-050). Ta sama lista na obu wersjach, więc nie nazywa przycisku, który ma tylko wersja poprawiona (D-044),
 7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji (kolumna „Zła wersja” albo „Dobra wersja” ze scenariusza), bez tych nazw. Wiersze z „nie dotyczy” pomijamy. Wiersz, który dotyczy jednej platformy, ma dopisek „(Twoja platforma)”, gdy to platforma testera; strona demo tylko odczytuje zapisaną platformę i nigdy jej nie ustawia. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1),
 8. link na dole do drugiej wersji (D-040): na stronie wersji poprawionej **„Zobacz wersję do testu”** z ikoną lupy, na stronie wersji do testu **„Zobacz wersję poprawioną”** z ikoną zaznaczenia w kółku. Pojedynczy test bez wersji poprawionej (np. 6D) nie ma tego linku.
 9. tylko na stronie wersji do testu (także pojedynczej, np. 6D), na samym końcu: link **„Wróć do randki i oceń kandydata”** albo **„Wróć do randki i oceń kandydatkę”** (z pola `candidateLabel`), bez ikony. Prowadzi do grupy „Twój werdykt” tego testu na stronie randki, a fokus trafia na tę grupę. Jeśli platforma nie jest jeszcze wybrana, fokus trafia na „Na czym testujesz?” w „Twojej kolei” (D-042).
+
+**Strony etapów** (randki 7 i 8, D-050): zwykły baner wersji do testu albo wersji poprawionej, a pod nim neutralna linia „Etap 2 z 4: Megafon”. Tytuł strony: „Test 7A: Co ugotujemy? · Wersja do testu: Etap 2, Megafon · Randka w ciemno z formularzem”, okruszki „Randka 7 › Test 7A, Etap 2”. Na dole złego etapu: link do kolejnego etapu (np. „Poproś, żeby mówiła, co się dzieje”), „Zobacz wersję poprawioną” (tylko gdy kolejny etap nie jest już końcowym) i „Wróć do randki i oceń kandydatkę” do grupy werdyktu tego etapu. Etap końcowy ma „Zobacz wersję do testu” (do etapu 1). Gdy test ma kilka wersji poprawionych (7E), linki mają dopisek po dwukropku: „Zobacz wersję poprawioną: fokus”.
 
 **Komunikaty o stanie** (`role="status"`) mówią nie tylko, co wybrano, ale też, co zmieniło się na stronie, jeśli zmiana nie jest ogłaszana inaczej (KS 4.1.3), np. „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.” (D-044).
 
@@ -207,7 +209,7 @@ Zasady dem: patrz `CLAUDE.md` → „Zasady dem”.
 Typy scen:
 - **interaktywna:** para: wersja do testu (zła) i wersja poprawiona (dobra),
 - **pojedyncza:** tylko wersja do testu (np. 6D, „zielona flaga z uprzedzeniem”), z pytaniem „Twój werdykt”,
-- **opis przypadku:** karta bez dema (D-014): co zastaliśmy → dlaczego to problem → jak sprawdzić w prawdziwym serwisie → werdykt → co by pomogło.
+- **opis przypadku:** karta bez dema (D-014): co zastaliśmy → dlaczego to problem → jak sprawdzić w prawdziwym serwisie, potem pytanie „Twój werdykt” i „Porównaj z Ally”. Werdykt i „co by pomogło” są w zwiniętej sekcji „Werdykt swatki Ally” (D-050).
 
 ---
 
