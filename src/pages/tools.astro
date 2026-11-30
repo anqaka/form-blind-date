@@ -1,0 +1,17 @@
+---
+/**
+ * „Narzędzia” (D-055). Text verbatim from docs/pages/tools.md. Until the PO sends the content,
+ * only the heading and „Treść w przygotowaniu.”. The scanner tooltip on date pages points here
+ * (via the footer link).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [{ label: 'Start', href: '/' }, { label: 'Narzędzia' }];
+---
+
+<BaseLayout title="Narzędzia" description="Narzędzia do testowania dostępności formularzy." breadcrumbs={breadcrumbs}>
+  <article class="flex max-w-3xl flex-col gap-6">
+    <h1 class="text-3xl sm:text-4xl">Narzędzia</h1>
+    <p>Treść w przygotowaniu.</p>
+  </article>
+</BaseLayout>
