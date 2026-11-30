@@ -488,7 +488,7 @@ Każda strona pokazuje tylko swój wiersz.
 ### 9.5 Werdykt
 - 🟡 **Żółta flaga:** po zapisaniu formularz znika razem z fokusem, a czytnik nie dostaje informacji o sukcesie, więc nie wiadomo, czy randka jest umówiona.
 
-**Komentarz Ally:** „Zgodziła się na randkę, tylko nikt o tym nie powiedział. Trudno przyjść, jeśli nie wiesz, że randka się odbędzie.”
+**Komentarz Ally:** „Zgodziła się na randkę, tylko o tym nie powiedziała. Trudno przyjść, jeśli nie wiesz, że randka się odbędzie.”
 
 ### 9.6 Kryteria akceptacji testu
 - [ ] Trzy wersje mają identyczny formularz i tekst sukcesu.
