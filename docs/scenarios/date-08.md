@@ -199,6 +199,8 @@ Ta sama lista na obu stronach.
 ### 4.3 Werdykt
 - 🚩 **Czerwona flaga:** nie pojawia się żaden komunikat, a pole jest tylko wyróżnione kolorem.
 
+**Komentarz Ally:** „Czerwienienie się ze złości to jeszcze nie komunikacja. Powiedz, o co chodzi.”
+
 ### 4.4 Kryteria akceptacji testu
 - [ ] Zła wersja: tylko kolor ramki, fokus jak w bazie.
 - [ ] W złej wersji czerwona ramka ma wystarczający kontrast z tłem (3:1), żeby błąd dotyczył wyłącznie braku tekstu.
@@ -237,6 +239,8 @@ Ta sama lista na obu stronach.
 ### 5.3 Werdykt
 - 🚩 **Czerwona flaga:** komunikat się pojawia, ale nie mówi, które pole jest nieprawidłowe ani co jest nie tak.
 
+**Komentarz Ally:** „»Coś jest nie tak« bez szczegółów to zaproszenie do zgadywania. A zgadywanie na kursie tańca kończy się nadepnięciem na stopę.”
+
 ---
 
 ## 6. Test 8C: „Zapominalski”
@@ -268,6 +272,8 @@ Ta sama lista na obu stronach.
 
 ### 6.3 Werdykt
 - 🟡 **Żółta flaga:** komunikat o błędzie znika, zanim dane zostaną poprawione.
+
+**Komentarz Ally:** „Zapomniał o problemie po jednym kroku w bok. Tylko że problem nie zniknął.”
 
 🔧 Notatka dla zespołu: wytyczne wymagają trwałości (punkt 7), ale nie przypisują jej krytyczności. Propozycja P-12: dopisać do Znaczącego.
 
@@ -303,6 +309,8 @@ Ta sama lista na obu stronach.
 ### 7.3 Werdykt
 - 🟡 **Żółta flaga:** komunikat o błędzie pozostaje widoczny po poprawieniu danych.
 
+**Komentarz Ally:** „Wypominanie błędu, który został już naprawiony, nikomu nie służy. Ani w związku, ani w formularzu.”
+
 ---
 
 ## 8. Test 8E: „Obrażony z góry”
@@ -335,6 +343,8 @@ Ta sama lista na obu stronach.
 ### 8.3 Werdykt
 - 🟡 **Żółta flaga:** pole jest oznaczone jako nieprawidłowe, zanim użytkownik cokolwiek zrobił. Wprowadza to w błąd użytkowników czytników.
 
+**Komentarz Ally:** „Obrazić się, zanim padło pierwsze słowo, to rekord nawet jak na Pana Rejestrację.”
+
 🔧 Notatka dla zespołu: wytyczne mówią, że `aria-invalid` nie powinno być domyślne (punkt 5.1), ale nie podają krytyczności. Propozycja P-11: Znaczący.
 
 ---
@@ -362,9 +372,10 @@ Ta sama lista na obu stronach.
 4. **Ramka „Z życia audytora”** przy werdykcie etapu 2 (w sekcji „Werdykt swatki Ally”):
    > Po zgłoszeniu „błąd sygnalizowany tylko kolorem” poprawka bywa minimalna: dochodzi jeden ogólny komunikat nad formularzem. Kolor plus „Nieprawidłowe dane” nadal nie mówi, które pole i co poprawić, więc przy reteście 3.3.1 wciąż nie jest spełnione.
 
-5. **Scena (2.2)** zostaje bez zmian. Zdanie o „Nieprawidłowych danych” opisuje wtedy etap 2.
-6. **Testy 8C, 8D i 8E** bez zmian, ale **przenumerowane na 8B, 8C, 8D** (adresy odpowiednio).
-7. **Tabela 2.4** w wariancie B:
+5. **Komentarze Ally w wariancie B:** etap 1 (Foch) ma komentarz z 8A wariantu A, etap 2 (Po prośbie) komentarz z 8B („»Coś jest nie tak« bez szczegółów…”). Testy 8B–8D mają komentarze z 8C–8E wariantu A.
+6. **Scena (2.2)** zostaje bez zmian. Zdanie o „Nieprawidłowych danych” opisuje wtedy etap 2.
+7. **Testy 8C, 8D i 8E** bez zmian, ale **przenumerowane na 8B, 8C, 8D** (adresy odpowiednio).
+8. **Tabela 2.4** w wariancie B:
 
 | Test | Tytuł | Jedno zdanie | „Wersja do testu” (pod opisem) | „Wersja poprawiona” (na końcu karty) |
 |---|---|---|---|---|
@@ -381,5 +392,4 @@ Ta sama lista na obu stronach.
 - [ ] zweryfikowane transkrypcje dla 3 zestawów,
 - [ ] jak zestawy odczytują `sr-only` „Błąd:” przed tekstem błędu,
 - [ ] nazwy ustawień skali szarości w używanych wersjach macOS i Androida,
-- [ ] decyzja o P-11 i P-12,
-- [ ] komentarze Ally (pole `allyComment`) dla wszystkich testów (w wariancie B także dla etapów 1 i 2 testu 8A): do napisania przez PO.
+- [ ] decyzja o P-11 i P-12.

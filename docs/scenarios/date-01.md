@@ -141,7 +141,7 @@ Opcje: Rano · Po południu · Wieczorem. Pytanie: **„Kiedy możemy się spotk
 - Kontekst (obie wersje): „Pan Kontakt prosi o wiadomość.”
 - Formularz z 3.2.
 
-> 🔧 Notatka dla zespołu: wcześniej wersja do testu miała inny kontekst („…Spróbuj zgadnąć, czego od Ciebie chce.”). Para bliźniaków ma identyczną treść, więc obie wersje dostały ten sam, neutralny kontekst. Do akceptacji PO.
+> 🔧 Notatka dla zespołu: wcześniej wersja do testu miała inny kontekst („…Spróbuj zgadnąć, czego od Ciebie chce.”). Para bliźniaków ma identyczną treść, więc obie wersje dostały ten sam, neutralny kontekst. Zaakceptowane przez PO (2026-11-30).
 
 ### 4.2 Zła wersja (`/demo/01/1a`)
 - **Błąd:** trzy pola **bez etykiet**: brak `label`, `aria-label`, `aria-labelledby`, `title` i `placeholder`. Wizualnie trzy puste ramki jedna pod drugą.
@@ -176,6 +176,8 @@ Ta sama lista na obu stronach.
 
 ### 4.6 Werdykt
 - 🚩 **Czerwona flaga:** pole wprowadzania danych nie ma etykiety.
+
+**Komentarz Ally:** „Rozmowa z kimś, kto się nie przedstawił, to zgadywanka. Trudno umówić się na drugą randkę z »polem edycji«.”
 
 ### 4.7 Kryteria akceptacji testu
 - [ ] Zła wersja: pola nie mają żadnej nazwy dostępnej (sprawdzić w DevTools).
@@ -231,6 +233,8 @@ Ta sama lista na obu stronach.
 - 🚩 **Czerwona flaga:** jako etykieta używany jest placeholder.
 - Ramka przy werdykcie (w sekcji „Werdykt swatki Ally”): **„Czytnik może tu brzmieć poprawnie, bo przeglądarka użyje placeholdera jako nazwy. Dlatego ten błąd łatwo przeoczyć, testując tylko ze słuchu. Patrz też na ekran.”**
 
+**Komentarz Ally:** „Placeholder zniknął przy pierwszym słowie. Ghosting w formularzach boli tak samo jak na randkach.”
+
 ### 5.7 Kryteria akceptacji testu
 - [ ] Zła wersja: tylko `placeholder`, brak innych źródeł nazwy.
 - [ ] Ramka przy werdykcie obecna.
@@ -277,6 +281,8 @@ Ta sama lista na obu stronach.
 ### 6.6 Werdykt
 - 🚩 **Czerwona flaga:** opcja do wyboru nie ma etykiety.
 
+**Komentarz Ally:** „Trzy kółka i zero słów. Czytania w myślach nie wymagamy nawet na piątej randce.”
+
 ### 6.7 Kryteria akceptacji testu
 - [ ] Obie wersje mają identyczną grupę i `legend`.
 - [ ] Zła wersja: opcje bez nazwy dostępnej, ikony ukryte przed czytnikiem.
@@ -292,7 +298,7 @@ Ta sama lista na obu stronach.
 - Kontekst (obie wersje): „Pan Kontakt rzuca: »To kiedy?«.”
 - Trzy przyciski opcji z 3.4, **każda z podpisem**, przycisk „Zapisz”, region statusu (obecny od załadowania strony): „Zapisano: [opcja]”. Fokus zostaje na przycisku.
 
-> 🔧 Notatka dla zespołu: wcześniej kontekst różnił się między wersjami (zła: „…Zgadnij, o co pyta.”, dobra: „Pan Kontakt pyta, kiedy możecie się spotkać.”). Kontekst dobrej wersji podawał brakujące pytanie, a para bliźniaków ma identyczną treść, więc obie wersje dostały ten sam, krótszy kontekst. Do akceptacji PO.
+> 🔧 Notatka dla zespołu: wcześniej kontekst różnił się między wersjami (zła: „…Zgadnij, o co pyta.”, dobra: „Pan Kontakt pyta, kiedy możecie się spotkać.”). Kontekst dobrej wersji podawał brakujące pytanie, a para bliźniaków ma identyczną treść, więc obie wersje dostały ten sam, krótszy kontekst. Zaakceptowane przez PO (2026-11-30).
 
 ### 7.2 Zła wersja (`/demo/01/1d`)
 - **Błąd:** brak widocznego pytania, brak `fieldset`/`legend` i brak `role="group"` z nazwą. Same trzy podpisane opcje.
@@ -322,6 +328,8 @@ Ta sama lista na obu stronach.
 
 ### 7.6 Werdykt
 - 🚩 **Czerwona flaga:** etykieta grupy nie jest widoczna (i nie ma jej w kodzie).
+
+**Komentarz Ally:** „»To kiedy?« bez pytania to jak zaproszenie bez daty i miejsca. Brzmi miło, ale nikt nie wie, na co się zgadza.”
 
 🔧 Notatka dla zespołu: przypadek, gdy pytanie **jest widoczne**, ale nie jest powiązane z grupą w kodzie, należy do randki 4 (🟡 żółta flaga według wytycznych).
 
@@ -369,6 +377,8 @@ Ta sama lista na obu stronach.
 ### 8.6 Werdykt
 - 🟡 **Żółta flaga:** brakuje informacji o tym, co oznacza oznaczenie pól obowiązkowych.
 
+**Komentarz Ally:** „Gwiazdki są piękne na niebie. W formularzu bez wyjaśnienia tylko budzą niepokój.”
+
 ### 8.7 Kryteria akceptacji testu
 - [ ] `required` i gwiazdki identyczne w obu wersjach.
 - [ ] Dobra wersja: wyjaśnienie przed pierwszym polem, w kolejności czytania.
@@ -380,6 +390,4 @@ Ta sama lista na obu stronach.
 - [ ] zweryfikowane transkrypcje dla 3 zestawów,
 - [ ] jak każdy zestaw odczytuje placeholder w 1B (jako nazwę, opis, czy wcale),
 - [ ] czy czytniki odczytują znak „*” w etykiecie i jak,
-- [ ] decyzja o P-10 (krytyczność 1E),
-- [ ] komentarze Ally (pole `allyComment`) dla testów 1A–1E: do napisania przez PO (żaden test ich jeszcze nie ma),
-- [ ] akceptacja PO: wspólny kontekst w 1A i 1D (4.1, 7.1).
+- [ ] decyzja o P-10 (krytyczność 1E).

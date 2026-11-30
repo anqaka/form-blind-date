@@ -157,6 +157,8 @@ Ta sama lista na obu stronach.
 ### 4.5 Werdykt
 - 🚩 **Czerwona flaga:** brakuje jakiejkolwiek informacji o formacie, więc nie da się zgadnąć, czego oczekuje pole.
 
+**Komentarz Ally:** „»Przecież to oczywiste« to najgorsza odpowiedź na randce. Format, który zna tylko jedna strona, nie jest oczywisty.”
+
 ### 4.6 Kryteria akceptacji testu
 - [ ] Walidacja i komunikat błędu identyczne w obu wersjach.
 - [ ] Dobra wersja: instrukcja widoczna przed wpisaniem i powiązana z polem.
@@ -204,6 +206,8 @@ Ta sama lista na obu stronach.
 
 ### 5.5 Werdykt
 - 🟡 **Żółta flaga:** informacja o formacie jest, ale znika w trakcie wpisywania i ma słaby kontrast, więc łatwo ją przeoczyć albo zapomnieć.
+
+**Komentarz Ally:** „Podpowiedź, która znika przy pierwszej cyfrze, jest jak szept w hałaśliwej restauracji. Intencje dobre, ale nic z nich nie dotarło.”
 
 🔧 Notatka dla zespołu: przypisanie 🟡 żółtej flagi wynika z opisu „Brakuje informacji dotyczących wymaganego formatu… Brakuje instrukcji”. Informacja jest częściowo, więc to nie 🚩 czerwona flaga.
 
@@ -257,6 +261,8 @@ Ta sama lista na obu stronach.
 ### 6.5 Werdykt
 - 💬 **Do przegadania:** informacja jest podana, ale trudno ją znaleźć, bo jest daleko od pola.
 
+**Komentarz Ally:** „Zasady schowane w regulaminie na dole strony to jak warunki randki wspomniane dopiero przy deserze. Lepiej powiedzieć je od razu.”
+
 ### 6.6 Kryteria akceptacji testu
 - [ ] Regulamin w stopce identyczny w obu wersjach.
 - [ ] Dobra wersja: dodatkowa instrukcja przy polu.
@@ -267,5 +273,4 @@ Ta sama lista na obu stronach.
 
 - [ ] zweryfikowane transkrypcje dla 3 zestawów,
 - [ ] jak każdy zestaw odczytuje placeholder w 2B, gdy pole ma etykietę (jako opis czy wcale),
-- [ ] czy TalkBack odczytuje instrukcję z `aria-describedby` od razu, czy po pauzie,
-- [ ] komentarze Ally (pole `allyComment`) dla testów 2A–2C: do napisania przez PO.
+- [ ] czy TalkBack odczytuje instrukcję z `aria-describedby` od razu, czy po pauzie.

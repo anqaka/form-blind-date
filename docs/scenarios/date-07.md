@@ -235,10 +235,12 @@ Każda strona etapu pokazuje tylko swój wiersz.
 - **Etap 1, Milczy:** 🚩 **Czerwona flaga.**
   **Komentarz Ally:** „Szukała w milczeniu, a Ty nie wiesz nawet, czy coś znalazła. Przy wspólnym gotowaniu to prosta droga do przypalonego obiadu.”
 - **Etap 2, Megafon:** 🟡 **Żółta flaga.** Przy tym werdykcie ramka „Z życia audytora” (2.7).
+  **Komentarz Ally:** „Prośba była o informację, a nie o relację na żywo z każdej sekundy.”
 - **Etap 3, Roztargniona:** 🟡 **Żółta flaga.**
+  **Komentarz Ally:** „Czasem powie, czasem nie. Na kimś takim trudno polegać, nawet przy krojeniu cebuli.”
 - Etap 4 to wersja poprawiona (✅ Zielona flaga), bez pytania „Twój werdykt”.
 
-🔧 Notatka dla zespołu: werdykty etapów nie mają jeszcze zdania uzasadnienia. Komentarz Ally ma na razie tylko etap 1. Do uzupełnienia przez PO (sekcja 10).
+🔧 Notatka dla zespołu: werdykty etapów nie mają jeszcze zdania uzasadnienia. Do uzupełnienia przez PO (sekcja 10).
 
 ### 5.7 Kryteria akceptacji testu
 - [ ] Wszystkie 4 etapy mają identyczne pole, listę i filtrowanie. Różni się tylko komunikat.
@@ -304,7 +306,7 @@ Ta sama lista na obu stronach.
 ### 6.6 Werdykt
 - 🚩 **Czerwona flaga:** wymagane pole jest praktycznie niewidoczne dla czytnika, więc formularza nie da się zrozumiale wypełnić.
 
-**Komentarz Ally:** „Tu brak informacji to nie tylko niewygoda. Wyobraź sobie orzechy w deserze.”
+**Komentarz Ally:** „O orzechy w deserze pyta się przed gotowaniem. Tu pytanie było, tylko schowane za drzwiami.”
 
 ### 6.7 Kryteria akceptacji testu
 - [ ] W złej wersji pole jest za przyciskiem w DOM, a wizualnie pod pytaniem.
@@ -363,10 +365,12 @@ Każda strona etapu pokazuje tylko swój wiersz.
 
 ### 7.5 Werdykt (osobny dla każdego złego etapu)
 - **Etap 1, Milczy:** 🚩 **Czerwona flaga.**
+  **Komentarz Ally:** „Pokazała problem tylko tym, którzy akurat patrzyli we właściwą stronę.”
 - **Etap 2, Megafon:** 🟡 **Żółta flaga.**
+  **Komentarz Ally:** „Poprawianie w połowie każdego słowa to nie troska, to presja.”
 - Etap 3 to wersja poprawiona (✅ Zielona flaga), bez pytania „Twój werdykt”.
 
-🔧 Notatka dla zespołu: werdykty etapów nie mają jeszcze zdania uzasadnienia ani komentarzy Ally. Do uzupełnienia przez PO (sekcja 10).
+🔧 Notatka dla zespołu: werdykty etapów nie mają jeszcze zdania uzasadnienia. Do uzupełnienia przez PO (sekcja 10).
 
 ### 7.6 Kryteria akceptacji testu
 - [ ] Wszystkie etapy mają identyczne pola, teksty i regułę walidacji.
@@ -430,7 +434,7 @@ Ta sama lista na obu stronach.
 ### 8.6 Werdykt
 - 🚩 **Czerwona flaga:** użytkownik czytnika nie dowiaduje się, że formularz nie został wysłany ani co poprawić.
 
-**Komentarz Ally:** „Bardzo w stylu Pani Wyszukiwarki z etapu 1.”
+**Komentarz Ally:** „Odmowa bez słowa zostawia z pytaniem, co poszło nie tak. Tu nawet nie wiadomo, że coś poszło nie tak.”
 
 ### 8.7 Kryteria akceptacji testu
 - [ ] Obie wersje mają identyczne podsumowanie i błędy przy polach.
@@ -482,11 +486,9 @@ Każda strona pokazuje tylko swój wiersz.
 | Dobra: komunikat | ≈ „Umówione! Sobota, 18:00…”, a fokus nadal na ≈ „Umówmy się, przycisk” |
 
 ### 9.5 Werdykt
-- 🟡 **Żółta flaga:** potwierdzenie jest na ekranie, ale czytnik się o nim nie dowiaduje, a fokus ginie razem z formularzem.
+- 🟡 **Żółta flaga:** po zapisaniu formularz znika razem z fokusem, a czytnik nie dostaje informacji o sukcesie, więc nie wiadomo, czy randka jest umówiona.
 
-**Komentarz Ally:** „Najgorsze, co może zrobić Pani Wyszukiwarka, to zgodzić się na randkę tak, że nawet o tym nie wiesz.”
-
-🔧 Notatka dla zespołu: zdanie uzasadnienia werdyktu (po fladze) jest nowe, ułożone z opisu złej wersji w 9.2. Do akceptacji PO.
+**Komentarz Ally:** „Zgodziła się na randkę, tylko nikt o tym nie powiedział. Trudno przyjść, jeśli nie wiesz, że randka się odbędzie.”
 
 ### 9.6 Kryteria akceptacji testu
 - [ ] Trzy wersje mają identyczny formularz i tekst sukcesu.
@@ -504,6 +506,4 @@ Każda strona pokazuje tylko swój wiersz.
 - [ ] zachowanie fokusa w 7E (zła wersja) na każdym zestawie (dokąd prowadzi kolejny Tab),
 - [ ] dokładne liczby w transkrypcji etapu 2 testu 7A (po pomiarze),
 - [ ] czy echo klawiatury ekranowej w TalkBack nie zagłusza komunikatów z 7A, etap 4,
-- [ ] zdanie uzasadnienia przy werdyktach etapów 7A (1–3) i 7C (1–2): do napisania przez PO,
-- [ ] komentarze Ally (pole `allyComment`) dla: 7A etapy 2–3, 7C etapy 1–2. Do napisania przez PO,
-- [ ] akceptacja PO: zdanie uzasadnienia werdyktu 7E (9.5).
+- [ ] zdanie uzasadnienia przy werdyktach etapów 7A (1–3) i 7C (1–2): do napisania przez PO.

@@ -100,7 +100,7 @@ Na podstawie wytycznych, sekcja „Dostępne uwierzytelnianie (minimum)”:
 
 Karta testu 12C w „Twojej kolei”, bez dema. Układ karty:
 - **widoczne od razu:** tytuł „Test 12C: Przepisz literki”, punkty 1–3 poniżej i pytanie „Twój werdykt: test 12C” z przyciskiem „Porównaj z Ally”,
-- **w zwiniętej sekcji „Werdykt swatki Ally”:** punkty 4 i 5, bo werdykt widoczny od razu zdradzałby odpowiedź (product.md 5.1),
+- **w zwiniętej sekcji „Werdykt swatki Ally”:** punkty 4 i 5 oraz komentarz Ally (po werdykcie), bo werdykt widoczny od razu zdradzałby odpowiedź (product.md 5.1),
 - bez linku „Wersja do testu” i bez linku „Wersja poprawiona”.
 
 1. **Co zastaliśmy:** „Formularz logowania do albumu wymaga przepisania zniekształconego tekstu z obrazka. Obrazek ma tekst alternatywny »captcha«. Nie ma wersji dźwiękowej ani innej drogi logowania.”
@@ -113,6 +113,8 @@ Karta testu 12C w „Twojej kolei”, bez dema. Układ karty:
 4. **Werdykt:** 🚩 **Czerwona flaga**, bo CAPTCHA tekstowa bez alternatywy jest jedyną drogą.
 5. **Co by pomogło:** weryfikacja w tle bez zagadki (np. rozwiązania w stylu Altcha czy Friendly Captcha), alternatywne metody logowania, link logowania w e-mailu.
    - Linki z wytycznych (każdy przez `ExternalLink`, D-049): https://altcha.org/ · https://www.ux-bulletin.com/accessible-captcha-alternatives/ · https://www.w3.org/WAI/GL/wiki/Captcha_Alternatives_and_thoughts · https://friendlycaptcha.com/insights/captcha-alternative/
+
+**Komentarz Ally:** „Pokręcone literki nie chronią zdjęć przed obcymi, tylko przed Tobą.”
 
 🔧 Notatka dla zespołu: 12C ma jeden werdykt Ally (🚩, bez zależności od platformy), więc „Porównaj z Ally” działa jak w innych testach. Ten układ karty to D-050.
 
@@ -214,6 +216,8 @@ Ta sama lista na obu stronach.
 ### 4.6 Werdykt
 - 🚩 **Czerwona flaga:** jeśli to jedyna droga logowania, bo zostaje tylko pamięć i przepisywanie znak po znaku.
 
+**Komentarz Ally:** „Nie pozwala skorzystać z notatki, a potem dziwi się, że hasło się nie zgadza. Ostrożność nie powinna wyglądać jak sabotaż.”
+
 ### 4.7 Kryteria akceptacji testu
 - [ ] Blokada wklejania tylko w polu hasła i tylko w złej wersji.
 - [ ] „Pokaż hasło” działa w obu wersjach i ma stan `aria-pressed`.
@@ -276,6 +280,8 @@ Ta sama lista na obu stronach, więc nie nazywa pól, które ma tylko jedna wers
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** test poznawczy bez alternatywy i bez mechanizmu pomocniczego.
 
+**Komentarz Ally:** „Liczenie znaków hasła na palcach to nie romantyczna gra. To egzamin, na który nikt się nie zapisywał.”
+
 ### 5.7 Kryteria akceptacji testu
 - [ ] Zła wersja: dwa kroki, 14 pól, aktywne 2, 5 i 9, poprawna walidacja znaków.
 - [ ] Dobra wersja: pełne atrybuty autouzupełniania, formularz znika po sukcesie.
@@ -309,7 +315,7 @@ Ta sama lista na obu stronach, więc nie nazywa pól, które ma tylko jedna wers
   - **Link:** nagłówek „Link logowania”. Tekst: „W prawdziwym serwisie na adres ola.test@example.com przyszedłby teraz e-mail z linkiem. Kliknięcie linku loguje do albumu bez hasła.” Lista „Co sprawdzić w prawdziwym serwisie”: przycisk działa z klawiatury · po kliknięciu pojawia się komunikat, a fokus trafia na niego albo komunikat jest ogłaszany · link w e-mailu ma czytelny tekst · proces nie wymaga przepisywania kodu z pamięci. Przycisk **„Udawaj, że link został kliknięty”** → widok „Nasze zdjęcia”.
   - **Klucz dostępu:** nagłówek „Klucz dostępu”. Tekst: „W prawdziwym serwisie pojawiłoby się teraz systemowe okno z prośbą o potwierdzenie odciskiem palca, twarzą albo kodem urządzenia.” Lista „Co sprawdzić”: okno systemowe jest dostępne z czytnikiem · po anulowaniu fokus wraca do przycisku · jest informacja, co zrobić, jeśli urządzenie nie ma klucza. Przycisk **„Udawaj, że potwierdzono”** → widok „Nasze zdjęcia”.
 
-🔧 Notatka dla zespołu: wcześniej przy formularzu dobrej wersji stała ramka Ally „Czy pytanie o pierwszą randkę to »treść osobista«?”. Taka ramka tylko w jednej wersji łamałaby zasadę bliźniaków, więc zostaje wyłącznie na stronie randki (2.7), w „Werdykt swatki Ally”.
+🔧 Notatka dla zespołu: wcześniej przy formularzu dobrej wersji stała ramka Ally „Czy pytanie o pierwszą randkę to »treść osobista«?”. Taka ramka tylko w jednej wersji łamałaby zasadę bliźniaków, więc zostaje wyłącznie na stronie randki (2.7), w „Werdykt swatki Ally” testu 12D (zaakceptowane przez PO, 2026-11-30).
 
 ### 6.4 Kroki testera
 
@@ -341,6 +347,8 @@ Odpowiedź na pytanie: Kawiarnia Pod Filiżanką.
 ### 6.6 Werdykt
 - 🚩 **Czerwona flaga** w złej wersji: test pamięci bez alternatywy.
 - Wariant do omówienia na stronie randki (bez osobnego dema), w sekcji „Werdykt swatki Ally”: gdy alternatywa istnieje, ale nie działa z klawiaturą albo czytnikiem, to 🟡 **Żółta flaga**.
+
+**Komentarz Ally:** „Wspomnienia z pierwszej randki są piękne, ale nie powinny być hasłem do albumu.”
 
 ### 6.7 Kryteria akceptacji testu
 - [ ] Obie wersje mają identyczny formularz pytania, logikę odpowiedzi i „Co sprawdzić”.
@@ -403,6 +411,8 @@ Ta sama lista na obu stronach.
 
 Werdykt końcowy dla wersji do testu: 🚩 Czerwona flaga, bo liczy się najwyższa krytyczność.
 
+**Komentarz Ally:** „Kod ważny pół minuty i zakaz wklejania to wyścig, którego nie da się wygrać. A miało być romantycznie.”
+
 🔧 Notatka dla zespołu: w „Porównaj z Ally” odpowiedzią Ally jest 🚩 Czerwona flaga. Żółta flaga to opis łagodniejszego przypadku, nie odpowiedź.
 
 ### 7.7 Kryteria akceptacji testu
@@ -419,5 +429,4 @@ Werdykt końcowy dla wersji do testu: 🚩 Czerwona flaga, bo liczy się najwyż
 - [ ] nazwy menu menedżera haseł w Chrome (5.1),
 - [ ] zachowanie klawiatury ekranowej TalkBack przy przeskakiwaniu w 12E,
 - [ ] decyzja PO: wyjątek od zasady jednego błędu w 12E czy trzy osobne mikro-sceny (O-007),
-- [ ] brzmienie werdyktu ogólnego po decyzji o P-06 i P-07,
-- [ ] komentarze Ally (pole `allyComment`) dla testów 12A–12E: do napisania przez PO.
+- [ ] brzmienie werdyktu ogólnego po decyzji o P-06 i P-07.
