@@ -152,8 +152,11 @@ const dateSchema = z
     tools: text,
     scenes: z.array(scene).min(1),
     howToCheck: z.object({ steps: z.array(step).min(1), callouts }),
-    /** „Jak ocenić?”: the flag scale for this area (the former general verdict, D-031). */
-    howToRate: z.object({ items: z.array(verdictItem).min(1), callouts }),
+    /**
+     * „Jak ocenić?”: the flag scale for this area (the former general verdict, D-031).
+     * `summary`: an optional sentence after the flags (date 1: the exception for 1E, D-053).
+     */
+    howToRate: z.object({ items: z.array(verdictItem).min(1), summary: text.optional(), callouts }),
     transcripts: z.object({
       verified: z.boolean().default(false),
       scenes: z.array(z.object({ scene: z.string(), rows: z.array(transcriptRow).min(1) })).default([]),
@@ -168,7 +171,8 @@ const dateSchema = z
           scene: z.string(),
           items: z.array(verdictItem).min(1),
           allyComment: text
-            .refine((t) => !/^[„"»]/.test(t), { message: 'allyComment is written without the opening quotation mark' })
+            // Only the outer „ or " is forbidden; an inner »…« may open the comment (1D: »To kiedy?« …).
+            .refine((t) => !/^[„"]/.test(t), { message: 'allyComment is written without the opening quotation mark' })
             .optional(),
           callouts,
         }),

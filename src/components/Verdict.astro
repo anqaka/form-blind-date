@@ -90,11 +90,10 @@ const allCallouts =
               </>
             ) : (
               <p>
-                <strong>
-                  {label}
-                  {item.text && ':'}
-                </strong>
+                {/* The note stands before the colon: „🟡 Żółta flaga (Znaczący) (do weryfikacji): …” (date 1). */}
+                <strong>{label}</strong>
                 {item.note && <span class="text-muted italic"> ({item.note})</span>}
+                {item.text && <strong>:</strong>}
                 {item.text && (
                   <>
                     {' '}

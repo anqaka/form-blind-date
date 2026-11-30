@@ -1,6 +1,6 @@
 /**
  * The 12 dates of the series. Source: docs/product.md, section 3.
- * Pilot stage (D-017): only date 6 is active.
+ * Active dates are built (date 6: pilot, D-017, GO D-052; then package A, starting with date 1).
  */
 import type { CriterionId } from './wcag';
 
@@ -24,7 +24,7 @@ export interface BlindDate {
 type DateInput = Omit<BlindDate, 'slug'>;
 
 const entries: DateInput[] = [
-  { number: 1, title: 'Nie przedstawił się', candidateLabel: 'Kandydat', candidate: 'Pan Kontakt', context: 'formularz kontaktowy', area: 'Etykieta obecna', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'soon' },
+  { number: 1, title: 'Nie przedstawił się', candidateLabel: 'Kandydat', candidate: 'Pan Kontakt', context: 'formularz kontaktowy', area: 'Etykieta obecna', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'active' },
   { number: 2, title: 'Nie wiem, czego ode mnie oczekujesz', candidateLabel: 'Kandydatka', candidate: 'Pani Rezerwacja', context: 'rezerwacja stolika na randkę', area: 'Pole posiada instrukcje', criteria: ['3.3.2'], status: 'soon' },
   { number: 3, title: 'Mówi ogólnikami', candidateLabel: 'Kandydat', candidate: 'Pan Ankieta', context: 'ankieta satysfakcji', area: 'Etykiety i instrukcje są zrozumiałe', criteria: ['3.3.2', '2.4.6'], status: 'soon' },
   { number: 4, title: 'Catfishing', candidateLabel: 'Kandydat', candidate: 'Pan Profil', context: 'edycja profilu', area: 'Etykieta i instrukcje zdefiniowane programistycznie', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'soon' },

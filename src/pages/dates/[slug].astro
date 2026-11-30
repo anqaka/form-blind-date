@@ -9,6 +9,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TestSteps from '../../components/TestSteps.astro';
 import Verdict, { type VerdictItem } from '../../components/Verdict.astro';
 import Callout from '../../components/Callout.astro';
+import InlineText from '../../components/InlineText.astro';
 import YourTurn from '../../components/YourTurn.astro';
 import SceneCard from '../../components/SceneCard.astro';
 import CheatSheet from '../../components/CheatSheet.astro';
@@ -120,7 +121,13 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
       heading="Jak ocenić?"
       headingLevel={2}
       callouts={data.howToRate.callouts}
-    />
+    >
+      {data.howToRate.summary && (
+        <p>
+          <InlineText text={data.howToRate.summary} />
+        </p>
+      )}
+    </Verdict>
 
     <YourTurn date={date.slug} candidateLabel={date.candidateLabel}>
       {
