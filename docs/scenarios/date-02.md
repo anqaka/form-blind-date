@@ -1,9 +1,11 @@
 # Scenariusz: Randka 2, „Nie wiem, czego ode mnie oczekujesz”
 
 Status: **PACZKA A, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-005, D-006, D-016, D-019, D-021, D-023, D-027
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
+>
+> **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 
 ---
 
@@ -18,8 +20,8 @@ Decyzje: D-005, D-006, D-016, D-019, D-021, D-023, D-027
 | Kontekst | Pani Rezerwacja rezerwuje stolik na Waszą kolejną randkę |
 | Obszar wytycznych | Pole posiada instrukcje (jeśli jest potrzebna) |
 | KS | 3.3.2 Etykiety lub instrukcje (A) |
-| Narzędzia | czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome |
-| Liczba mikro-scen | 3 pary (2A–2C), po jednej na każdy poziom krytyczności |
+| Narzędzia | czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021, D-047) |
+| Liczba mikro-scen | 3 testy (2A–2C), każdy jako para, po jednym na każdy poziom krytyczności |
 
 🔧 Notatka dla zespołu: zmiana kontekstu względem pierwszego opisu w czacie. Zamiast „rezerwacji wizyty” jest rezerwacja stolika na randkę, bo lepiej pasuje do serii. Granice: instrukcja **przed** wpisaniem danych to ta randka. Wskazówka **po** błędzie to randka 9. Jasność samej etykiety to randka 3.
 
@@ -47,17 +49,21 @@ Decyzje: D-005, D-006, D-016, D-019, D-021, D-023, D-027
 
 Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szczególne zasady (zakres wartości, limit), użytkownik musi dostać **instrukcję, zanim zacznie wpisywać**. Instrukcja dopełnia etykietę: jest widoczna, znajduje się blisko pola i nie znika w trakcie wpisywania. Placeholder nie może być jedynym miejscem, w którym jest ta informacja. Instrukcja powinna być też powiązana z polem w kodzie, żeby czytnik ekranu odczytał ją razem z etykietą.
 
-### 2.4 Mikro-sceny
+### 2.4 Mikro-sceny (lista na stronie randki)
 
-| Scena | Tytuł | Jedno zdanie | Linki |
-|---|---|---|---|
-| 2A | Podaj mi datę | Pole daty bez żadnej informacji o formacie. | `/demo/02/2a` · `/demo/02/2a-fixed` |
-| 2B | Mignęło i zniknęło | Wymagania tylko w placeholderze. | `/demo/02/2b` · `/demo/02/2b-fixed` |
-| 2C | Na samym dole strony | Instrukcja daleko od pola. | `/demo/02/2c` · `/demo/02/2c-fixed` |
+Nagłówek karty: „Test 2A: Podaj mi datę” (tak samo 2B–2C). Pytanie: „Twój werdykt: test 2A” (D-037).
+
+| Test | Tytuł | Jedno zdanie | „Wersja do testu” (pod opisem) | „Wersja poprawiona” (na końcu karty, pod „Werdykt swatki Ally”) |
+|---|---|---|---|---|
+| 2A | Podaj mi datę | Pole daty bez żadnej informacji o formacie. | `/demo/02/2a` | `/demo/02/2a-fixed` |
+| 2B | Mignęło i zniknęło | Wymagania tylko w placeholderze. | `/demo/02/2b` | `/demo/02/2b-fixed` |
+| 2C | Na samym dole strony | Instrukcja daleko od pola. | `/demo/02/2c` | `/demo/02/2c-fixed` |
 
 ### 2.5 Jak sprawdzić?
 
 **Narzędzia:** czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
+
+> 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048).
 
 1. **Kontrola wizualna:** przejrzyj formularze i sprawdź, czy pola nie wymagają dodatkowych informacji, w szczególności:
    1. formatu danych (data, numer telefonu, wymagania hasła),
@@ -74,29 +80,43 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 
 ### 2.7 Ściąga
 
-- **KS 3.3.2:** https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
+> 🔧 Notatka dla zespołu: każdy link poza stronę przez komponent `ExternalLink` (D-049).
+
+- **KS 3.3.2 Etykiety lub instrukcje (A):** https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
 - **Techniki:**
   - G89: podanie oczekiwanego formatu danych i przykładu
   - G184: instrukcje tekstowe na początku formularza lub zestawu pól
   - G131: opisowe etykiety
   - ARIA1: `aria-describedby` do powiązania instrukcji z polem
 - **Więcej:** https://www.w3.org/WAI/tutorials/forms/instructions/
+- **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android)
 
 ---
 
 ## 3. Wspólne dane dla dem
 
+### 3.1 Teksty w każdym demie (z `DemoLayout`)
+- Tytuł strony (`<title>`), nigdy nie zdradza odpowiedzi: „Test 2A: Podaj mi datę · Wersja do testu · Randka w ciemno z formularzem”, na wersji poprawionej „… · Wersja poprawiona · …”.
+- Okruszki nad `h1`: „Randka 2 › Test 2A” („Randka 2” to link, „Test 2A” to bieżąca strona).
+- Link „Wróć do randki 2” (ze strzałką w lewo jako ikoną), przed formularzem, prowadzi do karty testu (D-042).
+- Banery: „**Wersja do testu.** Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.” / „**Wersja poprawiona.** Tak powinno to działać.”
+- Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
+- Po formularzu: zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tej wersji, z dopiskiem „Przybliżony odczyt, do weryfikacji” (D-036). Wiersze z „nie dotyczy” pomijamy.
+- Na dole: „Zobacz wersję poprawioną” na wersji do testu, „Zobacz wersję do testu” na wersji poprawionej (D-040).
+- Tylko na wersji do testu, na samym końcu: „Wróć do randki i oceń kandydatkę” (bez ikony), prowadzi do grupy „Twój werdykt” tego testu (D-042).
+
+### 3.2 Formularz rezerwacji
 - `h1` każdego dema: „Zarezerwuj nam stolik”
-- Każde demo ma jedno pole (temat sceny), przycisk **„Zarezerwuj”** i region statusu.
-- Komunikaty po wysłaniu są **identyczne w obu wersjach** (scena nie dotyczy komunikatów o błędach):
+- Każde demo ma jedno pole (temat testu), przycisk **„Zarezerwuj”** i region statusu (obecny od załadowania strony).
+- Komunikaty po wysłaniu są **identyczne w obu wersjach** (test nie dotyczy komunikatów o błędach). Fokus zostaje na przycisku:
   - poprawnie: „Zarezerwowane: [wartość]”,
-  - niepoprawnie: tekst z kolumny „Komunikat błędu” w tabeli danej sceny, powiązany z polem (`aria-describedby`) i ogłoszony w regionie statusu.
+  - niepoprawnie: tekst z kolumny „Komunikat błędu” w tabeli danego testu, powiązany z polem (`aria-describedby`) i ogłoszony w regionie statusu.
 
 🔧 Notatka dla zespołu: w złych wersjach komunikat błędu ujawnia format dopiero po fakcie. To celowe, bo pokazuje różnicę między „powiedz wcześniej” (ta randka) a „podpowiedz po błędzie” (randka 9).
 
 ---
 
-## 4. Scena 2A: „Podaj mi datę”
+## 4. Test 2A: „Podaj mi datę”
 
 **Cel:** pole o niestandardowym formacie bez żadnej informacji. Poziom: 🚩 czerwona flaga.
 
@@ -114,24 +134,36 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 - Pod etykietą, nad polem, instrukcja powiązana przez `aria-describedby`: **„Format: DD.MM.RRRR, np. 12.12.2026”**.
 
 ### 4.3 Kroki testera
-1. Zanim cokolwiek wpiszesz: czy wiesz, w jakim formacie podać datę?
-2. Wpisz „27 listopada” i naciśnij „Zarezerwuj”.
-3. Z czytnikiem przejdź do pola i posłuchaj, co zostaje odczytane (TalkBack: przesuń palcem do pola).
+
+Ta sama lista na obu stronach.
+
+1. **Mysz:**
+   1. Zanim cokolwiek wpiszesz: czy wiesz, w jakim formacie podać datę?
+   2. Kliknij pole, wpisz „27 listopada” i kliknij „Zarezerwuj”. Zanotuj, kiedy dowiadujesz się o formacie.
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Przejdź Tabem do pola „Data rezerwacji”, wpisz „27 listopada”, przejdź do „Zarezerwuj” i naciśnij Enter.
+   2. Zanotuj, czy przed wpisaniem było widać, jakiego formatu oczekuje pole.
+3. **Czytnik ekranu:**
+   1. **NVDA:** przejdź Tabem do pola i zanotuj, czy czytnik odczytuje informację o formacie razem z etykietą.
+   2. **VoiceOver:** przejdź Tabem do pola i zanotuj, czy słychać informację o formacie razem z etykietą.
+   3. **TalkBack:** przesuń palcem do pola i zanotuj, czy TalkBack odczytuje informację o formacie razem z etykietą.
 
 ### 4.4 Oczekiwany wynik (≈)
-- **Zła:** ≈ „Data rezerwacji, pole edycji”. Format poznajesz dopiero z komunikatu błędu.
-- **Dobra:** ≈ „Data rezerwacji, pole edycji. Format: DD.MM.RRRR, np. 12.12.2026”.
+
+| | Zła wersja | Dobra wersja |
+|---|---|---|
+| Wejście w pole | ≈ „Data rezerwacji, pole edycji”. Format poznajesz dopiero z komunikatu błędu | ≈ „Data rezerwacji, pole edycji. Format: DD.MM.RRRR, np. 12.12.2026” |
 
 ### 4.5 Werdykt
 - 🚩 **Czerwona flaga:** brakuje jakiejkolwiek informacji o formacie, więc nie da się zgadnąć, czego oczekuje pole.
 
-### 4.6 Kryteria akceptacji
+### 4.6 Kryteria akceptacji testu
 - [ ] Walidacja i komunikat błędu identyczne w obu wersjach.
 - [ ] Dobra wersja: instrukcja widoczna przed wpisaniem i powiązana z polem.
 
 ---
 
-## 5. Scena 2B: „Mignęło i zniknęło”
+## 5. Test 2B: „Mignęło i zniknęło”
 
 **Cel:** wymagania przekazane tylko w placeholderze. Poziom: 🟡 żółta flaga.
 
@@ -149,26 +181,39 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 - Instrukcja pod etykietą, powiązana przez `aria-describedby`: **„9 cyfr, bez spacji i bez +48, np. 600100200”**. Bez placeholdera.
 
 ### 5.3 Kroki testera
-1. Zacznij wpisywać numer ze spacjami („600 100 200”). Czy po pierwszej cyfrze nadal widzisz wymagania?
-2. Sprawdź kontrast placeholdera.
-3. Z czytnikiem przejdź do pustego pola, a potem do wypełnionego.
+
+Ta sama lista na obu stronach.
+
+1. **Mysz:**
+   1. Kliknij pole i zacznij wpisywać numer ze spacjami („600 100 200”). Czy po pierwszej cyfrze nadal widzisz wymagania?
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Przejdź Tabem do pola i wpisz pierwszą cyfrę. Zanotuj, czy wymagania są nadal widoczne.
+3. **Czytnik ekranu:**
+   1. **NVDA:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.
+   2. **VoiceOver:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.
+   3. **TalkBack:** przesuń palcem do pustego pola i posłuchaj. Stuknij dwukrotnie, wpisz cyfrę na klawiaturze ekranowej, zamknij ją i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.
+4. **Narzędzia:**
+   1. Sprawdź kontrast tekstu wymagań w pustym polu (np. w DevTools albo narzędziem do kontrastu).
 
 ### 5.4 Oczekiwany wynik (≈)
-- **Zła:** puste pole: część zestawów odczyta placeholder, np. ≈ „Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48”. Po wpisaniu pierwszej cyfry wymaganie znika z ekranu i z odczytu.
-- **Dobra:** ≈ „Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200”, niezależnie od tego, czy pole jest puste.
+
+| | Zła wersja | Dobra wersja |
+|---|---|---|
+| Puste pole | część zestawów odczyta placeholder, np. ≈ „Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48” | ≈ „Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200” |
+| Po wpisaniu pierwszej cyfry | wymaganie znika z ekranu i z odczytu | instrukcja zostaje na ekranie i w odczycie |
 
 ### 5.5 Werdykt
 - 🟡 **Żółta flaga:** informacja o formacie jest, ale znika w trakcie wpisywania i ma słaby kontrast, więc łatwo ją przeoczyć albo zapomnieć.
 
 🔧 Notatka dla zespołu: przypisanie 🟡 żółtej flagi wynika z opisu „Brakuje informacji dotyczących wymaganego formatu… Brakuje instrukcji”. Informacja jest częściowo, więc to nie 🚩 czerwona flaga.
 
-### 5.6 Kryteria akceptacji
+### 5.6 Kryteria akceptacji testu
 - [ ] Zła wersja: etykieta obecna, wymaganie tylko w `placeholder`.
 - [ ] Walidacja i komunikat identyczne w obu wersjach.
 
 ---
 
-## 6. Scena 2C: „Na samym dole strony”
+## 6. Test 2C: „Na samym dole strony”
 
 **Cel:** instrukcja jest, ale daleko od pola. Poziom: 💬 do przegadania.
 
@@ -186,19 +231,33 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 ### 6.2 Dobra wersja (`/demo/02/2c-fixed`)
 - Ta sama stopka z regulaminem **i** instrukcja przy polu, powiązana przez `aria-describedby`: **„Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.”**
 
+🔧 Notatka dla zespołu: „stopka strony” to sekcja regulaminu na końcu treści dema, przed „Co sprawdzić”, a nie wspólna stopka serwisu.
+
 ### 6.3 Kroki testera
-1. Wpisz „8” i naciśnij „Zarezerwuj”.
-2. Poszukaj tej zasady na stronie. Gdzie jest?
-3. Z czytnikiem przejdź do pola i sprawdź, czy zasada jest odczytywana razem z nim.
+
+Ta sama lista na obu stronach.
+
+1. **Mysz:**
+   1. Kliknij pole „Liczba osób”, wpisz „8” i kliknij „Zarezerwuj”.
+   2. Poszukaj zasady dotyczącej liczby osób. Gdzie jest na stronie?
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Przejdź Tabem do pola, wpisz „8” i naciśnij Enter na „Zarezerwuj”.
+   2. Zanotuj, czy zasadę było widać przy polu, przed wpisaniem liczby.
+3. **Czytnik ekranu:**
+   1. **NVDA:** przejdź Tabem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
+   2. **VoiceOver:** przejdź Tabem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
+   3. **TalkBack:** przesuń palcem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
 
 ### 6.4 Oczekiwany wynik (≈)
-- **Zła:** ≈ „Liczba osób, pole edycji”. Zasadę zna tylko ktoś, kto przeczytał regulamin na dole.
-- **Dobra:** ≈ „Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.”
+
+| | Zła wersja | Dobra wersja |
+|---|---|---|
+| Wejście w pole | ≈ „Liczba osób, pole edycji”. Zasadę zna tylko ktoś, kto przeczytał regulamin na dole | ≈ „Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.” |
 
 ### 6.5 Werdykt
 - 💬 **Do przegadania:** informacja jest podana, ale trudno ją znaleźć, bo jest daleko od pola.
 
-### 6.6 Kryteria akceptacji
+### 6.6 Kryteria akceptacji testu
 - [ ] Regulamin w stopce identyczny w obu wersjach.
 - [ ] Dobra wersja: dodatkowa instrukcja przy polu.
 
@@ -208,4 +267,5 @@ Gdy pole wymaga określonego formatu (data, numer telefonu, hasło) albo ma szcz
 
 - [ ] zweryfikowane transkrypcje dla 3 zestawów,
 - [ ] jak każdy zestaw odczytuje placeholder w 2B, gdy pole ma etykietę (jako opis czy wcale),
-- [ ] czy TalkBack odczytuje instrukcję z `aria-describedby` od razu, czy po pauzie.
+- [ ] czy TalkBack odczytuje instrukcję z `aria-describedby` od razu, czy po pauzie,
+- [ ] komentarze Ally (pole `allyComment`) dla testów 2A–2C: do napisania przez PO.
