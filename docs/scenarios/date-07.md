@@ -1,7 +1,7 @@
 # Scenariusz: Randka 7, „Nie mówi, co się zmieniło”
 
 Status: **PACZKA D, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-011, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050 · Poprawka wytycznych: P-01 (objęta decyzją D-013)
+Decyzje: D-011, D-051, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050 · Poprawka wytycznych: P-01 (objęta decyzją D-013)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -16,8 +16,8 @@ Decyzje: D-011, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D-039, D
 | Numer | 7 |
 | Adres strony randki | `/dates/07` |
 | Tytuł | Nie mówi, co się zmieniło |
-| Kandydatka | Pani Tajemnicza |
-| Kontekst | Pani Tajemnicza proponuje wspólne gotowanie |
+| Kandydatka | Pani Wyszukiwarka |
+| Kontekst | Pani Wyszukiwarka proponuje wspólne gotowanie |
 | Obszar wytycznych | Walidacja dynamiczna i powiadomienie o zmianach |
 | KS | 4.1.3 Komunikaty o stanie (AA), 4.1.2 Nazwa, rola, wartość (A). Pomocniczo: 1.3.2 Zrozumiała kolejność (A), 2.4.3 Kolejność fokusu (A), 3.3.1 Identyfikacja błędu (A) |
 | Narzędzia | czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021, D-047) |
@@ -35,18 +35,18 @@ Decyzje: D-011, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D-039, D
 ## 2. Treść strony randki (`/dates/07`)
 
 ### 2.1 Kandydatka w skrócie
-- **Kandydatka:** Pani Tajemnicza
+- **Kandydatka:** Pani Wyszukiwarka
 - **Kontekst:** wspólne gotowanie
 - **Obszar:** Walidacja dynamiczna i powiadomienie o zmianach
 - **Kryteria sukcesu:** 4.1.3 Komunikaty o stanie (AA), 4.1.2 Nazwa, rola, wartość (A)
 
 ### 2.2 Scena
 
-> Pani Tajemnicza uśmiecha się zagadkowo: „A może zamiast restauracji ugotujemy coś razem?”. Brzmi świetnie. Zaczynacie wybierać przepis i nagle na stole pojawiają się inne książki kucharskie, ktoś dokłada składniki, połowa menu znika, a ona… nic nie mówi. Uśmiecha się tajemniczo.
+> Pani Wyszukiwarka uśmiecha się: „A może zamiast restauracji ugotujemy coś razem? Znajdę nam przepis”. Brzmi świetnie. Zaczynasz mówić, na co masz ochotę, a ona przerzuca książki kucharskie: na stole pojawiają się nowe przepisy, inne znikają, połowa menu się zmienia, a ona… nic nie mówi. Nie wiesz nawet, czy coś znalazła.
 >
-> W końcu prosisz: „Możesz mi mówić, co się dzieje?”. Pani Tajemnicza bierze to sobie do serca, aż za bardzo. Od tej chwili komentuje każde Twoje słowo, przerywając w pół zdania: „Pomidor! Nie, pomidory! Pomidorowa! Dwanaście przepisów! Dziewięć! Cztery!”. Przestajesz słyszeć własne myśli.
+> W końcu prosisz: „Możesz mi mówić, co się dzieje?”. Pani Wyszukiwarka bierze to sobie do serca, aż za bardzo. Od tej chwili komentuje każde Twoje słowo, przerywając w pół zdania: „Pomidor! Nie, pomidory! Pomidorowa! Dwanaście przepisów! Dziewięć! Cztery!”. Przestajesz słyszeć własne myśli.
 >
-> Prosisz więc: „Spokojniej, proszę”. Ścisza się, a potem czasem coś powie, czasem nie. Nie wiadomo, czy to jeszcze tajemniczość, czy już roztargnienie.
+> Prosisz więc: „Spokojniej, proszę”. Ścisza się, a potem czasem coś powie, czasem nie. Nie wiadomo, czy jeszcze szuka, czy już zapomniała o pytaniu.
 >
 > Dopiero za czwartym razem wychodzi jej idealnie: czeka, aż skończysz mówić, i mówi raz, spokojnie: „Mamy cztery przepisy”.
 
@@ -62,7 +62,7 @@ Nagłówek karty: „Test 7A: Co ugotujemy?” (tak samo 7B–7E). Pytanie: „T
 
 | Test | Tytuł | Jedno zdanie | „Wersja do testu” (pod opisem) | „Wersja poprawiona” (na końcu karty, pod „Werdykt swatki Ally”) |
 |---|---|---|---|---|
-| 7A | Co ugotujemy? | Wyszukiwanie przepisu w czterech etapach przemiany Pani Tajemniczej. | „Wersja do testu: Etap 1, Milczy” `/demo/07/7a-1` · „Wersja do testu: Etap 2, Megafon” `/demo/07/7a-2` · „Wersja do testu: Etap 3, Roztargniona” `/demo/07/7a-3` | `/demo/07/7a-fixed` (etap 4) |
+| 7A | Co ugotujemy? | Wyszukiwanie przepisu w czterech etapach przemiany Pani Wyszukiwarki. | „Wersja do testu: Etap 1, Milczy” `/demo/07/7a-1` · „Wersja do testu: Etap 2, Megafon” `/demo/07/7a-2` · „Wersja do testu: Etap 3, Roztargniona” `/demo/07/7a-3` | `/demo/07/7a-fixed` (etap 4) |
 | 7B | Masz jakieś alergie? | Pole, które pojawia się po wyborze opcji. | `/demo/07/7b` | `/demo/07/7b-fixed` |
 | 7C | Gdzie wysłać listę zakupów? | Komunikat o błędzie: cichy, natrętny i w sam raz. | „Wersja do testu: Etap 1, Milczy” `/demo/07/7c-1` · „Wersja do testu: Etap 2, Megafon” `/demo/07/7c-2` | `/demo/07/7c-fixed` (etap 3) |
 | 7D | Umówmy się | Podsumowanie błędów po wysłaniu formularza. | `/demo/07/7d` | `/demo/07/7d-fixed` |
@@ -137,7 +137,7 @@ Jak w randce 6 (`docs/scenarios/date-06.md`, 3.1), z numerem 7:
 - **Baner:** zwykły baner wersji do testu (etapy złe) albo wersji poprawionej (etap końcowy), bez nazw roboczych i bez opisu błędu.
 - **Linia etapu** pod banerem, zwykły tekst: „Etap 2 z 4: Megafon” (7A: Milczy, Megafon, Roztargniona, Idealnie; 7C: „Etap N z 3”: Milczy, Megafon, Idealnie).
 - **Na dole złego etapu**, w tej kolejności:
-  1. link do kolejnego etapu z prośbą do Pani Tajemniczej (ikona lupy, gdy prowadzi do złego etapu, ikona zaznaczenia w kółku, gdy prowadzi do etapu końcowego):
+  1. link do kolejnego etapu z prośbą do Pani Wyszukiwarki (ikona lupy, gdy prowadzi do złego etapu, ikona zaznaczenia w kółku, gdy prowadzi do etapu końcowego):
      - 7A: etap 1 → 2 „Poproś, żeby mówiła, co się dzieje”, etap 2 → 3 „Poproś, żeby się uspokoiła”, etap 3 → 4 „Daj jej jeszcze jedną szansę”,
      - 7C: etap 1 → 2 „Poproś, żeby mówiła, co się dzieje”, etap 2 → 3 „Poproś, żeby się uspokoiła”,
   2. „Zobacz wersję poprawioną” (do etapu końcowego), **tylko gdy kolejny etap nie jest już etapem końcowym** (inaczej dwa linki prowadziłyby w to samo miejsce),
@@ -190,7 +190,7 @@ Pierogi ruskie · Placki ziemniaczane · Bigos domowy · Żurek na zakwasie · G
 
 | Etap | URL | Kontekst | Zachowanie komunikatu | Werdykt |
 |---|---|---|---|---|
-| 1. Milczy | `/demo/07/7a-1` | „Pani Tajemnicza uśmiecha się tajemniczo.” | **brak** regionu komunikatów. Lista się zmienia, czytnik nie dostaje żadnej informacji | 🚩 Czerwona flaga |
+| 1. Milczy | `/demo/07/7a-1` | „Pani Wyszukiwarka szuka w milczeniu.” | **brak** regionu komunikatów. Lista się zmienia, czytnik nie dostaje żadnej informacji | 🚩 Czerwona flaga |
 | 2. Megafon | `/demo/07/7a-2` | „Po prośbie, żeby mówiła, co się dzieje.” | region `aria-live="assertive"` obecny od początku. Treść aktualizowana **przy każdym** zdarzeniu `input`, bez opóźnienia: „N przepisów” | 🟡 Żółta flaga |
 | 3. Roztargniona | `/demo/07/7a-3` | „Po prośbie, żeby się uspokoiła.” | element z `role="status"` **tworzony i wstawiany do strony dopiero przy pierwszej zmianie** (wcześniej go nie ma), a kolejne aktualizacje podmieniają go na nowy element. Komunikat z opóźnieniem jak w etapie 4 | 🟡 Żółta flaga |
 | 4. Idealnie | `/demo/07/7a-fixed` | „Za czwartym razem: czeka, aż skończysz.” | region `role="status"` **obecny od załadowania strony**, pusty. Komunikat ok. **500 ms po ostatnim znaku** | ✅ Zielona flaga |
@@ -233,11 +233,12 @@ Każda strona etapu pokazuje tylko swój wiersz.
 
 ### 5.6 Werdykt (osobny dla każdego złego etapu)
 - **Etap 1, Milczy:** 🚩 **Czerwona flaga.**
+  **Komentarz Ally:** „Szukała w milczeniu, a Ty nie wiesz nawet, czy coś znalazła. Przy wspólnym gotowaniu to prosta droga do przypalonego obiadu.”
 - **Etap 2, Megafon:** 🟡 **Żółta flaga.** Przy tym werdykcie ramka „Z życia audytora” (2.7).
 - **Etap 3, Roztargniona:** 🟡 **Żółta flaga.**
 - Etap 4 to wersja poprawiona (✅ Zielona flaga), bez pytania „Twój werdykt”.
 
-🔧 Notatka dla zespołu: werdykty etapów nie mają jeszcze zdania uzasadnienia ani komentarzy Ally. Do uzupełnienia przez PO (sekcja 10).
+🔧 Notatka dla zespołu: werdykty etapów nie mają jeszcze zdania uzasadnienia. Komentarz Ally ma na razie tylko etap 1. Do uzupełnienia przez PO (sekcja 10).
 
 ### 5.7 Kryteria akceptacji testu
 - [ ] Wszystkie 4 etapy mają identyczne pole, listę i filtrowanie. Różni się tylko komunikat.
@@ -255,7 +256,7 @@ Każda strona etapu pokazuje tylko swój wiersz.
 
 ### 6.1 Wspólne elementy
 - Nagłówek `h1`: „Masz jakieś alergie?”
-- Kontekst: „Zanim ugotujecie coś razem, Pani Tajemnicza pyta o alergie.”
+- Kontekst: „Zanim ugotujecie coś razem, Pani Wyszukiwarka pyta o alergie.”
 - Formularz (wysyłka przechwytywana w JS):
   - `fieldset` z `legend` **„Masz jakieś alergie pokarmowe?”**, opcje radio: **Nie** (domyślnie zaznaczona), **Tak**,
   - pole warunkowe (widoczne tylko po wyborze „Tak”): etykieta **„Na co masz alergię?”**, pole tekstowe, `required`,
@@ -318,7 +319,7 @@ Ta sama lista na obu stronach.
 
 ### 7.1 Wspólne elementy
 - Nagłówek `h1`: „Gdzie wysłać listę zakupów?”
-- Kontekst: „Pani Tajemnicza chce wysłać Ci listę zakupów przed gotowaniem.”
+- Kontekst: „Pani Wyszukiwarka chce wysłać Ci listę zakupów przed gotowaniem.”
 - Formularz z `novalidate` (walidacja tylko nasza, bez dymków przeglądarki):
   - **„Twój e-mail (wyślę listę zakupów)”**: `type="email"`, `autocomplete="email"`,
   - **„Twój telefon (gdybym się spóźniła)”**: `type="tel"`, `autocomplete="tel"`, bez walidacji,
@@ -383,7 +384,7 @@ Każda strona etapu pokazuje tylko swój wiersz.
 
 ### 8.1 Wspólne elementy
 - Nagłówek `h1`: „Umówmy się na gotowanie”
-- Kontekst: „Pani Tajemnicza chce ustalić szczegóły.”
+- Kontekst: „Pani Wyszukiwarka chce ustalić szczegóły.”
 - Formularz z `novalidate`:
   - **„Twoje imię”**: pole tekstowe, `autocomplete="given-name"`, wymagane,
   - `fieldset` z `legend` **„Kiedy?”**: radio z terminami z 4.3, wymagane (żaden domyślnie niezaznaczony),
@@ -428,6 +429,8 @@ Ta sama lista na obu stronach.
 
 ### 8.6 Werdykt
 - 🚩 **Czerwona flaga:** użytkownik czytnika nie dowiaduje się, że formularz nie został wysłany ani co poprawić.
+
+**Komentarz Ally:** „Bardzo w stylu Pani Wyszukiwarki z etapu 1.”
 
 ### 8.7 Kryteria akceptacji testu
 - [ ] Obie wersje mają identyczne podsumowanie i błędy przy polach.
@@ -481,7 +484,7 @@ Każda strona pokazuje tylko swój wiersz.
 ### 9.5 Werdykt
 - 🟡 **Żółta flaga:** potwierdzenie jest na ekranie, ale czytnik się o nim nie dowiaduje, a fokus ginie razem z formularzem.
 
-**Komentarz Ally:** „Najgorsze, co może zrobić Tajemnicza, to zgodzić się na randkę tak, że nawet o tym nie wiesz.”
+**Komentarz Ally:** „Najgorsze, co może zrobić Pani Wyszukiwarka, to zgodzić się na randkę tak, że nawet o tym nie wiesz.”
 
 🔧 Notatka dla zespołu: zdanie uzasadnienia werdyktu (po fladze) jest nowe, ułożone z opisu złej wersji w 9.2. Do akceptacji PO.
 
@@ -502,5 +505,5 @@ Każda strona pokazuje tylko swój wiersz.
 - [ ] dokładne liczby w transkrypcji etapu 2 testu 7A (po pomiarze),
 - [ ] czy echo klawiatury ekranowej w TalkBack nie zagłusza komunikatów z 7A, etap 4,
 - [ ] zdanie uzasadnienia przy werdyktach etapów 7A (1–3) i 7C (1–2): do napisania przez PO,
-- [ ] komentarze Ally (pole `allyComment`) dla: 7A etapy 1–3, 7C etapy 1–2, 7D. Do napisania przez PO,
+- [ ] komentarze Ally (pole `allyComment`) dla: 7A etapy 2–3, 7C etapy 1–2. Do napisania przez PO,
 - [ ] akceptacja PO: zdanie uzasadnienia werdyktu 7E (9.5).
