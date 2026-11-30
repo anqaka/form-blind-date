@@ -11,8 +11,12 @@ export const texts = {
   context: 'Pan Kontakt przysłał kolegę, Placeholdera, żeby się za niego przedstawił.',
 };
 
-/** 5.4 Kroki testera („Co sprawdzić”): the same list on both pages. */
+/** 5.4 Kroki testera („Co sprawdzić”): the same list on both pages, „Narzędzia” first (D-055). */
 export const steps: TestStep[] = [
+  {
+    text: '**Narzędzia:**',
+    substeps: ['Sprawdź kontrast tekstu w pustym polu (np. w DevTools albo narzędziem do kontrastu).'],
+  },
   {
     text: '**Mysz:**',
     substeps: [
@@ -35,9 +39,5 @@ export const steps: TestStep[] = [
       '**TalkBack:** przesuwaj palcem przez puste pola, wypełnij jedno na klawiaturze ekranowej i wróć do niego. Zanotuj, co słychać w obu przypadkach.',
       'Niezależnie od tego, co słychać, spójrz na ekran: czy przy wypełnionym polu widać, czego dotyczy?',
     ],
-  },
-  {
-    text: '**Narzędzia:**',
-    substeps: ['Sprawdź kontrast tekstu w pustym polu (np. w DevTools albo narzędziem do kontrastu).'],
   },
 ];

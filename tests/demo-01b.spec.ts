@@ -82,8 +82,10 @@ test('readings: only this version', async ({ page }) => {
   expect(fixedReadings).not.toContain('placeholder');
 });
 
-test('„Co sprawdzić”: four groups, the same on both pages', async ({ page }) => {
+test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
   for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', 'Narzędzia:', 'kontrast']) {
     expect(steps).toContain(text);
   }
