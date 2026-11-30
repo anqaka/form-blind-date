@@ -186,16 +186,16 @@ Ta sama lista na obu stronach.
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. Sprawdź kontrast tekstu wymagań w pustym polu (np. w DevTools albo narzędziem do kontrastu).
+2. **Mysz:**
    1. Kliknij pole i zacznij wpisywać numer ze spacjami („600 100 200”). Czy po pierwszej cyfrze nadal widzisz wymagania?
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola i wpisz pierwszą cyfrę. Zanotuj, czy wymagania są nadal widoczne.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.
    2. **VoiceOver:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.
    3. **TalkBack:** przesuń palcem do pustego pola i posłuchaj. Stuknij dwukrotnie, wpisz cyfrę na klawiaturze ekranowej, zamknij ją i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.
-4. **Narzędzia:**
-   1. Sprawdź kontrast tekstu wymagań w pustym polu (np. w DevTools albo narzędziem do kontrastu).
 
 ### 5.4 Oczekiwany wynik (≈)
 

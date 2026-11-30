@@ -1,7 +1,7 @@
 # Scenariusz: Randka 1, „Nie przedstawił się”
 
 Status: **PACZKA A, w budowie** (gałąź `feat/date-01`) · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-052, D-053 · Poprawka wytycznych: P-10 (przyjęta, D-053)
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-052, D-053, D-055 · Poprawka wytycznych: P-10 (przyjęta, D-053)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -63,7 +63,13 @@ Nagłówek karty: „Test 1A: Jak masz na imię?” (tak samo 1B–1E). Pytanie:
 
 **Narzędzia:** skanery dostępności, drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
 
-> 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048).
+> 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048). Przy „skanery dostępności” przycisk „?” z podpowiedzią (D-055), tekst w 2.5.1.
+
+#### 2.5.1 Podpowiedź „skaner dostępności” (D-055)
+
+Przycisk „?” o nazwie „Co to jest skaner dostępności?” po słowach „skaner dostępności” / „skanery dostępności” (strona randki, linia „Narzędzia”; test 1A, „Co sprawdzić”). Tekst podpowiedzi:
+
+> Narzędzia automatyczne sprawdzające dostępność. Nie podajemy tutaj konkretnego narzędzia, ponieważ wszystkie działają podobnie. Użyj tego, które lubisz najbardziej, może być w formie wtyczki do przeglądarki, np. axe DevTools, ARC Toolkit, WAVE itd. Jeśli nie wiesz, czego użyć, sprawdź link „Narzędzia” w stopce.
 
 1. **Czy etykieta jest widoczna?** Sprawdź wszystkie formularze na stronie. Każde pole, lista, obszar tekstowy i kontrolka niestandardowa ma wyraźnie widoczną etykietę, która:
    1. jest blisko pola i wyraźnie z nim związana (zwykle nad nim albo po lewej),
@@ -146,6 +152,7 @@ Opcje: Rano · Po południu · Wieczorem. Pytanie: **„Kiedy możemy się spotk
 
 ### 4.2 Zła wersja (`/demo/01/1a`)
 - **Błąd:** trzy pola **bez etykiet**: brak `label`, `aria-label`, `aria-labelledby`, `title` i `placeholder`. Wizualnie trzy puste ramki jedna pod drugą.
+- Wysłanie **pustego** formularza (wszystkie pola puste po przycięciu spacji): region statusu pokazuje **„Pusto? Trudno pisać, gdy nikt się nie przedstawił.”** zamiast „Wiadomość wysłana…”. Formularz z dowolnym wpisem: „Wiadomość wysłana…” jak wszędzie. To skutek błędu (jak „Zapisano: opcja 2” w 1C), więc wersja poprawiona tego komunikatu nie ma. Bez walidacji pól.
 
 ### 4.3 Dobra wersja (`/demo/01/1a-fixed`)
 - Widoczne etykiety z 3.2 nad polami, powiązane przez `<label for>`.
@@ -154,26 +161,27 @@ Opcje: Rano · Po południu · Wieczorem. Pytanie: **„Kiedy możemy się spotk
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. W DevTools (panel Accessibility) sprawdź „Nazwę” każdego pola.
+   2. Uruchom skaner dostępności (z podpowiedzią, 2.5.1) i zanotuj, co zgłasza.
+2. **Mysz:**
    1. Spójrz na formularz. Czy wiesz, co wpisać w każde pole?
    2. Kliknij w każde pole po kolei i zanotuj, czy coś mówi Ci, czego dotyczy.
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez wszystkie pola.
    2. Przy każdym polu zanotuj, czy widać, czego dotyczy.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** przejdź Tabem przez pola i zanotuj, co czytnik ogłasza przy każdym z nich.
    2. **VoiceOver:** przejdź Tabem przez pola i zanotuj, co słychać przy każdym z nich.
    3. **TalkBack:** przesuwaj palcem w prawo przez pola i zanotuj, co TalkBack ogłasza przy każdym z nich.
-4. **Narzędzia:**
-   1. W DevTools (panel Accessibility) sprawdź „Nazwę” każdego pola.
-   2. Uruchom skaner dostępności i zanotuj, co zgłasza.
 
 ### 4.5 Oczekiwany wynik (≈)
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
 | Przejście przez pola | ≈ „Pole edycji, puste” trzy razy (przy obszarze tekstowym ≈ „Pole edycji, wiele wierszy”) | ≈ „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wiele wierszy” |
-| Narzędzia (DevTools i skaner) | „Nazwa” w drzewie dostępności jest pusta. Skaner zgłasza błąd „Elementy formularza muszą mieć etykiety” | „Nazwa” każdego pola to tekst etykiety. Skaner nie zgłasza błędu |
+
+> 🔧 Notatka dla zespołu: oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa” w drzewie dostępności jest pusta, skaner zgłasza błąd „Elementy formularza muszą mieć etykiety”. Wersja poprawiona: „Nazwa” każdego pola to tekst etykiety, skaner nie zgłasza błędu.
 
 ### 4.6 Werdykt
 - 🚩 **Czerwona flaga:** pole wprowadzania danych nie ma etykiety.
@@ -207,19 +215,19 @@ Ta sama lista na obu stronach.
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. Sprawdź kontrast tekstu w pustym polu (np. w DevTools albo narzędziem do kontrastu).
+2. **Mysz:**
    1. Kliknij pole „Twoje imię”, wpisz coś i kliknij następne pole. Wróć wzrokiem: czy wiesz, co to było za pole?
    2. Wypełnij wszystkie pola, a potem sprawdź, czy da się poznać przeznaczenie każdego z nich.
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pierwszego pola, wpisz coś i przejdź Tabem dalej.
    2. Wypełnij wszystkie pola i zanotuj, czy nadal widać, czego dotyczy każde z nich.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.
    2. **VoiceOver:** przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.
    3. **TalkBack:** przesuwaj palcem przez puste pola, wypełnij jedno na klawiaturze ekranowej i wróć do niego. Zanotuj, co słychać w obu przypadkach.
    4. Niezależnie od tego, co słychać, spójrz na ekran: czy przy wypełnionym polu widać, czego dotyczy?
-4. **Narzędzia:**
-   1. Sprawdź kontrast tekstu w pustym polu (np. w DevTools albo narzędziem do kontrastu).
 
 ### 5.5 Oczekiwany wynik (≈)
 

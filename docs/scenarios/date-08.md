@@ -176,18 +176,18 @@ Każda zła wersja odbiera **jeden** z tych elementów (opis w testach).
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. Włącz skalę szarości (macOS: Ustawienia → Dostępność → Ekran → Filtry kolorów; Android: Ustawienia → Ułatwienia dostępu → Korekcja kolorów lub Skala szarości) i jeszcze raz sprawdź, czy widać, które pole jest błędne.
+2. **Mysz:**
    1. Zostaw imię puste, wpisz e-mail bez „@” i kliknij „Zapisz nas”.
    2. Spójrz: czy wiesz, co i gdzie poprawić?
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Wypełnij formularz jak wyżej, przejdź Tabem do „Zapisz nas” i naciśnij Enter.
    2. Zanotuj, gdzie jest fokus i czy przy polu widać, co jest nie tak.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** wyślij formularz jak wyżej i zanotuj, co słychać na polu, na które trafił fokus.
    2. **VoiceOver:** wyślij formularz jak wyżej i zanotuj, co słychać na polu, na które trafił kursor VoiceOver.
    3. **TalkBack:** wyślij formularz jak wyżej i przesuwaj palcem przez pola. Zanotuj, czy TalkBack informuje o błędzie.
-4. **Narzędzia:**
-   1. Włącz skalę szarości (macOS: Ustawienia → Dostępność → Ekran → Filtry kolorów; Android: Ustawienia → Ułatwienia dostępu → Korekcja kolorów lub Skala szarości) i jeszcze raz sprawdź, czy widać, które pole jest błędne.
 
 ### 4.2 Oczekiwany wynik (≈)
 
@@ -323,16 +323,16 @@ Ta sama lista na obu stronach.
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. W DevTools sprawdź atrybut `aria-invalid` przed jakąkolwiek interakcją.
+2. **Mysz:**
    1. Spójrz na formularz przed wpisaniem czegokolwiek. Czy coś wskazuje na błąd?
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola, nic nie wpisując. Zanotuj, czy coś wskazuje na błąd.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** zaraz po wejściu na stronę przejdź Tabem do pierwszego pola. Zanotuj, co słychać.
    2. **VoiceOver:** zaraz po wejściu na stronę przejdź Tabem do pierwszego pola. Zanotuj, co słychać.
    3. **TalkBack:** zaraz po wejściu na stronę przesuń palcem do pierwszego pola. Zanotuj, co słychać.
-4. **Narzędzia:**
-   1. W DevTools sprawdź atrybut `aria-invalid` przed jakąkolwiek interakcją.
 
 ### 8.2 Oczekiwany wynik (≈)
 

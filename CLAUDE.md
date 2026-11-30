@@ -121,7 +121,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 7. **Buduj dokładnie według scenariusza.** Teksty (etykiety, komunikaty, nagłówki) bierz ze scenariusza dosłownie. Nie dodawaj zachowań, których scenariusz nie opisuje.
 8. **Po przeładowaniu w wersji do testu** komunikat (np. „Jedziemy: W góry!”) jest zwykłą treścią strony tuż przed formularzem, **nie regionem na żywo** (D-044).
 9. **Komunikaty o stanie** mówią też, co zmieniło się na stronie, jeśli ta zmiana nie jest ogłaszana inaczej (KS 4.1.3, D-044).
-10. **„Co sprawdzić”** w trzech grupach: Mysz, Klawiatura (bez czytnika ekranu), Czytnik ekranu („NVDA:”, „VoiceOver:”, „TalkBack:”), ta sama lista na obu wersjach (D-044). W testach, które tego wymagają, czwarta grupa „Narzędzia” (D-050).
+10. **„Co sprawdzić”** w trzech grupach: Mysz, Klawiatura (bez czytnika ekranu), Czytnik ekranu („NVDA:”, „VoiceOver:”, „TalkBack:”), ta sama lista na obu wersjach (D-044). W testach, które tego wymagają, grupa „Narzędzia” na początku, przed „Mysz” (D-050, D-055).
 11. **Transkrypcje czytnika ekranu** w scenariuszach są przybliżone (oznaczone „≈”). Wyświetlaj je z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki scenariusz nie oznaczy ich jako zweryfikowanych. **Nigdy nie wymyślaj zweryfikowanych odczytów.**
 
 ## Ton i treść
