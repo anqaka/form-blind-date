@@ -15,13 +15,14 @@
 import InlineText from './InlineText.astro';
 import Callout, { type CalloutData } from './Callout.astro';
 import { type FlagType, flags, flagBorderClass } from '../data/flags';
-import { type PlatformId, formatPlatform } from '../data/platforms';
+import { type PlatformId, formatPlatforms, platformList } from '../data/platforms';
 
 export interface VerdictItem {
   flag: FlagType;
   /** Scenario text; **bold** allowed. */
   text?: string;
-  platform?: PlatformId;
+  /** One platform or several (6A: macOS and Android share one verdict, D-064). */
+  platform?: PlatformId | PlatformId[];
   /** What the flag is about when it isn't a platform, e.g. "Etap 1: Milczy (zła wersja)". */
   subject?: string;
   /** e.g. "przewidywana, do potwierdzenia" */
@@ -62,7 +63,7 @@ const allCallouts =
     {
       items.map((item) => {
         const flag = flags[item.flag];
-        const target = item.platform ? formatPlatform(item.platform) : item.subject;
+        const target = item.platform ? formatPlatforms(platformList(item.platform)) : item.subject;
         const label = (
           <>
             <span aria-hidden="true">{flag.emoji}</span> {flag.label}

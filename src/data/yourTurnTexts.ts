@@ -33,8 +33,7 @@ export type MessagePart = string | { flag: FlagType };
  * tester's platform, so:
  * - one Ally flag for every platform: the usual „Zgadza się…” / „Ally widzi to inaczej: …”,
  * - Ally's flag depends on the platform (6A): which platforms match, or none.
- * A predicted Ally verdict (6A, Android) is listed like the others for now: how to show it is
- * decided with the date 6 fixes.
+ * A verdict that names several platforms (6A: macOS and Android, D-064) counts for each of them.
  */
 export const compareMessage = (chosen: FlagType, answers: AllyAnswers): MessagePart[] => {
   const allyFlags = new Set(platformOrder.map((p) => answers[p].flag));

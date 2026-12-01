@@ -6,15 +6,15 @@
  * 1. candidates = scene verdict items for this link (`link`); if the scene has only one test link,
  *    items without `link` count too. Items with `subject` (a variant without a demo) never count.
  * 2. if any candidate has `answer: true`, only those count (for tests with several flags, e.g. 6D).
- * 3. per platform: the candidate for that platform, otherwise the one without a platform.
+ * 3. per platform: the candidate naming that platform (one id or a list), otherwise the one without a platform.
  * Anything else (none or several) is an error, so the build stops.
  */
-import { platformOrder, type PlatformId } from './platforms';
+import { platformOrder, platformList, type PlatformId } from './platforms';
 import type { FlagType } from './flags';
 
 export interface AnswerSourceItem {
   flag: FlagType;
-  platform?: string;
+  platform?: string | string[];
   link?: string;
   subject?: string;
   predicted?: boolean;
@@ -41,7 +41,7 @@ export const resolveAllyAnswers = (
 
   const answers = {} as AllyAnswers;
   for (const platform of platformOrder) {
-    const exact = candidates.filter((item) => item.platform === platform);
+    const exact = candidates.filter((item) => platformList(item.platform).includes(platform));
     const general = candidates.filter((item) => !item.platform);
     const pick = exact.length > 0 ? exact : general;
     if (pick.length !== 1) {

@@ -1,8 +1,7 @@
 /**
  * „Twoja kolej” on /dates/06: Ally's answers per platform for test 6A (scenario 4.6).
  * No tester platform (D-058): the comparison says which platforms match.
- * macOS was confirmed in the pilot (on VoiceOver + Brave, 2026-11-29; the setup is now VoiceOver + Chrome, D-047).
- * Android is still a prediction; how to show that in the message comes with the date 6 fixes.
+ * VoiceOver and TalkBack behave the same (PO tests, 2026-12-02): one 🟡 verdict for macOS and Android (D-064).
  */
 import { test, expect } from '@playwright/test';
 
@@ -35,11 +34,16 @@ test('6B: one Ally verdict for all platforms, the usual messages', async ({ page
   await expect(page.locator('#test-6b [data-compare-status]')).toHaveText(/^Ally widzi to inaczej: .+\. Zobacz dlaczego poniżej\.$/);
 });
 
-test('6A macOS verdict is confirmed: no „przewidywana” note', async ({ page }) => {
+test('6A verdicts (D-064): Windows red, one yellow for macOS and Android, nothing predicted', async ({ page }) => {
   await page.goto('/dates/06');
-  const macos = page.locator('#test-6a details li').filter({ hasText: 'macOS (VoiceOver + Chrome)' });
-  await expect(macos).toContainText('Strzałki otwierają listę, więc wybór jest możliwy');
-  await expect(macos).not.toContainText('przewidywana');
+  await page.locator('#ally-6a summary').click();
+  const items = page.locator('#ally-6a li');
+  await expect(items).toHaveCount(2);
+  await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): Windows (NVDA + Chrome)');
+  await expect(items.nth(1)).toContainText(
+    'Żółta flaga (Znaczący): macOS (VoiceOver + Chrome) i Android (TalkBack + Chrome)Wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje, a fokus czytnika wraca na początek strony.',
+  );
+  await expect(page.locator('#ally-6a')).not.toContainText('przewidywana');
 });
 
 test('no tester platform anywhere (D-058): verdict groups visible at once, clear button text', async ({ page }) => {
