@@ -48,7 +48,7 @@ test('1D: Ally’s answer is the yellow flag (D-062)', async ({ page }) => {
   await expect(page.locator('#test-1d [data-compare-status]')).toHaveText('Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.');
   await page.locator('#ally-1d summary').click();
   await expect(page.locator('#ally-1d')).toContainText(
-    'Żółta flaga (Znaczący): grupa opcji nie ma nazwy w kodzie, a jedyną wskazówką na ekranie jest ogólnikowe »To kiedy?« nad opcjami. Opcje mają podpisy i działają, ale pytanie trzeba zgadywać z kontekstu.',
+    'Żółta flaga (Znaczący): grupa opcji nie ma nazwy w kodzie, a jedyną wskazówką na ekranie jest ogólnikowe „To kiedy?” nad opcjami. Opcje mają podpisy i działają, ale pytanie trzeba zgadywać z kontekstu.',
   );
 });
 

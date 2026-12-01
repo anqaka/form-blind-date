@@ -12,7 +12,7 @@ const OPTIONS = ['Rano', 'Po południu', 'Wieczorem'];
 for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja poprawiona']] as const) {
   test(`${path}: frame, context, three labelled options, „Zapisano: Po południu”`, async ({ page }) => {
     await expectFrame(page, path, `Test 1D: „To kiedy?” · ${version} · Randka w ciemno z formularzem`, 'Umówmy się', 'Randka 1');
-    await expect(page.getByText('Pan Kontakt rzuca: »To kiedy?«.', { exact: true })).toBeVisible();
+    await expect(page.getByText('Pan Kontakt rzuca: „To kiedy?”.', { exact: true })).toBeVisible();
     for (const name of OPTIONS) await expect(page.getByRole('radio', { name, exact: true })).toBeVisible();
     await expect(page.getByRole('status')).toBeEmpty();
     const button = page.getByRole('button', { name: 'Zapisz' });

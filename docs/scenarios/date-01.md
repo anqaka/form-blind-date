@@ -360,7 +360,7 @@ Ta sama lista na obu stronach.
 | Wejście w grupę | „Rano, przycisk opcji, niezaznaczony, 1 z 3.” Bez nazwy grupy | „Kiedy możemy się spotkać?, grupa. Rano, przycisk opcji, niezaznaczony, 1 z 3.” |
 
 ### 7.6 Werdykt
-- 🟡 **Żółta flaga:** grupa opcji nie ma nazwy w kodzie, a jedyną wskazówką na ekranie jest ogólnikowe »To kiedy?« nad opcjami. Opcje mają podpisy i działają, ale pytanie trzeba zgadywać z kontekstu.
+- 🟡 **Żółta flaga:** grupa opcji nie ma nazwy w kodzie, a jedyną wskazówką na ekranie jest ogólnikowe „To kiedy?” nad opcjami. Opcje mają podpisy i działają, ale pytanie trzeba zgadywać z kontekstu.
 
 **Komentarz Ally:** „»To kiedy?« bez pytania to jak zaproszenie bez daty i miejsca. Brzmi miło, ale nikt nie wie, na co się zgadza.”
 

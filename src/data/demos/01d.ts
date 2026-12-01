@@ -15,7 +15,7 @@ export const options: ChoiceOption[] = [
 /** 7.1. The same context on both versions (approved by the PO, 2026-11-30). */
 export const texts = {
   h1: 'Umówmy się',
-  context: 'Pan Kontakt rzuca: »To kiedy?«.',
+  context: 'Pan Kontakt rzuca: „To kiedy?”.',
   /** Corrected version only: the visible legend of the group (7.3). */
   legend: 'Kiedy możemy się spotkać?',
 };
