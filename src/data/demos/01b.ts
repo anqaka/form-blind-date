@@ -15,7 +15,7 @@ export const texts = {
 export const steps: TestStep[] = [
   {
     text: '**Narzędzia:**',
-    substeps: ['Sprawdź kontrast tekstu w pustym polu (np. w DevTools albo narzędziem do kontrastu).'],
+    substeps: ['Sprawdź kontrast tekstu w pustym polu (np. w {en:DevTools} albo narzędziem do kontrastu).'],
   },
   {
     text: '**Mysz:**',
@@ -35,8 +35,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.',
-      '**VoiceOver:** przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.',
-      '**TalkBack:** przesuwaj palcem przez puste pola, wypełnij jedno na klawiaturze ekranowej i wróć do niego. Zanotuj, co słychać w obu przypadkach.',
+      '**{en:VoiceOver}:** przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.',
+      '**{en:TalkBack}:** przesuwaj palcem przez puste pola, wypełnij jedno na klawiaturze ekranowej i wróć do niego. Zanotuj, co słychać w obu przypadkach.',
       'Niezależnie od tego, co słychać, spójrz na ekran: czy przy wypełnionym polu widać, czego dotyczy?',
     ],
   },

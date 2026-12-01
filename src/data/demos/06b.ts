@@ -77,8 +77,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** przejdź Tabem do „Sauna” i naciśnij spację. Zanotuj, co słychać i gdzie jest fokus.',
-      '**VoiceOver:** przejdź do „Sauna” i zaznacz pole **VO + spacja**. Zanotuj, co słychać i gdzie jest kursor VoiceOver.',
-      '**TalkBack:** przesuń palcem do „Sauna”, stuknij dwukrotnie, a potem spróbuj dojść przesunięciem w prawo do „Dobre jedzenie”.',
+      '**{en:VoiceOver}:** przejdź do „Sauna” i zaznacz pole **VO + spacja**. Zanotuj, co słychać i gdzie jest kursor {en:VoiceOver}.',
+      '**{en:TalkBack}:** przesuń palcem do „Sauna”, stuknij dwukrotnie, a potem spróbuj dojść przesunięciem w prawo do „Dobre jedzenie”.',
       'Naciśnij „Zapisz wybory” i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.',
     ],
   },

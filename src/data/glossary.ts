@@ -9,7 +9,7 @@ export interface GlossaryTerm {
   phrases: string[];
   /** Accessible name of the „?” button. */
   buttonName: string;
-  /** Tooltip text, verbatim (D-055). */
+  /** Tooltip text, verbatim (D-055); English names as {en:…} (D-057). */
   text: string;
 }
 
@@ -17,7 +17,7 @@ export const glossary: GlossaryTerm[] = [
   {
     phrases: ['skaner dostępności', 'skanery dostępności'],
     buttonName: 'Co to jest skaner dostępności?',
-    text: 'Narzędzia automatyczne sprawdzające dostępność. Nie podajemy tutaj konkretnego narzędzia, ponieważ wszystkie działają podobnie. Użyj tego, które lubisz najbardziej, może być w formie wtyczki do przeglądarki, np. axe DevTools, ARC Toolkit, WAVE itd. Jeśli nie wiesz, czego użyć, sprawdź link „Narzędzia” w stopce.',
+    text: 'Narzędzia automatyczne sprawdzające dostępność. Nie podajemy tutaj konkretnego narzędzia, ponieważ wszystkie działają podobnie. Użyj tego, które lubisz najbardziej, może być w formie wtyczki do przeglądarki, np. {en:axe DevTools}, {en:ARC Toolkit}, {en:WAVE} itd. Jeśli nie wiesz, czego użyć, sprawdź link „Narzędzia” w stopce.',
   },
 ];
 

@@ -155,7 +155,7 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
           {links.map((link) => (
             <li>
               {link.intro && <>{link.intro}: </>}
-              <ExternalLink href={link.href} hreflang={link.hreflang}>{link.label}</ExternalLink>
+              <ExternalLink href={link.href} hreflang={link.hreflang}><InlineText text={link.label} /></ExternalLink>
             </li>
           ))}
         </ul>
@@ -169,7 +169,7 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
         <SubHeading class="text-lg">Zestawy testowe</SubHeading>
         <ul class="flex list-disc flex-col gap-1 pl-6">
           {platformOrder.map((id) => (
-            <li>{formatTestSet(id)}</li>
+            <li><InlineText text={formatTestSet(id)} /></li>
           ))}
         </ul>
       </div>

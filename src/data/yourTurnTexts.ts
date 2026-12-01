@@ -6,6 +6,7 @@
  * A flag piece renders as the emoji (aria-hidden) followed by the flag name.
  */
 import { flags, type FlagType } from './flags';
+import { plainText } from './lang';
 import { parseStageLabel, type DemoLink } from './scenes';
 
 export const yourTurnTexts = {
@@ -49,7 +50,7 @@ export const compareMessage = (
 
 /** Plain text of a message, e.g. for tests: emoji + space + flag name. */
 export const messageText = (parts: MessagePart[]): string =>
-  parts.map((p) => (typeof p === 'string' ? p : `${flags[p.flag].emoji} ${flags[p.flag].label}`)).join('');
+  parts.map((p) => (typeof p === 'string' ? plainText(p) : `${flags[p.flag].emoji} ${flags[p.flag].label}`)).join('');
 
 /**
  * Legend of a „Twój werdykt” group (product.md 5.1, D-037):

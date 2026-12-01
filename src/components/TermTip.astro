@@ -12,6 +12,7 @@
  * The tooltip stays inside the viewport (shifted left when needed) and is hidden in print.
  * Used through InlineText: [[skaner dostępności]].
  */
+import { langPieces } from '../data/lang';
 import { findTerm, nextTermTipId } from '../data/glossary';
 
 interface Props {
@@ -28,7 +29,7 @@ const id = nextTermTipId();
       class="term-tip-button print:hidden"
       aria-label={term.buttonName}
       aria-describedby={id}
-      data-term-tip-button><span aria-hidden="true">?</span></button><span role="tooltip" id={id} class="term-tip-bubble" data-term-tip-bubble>{term.text}</span></span></span>
+      data-term-tip-button><span aria-hidden="true">?</span></button><span role="tooltip" id={id} class="term-tip-bubble" data-term-tip-bubble>{langPieces(term.text).map((piece) => (piece.lang ? <span lang={piece.lang}>{piece.text}</span> : piece.text))}</span></span></span>
 
 <script>
   interface TipState {

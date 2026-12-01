@@ -1,4 +1,5 @@
 ---
+import InlineText from './InlineText.astro';
 import { type BlindDate, dateUrl } from '../data/dates';
 import { formatCriterion } from '../data/wcag';
 
@@ -22,7 +23,7 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
   ]}
 >
   <Heading class="text-lg">
-    {isActive ? <a href={dateUrl(date)}>{heading}</a> : heading}
+    {isActive ? <a href={dateUrl(date)}><InlineText text={heading} /></a> : <InlineText text={heading} />}
   </Heading>
 
   {

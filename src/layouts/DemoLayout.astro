@@ -14,6 +14,7 @@
  */
 import BaseLayout from './BaseLayout.astro';
 import TestSteps, { type TestStep } from '../components/TestSteps.astro';
+import { plainText } from '../data/lang';
 import InlineText from '../components/InlineText.astro';
 import IconLink from '../components/IconLink.astro';
 import DemoReadings from '../components/DemoReadings.astro';
@@ -79,7 +80,7 @@ if (kind === 'fixed' && !otherHref) {
 const banner = BANNERS[kind];
 const slug = String(date).padStart(2, '0');
 // BaseLayout appends „· Randka w ciemno z formularzem”.
-const pageTitle = `Test ${sceneId}: ${testTitle} · ${banner.inTitle}`;
+const pageTitle = `Test ${sceneId}: ${plainText(testTitle)} · ${banner.inTitle}`;
 const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { label: `Test ${sceneId}` }];
 ---
 

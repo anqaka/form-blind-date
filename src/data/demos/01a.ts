@@ -17,7 +17,7 @@ export const texts = {
 export const steps: TestStep[] = [
   {
     text: '**Narzędzia:**',
-    substeps: ['W DevTools (panel Accessibility) sprawdź „Nazwę” każdego pola.', 'Uruchom [[skaner dostępności]] i zanotuj, co zgłasza.'],
+    substeps: ['W {en:DevTools} (panel Accessibility) sprawdź „Nazwę” każdego pola.', 'Uruchom [[skaner dostępności]] i zanotuj, co zgłasza.'],
   },
   {
     text: '**Mysz:**',
@@ -34,8 +34,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** przejdź Tabem przez pola i zanotuj, co czytnik ogłasza przy każdym z nich.',
-      '**VoiceOver:** przejdź Tabem przez pola i zanotuj, co słychać przy każdym z nich.',
-      '**TalkBack:** przesuwaj palcem w prawo przez pola i zanotuj, co TalkBack ogłasza przy każdym z nich.',
+      '**{en:VoiceOver}:** przejdź Tabem przez pola i zanotuj, co słychać przy każdym z nich.',
+      '**{en:TalkBack}:** przesuwaj palcem w prawo przez pola i zanotuj, co {en:TalkBack} ogłasza przy każdym z nich.',
     ],
   },
 ];

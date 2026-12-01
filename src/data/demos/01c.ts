@@ -37,8 +37,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** wejdź Tabem w grupę i poruszaj się strzałkami. Zanotuj, co czytnik ogłasza przy każdej opcji.',
-      '**VoiceOver:** wejdź Tabem w grupę i poruszaj się strzałkami. Zanotuj, co słychać przy każdej opcji.',
-      '**TalkBack:** przesuwaj palcem w prawo przez opcje. Zanotuj, co TalkBack ogłasza przy każdej z nich.',
+      '**{en:VoiceOver}:** wejdź Tabem w grupę i poruszaj się strzałkami. Zanotuj, co słychać przy każdej opcji.',
+      '**{en:TalkBack}:** przesuwaj palcem w prawo przez opcje. Zanotuj, co {en:TalkBack} ogłasza przy każdej z nich.',
     ],
   },
 ];
