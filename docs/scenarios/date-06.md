@@ -189,12 +189,11 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| NVDA (Windows), po strzałce w dół na liście | Zmiana opcji na »W góry« i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji »Do Pragi« nie da się dojść strzałkami. | »W góry«, nic więcej się nie dzieje. Można przejść do kolejnych opcji i zatwierdzić wybór w kolejnym kroku. Brak przeładowania. |
-| Po przeładowaniu | »Dokąd jedziemy?, nagłówek poziom 1« albo odczyt od początku strony. Fokus na początku dokumentu. | nie dotyczy |
+| NVDA (Windows), po strzałce w dół na liście | Zmiana opcji na »W góry« i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji »Do Pragi« nie da się dojść strzałkami. Po przeładowaniu: »Dokąd jedziemy?, nagłówek poziom 1« albo odczyt od początku strony. Fokus na początku dokumentu. | »W góry«, nic więcej się nie dzieje. Można przejść do kolejnych opcji i zatwierdzić wybór w kolejnym kroku. Brak przeładowania. |
 | VoiceOver (macOS) i TalkBack (Android) | Po wybraniu opcji strona się przeładowuje, fokus czytnika wraca na początek strony (odczyt tytułu strony albo pierwszego elementu). | Po wybraniu opcji nie ma przeładowania. Wybraną opcję można zatwierdzić przyciskiem. |
 | Po »Wybieram, gdzie chcę jechać« | nie dotyczy | »Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.«, fokus zostaje na przycisku. |
 
-> 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063). Platformy wierszy (pole `platform`): „NVDA (Windows)…” → Windows; „VoiceOver (macOS) i TalkBack (Android)” bez platformy (dwie platformy). Usunięte wiersze: „Otwarcie listy i Enter (Windows, macOS)”, „TalkBack: wybór w oknie wyboru”.
+> 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063). Platformy wierszy (pole `platform`): „NVDA (Windows)…” → Windows; „VoiceOver (macOS) i TalkBack (Android)” bez platformy (dwie platformy). Usunięte wiersze: „Otwarcie listy i Enter (Windows, macOS)”, „TalkBack: wybór w oknie wyboru”. Wiersz „Po przeładowaniu” dotyczy NVDA, więc jest częścią wiersza NVDA (prośba PO, 2026-12-02).
 
 ### 4.6 Werdykt (osobny dla każdej platformy, D-016)
 - 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.

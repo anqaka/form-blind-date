@@ -197,8 +197,11 @@ test.describe('„Co mówi czytnik ekranu” (D-036)', () => {
     await expect(readings).toContainText('Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.');
     // D-064: the PO's readings, word for word.
     await expect(readings).toContainText('NVDA (Windows), po strzałce w dół na liście');
-    await expect(readings).toContainText('Zmiana opcji na »W góry« i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji »Do Pragi« nie da się dojść strzałkami.');
-    await expect(readings).toContainText('»Dokąd jedziemy?, nagłówek poziom 1« albo odczyt od początku strony. Fokus na początku dokumentu.');
+    // The reload belongs to NVDA, so it is part of the NVDA row (PO, 2026-12-02): two rows in all.
+    await expect(readings.locator('li')).toHaveCount(2);
+    await expect(readings.locator('li').first()).toHaveText(
+      'NVDA (Windows), po strzałce w dół na liścieZmiana opcji na »W góry« i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji »Do Pragi« nie da się dojść strzałkami. Po przeładowaniu: »Dokąd jedziemy?, nagłówek poziom 1« albo odczyt od początku strony. Fokus na początku dokumentu.',
+    );
     await expect(readings).toContainText('VoiceOver (macOS) i TalkBack (Android)');
     await expect(readings).toContainText('Po wybraniu opcji strona się przeładowuje, fokus czytnika wraca na początek strony (odczyt tytułu strony albo pierwszego elementu).');
     await expect(readings).not.toContainText('nic więcej się nie dzieje');
