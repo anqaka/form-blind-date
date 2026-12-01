@@ -72,7 +72,14 @@ test('axe: the test version fails only on labels, the corrected version passes',
 
 test('readings: only this version, only what the screen reader says (no tool results, D-055)', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
-  expect(testReadings).toContain('„Pole edycji, puste” dwa razy, potem „Pole edycji, wielowierszowe, puste”');
+  // D-063: one row per screen reader, the PO's readings word for word.
+  expect(testReadings).toContain('NVDA (Windows)');
+  expect(testReadings).toContain('„Pole edycji, pusta” dwa razy, potem „Pole edycji wielowierszowe, pusta”');
+  expect(testReadings).toContain('VoiceOver (macOS)');
+  expect(testReadings).toContain('„Edycja tekstu, puste”, „email, puste”, „Obszar wprowadzania tekstu, puste”');
+  expect(testReadings).toContain('TalkBack (Android)');
+  expect(testReadings).toContain('„Pole edycji” trzy razy');
+  expect(testReadings).not.toContain('Przejście przez pola');
   expect(testReadings).not.toContain('≈');
   expect(testReadings).not.toContain('Narzędzia');
   expect(testReadings).not.toContain('Skaner');
@@ -82,7 +89,7 @@ test('readings: only this version, only what the screen reader says (no tool res
   expect(fixedReadings).toContain('„Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe”');
   expect(fixedReadings).not.toContain('≈');
   expect(fixedReadings).not.toContain('Skaner');
-  expect(fixedReadings).not.toContain('puste” dwa razy');
+  expect(fixedReadings).not.toContain('NVDA (Windows)');
 });
 
 test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
