@@ -1,6 +1,6 @@
 # Scenariusz: Randka 2, „Nie wiem, czego ode mnie oczekujesz”
 
-Status: **PACZKA A, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane (≈)**
+Status: **PACZKA A, zaakceptowany przez PO (2026-12-01), w budowie** · Transkrypcje: **niezweryfikowane (≈)**
 Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -123,7 +123,9 @@ Nagłówek karty: „Test 2A: Podaj mi datę” (tak samo 2B–2C). Pytanie: „
 | Element | Wartość |
 |---|---|
 | Kontekst | „Pani Rezerwacja pyta o datę randki.” |
-| Pole | etykieta **„Data rezerwacji”**, `type="text"`, `inputmode="numeric"` |
+| Pole | etykieta **„Data rezerwacji”**, `type="text"`, `inputmode="text"` |
+
+🔧 Notatka dla zespołu: `inputmode="text"` zamiast `numeric` (decyzja PO, 2026-12-01). Klawiatura numeryczna na telefonie zwykle nie ma kropki ani liter, więc nie dałoby się wpisać „12.12.2026” ani „27 listopada”.
 | Poprawny format | DD.MM.RRRR, np. 12.12.2026 (dwie cyfry dnia, dwie miesiąca, cztery roku, kropki) |
 | Komunikat błędu | „Wpisz datę w formacie DD.MM.RRRR, np. 12.12.2026.” |
 
@@ -230,6 +232,11 @@ Ta sama lista na obu stronach.
 
 ### 6.1 Zła wersja (`/demo/02/2c`)
 - **Błąd:** zasada jest tylko w stopce strony, pod sekcją „Regulamin rezerwacji” (`h2`), po kilku akapitach innego tekstu regulaminu (3 krótkie akapity wypełniacza, np. o godzinach otwarcia i odwoływaniu rezerwacji): „Rezerwacje online przyjmujemy dla 1–6 osób. Większe grupy prosimy o kontakt telefoniczny.”
+- Treść regulaminu (w tej kolejności, zaakceptowana przez PO 2026-12-01):
+  1. „Restauracja jest otwarta od wtorku do niedzieli, w godzinach 12:00–22:00.”
+  2. „Rezerwację możesz odwołać bez opłat najpóźniej 24 godziny przed jej terminem.”
+  3. „Stolik czeka na Was 15 minut od godziny rezerwacji.”
+  4. „Rezerwacje online przyjmujemy dla 1–6 osób. Większe grupy prosimy o kontakt telefoniczny.”
 - Przy polu brak instrukcji.
 
 ### 6.2 Dobra wersja (`/demo/02/2c-fixed`)
