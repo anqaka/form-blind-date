@@ -118,7 +118,7 @@ test('readings (D-064): one row for all screen readers on each version, new hint
   await testReadings.locator('summary').click();
   await expect(testReadings.locator('li')).toHaveCount(1);
   await expect(testReadings).toContainText(
-    'Po wpisaniu np. »13« od razu »Miesiąc, pole edycji« (NVDA), »Miesiąc, edycja tekstu« (VoiceOver) albo »Edytowanie. Miesiąc. Pole edycji« (TalkBack).',
+    'Po wpisaniu np. „13” od razu „Miesiąc, pole edycji” (NVDA), „Miesiąc, edycja tekstu” (VoiceOver) albo „Edytowanie. Miesiąc. Pole edycji” (TalkBack).',
   );
   await expect(testReadings).not.toContainText('≈');
 
@@ -127,7 +127,7 @@ test('readings (D-064): one row for all screen readers on each version, new hint
   await readings.locator('summary').click();
   await expect(readings.locator('li')).toHaveCount(1);
   await expect(readings).toContainText('„Kiedy jedziemy?, grupa. Na przykład 13 01 2027. Dzień, pole edycji”');
-  await expect(readings).not.toContainText('od razu »Miesiąc');
+  await expect(readings).not.toContainText('od razu „Miesiąc');
   await expect(readings).not.toContainText('≈');
   await expect(readings).not.toContainText('klawiaturze ekranowej');
 });

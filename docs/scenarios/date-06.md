@@ -189,9 +189,9 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| NVDA (Windows), po strzałce w dół na liście | Zmiana opcji na »W góry« i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji »Do Pragi« nie da się dojść strzałkami. Po przeładowaniu: »Dokąd jedziemy?, nagłówek poziom 1« albo odczyt od początku strony. Fokus na początku dokumentu. | »W góry«, nic więcej się nie dzieje. Można przejść do kolejnych opcji i zatwierdzić wybór w kolejnym kroku. Brak przeładowania. |
+| NVDA (Windows), po strzałce w dół na liście | Zmiana opcji na „W góry” i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji „Do Pragi” nie da się dojść strzałkami. Po przeładowaniu: „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu. | „W góry”, nic więcej się nie dzieje. Można przejść do kolejnych opcji i zatwierdzić wybór w kolejnym kroku. Brak przeładowania. |
 | VoiceOver (macOS) i TalkBack (Android) | Po wybraniu opcji strona się przeładowuje, fokus czytnika wraca na początek strony (odczyt tytułu strony albo pierwszego elementu). | Po wybraniu opcji nie ma przeładowania. Wybraną opcję można zatwierdzić przyciskiem. |
-| Po »Wybieram, gdzie chcę jechać« | nie dotyczy | »Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.«, fokus zostaje na przycisku. |
+| Po „Wybieram, gdzie chcę jechać” | nie dotyczy | „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”, fokus zostaje na przycisku. |
 
 > 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063). Platformy wierszy (pole `platform`): „NVDA (Windows)…” → Windows; „VoiceOver (macOS) i TalkBack (Android)” bez platformy (dwie platformy). Usunięte wiersze: „Otwarcie listy i Enter (Windows, macOS)”, „TalkBack: wybór w oknie wyboru”. Wiersz „Po przeładowaniu” dotyczy NVDA, więc jest częścią wiersza NVDA (prośba PO, 2026-12-02).
 
@@ -270,8 +270,8 @@ Ta sama lista na obu stronach. Przycisk „Zapisz wybory” mają obie wersje, w
 ### 5.5 Oczekiwany wynik
 
 Jeden wiersz dla wszystkich czytników (D-063):
-- **Zła:** Po wyborze opcji czytnik zaczyna ogłaszać »Sauna, zaznaczone…«, przerywa i czyta tytuł strony: »Test 6B: Co musi być na miejscu? Wersja do testu…«. Fokus czytnika ustawia się na początku strony. Do opcji »Dobre jedzenie« trzeba wracać kilkoma naciśnięciami Tab.
-- **Dobra:** »Sauna, pole wyboru, zaznaczone«, potem Tab i »Dobre jedzenie, pole wyboru, niezaznaczone«.
+- **Zła:** Po wyborze opcji czytnik zaczyna ogłaszać „Sauna, zaznaczone…”, przerywa i czyta tytuł strony: „Test 6B: Co musi być na miejscu? Wersja do testu…”. Fokus czytnika ustawia się na początku strony. Do opcji „Dobre jedzenie” trzeba wracać kilkoma naciśnięciami Tab.
+- **Dobra:** „Sauna, pole wyboru, zaznaczone”, potem Tab i „Dobre jedzenie, pole wyboru, niezaznaczone”.
 
 > 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo. Wiersze tylko dla TalkBack usunięte.
 
@@ -338,7 +338,7 @@ Ta sama lista na obu stronach. Przycisk „Zapisz termin” mają obie wersje, w
 ### 6.5 Oczekiwany wynik
 
 Jeden wiersz dla wszystkich czytników (D-063):
-- **Zła:** Po wpisaniu np. »13« od razu »Miesiąc, pole edycji« (NVDA), »Miesiąc, edycja tekstu« (VoiceOver) albo »Edytowanie. Miesiąc. Pole edycji« (TalkBack). Użytkownik czytnika może nie zauważyć przeskoku i wpisać miesiąc jako ciąg dalszy dnia. Poprawka wymaga Shift+Tab.
+- **Zła:** Po wpisaniu np. „13” od razu „Miesiąc, pole edycji” (NVDA), „Miesiąc, edycja tekstu” (VoiceOver) albo „Edytowanie. Miesiąc. Pole edycji” (TalkBack). Użytkownik czytnika może nie zauważyć przeskoku i wpisać miesiąc jako ciąg dalszy dnia. Poprawka wymaga Shift+Tab.
 - **Dobra:** „Kiedy jedziemy?, grupa. Na przykład 13 01 2027. Dzień, pole edycji”. Po „13” nic się nie dzieje, Backspace poprawia, a Tab przenosi do „Miesiąc, pole edycji”.
 
 > 🔧 Notatka dla zespołu: wersja do testu z testów PO (2026-12-02), słowo w słowo. Wersja poprawiona: bez „≈”, z nową podpowiedzią. Wiersze tylko dla TalkBack usunięte.
@@ -397,13 +397,13 @@ Strona ma jedną wersję (wersja do testu) i nie ma przycisku.
 | NVDA (Windows) | Co zjemy po drodze?, lista rozwijana, Pierogi. Zmiana wyboru odświeży listę miejsc poniżej. |
 | VoiceOver (macOS) | Pierogi, Co zjemy po drodze? Zmiana wyboru odświeży listę miejsc poniżej, menu wyskakujące zwinięte, przycisk |
 | TalkBack (Android) | Widok zwinięty. Pierogi, Co zjemy po drodze?, wyskakujący przycisk otwierający menu |
-| (wszystkie czytniki) | Po zmianie opcji fokus się nie przesuwa, a czytnik ogłasza »Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza«. |
+| (wszystkie czytniki) | Po zmianie opcji fokus się nie przesuwa, a czytnik ogłasza „Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”. |
 
 > 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo. Ostatni wiersz bez nagłówka (wspólny dla wszystkich).
 
 ### 7.5 Werdykt
 - ✅ **Zielona flaga:** zgodne z 3.2.2, bo użytkownik wie z wyprzedzeniem, co się stanie.
-- 💬 **Do przegadania:** tylko na Windows strzałki odświeżają listę przy każdej opcji. Przycisk »Pokaż miejsca« byłby wygodniejszy. Na VoiceOver i TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.
+- 💬 **Do przegadania:** tylko na Windows strzałki odświeżają listę przy każdej opcji. Przycisk „Pokaż miejsca” byłby wygodniejszy. Na VoiceOver i TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.
 
 > 🔧 Notatka dla zespołu: w porównaniu „Porównaj z Ally” odpowiedzią Ally jest ✅ Zielona flaga. 💬 Do przegadania to uwaga do werdyktu, nie odpowiedź.
 

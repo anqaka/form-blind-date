@@ -70,7 +70,7 @@ test('readings (D-064): one row per screen reader, then one row for all, the PO\
   await expect(rows.nth(0)).toHaveText('NVDA (Windows)Co zjemy po drodze?, lista rozwijana, Pierogi. Zmiana wyboru odświeży listę miejsc poniżej.');
   await expect(rows.nth(1)).toHaveText('VoiceOver (macOS)Pierogi, Co zjemy po drodze? Zmiana wyboru odświeży listę miejsc poniżej, menu wyskakujące zwinięte, przycisk');
   await expect(rows.nth(2)).toHaveText('TalkBack (Android)Widok zwinięty. Pierogi, Co zjemy po drodze?, wyskakujący przycisk otwierający menu');
-  await expect(rows.nth(3)).toHaveText('Po zmianie opcji fokus się nie przesuwa, a czytnik ogłasza »Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza«.');
+  await expect(rows.nth(3)).toHaveText('Po zmianie opcji fokus się nie przesuwa, a czytnik ogłasza „Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”.');
   await expect(readings).not.toContainText('Dobra wersja');
   await expect(readings).not.toContainText('≈');
 });

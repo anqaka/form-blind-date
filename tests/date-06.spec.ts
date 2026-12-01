@@ -76,6 +76,6 @@ test('6D (D-064): green flag is Ally\'s answer, new „Do przegadania” text', 
   await page.locator('#test-6d [data-compare]').click();
   await expect(page.locator('#test-6d [data-compare-status]')).toHaveText('Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.');
   await expect(page.locator('#ally-6d')).toContainText(
-    'tylko na Windows strzałki odświeżają listę przy każdej opcji. Przycisk »Pokaż miejsca« byłby wygodniejszy. Na VoiceOver i TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.',
+    'tylko na Windows strzałki odświeżają listę przy każdej opcji. Przycisk „Pokaż miejsca” byłby wygodniejszy. Na VoiceOver i TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.',
   );
 });

@@ -140,7 +140,7 @@ test('readings (D-064): one row for all screen readers on each version, the PO\'
   const readings = page.locator('[data-demo-readings]');
   await readings.locator('summary').click();
   await expect(readings.locator('li')).toHaveCount(1);
-  await expect(readings).toContainText('Po wyborze opcji czytnik zaczyna ogłaszać »Sauna, zaznaczone…«, przerywa i czyta tytuł strony: »Test 6B: Co musi być na miejscu? Wersja do testu…«. Fokus czytnika ustawia się na początku strony. Do opcji »Dobre jedzenie« trzeba wracać kilkoma naciśnięciami Tab.');
+  await expect(readings).toContainText('Po wyborze opcji czytnik zaczyna ogłaszać „Sauna, zaznaczone…”, przerywa i czyta tytuł strony: „Test 6B: Co musi być na miejscu? Wersja do testu…”. Fokus czytnika ustawia się na początku strony. Do opcji „Dobre jedzenie” trzeba wracać kilkoma naciśnięciami Tab.');
   await expect(readings).not.toContainText('Zła wersja');
   await expect(readings).not.toContainText('TalkBack');
   await expect(readings).not.toContainText('≈');
@@ -149,7 +149,7 @@ test('readings (D-064): one row for all screen readers on each version, the PO\'
   const fixed = page.locator('[data-demo-readings]');
   await fixed.locator('summary').click();
   await expect(fixed.locator('li')).toHaveCount(1);
-  await expect(fixed).toContainText('»Sauna, pole wyboru, zaznaczone«, potem Tab i »Dobre jedzenie, pole wyboru, niezaznaczone«.');
+  await expect(fixed).toContainText('„Sauna, pole wyboru, zaznaczone”, potem Tab i „Dobre jedzenie, pole wyboru, niezaznaczone”.');
   await expect(fixed).not.toContainText('≈');
 });
 
