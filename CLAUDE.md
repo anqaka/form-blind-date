@@ -125,7 +125,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 8. **Po przeładowaniu w wersji do testu** komunikat (np. „Jedziemy: W góry!”) jest zwykłą treścią strony tuż przed formularzem, **nie regionem na żywo** (D-044).
 9. **Komunikaty o stanie** mówią też, co zmieniło się na stronie, jeśli ta zmiana nie jest ogłaszana inaczej (KS 4.1.3, D-044).
 10. **„Co sprawdzić”** w trzech grupach: Mysz, Klawiatura (bez czytnika ekranu), Czytnik ekranu („NVDA:”, „VoiceOver:”, „TalkBack:”), ta sama lista na obu wersjach (D-044). W testach, które tego wymagają, grupa „Narzędzia” na początku, przed „Mysz” (D-050, D-055).
-11. **Odczyty czytnika ekranu** („Co mówi czytnik ekranu”) bez znaku „≈”. Pod nagłówkiem sekcji zawsze jedna linia: „Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.” (D-061). Odczyty bierz ze scenariusza dosłownie. **Nigdy nie wymyślaj odczytów.** Bez dopisku „(Twoja platforma)”: strona nie zna platformy testera (D-058).
+11. **Odczyty czytnika ekranu** („Co mówi czytnik ekranu”) bez znaku „≈”. Pod nagłówkiem sekcji zawsze jedna linia: „Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.” (D-061, D-063). Gdy wszystkie czytniki mówią to samo, jeden wiersz; gdy się różnią, osobne wiersze „NVDA (Windows)”, „VoiceOver (macOS)”, „TalkBack (Android)” (D-063). Odczyty bierz ze scenariusza dosłownie. **Nigdy nie wymyślaj odczytów.** Bez dopisku „(Twoja platforma)”: strona nie zna platformy testera (D-058).
 
 ## Ton i treść
 
