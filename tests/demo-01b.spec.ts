@@ -12,7 +12,8 @@ const FIELDS = ['Twoje imię', 'Twój e-mail', 'Wiadomość'];
 for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja poprawiona']] as const) {
   test(`${path}: frame, context, sending`, async ({ page }) => {
     await expectFrame(page, path, `Test 1B: Placeholder znika · ${version} · Randka w ciemno z formularzem`, 'Napisz do Pana Kontakta', 'Randka 1');
-    await expect(page.getByText('Pan Kontakt przysłał kolegę, Placeholdera, żeby się za niego przedstawił.')).toBeVisible();
+    await expect(page.getByText('Pan Kontakt przysłał kolegę Placeholder, żeby się za niego przedstawił.')).toBeVisible();
+    await expect(page.locator('main [lang="en"]', { hasText: 'Placeholder' }).first()).toBeVisible();
     const button = page.getByRole('button', { name: 'Wyślij wiadomość' });
     await button.click();
     await expect(page.getByRole('status')).toHaveText('Wiadomość wysłana. Pan Kontakt odpisze… kiedyś.');
@@ -74,21 +75,30 @@ test('date page: „Z życia audytora” box in „Werdykt swatki Ally” of 1B'
 
 test('readings: only this version', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
-  expect(testReadings).toContain('część czytników odczyta placeholder jako nazwę');
-  expect(testReadings).toContain('wizualnie znika jakakolwiek informacja o przeznaczeniu pola');
-  expect(testReadings).not.toContain('etykieta jest widoczna');
+  // D-061: readings from the PO's tests; the „Wypełnione pole” row is gone (it described the screen).
+  expect(testReadings).toContain('NVDA i VoiceOver (Chrome)');
+  expect(testReadings).toContain('„Twoje imię, pole edycji, puste”');
+  expect(testReadings).toContain('TalkBack');
+  expect(testReadings).toContain('„Twoje imię, pole edycji, wykryto tekst Twoje imię”');
+  expect(testReadings).not.toContain('Wypełnione pole');
+  expect(testReadings).not.toContain('Puste pole');
+  expect(testReadings).not.toContain('≈');
   const fixedReadings = await readingsText(page, FIXED);
-  expect(fixedReadings).toContain('etykieta jest widoczna i odczytywana');
-  expect(fixedReadings).not.toContain('placeholder');
+  expect(fixedReadings).toContain('Puste pole');
+  expect(fixedReadings).toContain('„Twoje imię, pole edycji”');
+  expect(fixedReadings).not.toContain('TalkBack');
+  expect(fixedReadings).not.toContain('Wypełnione pole');
 });
 
 test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
   const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
   expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', 'Narzędzia:', 'kontrast']) {
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', 'Narzędzia:', 'kontrast', 'panel Accessibility']) {
     expect(steps).toContain(text);
   }
+  // D-059: the scanner step as in 1A (the „?” button sits right after „skaner dostępności”).
+  expect(steps).toMatch(/Uruchom skaner dostępności\s*\?\s*i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet\./);
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 
