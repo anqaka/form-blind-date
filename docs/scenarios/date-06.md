@@ -1,6 +1,6 @@
 # Scenariusz: Randka 6, „Wychodzi z restauracji w połowie zdania”
 
-Status: **PILOT, gotowy do budowy** · Transkrypcje: **niezweryfikowane (≈)**
+Status: **PILOT, gotowy do budowy** · Odczyty: **z testów PO (2026-12-02), bez „≈”** (D-063, D-064)
 Decyzje: D-010, D-016, D-019, D-036, D-037, D-038, D-040, D-042, D-047 · Poprawka wytycznych: P-08
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -107,7 +107,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - Baner wersji poprawionej: „**Wersja poprawiona.** Tak powinno to działać.”
 - Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
 - Na dole: zwinięta sekcja `<details>` „Co sprawdzić” z krokami testera danej sceny i zwinięta sekcja „Co mówi czytnik ekranu” z odczytem tej wersji (D-036).
-- Odczyty na stronach demo: wersja do testu pokazuje tylko odczyty z kolumny „Zła wersja”, wersja poprawiona tylko z kolumny „Dobra wersja”, bez tych nazw. 6D ma jedną wersję, więc pokazuje wszystkie swoje odczyty (7.4). Wiersze z „nie dotyczy” pomijamy. Wiersz, który dotyczy jednej platformy, ma tę platformę zapisaną (pole `platform`), bez dopisku „(Twoja platforma)” (D-058). Pod nagłówkiem sekcji linia „Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.” (D-061). Przypisanie wierszy: patrz notatki przy 4.5, 5.5 i 6.5.
+- Odczyty na stronach demo: wersja do testu pokazuje tylko odczyty z kolumny „Zła wersja”, wersja poprawiona tylko z kolumny „Dobra wersja”, bez tych nazw. 6D ma jedną wersję, więc pokazuje wszystkie swoje odczyty (7.4). Wiersze z „nie dotyczy” pomijamy. Wiersz, który dotyczy jednej platformy, ma tę platformę zapisaną (pole `platform`), bez dopisku „(Twoja platforma)” (D-058). Pod nagłówkiem sekcji linia „Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.” (D-061, D-063). Przypisanie wierszy: patrz notatki przy 4.5, 5.5 i 6.5.
 - Tylko na wersji do testu (6A–6C i 6D), na dole jako pierwszy link (D-060): „Wróć do randki i oceń kandydata” (bez ikony). Prowadzi do grupy „Twój werdykt” tego testu na stronie randki (D-042).
 - Pod nim link do drugiej wersji (D-040): na wersji poprawionej „Zobacz wersję do testu” (z ikoną lupy), na wersji do testu „Zobacz wersję poprawioną” (z ikoną zaznaczenia w kółku). 6D nie ma wersji poprawionej, więc nie ma tego linku.
 
@@ -185,22 +185,22 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
    3. **TalkBack:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus TalkBack.
    4. Jeśli formularz ma przycisk, naciśnij go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
 
-### 4.5 Oczekiwany wynik (≈)
+### 4.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po strzałce w dół (Windows) | od razu przeładowanie na „W góry”. Do „Do Pragi” nie da się dojść strzałkami | ≈ „W góry”, nic więcej się nie dzieje |
-| Po przeładowaniu | ≈ „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu | brak przeładowania |
-| Po „Wybieram, gdzie chcę jechać” | nie dotyczy | ≈ „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”, fokus zostaje na przycisku |
-| Otwarcie listy i Enter (Windows, macOS) | przeładowanie po zatwierdzeniu wyboru, skok na górę | zmiana wartości, nic więcej |
-| TalkBack: wybór w oknie wyboru | po wybraniu opcji strona się przeładowuje, fokus TalkBack wraca na początek strony (≈ odczyt tytułu strony albo pierwszego elementu) | ≈ „Do Pragi, lista rozwijana”, nic więcej |
+| NVDA (Windows), po strzałce w dół na liście | Zmiana opcji na »W góry« i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji »Do Pragi« nie da się dojść strzałkami. | »W góry«, nic więcej się nie dzieje. Można przejść do kolejnych opcji i zatwierdzić wybór w kolejnym kroku. Brak przeładowania. |
+| Po przeładowaniu | »Dokąd jedziemy?, nagłówek poziom 1« albo odczyt od początku strony. Fokus na początku dokumentu. | nie dotyczy |
+| VoiceOver (macOS) i TalkBack (Android) | Po wybraniu opcji strona się przeładowuje, fokus czytnika wraca na początek strony (odczyt tytułu strony albo pierwszego elementu). | Po wybraniu opcji nie ma przeładowania. Wybraną opcję można zatwierdzić przyciskiem. |
+| Po »Wybieram, gdzie chcę jechać« | nie dotyczy | »Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.«, fokus zostaje na przycisku. |
 
-> 🔧 Notatka dla zespołu: platformy wierszy (pole `platform`): „Po strzałce w dół (Windows)” → Windows, „TalkBack: wybór w oknie wyboru” → Android. Pozostałe wiersze bez platformy („Otwarcie listy i Enter” dotyczy dwóch platform). Wiersz „Po „Wybieram, gdzie chcę jechać”” na wersji do testu pomijamy („nie dotyczy”).
+> 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063). Platformy wierszy (pole `platform`): „NVDA (Windows)…” → Windows; „VoiceOver (macOS) i TalkBack (Android)” bez platformy (dwie platformy). Usunięte wiersze: „Otwarcie listy i Enter (Windows, macOS)”, „TalkBack: wybór w oknie wyboru”.
 
 ### 4.6 Werdykt (osobny dla każdej platformy, D-016)
 - 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
-- 🟡 **Żółta flaga:** macOS (VoiceOver + Chrome). Strzałki otwierają listę, więc wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje i trzeba szukać miejsca od nowa.
-- 🟡 **Żółta flaga (przewidywana, do potwierdzenia):** Android (TalkBack + Chrome). Wybór odbywa się w oknie wyboru, więc dowolną opcję da się wybrać, ale po wyborze strona się przeładowuje, a fokus TalkBack wraca na początek strony.
+- 🟡 **Żółta flaga:** macOS (VoiceOver + Chrome) i Android (TalkBack + Chrome). Wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje, a fokus czytnika wraca na początek strony.
+
+> 🔧 Notatka dla zespołu: VoiceOver i TalkBack zachowują się tak samo (testy PO, 2026-12-02), więc jeden werdykt dla obu platform. Werdykt dla Androida nie jest już przewidywany (bez „przewidywana, do potwierdzenia” i bez pola `predicted`). „Porównaj z Ally” sprawdza werdykt dla każdej platformy osobno (D-058, D-064).
 
 **Komentarz Ally** (raz, po wszystkich werdyktach platform): „Pan Filtr kupił bilety, zanim skończyliście rozmawiać o kierunku. Z takim pośpiechem trudno cokolwiek zaplanować razem.”
 
@@ -268,13 +268,13 @@ Ta sama lista na obu stronach. Przycisk „Zapisz wybory” mają obie wersje, w
    3. **TalkBack:** przesuń palcem do „Sauna”, stuknij dwukrotnie, a potem spróbuj dojść przesunięciem w prawo do „Dobre jedzenie”.
    4. Naciśnij „Zapisz wybory” i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
 
-### 5.5 Oczekiwany wynik (≈)
-- **Zła:** Po wyborze opcji czytnik zaczyna anonsować: „Sauna, zaznaczone, pole wyboru”, VoiceOver: przerywa tekst i czyta tytuł strony: „Test 6B Co musi być na miejscu? Wersja do testu...”. Do opcji „Dobre jedzenie” trzeba wracać kilkoma naciśnięciami „Tab”.
-- **Dobra:** ≈ „Sauna, pole wyboru, zaznaczone”, potem Tab i ≈ „Dobre jedzenie, pole wyboru, niezaznaczone”.
-- **TalkBack, zła:** po dwukrotnym stuknięciu przeładowanie, a fokus TalkBack wraca na początek strony. Do „Dobre jedzenie” trzeba przejść od góry.
-- **TalkBack, dobra:** ≈ „Zaznaczone, Sauna, pole wyboru”, a kolejne przesunięcie prowadzi do „Dobre jedzenie”.
+### 5.5 Oczekiwany wynik
 
-> 🔧 Notatka dla zespołu: platformy wierszy: „TalkBack, zła” i „TalkBack, dobra” → Android. Pozostałe bez platformy.
+Jeden wiersz dla wszystkich czytników (D-063):
+- **Zła:** Po wyborze opcji czytnik zaczyna ogłaszać »Sauna, zaznaczone…«, przerywa i czyta tytuł strony: »Test 6B: Co musi być na miejscu? Wersja do testu…«. Fokus czytnika ustawia się na początku strony. Do opcji »Dobre jedzenie« trzeba wracać kilkoma naciśnięciami Tab.
+- **Dobra:** »Sauna, pole wyboru, zaznaczone«, potem Tab i »Dobre jedzenie, pole wyboru, niezaznaczone«.
+
+> 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo. Wiersze tylko dla TalkBack usunięte.
 
 ### 5.6 Werdykt
 - 🟡 **Żółta flaga:** da się to obsłużyć, ale każdy wybór kosztuje powrót przez stronę.
@@ -300,14 +300,14 @@ Ta sama lista na obu stronach. Przycisk „Zapisz wybory” mają obie wersje, w
 - Kontekst: „Pan Filtr pyta o datę wyjazdu. Powiedz mu to w swoim tempie.”
 - Formularz:
   - `fieldset` z `legend` **„Kiedy jedziemy?”**,
-  - podpowiedź powiązana z grupą (`aria-describedby` na `fieldset`): **„Na przykład 12 06 2026”** (w obu wersjach),
+  - podpowiedź powiązana z grupą (`aria-describedby` na `fieldset`): **„Na przykład 13 01 2027”** (w obu wersjach),
   - trzy pola tekstowe w jednej linii, każde z widoczną etykietą nad polem:
     - **„Dzień”**: `name="dzien"`, `inputmode="numeric"`, szerokość na 2 znaki,
     - **„Miesiąc”**: `name="miesiac"`, `inputmode="numeric"`, szerokość na 2 znaki,
     - **„Rok”**: `name="rok"`, `inputmode="numeric"`, szerokość na 4 znaki,
   - **bez** atrybutu `maxlength` (żeby nie blokować poprawiania), **bez** `type="number"`,
   - przycisk **„Zapisz termin”**.
-- Po „Zapisz termin” region statusu (obecny od początku): **„Zapisano termin: 12.06.2026”**. Data dokładnie tak, jak ją wpisano (bez spacji na początku i końcu pola), połączona kropkami, bez dopisywania zer i bez sprawdzania (np. „5”, „06”, „2026” → „Zapisano termin: 5.06.2026”). Fokus zostaje na przycisku. Walidacji poprawności daty w tej scenie **nie robimy** (to temat randek 8 i 9). Jeśli któreś pole jest puste: „Uzupełnij dzień, miesiąc i rok.”
+- Po „Zapisz termin” region statusu (obecny od początku): **„Zapisano termin: 13.01.2027”**. Data dokładnie tak, jak ją wpisano (bez spacji na początku i końcu pola), połączona kropkami, bez dopisywania zer i bez sprawdzania (np. „5”, „06”, „2026” → „Zapisano termin: 5.06.2026”). Fokus zostaje na przycisku. Walidacji poprawności daty w tej scenie **nie robimy** (to temat randek 8 i 9). Jeśli któreś pole jest puste: „Uzupełnij dzień, miesiąc i rok.”
 
 ### 6.2 Zła wersja (`/demo/06/6c`)
 - **Błąd:**
@@ -331,18 +331,18 @@ Ta sama lista na obu stronach. Przycisk „Zapisz termin” mają obie wersje, w
    2. Zorientuj się, że miało być „12”, i spróbuj to poprawić. Zanotuj, gdzie jest fokus.
    3. Wpisz cały termin, przejdź do „Zapisz termin” i naciśnij Enter. Zanotuj, gdzie jest fokus.
 3. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do „Dzień”, posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 12 06 2026”, i wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.
+   1. **NVDA:** przejdź Tabem do „Dzień”, posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”, i wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.
    2. **VoiceOver:** przejdź do „Dzień”, posłuchaj podpowiedzi i wpisz „13”. Zanotuj, w którym polu jest kursor VoiceOver.
    3. **TalkBack:** stuknij dwukrotnie w pole „Dzień”, wpisz „13” na klawiaturze ekranowej i spróbuj poprawić. Zwróć uwagę, czy klawiatura ekranowa się nie zamyka i czy TalkBack informuje o zmianie pola.
    4. Naciśnij „Zapisz termin” i sprawdź, czy czytnik ogłasza komunikat, a fokus zostaje na przycisku.
 
-### 6.5 Oczekiwany wynik (≈)
-- **Zła:** po „13” od razu ≈ „Miesiąc, pole edycji”. Użytkownik czytnika może nie zauważyć przeskoku i wpisać miesiąc jako ciąg dalszy dnia. Poprawka wymaga Shift+Tab.
-- **Dobra:** ≈ „Kiedy jedziemy?, grupa. Na przykład 12 06 2026. Dzień, pole edycji”. Po „13” nic się nie dzieje, Backspace poprawia, a Tab przenosi do ≈ „Miesiąc, pole edycji”.
-- **TalkBack, zła:** po „13” fokus przechodzi do „Miesiąc”. TalkBack może to ogłosić albo nie. Poprawka wymaga wyjścia z klawiatury i odszukania pola „Dzień”.
-- **TalkBack, dobra:** po „13” fokus zostaje w „Dzień”, a klawisz usuwania na klawiaturze ekranowej poprawia wartość.
+### 6.5 Oczekiwany wynik
 
-> 🔧 Notatka dla zespołu: platformy wierszy: „TalkBack, zła” i „TalkBack, dobra” → Android. Pozostałe bez platformy.
+Jeden wiersz dla wszystkich czytników (D-063):
+- **Zła:** Po wpisaniu np. »13« od razu »Miesiąc, pole edycji« (NVDA), »Miesiąc, edycja tekstu« (VoiceOver) albo »Edytowanie. Miesiąc. Pole edycji« (TalkBack). Użytkownik czytnika może nie zauważyć przeskoku i wpisać miesiąc jako ciąg dalszy dnia. Poprawka wymaga Shift+Tab.
+- **Dobra:** „Kiedy jedziemy?, grupa. Na przykład 13 01 2027. Dzień, pole edycji”. Po „13” nic się nie dzieje, Backspace poprawia, a Tab przenosi do „Miesiąc, pole edycji”.
+
+> 🔧 Notatka dla zespołu: wersja do testu z testów PO (2026-12-02), słowo w słowo. Wersja poprawiona: bez „≈”, z nową podpowiedzią. Wiersze tylko dla TalkBack usunięte.
 
 ### 6.6 Werdykt
 - 🟡 **Żółta flaga:** przeszkadza w wypełnianiu i prowokuje błędy, ale nie blokuje całkowicie.
@@ -391,13 +391,20 @@ Strona ma jedną wersję (wersja do testu) i nie ma przycisku.
    2. **VoiceOver:** przejdź do listy i posłuchaj uprzedzenia. Otwórz listę **VO + spacja**, wybierz „Pizza” i zatwierdź. Sprawdź, czy komunikat został odczytany i gdzie jest kursor VoiceOver.
    3. **TalkBack:** przesuń palcem do listy i posłuchaj uprzedzenia. Stuknij dwukrotnie, wybierz „Pizza” i stuknij dwukrotnie. Sprawdź, czy komunikat został odczytany i gdzie jest fokus TalkBack.
 
-### 7.4 Oczekiwany wynik (≈)
-- ≈ „Co zjemy po drodze?, lista rozwijana, Pierogi. Zmiana wyboru odświeży listę miejsc poniżej.”
-- Po zmianie fokus się nie przesuwa, a czytnik słyszy ≈ „Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”.
+### 7.4 Oczekiwany wynik
+
+| | Odczyt |
+|---|---|
+| NVDA (Windows) | Co zjemy po drodze?, lista rozwijana, Pierogi. Zmiana wyboru odświeży listę miejsc poniżej. |
+| VoiceOver (macOS) | Pierogi, Co zjemy po drodze? Zmiana wyboru odświeży listę miejsc poniżej, menu wyskakujące zwinięte, przycisk |
+| TalkBack (Android) | Widok zwinięty. Pierogi, Co zjemy po drodze?, wyskakujący przycisk otwierający menu |
+| (wszystkie czytniki) | Po zmianie opcji fokus się nie przesuwa, a czytnik ogłasza »Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza«. |
+
+> 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo. Ostatni wiersz bez nagłówka (wspólny dla wszystkich).
 
 ### 7.5 Werdykt
 - ✅ **Zielona flaga:** zgodne z 3.2.2, bo użytkownik wie z wyprzedzeniem, co się stanie.
-- 💬 **Do przegadania:** na Windows strzałki odświeżają listę przy każdej opcji. Przycisk „Pokaż miejsca” byłby wygodniejszy. Na TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.
+- 💬 **Do przegadania:** tylko na Windows strzałki odświeżają listę przy każdej opcji. Przycisk »Pokaż miejsca« byłby wygodniejszy. Na VoiceOver i TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.
 
 > 🔧 Notatka dla zespołu: w porównaniu „Porównaj z Ally” odpowiedzią Ally jest ✅ Zielona flaga. 💬 Do przegadania to uwaga do werdyktu, nie odpowiedź.
 
@@ -418,11 +425,12 @@ Strona ma jedną wersję (wersja do testu) i nie ma przycisku.
 
 ## 9. Po pilocie: do uzupełnienia
 
-- [ ] zweryfikowane transkrypcje dla 3 zestawów testowych: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (zastępują „≈”),
+- [x] odczyty z testów PO na 3 zestawach (2026-12-02, D-064), bez „≈”,
 - [ ] dokładna nazwa roli listy w odczycie TalkBack (4.5) i kolejność słów w odczycie TalkBack (5.5),
 - [ ] czy TalkBack ogłasza przeskok fokusa w 6C (6.5),
 - [x] potwierdzenie zachowania listy w 6A na VoiceOver + Brave: strzałki otwierają listę, werdykt dla macOS: 🟡 żółta flaga (2026-11-29),
 - [ ] to samo na nowym zestawie VoiceOver + Chrome (D-047): czy strzałki też otwierają listę,
 - [ ] „Twoja kolej”: czy czytnik pomija emoji wewnątrz komunikatu po „Porównaj z Ally” (NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome). Jeśli je odczytuje, usuwamy emoji tylko z komunikatów,
-- [ ] potwierdzenie werdyktu dla TalkBack w 6A i zachowania klawiatury ekranowej w 6C,
+- [x] werdykt dla TalkBack w 6A potwierdzony: 🟡 żółta flaga, jak VoiceOver (2026-12-02),
+- [ ] zachowanie klawiatury ekranowej w 6C,
 - [ ] decyzja PO: go / no-go.
