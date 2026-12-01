@@ -17,7 +17,7 @@ export const texts = {
 export const steps: TestStep[] = [
   {
     text: '**Narzędzia:**',
-    substeps: ['W {en:DevTools} (panel Accessibility) sprawdź „Nazwę” każdego pola.', 'Uruchom [[skaner dostępności]] i zanotuj, co zgłasza.'],
+    substeps: ['W {en:DevTools} (panel Accessibility) sprawdź „Nazwę” każdego pola.', 'Uruchom [[skaner dostępności]] i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet.'],
   },
   {
     text: '**Mysz:**',

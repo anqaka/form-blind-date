@@ -72,15 +72,17 @@ test('axe: the test version fails only on labels, the corrected version passes',
 
 test('readings: only this version, only what the screen reader says (no tool results, D-055)', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
-  expect(testReadings).toContain('„Pole edycji, puste” trzy razy');
+  expect(testReadings).toContain('„Pole edycji, puste” dwa razy, potem „Pole edycji, wielowierszowe, puste”');
+  expect(testReadings).not.toContain('≈');
   expect(testReadings).not.toContain('Narzędzia');
   expect(testReadings).not.toContain('Skaner');
   expect(testReadings).toContain('Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.');
   expect(testReadings).not.toContain('„Twoje imię, pole edycji”');
   const fixedReadings = await readingsText(page, FIXED);
-  expect(fixedReadings).toContain('„Twoje imię, pole edycji”');
+  expect(fixedReadings).toContain('„Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe”');
+  expect(fixedReadings).not.toContain('≈');
   expect(fixedReadings).not.toContain('Skaner');
-  expect(fixedReadings).not.toContain('puste” trzy razy');
+  expect(fixedReadings).not.toContain('puste” dwa razy');
 });
 
 test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
@@ -90,6 +92,8 @@ test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen rea
   for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', 'Narzędzia:', 'panel Accessibility']) {
     expect(steps).toContain(text);
   }
+  // The „?” button of the tooltip (D-055) sits right after „skaner dostępności”.
+  expect(steps).toMatch(/Uruchom skaner dostępności\s*\?\s*i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet\./);
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 
