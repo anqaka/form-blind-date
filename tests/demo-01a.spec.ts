@@ -75,7 +75,7 @@ test('readings: only this version, only what the screen reader says (no tool res
   expect(testReadings).toContain('„Pole edycji, puste” trzy razy');
   expect(testReadings).not.toContain('Narzędzia');
   expect(testReadings).not.toContain('Skaner');
-  expect(testReadings).toContain('Przybliżony odczyt, do weryfikacji');
+  expect(testReadings).toContain('Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.');
   expect(testReadings).not.toContain('„Twoje imię, pole edycji”');
   const fixedReadings = await readingsText(page, FIXED);
   expect(fixedReadings).toContain('„Twoje imię, pole edycji”');

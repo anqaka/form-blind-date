@@ -194,7 +194,7 @@ test.describe('„Co mówi czytnik ekranu” (D-036)', () => {
     const readings = page.locator('[data-demo-readings]');
     await expect(readings).not.toHaveAttribute('open', '');
     await readings.locator('summary').click();
-    await expect(readings).toContainText('Przybliżony odczyt, do weryfikacji');
+    await expect(readings).toContainText('Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.');
     await expect(readings).toContainText('od razu przeładowanie na „W góry”');
     await expect(readings).not.toContainText('nic więcej się nie dzieje');
     await expect(readings).not.toContainText('nie dotyczy');

@@ -26,6 +26,5 @@ export const demoPageData = async (dateSlug: string, sceneId: string, kind: Demo
     /** The one corrected version, if there is exactly one (several variants are linked from the card). */
     fixedHref: fixedLinks.length === 1 ? fixedLinks[0].href : undefined,
     readings: readingsForVersion(rows, kind),
-    readingsVerified: entry.data.transcripts.verified,
   };
 };

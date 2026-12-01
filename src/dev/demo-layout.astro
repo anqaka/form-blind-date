@@ -24,7 +24,6 @@ const readings = readingsForVersion(variant === 'single' ? transcript6D : transc
   rateHref={kind === 'test' ? (variant === 'single' ? '/dates/06#werdykt-6d' : '/dates/06#werdykt-6a') : undefined}
   candidateLabel="Kandydat"
   readings={readings}
-  readingsVerified={false}
   steps={scene.steps}
   otherHref={{ test: '/dev/demo-layout/fixed', fixed: '/dev/demo-layout/test', single: undefined }[variant]}
   description="Podgląd DemoLayout (tylko lokalnie)."

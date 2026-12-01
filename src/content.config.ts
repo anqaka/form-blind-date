@@ -158,6 +158,7 @@ const dateSchema = z
      */
     howToRate: z.object({ items: z.array(verdictItem).min(1), summary: text.optional(), callouts }),
     transcripts: z.object({
+      /** For the team only (scenario status); the site does not show it (D-061). */
       verified: z.boolean().default(false),
       scenes: z.array(z.object({ scene: z.string(), rows: z.array(transcriptRow).min(1) })).default([]),
     }),

@@ -46,7 +46,6 @@ interface Props {
   candidateLabel: 'Kandydat' | 'Kandydatka';
   /** This version's readings (readingsForVersion). */
   readings: DemoReadingRow[];
-  readingsVerified: boolean;
   description: string;
 }
 
@@ -66,7 +65,7 @@ const BANNERS: Record<DemoKind, { title: string; text: string; inTitle: string; 
   },
 };
 
-const { date, sceneId, testTitle, sceneTitle, context, kind, steps, otherHref, rateHref, candidateLabel, readings, readingsVerified, description } =
+const { date, sceneId, testTitle, sceneTitle, context, kind, steps, otherHref, rateHref, candidateLabel, readings, description } =
   Astro.props;
 
 if (kind === 'test' && !rateHref) {
@@ -108,7 +107,7 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
 
     <TestSteps steps={steps} collapsible />
 
-    <DemoReadings rows={readings} verified={readingsVerified} />
+    <DemoReadings rows={readings} />
 
     {/* D-060: on the test version, „Wróć do randki i oceń…” first, the other version below it. */}
     {
