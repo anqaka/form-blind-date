@@ -5,7 +5,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
-> **Słowa angielskie (D-057):** placeholder (także postać Placeholder, bez odmiany), ghosting, DevTools, VoiceOver, TalkBack, WAVE, axe DevTools, ARC Toolkit i tytuł „Labeling Controls” mają na stronie `lang="en"`.
+> **Słowa angielskie (D-057):** ghosting, DevTools, VoiceOver, TalkBack, WAVE, axe DevTools, ARC Toolkit i tytuł „Labeling Controls” mają na stronie `lang="en"`.
 >
 > **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 
@@ -206,9 +206,9 @@ Ta sama lista na obu stronach.
 
 ### 5.1 Wspólne elementy
 - `h1`: „Napisz do Pana Kontakta”
-- Kontekst: „Pan Kontakt przysłał kolegę Placeholder, żeby się za niego przedstawił.”
+- Kontekst: „Pan Kontakt przysłał kolegę, Placeholdera, żeby się za niego przedstawił.”
 
-> 🔧 Notatka dla zespołu: wcześniej „kolegę, Placeholdera”. Imię postaci jest angielskie (`lang="en"`), więc się nie odmienia (D-057).
+> 🔧 Notatka dla zespołu: „placeholder” (także postać Placeholder) to słowo w polszczyźnie, odmienia się i nie ma `lang="en"` (D-057).
 - Formularz z 3.2.
 
 ### 5.2 Zła wersja (`/demo/01/1b`)
@@ -252,7 +252,7 @@ Ta sama lista na obu stronach.
 
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** jako etykieta używany jest placeholder.
-- Ramka „Z życia audytora” przy werdykcie (w sekcji „Werdykt swatki Ally”): **„Czytnik może tu brzmieć poprawnie, bo przeglądarka użyje elementu placeholder jako nazwy. Dlatego ten błąd łatwo przeoczyć, testując tylko ze słuchu. Patrz też na ekran.”**
+- Ramka „Z życia audytora” przy werdykcie (w sekcji „Werdykt swatki Ally”): **„Czytnik może tu brzmieć poprawnie, bo przeglądarka użyje placeholdera jako nazwy. Dlatego ten błąd łatwo przeoczyć, testując tylko ze słuchu. Patrz też na ekran.”**
 
 **Komentarz Ally:** „Placeholder zniknął przy pierwszym słowie. Ghosting w formularzach boli tak samo jak na randkach.”
 

@@ -102,9 +102,9 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - **Linki zewnętrzne (D-049):** zawsze przez komponent `ExternalLink`: `target="_blank"` z `rel="noopener"`, ikona „link zewnętrzny” na końcu linku (po tekście) (`aria-hidden="true"`, `focusable="false"`), ukryty tekst „ (otwiera się w nowej karcie)” po widocznym tekście (nazwa dostępna zaczyna się od widocznego tekstu) i podpowiedź „Otwiera się w nowej karcie” przy najechaniu i fokusie (znika po Esc, nie zasłania linku). Nigdy zwykłe `<a>` do innej domeny.
 - `@media print` dla stron randek (czytelny wydruk bez nawigacji).
 - **Słowa angielskie (D-057):** oznaczaj `lang="en"`, żeby czytnik wymawiał je poprawnie. W tekstach z treści (scenariusze, dane, frontmatter) znacznik `{en:ghosting}`, w Markdownie i w szablonach `<span lang="en">…</span>`.
-  - **Oznaczaj:** słowa angielskie i angielskie nazwy produktów: placeholder (także Placeholder jako imię postaci), ghosting, catfishing (także tytuł randki 4 w nagłówkach), DevTools, Lighthouse, axe DevTools, ARC Toolkit, WAVE, VoiceOver, TalkBack, Voice Access, Colour Contrast Analyser; angielskie tytuły stron w linkach (np. „Labeling Controls”).
-  - **Nie oznaczaj:** skrótowców (NVDA, WCAG, ARIA), kodu (już w `<code>`), słów, które weszły do polszczyzny (e-mail, newsletter, SMS), marek obecnych w codziennej polszczyźnie (Chrome, Windows, Android, macOS, GitHub, LinkedIn).
-  - Placeholder się nie odmienia („kolegę Placeholder”, „elementu placeholder”). Tytułu strony (`<title>`) nie da się oznaczyć częściowo, więc tam bez oznaczenia.
+  - **Oznaczaj:** słowa angielskie i angielskie nazwy produktów: ghosting, catfishing (także tytuł randki 4 w nagłówkach), DevTools, Lighthouse, axe DevTools, ARC Toolkit, WAVE, VoiceOver, TalkBack, Voice Access, Colour Contrast Analyser; angielskie tytuły stron w linkach (np. „Labeling Controls”).
+  - **Nie oznaczaj:** skrótowców (NVDA, WCAG, ARIA), kodu (już w `<code>`), słów, które weszły do polszczyzny i odmieniają się po polsku (e-mail, newsletter, SMS, placeholder, także Placeholder jako imię postaci), marek obecnych w codziennej polszczyźnie (Chrome, Windows, Android, macOS, GitHub, LinkedIn).
+  - Tytułu strony (`<title>`) nie da się oznaczyć częściowo, więc tam bez oznaczenia.
 
 ## Zasady dem (najważniejsze)
 

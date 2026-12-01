@@ -67,7 +67,7 @@ test('1B: „Z życia audytora” box inside „Werdykt swatki Ally”, after Al
   const details = page.locator('#ally-1b');
   await details.locator('summary').click();
   await expect(details.getByRole('heading', { name: 'Z życia audytora' })).toBeVisible();
-  await expect(details).toContainText('bo przeglądarka użyje elementu placeholder jako nazwy.');
+  await expect(details).toContainText('bo przeglądarka użyje placeholdera jako nazwy.');
   await expect(details).toContainText('Patrz też na ekran.');
   await expect(details.locator('[lang="en"]', { hasText: 'Ghosting' })).toHaveCount(1);
   await expect(details).toContainText('Ghosting w formularzach boli tak samo jak na randkach.');

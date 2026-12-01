@@ -12,8 +12,9 @@ const FIELDS = ['Twoje imię', 'Twój e-mail', 'Wiadomość'];
 for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja poprawiona']] as const) {
   test(`${path}: frame, context, sending`, async ({ page }) => {
     await expectFrame(page, path, `Test 1B: Placeholder znika · ${version} · Randka w ciemno z formularzem`, 'Napisz do Pana Kontakta', 'Randka 1');
-    await expect(page.getByText('Pan Kontakt przysłał kolegę Placeholder, żeby się za niego przedstawił.')).toBeVisible();
-    await expect(page.locator('main [lang="en"]', { hasText: 'Placeholder' }).first()).toBeVisible();
+    await expect(page.getByText('Pan Kontakt przysłał kolegę, Placeholdera, żeby się za niego przedstawił.')).toBeVisible();
+    // „placeholder” is a Polish word here, like e-mail (D-057): no lang="en".
+    await expect(page.locator('main [lang="en"]', { hasText: /placeholder/i })).toHaveCount(0);
     const button = page.getByRole('button', { name: 'Wyślij wiadomość' });
     await button.click();
     await expect(page.getByRole('status')).toHaveText('Wiadomość wysłana. Pan Kontakt odpisze… kiedyś.');

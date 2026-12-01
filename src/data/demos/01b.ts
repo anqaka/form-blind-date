@@ -8,7 +8,7 @@ import { contactTexts } from './01-contact';
 /** 5.1 */
 export const texts = {
   h1: contactTexts.h1,
-  context: 'Pan Kontakt przysłał kolegę {en:Placeholder}, żeby się za niego przedstawił.',
+  context: 'Pan Kontakt przysłał kolegę, Placeholdera, żeby się za niego przedstawił.',
 };
 
 /** 5.4 Kroki testera („Co sprawdzić”): the same list on both pages, „Narzędzia” first (D-055), DevTools and scanner as in 1A (D-059). */
