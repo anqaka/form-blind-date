@@ -80,14 +80,22 @@ test('axe: the test version fails only on labels, the corrected version passes',
 
 test('readings: only this version', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
-  expect(testReadings).toContain('Przycisk opcji, niezaznaczony, 1 z 3.” Bez nazwy opcji');
+  // D-061: real readings from the PO's tests, words kept as heard („nieoznaczony”, „oznaczony”, „zaznaczone”).
+  expect(testReadings).toContain('„Jak wolisz się kontaktować?, grupa, przycisk opcji, nieoznaczony, 1 z 3, przycisk opcji, oznaczony, 2 z 3…”');
+  expect(testReadings).toContain('„Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…”');
   expect(testReadings).not.toContain('Telefon, przycisk opcji');
-  expect(await readingsText(page, FIXED)).toContain('Telefon, przycisk opcji, niezaznaczony, 1 z 3.');
+  expect(testReadings).not.toContain('TalkBack');
+  const fixedReadings = await readingsText(page, FIXED);
+  expect(fixedReadings).toContain('„Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…”');
+  expect(fixedReadings).toContain('„Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…”');
 });
 
-test('„Co sprawdzić”: three groups, the same on both pages', async ({ page }) => {
+test('„Co sprawdzić”: tools first (D-059), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:']) expect(steps).toContain(text);
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
+  for (const text of ['NVDA:', 'VoiceOver:', 'TalkBack:', 'W DevTools (panel Accessibility) sprawdź nazwę każdej opcji.']) expect(steps).toContain(text);
+  expect(steps).toMatch(/Uruchom skaner dostępności\s*\?\s*i sprawdź, czy zgłasza błędy dotyczące opcji i ich etykiet\./);
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 

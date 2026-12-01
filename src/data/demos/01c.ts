@@ -20,8 +20,15 @@ export const texts = {
   legend: 'Jak wolisz się kontaktować?',
 };
 
-/** 6.4 Kroki testera („Co sprawdzić”): the same list on both pages. */
+/** 6.4 Kroki testera („Co sprawdzić”): the same list on both pages, „Narzędzia” first (D-059). */
 export const steps: TestStep[] = [
+  {
+    text: '**Narzędzia:**',
+    substeps: [
+      'W {en:DevTools} (panel Accessibility) sprawdź nazwę każdej opcji.',
+      'Uruchom [[skaner dostępności]] i sprawdź, czy zgłasza błędy dotyczące opcji i ich etykiet.',
+    ],
+  },
   {
     text: '**Mysz:**',
     substeps: [
