@@ -63,8 +63,10 @@ test('axe: the scanner does not catch a missing explanation; the corrected versi
 test('readings: only this version', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
   expect(testReadings).toContain('osoba patrząca nie dostaje wyjaśnienia gwiazdki');
-  expect(testReadings).not.toContain(`≈ „${NOTE}”`);
-  expect(await readingsText(page, FIXED)).toContain(`≈ „${NOTE}”, potem`);
+  expect(testReadings).not.toContain('oznacza pole obowiązkowe');
+  expect(testReadings).not.toContain('≈');
+  // D-061: the corrected version's reading from the PO's tests.
+  expect(await readingsText(page, FIXED)).toContain('„gwiazdka oznacza pole obowiązkowe”, potem „Twoje imię, gwiazdka, pole edycji, wymagane”');
 });
 
 test('„Co sprawdzić”: three groups, the same on both pages', async ({ page }) => {
