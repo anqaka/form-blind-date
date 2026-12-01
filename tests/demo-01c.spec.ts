@@ -85,6 +85,8 @@ test('readings: only this version', async ({ page }) => {
   expect(testReadings).toContain('„Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…”');
   expect(testReadings).not.toContain('Telefon, przycisk opcji');
   expect(testReadings).not.toContain('TalkBack');
+  expect(testReadings).toContain('NVDA (Windows)');
+  expect(testReadings).toContain('VoiceOver (macOS)');
   const fixedReadings = await readingsText(page, FIXED);
   expect(fixedReadings).toContain('„Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…”');
   expect(fixedReadings).toContain('„Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…”');
