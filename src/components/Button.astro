@@ -1,9 +1,10 @@
 ---
 /**
- * Plain <button type="button"> with the site's button style (at least 44 px high).
+ * Plain <button type="button"> with the site's button style (buttonStyle.ts, at least 44 px high).
  * Any other attribute (data-*, aria-*) is passed through.
  */
 import type { HTMLAttributes } from 'astro/types';
+import { buttonClass } from './buttonStyle';
 
 type Props = Omit<HTMLAttributes<'button'>, 'type'>;
 
@@ -13,7 +14,8 @@ const { class: extraClass, ...attributes } = Astro.props;
 <button
   type="button"
   class:list={[
-    'inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface print:hidden',
+    buttonClass,
+    'print:hidden',
     extraClass,
   ]}
   {...attributes}
