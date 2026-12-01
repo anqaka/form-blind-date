@@ -1,0 +1,99 @@
+---
+/**
+ * Date 2, form „Zarezerwuj nam stolik” (docs/scenarios/date-02.md, 3.2), shared by tests 2A, 2B
+ * and 2C, so the versions cannot drift apart. Plain DOM, no framework.
+ *
+ * One field with a visible label, the button „Zarezerwuj” and a status region present from page load.
+ * The differences between versions come from the page:
+ * - `hint`: the instruction under the label, above the field, linked with aria-describedby
+ *   (every corrected version, 2A, 2B and 2C),
+ * - `placeholder`: the requirement only in the placeholder, default colour (2B, test version).
+ *
+ * Sending is intercepted, identical in both versions (3.2); focus stays on the button:
+ * - valid value: the status says „Zarezerwowane: [wartość]”,
+ * - wrong (or empty) value: the error text appears under the field, is linked to it with
+ *   aria-describedby (after the instruction, if there is one) and is said in the status region.
+ * Nothing leaves the browser.
+ */
+import { reservationTexts as t, type ReservationField } from '../../../data/demos/02-reservation';
+import type { DemoKind } from '../../../data/scenes';
+
+interface Props {
+  field: ReservationField;
+  version: DemoKind;
+  hint?: string;
+  placeholder?: string;
+}
+
+const { field, version, hint, placeholder } = Astro.props;
+const hintId = `${field.name}-instrukcja`;
+const errorId = `${field.name}-blad`;
+---
+
+<div data-demo-02-reservation data-version={version} data-rule={field.rule} data-error-text={field.error} class="flex flex-col gap-6">
+  <form data-form class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <label for={field.name}>{field.label}</label>
+      {hint && <p id={hintId} data-hint class="text-muted">{hint}</p>}
+      <input
+        id={field.name}
+        name={field.name}
+        type={field.type}
+        inputmode={field.inputmode}
+        autocomplete={field.autocomplete}
+        placeholder={placeholder}
+        aria-describedby={hint ? hintId : undefined}
+        class="min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text"
+      />
+      <p id={errorId} data-error class="font-semibold" hidden></p>
+    </div>
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {t.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { reservationTexts, isValid, type ReservationRule } from '../../../data/demos/02-reservation';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-02-reservation]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const input = form.querySelector<HTMLInputElement>('input')!;
+    const error = root.querySelector<HTMLElement>('[data-error]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const check = isValid[root.dataset.rule as ReservationRule];
+    const errorText = root.dataset.errorText!;
+    // The instruction stays first in aria-describedby; the error is added after it.
+    const describedBy = (input.getAttribute('aria-describedby') ?? '').split(' ').filter((id) => id && id !== error.id);
+
+    const setDescribedBy = (ids: string[]) =>
+      ids.length ? input.setAttribute('aria-describedby', ids.join(' ')) : input.removeAttribute('aria-describedby');
+
+    // Identical in both versions (3.2): focus stays on the button.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (check(value)) {
+        error.hidden = true;
+        error.textContent = '';
+        setDescribedBy(describedBy);
+        announce(status, [reservationTexts.booked(value)]);
+      } else {
+        error.textContent = errorText;
+        error.hidden = false;
+        setDescribedBy([...describedBy, error.id]);
+        announce(status, [errorText]);
+      }
+    });
+  }
+</script>
