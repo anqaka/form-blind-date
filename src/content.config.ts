@@ -154,7 +154,7 @@ const dateSchema = z
     howToCheck: z.object({ steps: z.array(step).min(1), callouts }),
     /**
      * „Jak ocenić?”: the flag scale for this area (the former general verdict, D-031).
-     * `summary`: an optional sentence after the flags (date 1: the exception for 1E, D-053).
+     * `summary`: an optional sentence after the flags (none on date 1 since D-062).
      */
     howToRate: z.object({ items: z.array(verdictItem).min(1), summary: text.optional(), callouts }),
     transcripts: z.object({

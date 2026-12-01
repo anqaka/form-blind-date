@@ -20,8 +20,15 @@ export const texts = {
   legend: 'Kiedy możemy się spotkać?',
 };
 
-/** 7.4 Kroki testera („Co sprawdzić”): the same list on both pages. */
+/** 7.4 Kroki testera („Co sprawdzić”): the same list on both pages, „Narzędzia” first (D-059). */
 export const steps: TestStep[] = [
+  {
+    text: '**Narzędzia:**',
+    substeps: [
+      'W {en:DevTools} (panel Accessibility) sprawdź nazwę grupy opcji.',
+      'Uruchom [[skaner dostępności]] i sprawdź, czy zgłasza błędy dotyczące grupy opcji.',
+    ],
+  },
   {
     text: '**Mysz:**',
     substeps: ['Spójrz na opcje. Czy wiesz, czego dotyczy wybór („Rano” czego)?'],

@@ -24,14 +24,32 @@ test('h1, candidate card with three criteria', async ({ page }) => {
   ]);
 });
 
-test('„Jak ocenić?”: red flag, yellow flag „(do weryfikacji)” before the colon, the sentence about the exception', async ({ page }) => {
+test('„Jak ocenić?” (D-062): red, yellow (group name and asterisks, no „do weryfikacji”), talk-about, no sentence under the flags', async ({ page }) => {
   await page.goto('/dates/01');
   const section = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak ocenić?', level: 2 }) });
   const items = section.locator('li');
-  await expect(items).toHaveCount(2);
+  await expect(items).toHaveCount(3);
   await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): pole nie ma etykiety');
-  await expect(items.nth(1)).toContainText('Żółta flaga (Znaczący) (do weryfikacji): brakuje informacji o tym, co oznacza oznaczenie pól obowiązkowych.');
-  await expect(section).toContainText('Według wytycznych prawie każdy problem w tym obszarze jest krytyczny. Wyjątek to brak wyjaśnienia oznaczenia pól obowiązkowych.');
+  await expect(items.nth(1)).toContainText(
+    'Żółta flaga (Znaczący): brak nazwy grupy odpowiednio do niej przypiętej przy przyciskach opcji i polach wyboru, brak wytłumaczenia oznaczenia pól obowiązkowych.',
+  );
+  await expect(items.nth(2)).toContainText(
+    'Do przegadania (Marginalny): nie ma tu co przegadywać, albo istnieje etykieta, albo nie. Błędy marginalne raczej nie występują w przypadku obszaru „Etykieta obecna”.',
+  );
+  await expect(section).not.toContainText('do weryfikacji');
+  await expect(section).not.toContainText('Według wytycznych');
+});
+
+test('1D: Ally’s answer is the yellow flag (D-062)', async ({ page }) => {
+  await page.goto('/dates/01');
+  const group = page.getByRole('group', { name: 'Twój werdykt: test 1D' });
+  await group.getByRole('radio', { name: 'Żółta flaga' }).check();
+  await page.locator('#test-1d [data-compare]').click();
+  await expect(page.locator('#test-1d [data-compare-status]')).toHaveText('Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.');
+  await page.locator('#ally-1d summary').click();
+  await expect(page.locator('#ally-1d')).toContainText(
+    'Żółta flaga (Znaczący): grupa opcji nie ma widocznej nazwy ani nazwy w kodzie. Opcje mają podpisy i działają, ale pytanie trzeba zgadywać z kontekstu.',
+  );
 });
 
 test('five test cards, each with its test link, verdict group and corrected link', async ({ page }) => {

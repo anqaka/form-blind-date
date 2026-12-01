@@ -61,13 +61,17 @@ test('axe: the scanner does not catch a group without a name; the corrected vers
 test('readings: only this version', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
   expect(testReadings).toContain('Bez nazwy grupy');
+  expect(testReadings).not.toContain('≈');
   expect(testReadings).not.toContain('Kiedy możemy się spotkać?, grupa');
   expect(await readingsText(page, FIXED)).toContain('Kiedy możemy się spotkać?, grupa. Rano');
 });
 
-test('„Co sprawdzić”: three groups, the same on both pages', async ({ page }) => {
+test('„Co sprawdzić”: tools first (D-059), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:']) expect(steps).toContain(text);
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
+  for (const text of ['NVDA:', 'VoiceOver:', 'TalkBack:', 'W DevTools (panel Accessibility) sprawdź nazwę grupy opcji.']) expect(steps).toContain(text);
+  expect(steps).toMatch(/Uruchom skaner dostępności\s*\?\s*i sprawdź, czy zgłasza błędy dotyczące grupy opcji\./);
   expect(steps).not.toContain('Kiedy możemy się spotkać?');
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
