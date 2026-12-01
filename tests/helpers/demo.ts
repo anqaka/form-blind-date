@@ -4,7 +4,6 @@
 import { expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-export const PLATFORM_KEY = 'form-blind-date:v1:platform';
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 /** Parts of the frame that differ between the two versions by design (D-037, D-040, D-042, D-036). */

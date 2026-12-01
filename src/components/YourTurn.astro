@@ -1,17 +1,13 @@
 ---
 /**
- * „Twoja kolej” (product.md 5, 5.2, 5.3).
- * - No platform yet: the 5.4 text and the platform choice; „Twój werdykt” groups are hidden.
- * - Platform set: „Testujesz na: … · Zmień”. „Zmień” is a disclosure button (aria-expanded)
- *   that shows the platform choice in place. Focus never jumps to the footer.
- * - The inline choice and the footer choice are separate radio groups kept in sync by testerStore.
- * - „Wyczyść moje werdykty z tej randki (wszystkie platformy)”: no confirmation, focus stays,
- *   status message.
+ * „Twoja kolej” (product.md 5, 5.3). No tester platform (D-058): the „Twój werdykt” groups are
+ * visible at once.
+ * - „Wyczyść moje werdykty z tej randki”: no confirmation, focus stays, status message.
  * - If the browser blocks saving: the 5.4 message, and everything keeps working in memory.
- * Visibility by platform is pure CSS on <html data-tester-platform> (global.css).
+ * - Arrival from a test page's „Wróć do randki i oceń…” (#werdykt-6b, D-042): focus moves to that
+ *   test's „Twój werdykt” group.
  */
 import Button from './Button.astro';
-import PlatformSetting from './PlatformSetting.astro';
 import { yourTurnTexts as t } from '../data/yourTurnTexts';
 
 interface Props {
@@ -31,20 +27,6 @@ const { date, candidateLabel } = Astro.props;
 
   <p role="status" data-storage-notice class="font-semibold"></p>
 
-  <div class="flex flex-col gap-3 rounded-lg border border-border p-4 print:hidden">
-    <p data-requires-platform class="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span>{t.indicatorPrefix} <strong data-platform-name></strong></span>
-      <span aria-hidden="true">·</span>
-      <Button data-platform-toggle aria-expanded="false" aria-controls="platform-panel">
-        {t.change}
-      </Button>
-    </p>
-    <p data-requires-no-platform>{t.noPlatform}</p>
-    <div id="platform-panel" data-platform-panel>
-      <PlatformSetting name="inline" />
-    </div>
-  </div>
-
   <ul class="flex flex-col gap-6">
     <slot />
   </ul>
@@ -57,45 +39,17 @@ const { date, candidateLabel } = Astro.props;
 
 <script>
   import { testerStore } from '../scripts/testerStore';
-  import { formatSetShort } from '../data/platforms';
   import { announce } from '../scripts/announce';
   import { yourTurnTexts } from '../data/yourTurnTexts';
 
   const root = document.querySelector<HTMLElement>('[data-your-turn]');
   if (root) {
     const date = root.dataset.date ?? '';
-    const name = root.querySelector<HTMLElement>('[data-platform-name]')!;
-    const toggle = root.querySelector<HTMLButtonElement>('[data-platform-toggle]')!;
-    const panel = root.querySelector<HTMLElement>('[data-platform-panel]')!;
     const notice = root.querySelector<HTMLElement>('[data-storage-notice]')!;
     const clear = root.querySelector<HTMLButtonElement>('[data-clear-verdicts]')!;
     const clearStatus = root.querySelector<HTMLElement>('[data-clear-status]')!;
 
-    const setOpen = (open: boolean) => {
-      toggle.setAttribute('aria-expanded', String(open));
-      if (open) panel.dataset.open = '';
-      else delete panel.dataset.open;
-    };
-
-    const showPlatform = () => {
-      const platform = testerStore.getPlatform();
-      name.textContent = platform ? formatSetShort(platform) : '';
-    };
-
-    toggle.addEventListener('click', () => {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-
-    let previous = testerStore.getPlatform();
     testerStore.subscribe((change) => {
-      if (change === 'platform') {
-        const current = testerStore.getPlatform();
-        // First choice made in the inline panel: keep the panel open, so focus is not lost
-        // when the "no platform" view disappears.
-        if (previous === null && current !== null) setOpen(true);
-        previous = current;
-        showPlatform();
-      }
       if (change === 'persistence') announce(notice, [yourTurnTexts.storageBlocked]);
     });
 
@@ -105,25 +59,20 @@ const { date, candidateLabel } = Astro.props;
     });
 
     // Arrival from a test page's „Wróć do randki i oceń kandydata” (#werdykt-6b, D-042): focus the
-    // test's „Twój werdykt” group. Without a platform the groups are hidden, so focus
-    // „Na czym testujesz?” instead. Moving focus is fine here: the user chose that link.
+    // test's „Twój werdykt” group. Moving focus is fine here: the user chose that link.
     const focusVerdictTarget = () => {
       const id = decodeURIComponent(location.hash.slice(1));
       if (!id.startsWith('werdykt-')) return;
-      const target = testerStore.getPlatform()
-        ? document.getElementById(id)
-        : panel.querySelector<HTMLElement>('fieldset');
+      const target = document.getElementById(id);
       if (!target) return;
       target.setAttribute('tabindex', '-1');
       target.focus();
     };
-    // After the browser has handled the #fragment itself (it would otherwise reset focus when the
-    // fragment's element is hidden, i.e. before a platform is chosen).
+    // After the browser has handled the #fragment itself.
     window.addEventListener('load', () => requestAnimationFrame(focusVerdictTarget), { once: true });
     window.addEventListener('hashchange', focusVerdictTarget);
 
     // Already blocked on load: show the message as plain text (it is there from the start).
     if (!testerStore.isPersistent()) notice.textContent = yourTurnTexts.storageBlocked;
-    showPlatform();
   }
 </script>

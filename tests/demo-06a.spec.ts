@@ -6,7 +6,6 @@ import { test, expect, type Page } from '@playwright/test';
 
 const TEST = '/demo/06/6a';
 const FIXED = '/demo/06/6a-fixed';
-const PLATFORM_KEY = 'form-blind-date:v1:platform';
 
 const activeElementTag = (page: Page) => page.evaluate(() => document.activeElement?.tagName);
 
@@ -209,23 +208,13 @@ test.describe('„Co mówi czytnik ekranu” (D-036)', () => {
     await expect(page.locator('[data-demo-readings]')).not.toContainText('Dobra wersja');
   });
 
-  test('„(Twoja platforma)” only on the tester platform row, read-only, and none without a platform', async ({ page }) => {
+  test('platform rows without „(Twoja platforma)” (D-058), no platform choice', async ({ page }) => {
     await page.goto(TEST);
-    await page.locator('[data-demo-readings] summary').click();
-    await expect(page.locator('[data-demo-readings] [data-your-platform]:visible')).toHaveCount(0);
-
-    await page.evaluate((key) => localStorage.setItem(key, 'windows'), PLATFORM_KEY);
-    await page.reload();
-    await page.locator('[data-demo-readings] summary').click();
-    const visible = page.locator('[data-demo-readings] [data-your-platform]:visible');
-    await expect(visible).toHaveCount(1);
-    await expect(visible.locator('xpath=..')).toContainText('Po strzałce w dół (Windows) (Twoja platforma)');
-
-    await page.evaluate((key) => localStorage.setItem(key, 'android'), PLATFORM_KEY);
-    await page.reload();
-    await page.locator('[data-demo-readings] summary').click();
-    await expect(visible.locator('xpath=..')).toContainText('TalkBack: wybór w oknie wyboru (Twoja platforma)');
-    // Demo pages never offer the platform choice.
+    const readings = page.locator('[data-demo-readings]');
+    await readings.locator('summary').click();
+    await expect(readings).toContainText('Po strzałce w dół (Windows)');
+    await expect(readings).toContainText('TalkBack: wybór w oknie wyboru');
+    await expect(readings).not.toContainText('Twoja platforma');
     await expect(page.getByRole('group', { name: 'Na czym testujesz?' })).toHaveCount(0);
   });
 });

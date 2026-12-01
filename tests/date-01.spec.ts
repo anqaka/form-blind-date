@@ -4,7 +4,6 @@
  */
 import { test, expect } from '@playwright/test';
 
-const PLATFORM_KEY = 'form-blind-date:v1:platform';
 const TESTS = [
   ['1A', 'Jak masz na imię?'],
   ['1B', 'Placeholder znika'],
@@ -56,8 +55,6 @@ test('1B: „Z życia audytora” box inside „Werdykt swatki Ally”, after Al
 
 test('1E: Ally’s answer is the yellow flag', async ({ page }) => {
   await page.goto('/dates/01');
-  await page.evaluate((key) => localStorage.setItem(key, 'windows'), PLATFORM_KEY);
-  await page.reload();
   const group = page.getByRole('group', { name: 'Twój werdykt: test 1E' });
   await group.getByRole('radio', { name: 'Żółta flaga' }).check();
   await page.locator('#test-1e [data-compare]').click();

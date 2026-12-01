@@ -6,7 +6,6 @@ import { test, expect, type Page } from '@playwright/test';
 
 const TEST = '/demo/06/6c';
 const FIXED = '/demo/06/6c-fixed';
-const PLATFORM_KEY = 'form-blind-date:v1:platform';
 
 const field = (page: Page, name: string) => page.getByRole('textbox', { name, exact: true });
 
@@ -113,15 +112,14 @@ test('identical HTML in both versions; only the script differs („Zasady dem”
   expect(await mainHtml(TEST)).toBe(await mainHtml(FIXED));
 });
 
-test('readings: only this version, hint with month 06, TalkBack row for Android testers', async ({ page }) => {
+test('readings: only this version, hint with month 06, TalkBack row without „(Twoja platforma)”', async ({ page }) => {
   await page.goto(FIXED);
-  await page.evaluate((key) => localStorage.setItem(key, 'android'), PLATFORM_KEY);
-  await page.reload();
   const readings = page.locator('[data-demo-readings]');
   await readings.locator('summary').click();
   await expect(readings).toContainText('Na przykład 12 06 2026. Dzień, pole edycji');
   await expect(readings).not.toContainText('od razu ≈ „Miesiąc, pole edycji”');
-  await expect(readings.locator('[data-your-platform]:visible').locator('xpath=..')).toContainText('TalkBack (Twoja platforma)');
+  await expect(readings).toContainText('TalkBack');
+  await expect(readings).not.toContainText('Twoja platforma');
 });
 
 test('links: back to the date, other version, rating link only on the test page', async ({ page }) => {

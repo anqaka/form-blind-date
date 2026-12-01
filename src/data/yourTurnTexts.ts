@@ -1,5 +1,5 @@
 /**
- * Texts of „Twoja kolej”, verbatim from docs/product.md 5.1–5.4 (D-035). Single source:
+ * Texts of „Twoja kolej”, verbatim from docs/product.md 5.1–5.4 (D-035, D-058). Single source:
  * components and scripts take them from here.
  *
  * Messages with a flag are returned as parts: plain strings and { flag } pieces.
@@ -8,6 +8,8 @@
 import { flags, type FlagType } from './flags';
 import { plainText } from './lang';
 import { parseStageLabel, type DemoLink } from './scenes';
+import { platformOrder, formatPlatform } from './platforms';
+import type { AllyAnswers } from './allyAnswers';
 
 export const yourTurnTexts = {
   heading: 'Twoja kolej',
@@ -15,14 +17,9 @@ export const yourTurnTexts = {
     Kandydat: 'Przetestuj kandydata samodzielnie',
     Kandydatka: 'Przetestuj kandydatkę samodzielnie',
   },
-  indicatorPrefix: 'Testujesz na:',
-  change: 'Zmień',
   compare: 'Porównaj z Ally',
   allySection: 'Werdykt swatki Ally',
-  clear: 'Wyczyść moje werdykty z tej randki (wszystkie platformy)',
-  noPlatform:
-    'Wybierz najpierw, na czym testujesz. Twoje werdykty zapiszą się osobno dla każdej platformy.',
-  yourPlatform: '(Twoja platforma)',
+  clear: 'Wyczyść moje werdykty z tej randki',
   cleared: 'Wyczyszczono Twoje werdykty z tej randki.',
   storageBlocked:
     'Ta przeglądarka nie pozwala zapisywać werdyktów. Możesz oceniać dalej, ale po zamknięciu strony werdykty znikną.',
@@ -31,21 +28,28 @@ export const yourTurnTexts = {
 
 export type MessagePart = string | { flag: FlagType };
 
-/** The message after „Porównaj z Ally” (product.md 5.4). */
-export const compareMessage = (
-  chosen: FlagType,
-  ally: { flag: FlagType; predicted: boolean },
-): MessagePart[] => {
-  const same = chosen === ally.flag;
-  const flag = { flag: ally.flag };
-  if (ally.predicted) {
-    return same
-      ? ['Przewidywany werdykt Ally dla tej platformy: ', flag, ' (do potwierdzenia). Zgadza się z Twoim.']
-      : ['Ally przewiduje inaczej: ', flag, ' (do potwierdzenia). Zobacz dlaczego poniżej.'];
+/**
+ * The message after „Porównaj z Ally” (product.md 5.2, 5.4, D-058). The site does not know the
+ * tester's platform, so:
+ * - one Ally flag for every platform: the usual „Zgadza się…” / „Ally widzi to inaczej: …”,
+ * - Ally's flag depends on the platform (6A): which platforms match, or none.
+ * A predicted Ally verdict (6A, Android) is listed like the others for now: how to show it is
+ * decided with the date 6 fixes.
+ */
+export const compareMessage = (chosen: FlagType, answers: AllyAnswers): MessagePart[] => {
+  const allyFlags = new Set(platformOrder.map((p) => answers[p].flag));
+  if (allyFlags.size === 1) {
+    const [allyFlag] = allyFlags;
+    return chosen === allyFlag
+      ? ['Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.']
+      : ['Ally widzi to inaczej: ', { flag: allyFlag }, '. Zobacz dlaczego poniżej.'];
   }
-  return same
-    ? ['Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.']
-    : ['Ally widzi to inaczej: ', flag, '. Zobacz dlaczego poniżej.'];
+  const matching = platformOrder.filter((p) => answers[p].flag === chosen);
+  return matching.length > 0
+    ? [
+        `Zgadza się z werdyktem Ally dla: ${matching.map(formatPlatform).join(', ')}. Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.`,
+      ]
+    : ['Ally widzi to inaczej. Zobacz werdykty dla poszczególnych platform poniżej.'];
 };
 
 /** Plain text of a message, e.g. for tests: emoji + space + flag name. */

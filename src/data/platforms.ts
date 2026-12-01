@@ -30,12 +30,6 @@ export const formatPlatform = (id: PlatformId): string => {
   return `${p.system} (${readerText(p)} + ${p.browser})`;
 };
 
-/** "NVDA + Chrome", as in „Na czym testujesz?” and „Testujesz na: …” (product.md 5.2). */
-export const formatSetShort = (id: PlatformId): string => {
-  const p = platforms[id];
-  return `${p.screenReader} + ${p.browser}`;
-};
-
 /** "NVDA + Chrome (Windows)", as in the cheat sheet's list of test sets. Page text: render with InlineText. */
 export const formatTestSet = (id: PlatformId): string => {
   const p = platforms[id];

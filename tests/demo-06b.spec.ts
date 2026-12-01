@@ -6,7 +6,6 @@ import { test, expect, type Page } from '@playwright/test';
 
 const TEST = '/demo/06/6b';
 const FIXED = '/demo/06/6b-fixed';
-const PLATFORM_KEY = 'form-blind-date:v1:platform';
 
 const box = (page: Page, name: string) => page.getByRole('checkbox', { name, exact: true });
 const notice = (page: Page) => page.locator('[data-reload-notice]');
@@ -136,16 +135,15 @@ test('only one difference between the two versions („Zasady dem” 1 and 2)', 
   expect(await mainHtml(TEST)).toBe(await mainHtml(FIXED));
 });
 
-test('readings: only this version, TalkBack row marked for Android testers', async ({ page }) => {
+test('readings: only this version, TalkBack row without „(Twoja platforma)”', async ({ page }) => {
   await page.goto(TEST);
-  await page.evaluate((key) => localStorage.setItem(key, 'android'), PLATFORM_KEY);
-  await page.reload();
   const readings = page.locator('[data-demo-readings]');
   await readings.locator('summary').click();
   await expect(readings).toContainText('VoiceOver: przerywa tekst i czyta tytuł strony');
   await expect(readings).not.toContainText('potem Tab i ≈ „Dobre jedzenie, pole wyboru, niezaznaczone”');
   await expect(readings).not.toContainText('Zła wersja');
-  await expect(readings.locator('[data-your-platform]:visible').locator('xpath=..')).toContainText('TalkBack (Twoja platforma)');
+  await expect(readings).toContainText('TalkBack');
+  await expect(readings).not.toContainText('Twoja platforma');
 
   await page.goto(FIXED);
   await page.locator('[data-demo-readings] summary').click();

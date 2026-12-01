@@ -314,34 +314,6 @@
   }
 }
 
-/*
- * Tester platform (product.md 5.2). <html data-tester-platform="windows|macos|android"> is set
- * before first paint (BaseLayout) and kept in sync by PlatformSetting.
- * Unlayered on purpose: these rules must win over layout utilities such as `flex`.
- */
-html:not([data-tester-platform]) [data-requires-platform],
-html[data-tester-platform] [data-requires-no-platform] {
-  display: none;
-}
-
-/* Inline platform choice in „Twoja kolej”: open via „Zmień”, always open while no platform is set. */
-[data-platform-panel]:not([data-open]) {
-  display: none;
-}
-html:not([data-tester-platform]) [data-platform-panel] {
-  display: block;
-}
-
-/* „(Twoja platforma)” next to the tester's platform in Ally's per-platform verdict. */
-[data-your-platform] {
-  display: none;
-}
-html[data-tester-platform='windows'] [data-your-platform='windows'],
-html[data-tester-platform='macos'] [data-your-platform='macos'],
-html[data-tester-platform='android'] [data-your-platform='android'] {
-  display: inline;
-}
-
 /* Reduced motion: switch off animations and smooth scrolling everywhere. */
 @media (prefers-reduced-motion: reduce) {
   *,

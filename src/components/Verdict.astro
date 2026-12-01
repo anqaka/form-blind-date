@@ -16,7 +16,6 @@ import InlineText from './InlineText.astro';
 import Callout, { type CalloutData } from './Callout.astro';
 import { type FlagType, flags, flagBorderClass } from '../data/flags';
 import { type PlatformId, formatPlatform } from '../data/platforms';
-import { yourTurnTexts } from '../data/yourTurnTexts';
 
 export interface VerdictItem {
   flag: FlagType;
@@ -76,10 +75,6 @@ const allCallouts =
               <>
                 <p class="font-bold">
                   {label}: <InlineText text={target} />
-                  {item.platform && (
-                    // Shown by CSS only for the tester's platform (global.css, product.md 5.1).
-                    <span data-your-platform={item.platform}> {yourTurnTexts.yourPlatform}</span>
-                  )}
                 </p>
                 {item.note && <p class="text-muted italic">({item.note})</p>}
                 {item.text && (

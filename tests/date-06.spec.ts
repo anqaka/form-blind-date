@@ -1,26 +1,39 @@
 /**
  * „Twoja kolej” on /dates/06: Ally's answers per platform for test 6A (scenario 4.6).
- * macOS was confirmed in the pilot (on VoiceOver + Brave, 2026-11-29; the setup is now VoiceOver + Chrome, D-047): a normal 🟡 verdict.
- * Android is still a prediction.
+ * No tester platform (D-058): the comparison says which platforms match.
+ * macOS was confirmed in the pilot (on VoiceOver + Brave, 2026-11-29; the setup is now VoiceOver + Chrome, D-047).
+ * Android is still a prediction; how to show that in the message comes with the date 6 fixes.
  */
 import { test, expect } from '@playwright/test';
 
-const PLATFORM_KEY = 'form-blind-date:v1:platform';
-
-for (const [platform, message] of [
-  ['macos', 'Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.'],
-  ['android', 'Przewidywany werdykt Ally dla tej platformy: 🟡 Żółta flaga (do potwierdzenia). Zgadza się z Twoim.'],
+for (const [flag, message] of [
+  ['Czerwona flaga', 'Zgadza się z werdyktem Ally dla: Windows (NVDA + Chrome). Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
+  ['Żółta flaga', 'Zgadza się z werdyktem Ally dla: macOS (VoiceOver + Chrome), Android (TalkBack + Chrome). Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
+  ['Zielona flaga', 'Ally widzi to inaczej. Zobacz werdykty dla poszczególnych platform poniżej.'],
 ] as const) {
-  test(`6A on ${platform}: yellow flag compared with Ally`, async ({ page }) => {
+  test(`6A: ${flag} compared with Ally's per-platform verdicts (D-058)`, async ({ page }) => {
     await page.goto('/dates/06');
-    await page.evaluate(([key, value]) => localStorage.setItem(key, value), [PLATFORM_KEY, platform]);
-    await page.reload();
     const group = page.getByRole('group', { name: 'Twój werdykt: test 6A' });
-    await group.getByRole('radio', { name: 'Żółta flaga' }).check();
+    await group.getByRole('radio', { name: flag }).check();
     await page.locator('#test-6a [data-compare]').click();
     await expect(page.locator('#test-6a [data-compare-status]')).toHaveText(message);
   });
 }
+
+test('6A message: VoiceOver and TalkBack marked as English (D-057)', async ({ page }) => {
+  await page.goto('/dates/06');
+  await page.getByRole('group', { name: 'Twój werdykt: test 6A' }).getByRole('radio', { name: 'Żółta flaga' }).check();
+  await page.locator('#test-6a [data-compare]').click();
+  await expect(page.locator('#test-6a [data-compare-status] [lang="en"]')).toHaveText(['VoiceOver', 'TalkBack']);
+});
+
+test('6B: one Ally verdict for all platforms, the usual messages', async ({ page }) => {
+  await page.goto('/dates/06');
+  const group = page.getByRole('group', { name: 'Twój werdykt: test 6B' });
+  await group.getByRole('radio', { name: 'Zielona flaga' }).check();
+  await page.locator('#test-6b [data-compare]').click();
+  await expect(page.locator('#test-6b [data-compare-status]')).toHaveText(/^Ally widzi to inaczej: .+\. Zobacz dlaczego poniżej\.$/);
+});
 
 test('6A macOS verdict is confirmed: no „przewidywana” note', async ({ page }) => {
   await page.goto('/dates/06');
@@ -29,13 +42,26 @@ test('6A macOS verdict is confirmed: no „przewidywana” note', async ({ page 
   await expect(macos).not.toContainText('przewidywana');
 });
 
-test('platform labels (D-047): VoiceOver + Chrome for macOS, the saved id „macos” still works', async ({ page }) => {
+test('no tester platform anywhere (D-058): verdict groups visible at once, clear button text', async ({ page }) => {
+  for (const path of ['/', '/dates/06', '/demo/06/6a']) {
+    await page.goto(path);
+    await expect(page.getByRole('group', { name: 'Na czym testujesz?' })).toHaveCount(0);
+    await expect(page.getByText('Testujesz na:')).toHaveCount(0);
+    await expect(page.getByText('(Twoja platforma)')).toHaveCount(0);
+    await expect(page.getByText('VoiceOver + Brave')).toHaveCount(0);
+  }
   await page.goto('/dates/06');
-  await page.evaluate((key) => localStorage.setItem(key, 'macos'), PLATFORM_KEY);
+  await expect(page.getByRole('group', { name: 'Twój werdykt: test 6A' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Wyczyść moje werdykty z tej randki', exact: true })).toBeVisible();
+});
+
+test('verdicts are saved per date and test, without a platform (D-058)', async ({ page }) => {
+  await page.goto('/dates/06');
+  await page.getByRole('group', { name: 'Twój werdykt: test 6B' }).getByRole('radio', { name: 'Żółta flaga' }).check();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('form-blind-date:v2:verdicts') ?? '[]'));
+  expect(saved).toHaveLength(1);
+  expect(saved[0]).toMatchObject({ date: '06', scene: '6B', link: '6b', flag: 'yellow' });
+  expect(saved[0]).not.toHaveProperty('platform');
   await page.reload();
-  await expect(page.locator('[data-platform-name]')).toHaveText('VoiceOver + Chrome');
-  const inline = page.locator('[data-your-turn]');
-  await inline.getByRole('button', { name: 'Zmień' }).click();
-  await expect(inline.getByRole('radio', { name: 'VoiceOver + Chrome' })).toBeChecked();
-  await expect(page.getByText('VoiceOver + Brave')).toHaveCount(0);
+  await expect(page.getByRole('group', { name: 'Twój werdykt: test 6B' }).getByRole('radio', { name: 'Żółta flaga' })).toBeChecked();
 });

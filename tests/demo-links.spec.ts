@@ -2,11 +2,9 @@
  * Links from demo pages back to the date page (D-042):
  * - top, all demo pages: „Wróć do randki 6” → the test's card,
  * - bottom, test pages only: „Wróć do randki i oceń kandydata” → the test's „Twój werdykt” group,
- *   focus on that group (without a platform: on „Na czym testujesz?”).
+ *   focus on that group (no tester platform, D-058).
  */
 import { test, expect } from '@playwright/test';
-
-const PLATFORM_KEY = 'form-blind-date:v1:platform';
 
 for (const id of ['6a', '6b']) {
   test(`${id}: top link on both versions, rating link only on the test version and last`, async ({ page }) => {
@@ -26,8 +24,6 @@ for (const id of ['6a', '6b']) {
 }
 
 test('rating link lands on the test’s „Twój werdykt” group with focus', async ({ page }) => {
-  await page.goto('/dates/06');
-  await page.evaluate((key) => localStorage.setItem(key, 'windows'), PLATFORM_KEY);
   await page.goto('/demo/06/6b');
   await page.getByRole('link', { name: 'Wróć do randki i oceń kandydata' }).click();
   await expect(page).toHaveURL(/\/dates\/06#werdykt-6b$/);
@@ -39,11 +35,11 @@ test('rating link lands on the test’s „Twój werdykt” group with focus', a
   await expect(group.getByRole('radio', { name: 'Czerwona flaga' })).toBeFocused();
 });
 
-test('without a platform the rating link lands on „Na czym testujesz?”', async ({ page }) => {
+test('on a first visit (nothing saved) the rating link lands on the verdict group too (D-058)', async ({ page }) => {
   await page.goto('/demo/06/6a');
   await page.getByRole('link', { name: 'Wróć do randki i oceń kandydata' }).click();
   await expect(page).toHaveURL(/#werdykt-6a$/);
-  const choice = page.locator('[data-your-turn]').getByRole('group', { name: 'Na czym testujesz?' });
-  await expect(choice).toBeFocused();
-  await expect(choice).toBeInViewport();
+  const group = page.getByRole('group', { name: 'Twój werdykt: test 6A' });
+  await expect(group).toBeFocused();
+  await expect(group).toBeInViewport();
 });

@@ -84,7 +84,7 @@ const pageTitle = `Test ${sceneId}: ${plainText(testTitle)} · ${banner.inTitle}
 const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { label: `Test ${sceneId}` }];
 ---
 
-<BaseLayout title={pageTitle} description={description} breadcrumbs={breadcrumbs} noindex platformSetting={false}>
+<BaseLayout title={pageTitle} description={description} breadcrumbs={breadcrumbs} noindex>
   <div class="flex max-w-3xl flex-col gap-6">
     <h1 class="text-3xl sm:text-4xl">{sceneTitle}</h1>
 
