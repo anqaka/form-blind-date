@@ -69,3 +69,13 @@ test('verdicts are saved per date and test, without a platform (D-058)', async (
   await page.reload();
   await expect(page.getByRole('group', { name: 'Twój werdykt: test 6B' }).getByRole('radio', { name: 'Żółta flaga' })).toBeChecked();
 });
+
+test('6D (D-064): green flag is Ally\'s answer, new „Do przegadania” text', async ({ page }) => {
+  await page.goto('/dates/06');
+  await page.getByRole('group', { name: 'Twój werdykt: test 6D' }).getByRole('radio', { name: 'Zielona flaga' }).check();
+  await page.locator('#test-6d [data-compare]').click();
+  await expect(page.locator('#test-6d [data-compare-status]')).toHaveText('Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.');
+  await expect(page.locator('#ally-6d')).toContainText(
+    'tylko na Windows strzałki odświeżają listę przy każdej opcji. Przycisk »Pokaż miejsca« byłby wygodniejszy. Na VoiceOver i TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.',
+  );
+});

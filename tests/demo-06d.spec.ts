@@ -61,13 +61,18 @@ test('Windows: one down arrow already updates the list (the 💬 remark)', async
   await expect(select).toBeFocused();
 });
 
-test('readings: both rows, no labels, no platform note', async ({ page }) => {
+test('readings (D-064): one row per screen reader, then one row for all, the PO\'s words', async ({ page }) => {
   await page.goto(PAGE);
   const readings = page.locator('[data-demo-readings]');
   await readings.locator('summary').click();
-  await expect(readings).toContainText('≈ „Co zjemy po drodze?, lista rozwijana, Pierogi. Zmiana wyboru odświeży listę miejsc poniżej.”');
-  await expect(readings).toContainText('Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza');
+  const rows = readings.locator('li');
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(0)).toHaveText('NVDA (Windows)Co zjemy po drodze?, lista rozwijana, Pierogi. Zmiana wyboru odświeży listę miejsc poniżej.');
+  await expect(rows.nth(1)).toHaveText('VoiceOver (macOS)Pierogi, Co zjemy po drodze? Zmiana wyboru odświeży listę miejsc poniżej, menu wyskakujące zwinięte, przycisk');
+  await expect(rows.nth(2)).toHaveText('TalkBack (Android)Widok zwinięty. Pierogi, Co zjemy po drodze?, wyskakujący przycisk otwierający menu');
+  await expect(rows.nth(3)).toHaveText('Po zmianie opcji fokus się nie przesuwa, a czytnik ogłasza »Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza«.');
   await expect(readings).not.toContainText('Dobra wersja');
+  await expect(readings).not.toContainText('≈');
 });
 
 test('„Co sprawdzić”: three groups, no button named', async ({ page }) => {
