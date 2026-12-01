@@ -77,7 +77,8 @@ test('date page: „Z życia audytora” box in „Werdykt swatki Ally” of 1B'
 test('readings: only this version', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
   // D-061: readings from the PO's tests; the „Wypełnione pole” row is gone (it described the screen).
-  expect(testReadings).toContain('NVDA i VoiceOver (Chrome)');
+  expect(testReadings).toContain('NVDA (Windows) i VoiceOver (macOS)');
+  expect(testReadings).toContain('TalkBack (Android)');
   expect(testReadings).toContain('„Twoje imię, pole edycji, puste”');
   expect(testReadings).toContain('TalkBack');
   expect(testReadings).toContain('„Twoje imię, pole edycji, wykryto tekst Twoje imię”');
