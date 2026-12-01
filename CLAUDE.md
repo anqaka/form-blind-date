@@ -104,7 +104,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - **Słowa angielskie (D-057):** oznaczaj `lang="en"`, żeby czytnik wymawiał je poprawnie. W tekstach z treści (scenariusze, dane, frontmatter) znacznik `{en:ghosting}`, w Markdownie i w szablonach `<span lang="en">…</span>`.
   - **Oznaczaj:** słowa angielskie i angielskie nazwy produktów: placeholder (także Placeholder jako imię postaci), ghosting, catfishing (także tytuł randki 4 w nagłówkach), DevTools, Lighthouse, axe DevTools, ARC Toolkit, WAVE, VoiceOver, TalkBack, Voice Access, Colour Contrast Analyser; angielskie tytuły stron w linkach (np. „Labeling Controls”).
   - **Nie oznaczaj:** skrótowców (NVDA, WCAG, ARIA), kodu (już w `<code>`), słów, które weszły do polszczyzny (e-mail, newsletter, SMS), marek obecnych w codziennej polszczyźnie (Chrome, Windows, Android, macOS, GitHub, LinkedIn).
-  - Placeholder się nie odmienia: postać to „kolegę Placeholder”, a w tekście technicznym odmienia się słowo „atrybut” („atrybutu placeholder”, „w atrybucie placeholder”). Tytułu strony (`<title>`) nie da się oznaczyć częściowo, więc tam bez oznaczenia.
+  - Placeholder się nie odmienia („kolegę Placeholder”, „elementu placeholder”). Tytułu strony (`<title>`) nie da się oznaczyć częściowo, więc tam bez oznaczenia.
 
 ## Zasady dem (najważniejsze)
 
