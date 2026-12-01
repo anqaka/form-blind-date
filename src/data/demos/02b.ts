@@ -28,7 +28,7 @@ export const field: ReservationField = {
 export const steps: TestStep[] = [
   {
     text: '**Narzędzia:**',
-    substeps: ['Sprawdź kontrast tekstu wymagań w pustym polu (np. w DevTools albo narzędziem do kontrastu).'],
+    substeps: ['Sprawdź kontrast tekstu wymagań w pustym polu (np. w {en:DevTools} albo narzędziem do kontrastu).'],
   },
   {
     text: '**Mysz:**',
@@ -42,8 +42,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.',
-      '**VoiceOver:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.',
-      '**TalkBack:** przesuń palcem do pustego pola i posłuchaj. Stuknij dwukrotnie, wpisz cyfrę na klawiaturze ekranowej, zamknij ją i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.',
+      '**{en:VoiceOver}:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.',
+      '**{en:TalkBack}:** przesuń palcem do pustego pola i posłuchaj. Stuknij dwukrotnie, wpisz cyfrę na klawiaturze ekranowej, zamknij ją i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.',
     ],
   },
 ];

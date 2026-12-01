@@ -1,6 +1,6 @@
 # Scenariusz: Randka 2, „Nie wiem, czego ode mnie oczekujesz”
 
-Status: **PACZKA A, zaakceptowany przez PO (2026-12-01), w budowie** · Transkrypcje: **niezweryfikowane (≈)**
+Status: **PACZKA A, zaakceptowany przez PO (2026-12-01), w budowie** · Transkrypcje: **niezweryfikowane** (bez „”, D-061)
 Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -101,9 +101,9 @@ Nagłówek karty: „Test 2A: Podaj mi datę” (tak samo 2B–2C). Pytanie: „
 - Link „Wróć do randki 2” (ze strzałką w lewo jako ikoną), przed formularzem, prowadzi do karty testu (D-042).
 - Banery: „**Wersja do testu.** Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.” / „**Wersja poprawiona.** Tak powinno to działać.”
 - Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
-- Po formularzu: zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tej wersji, z dopiskiem „Przybliżony odczyt, do weryfikacji” (D-036). Wiersze z „nie dotyczy” pomijamy.
-- Na dole: „Zobacz wersję poprawioną” na wersji do testu, „Zobacz wersję do testu” na wersji poprawionej (D-040).
-- Tylko na wersji do testu, na samym końcu: „Wróć do randki i oceń kandydatkę” (bez ikony), prowadzi do grupy „Twój werdykt” tego testu (D-042).
+- Po formularzu: zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tej wersji, z linią „Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.” (D-036, D-061). Wiersze z „nie dotyczy” pomijamy.
+- Tylko na wersji do testu, na dole jako pierwszy link (D-060): „Wróć do randki i oceń kandydatkę” (bez ikony), prowadzi do grupy „Twój werdykt” tego testu (D-042).
+- Pod nim: „Zobacz wersję poprawioną” na wersji do testu, „Zobacz wersję do testu” na wersji poprawionej (D-040).
 
 ### 3.2 Formularz rezerwacji
 - `h1` każdego dema: „Zarezerwuj nam stolik”
@@ -150,11 +150,11 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** przejdź Tabem do pola i zanotuj, czy słychać informację o formacie razem z etykietą.
    3. **TalkBack:** przesuń palcem do pola i zanotuj, czy TalkBack odczytuje informację o formacie razem z etykietą.
 
-### 4.4 Oczekiwany wynik (≈)
+### 4.4 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole | ≈ „Data rezerwacji, pole edycji”. Format poznajesz dopiero z komunikatu błędu | ≈ „Data rezerwacji, pole edycji. Format: DD.MM.RRRR, np. 12.12.2026” |
+| Wejście w pole | „Data rezerwacji, pole edycji”. Format poznajesz dopiero z komunikatu błędu | „Data rezerwacji, pole edycji. Format: DD.MM.RRRR, np. 12.12.2026” |
 
 ### 4.5 Werdykt
 - 🚩 **Czerwona flaga:** brakuje jakiejkolwiek informacji o formacie, więc nie da się zgadnąć, czego oczekuje pole.
@@ -199,11 +199,11 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.
    3. **TalkBack:** przesuń palcem do pustego pola i posłuchaj. Stuknij dwukrotnie, wpisz cyfrę na klawiaturze ekranowej, zamknij ją i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.
 
-### 5.4 Oczekiwany wynik (≈)
+### 5.4 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Puste pole | część zestawów odczyta placeholder, np. ≈ „Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48” | ≈ „Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200” |
+| Puste pole | część zestawów odczyta placeholder, np. „Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48” | „Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200” |
 | Po wpisaniu pierwszej cyfry | wymaganie znika z ekranu i z odczytu | instrukcja zostaje na ekranie i w odczycie |
 
 ### 5.5 Werdykt
@@ -259,11 +259,11 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** przejdź Tabem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
    3. **TalkBack:** przesuń palcem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
 
-### 6.4 Oczekiwany wynik (≈)
+### 6.4 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole | ≈ „Liczba osób, pole edycji”. Zasadę zna tylko ktoś, kto przeczytał regulamin na dole | ≈ „Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.” |
+| Wejście w pole | „Liczba osób, pole edycji”. Zasadę zna tylko ktoś, kto przeczytał regulamin na dole | „Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.” |
 
 ### 6.5 Werdykt
 - 💬 **Do przegadania:** informacja jest podana, ale trudno ją znaleźć, bo jest daleko od pola.

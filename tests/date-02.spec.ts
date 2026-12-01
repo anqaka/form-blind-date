@@ -4,7 +4,6 @@
  */
 import { test, expect } from '@playwright/test';
 
-const PLATFORM_KEY = 'form-blind-date:v1:platform';
 const TESTS = [
   ['2A', 'Podaj mi datę', 'red', 'Czerwona flaga'],
   ['2B', 'Mignęło i zniknęło', 'yellow', 'Żółta flaga'],
@@ -49,8 +48,6 @@ test('three test cards, each with its test link and corrected link', async ({ pa
 
 test('Ally’s answers: 2A red, 2B yellow, 2C „Do przegadania”', async ({ page }) => {
   await page.goto('/dates/02');
-  await page.evaluate((key) => localStorage.setItem(key, 'windows'), PLATFORM_KEY);
-  await page.reload();
   for (const [id, , , label] of TESTS) {
     const group = page.getByRole('group', { name: `Twój werdykt: test ${id}` });
     await group.getByRole('radio', { name: label }).check();

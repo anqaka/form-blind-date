@@ -43,8 +43,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** przejdź Tabem do pola i zanotuj, czy czytnik odczytuje informację o formacie razem z etykietą.',
-      '**VoiceOver:** przejdź Tabem do pola i zanotuj, czy słychać informację o formacie razem z etykietą.',
-      '**TalkBack:** przesuń palcem do pola i zanotuj, czy TalkBack odczytuje informację o formacie razem z etykietą.',
+      '**{en:VoiceOver}:** przejdź Tabem do pola i zanotuj, czy słychać informację o formacie razem z etykietą.',
+      '**{en:TalkBack}:** przesuń palcem do pola i zanotuj, czy {en:TalkBack} odczytuje informację o formacie razem z etykietą.',
     ],
   },
 ];
