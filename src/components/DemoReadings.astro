@@ -3,7 +3,7 @@
  * „Co mówi czytnik ekranu” on a demo page (D-036, scenario date-06.md 3.1): collapsed, so it does
  * not give the answer away before the test. Only this version's readings (readingsForVersion),
  * without version labels. No „(Twoja platforma)”: the site does not know the tester's platform (D-058).
- * Under the heading, always the same line about approximate, unified readings (D-061, CLAUDE.md,
+ * Under the heading, always the same line about approximate readings (D-061, D-063, CLAUDE.md,
  * "Zasady dem" 11). No „≈” in the readings.
  */
 import InlineText from './InlineText.astro';
@@ -21,7 +21,7 @@ const { rows } = Astro.props;
     <details data-demo-readings class="rounded-lg border border-border bg-surface p-4">
       <summary class="cursor-pointer py-1 font-bold">Co mówi czytnik ekranu</summary>
       <div class="mt-3 flex flex-col gap-3">
-        <p>Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.</p>
+        <p>Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.</p>
         <ul class="flex flex-col gap-3">
           {rows.map((row) => (
             <li class="rounded-lg border border-border bg-bg p-4">

@@ -76,7 +76,7 @@ test('readings: only this version, only what the screen reader says (no tool res
   expect(testReadings).not.toContain('≈');
   expect(testReadings).not.toContain('Narzędzia');
   expect(testReadings).not.toContain('Skaner');
-  expect(testReadings).toContain('Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.');
+  expect(testReadings).toContain('Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.');
   expect(testReadings).not.toContain('„Twoje imię, pole edycji”');
   const fixedReadings = await readingsText(page, FIXED);
   expect(fixedReadings).toContain('„Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe”');

@@ -47,14 +47,14 @@ test('on a first visit (nothing saved) the rating link lands on the verdict grou
   await expect(group).toBeInViewport();
 });
 
-test('„Co mówi czytnik ekranu” on every demo page: the line about approximate readings right under the heading, no „do weryfikacji” (D-061)', async ({ page }) => {
+test('„Co mówi czytnik ekranu” on every demo page: the line about approximate readings right under the heading, no „do weryfikacji” (D-061, D-063)', async ({ page }) => {
   const pages = ['1a', '1a-fixed', '1b', '1b-fixed', '1c', '1c-fixed', '1d', '1d-fixed', '1e', '1e-fixed'].map((id) => `/demo/01/${id}`);
   pages.push(...['6a', '6a-fixed', '6b', '6b-fixed', '6c', '6c-fixed', '6d'].map((id) => `/demo/06/${id}`));
   for (const path of pages) {
     await page.goto(path);
     const readings = page.locator('[data-demo-readings]');
     await readings.locator('summary').click();
-    await expect(readings.locator('summary + * > p').first(), path).toHaveText('Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.');
+    await expect(readings.locator('summary + * > p').first(), path).toHaveText('Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.');
     await expect(readings, path).not.toContainText('do weryfikacji');
   }
 });
