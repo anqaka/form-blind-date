@@ -110,6 +110,15 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
 
     <DemoReadings rows={readings} verified={readingsVerified} />
 
+    {/* D-060: on the test version, „Wróć do randki i oceń…” first, the other version below it. */}
+    {
+      kind === 'test' && rateHref && (
+        <p data-demo-rate-link>
+          <a href={rateHref} class="inline-flex min-h-11 items-center font-semibold">{rateText}</a>
+        </p>
+      )
+    }
+
     {
       otherHref && (
         <p data-demo-other-link>
@@ -130,12 +139,5 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
       )
     }
 
-    {
-      kind === 'test' && rateHref && (
-        <p data-demo-rate-link>
-          <a href={rateHref} class="inline-flex min-h-11 items-center font-semibold">{rateText}</a>
-        </p>
-      )
-    }
   </div>
 </BaseLayout>

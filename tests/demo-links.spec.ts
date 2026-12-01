@@ -1,13 +1,13 @@
 /**
  * Links from demo pages back to the date page (D-042):
  * - top, all demo pages: „Wróć do randki 6” → the test's card,
- * - bottom, test pages only: „Wróć do randki i oceń kandydata” → the test's „Twój werdykt” group,
+ * - bottom, test pages only, first (D-060): „Wróć do randki i oceń kandydata” → the test's „Twój werdykt” group,
  *   focus on that group (no tester platform, D-058).
  */
 import { test, expect } from '@playwright/test';
 
 for (const id of ['6a', '6b']) {
-  test(`${id}: top link on both versions, rating link only on the test version and last`, async ({ page }) => {
+  test(`${id}: top link on both versions, rating link only on the test version, before „Zobacz wersję poprawioną” (D-060)`, async ({ page }) => {
     for (const path of [`/demo/06/${id}`, `/demo/06/${id}-fixed`]) {
       await page.goto(path);
       await expect(page.getByRole('link', { name: 'Wróć do randki 6', exact: true })).toHaveAttribute('href', `/dates/06#test-${id}`);
@@ -16,7 +16,10 @@ for (const id of ['6a', '6b']) {
     const rate = page.getByRole('link', { name: 'Wróć do randki i oceń kandydata' });
     await expect(rate).toHaveAttribute('href', `/dates/06#werdykt-${id}`);
     await expect(rate.locator('svg')).toHaveCount(0);
-    expect(await page.evaluate(() => [...document.querySelectorAll('main a')].pop()?.textContent?.trim())).toBe('Wróć do randki i oceń kandydata');
+    expect(await page.evaluate(() => [...document.querySelectorAll('main a')].slice(-2).map((a) => a.textContent?.trim()))).toEqual([
+      'Wróć do randki i oceń kandydata',
+      'Zobacz wersję poprawioną',
+    ]);
 
     await page.goto(`/demo/06/${id}-fixed`);
     await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);

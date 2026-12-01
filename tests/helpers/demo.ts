@@ -90,6 +90,9 @@ export const expectDemoLinks = async (page: Page, date: number, id: string, cand
   await expect(page.getByRole('link', { name: `Wróć do randki ${date}`, exact: true })).toHaveAttribute('href', `/dates/${slug}#test-${id}`);
   await expect(page.getByRole('link', { name: 'Zobacz wersję poprawioną' })).toHaveAttribute('href', fixed);
   await expect(page.getByRole('link', { name: `Wróć do randki i oceń ${candidate}` })).toHaveAttribute('href', `/dates/${slug}#werdykt-${id}`);
+  // D-060: the rating link first, „Zobacz wersję poprawioną” below it, at the very end.
+  const lastTwo = await page.evaluate(() => [...document.querySelectorAll('main a')].slice(-2).map((a) => a.textContent?.trim()));
+  expect(lastTwo).toEqual([`Wróć do randki i oceń ${candidate}`, 'Zobacz wersję poprawioną']);
   await page.goto(fixed);
   await expect(page.getByRole('link', { name: `Wróć do randki ${date}`, exact: true })).toHaveAttribute('href', `/dates/${slug}#test-${id}`);
   await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', test);
