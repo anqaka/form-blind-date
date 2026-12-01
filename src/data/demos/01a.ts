@@ -9,8 +9,8 @@ import { contactTexts } from './01-contact';
 export const texts = {
   h1: contactTexts.h1,
   context: 'Pan Kontakt prosi o wiadomość.',
-  /** Test version only: sending an empty form (4.2, D-055). A consequence of the bug, like 1C's „opcja 2”. */
-  emptyMessage: 'Pusto? Trudno pisać, gdy nikt się nie przedstawił.',
+  /** Both versions: sending an empty form (4.1). The same on both, so the twins differ only in the labels. */
+  emptyMessage: 'Pusto? Napisz choć kilka słów.',
 };
 
 /** 4.4 Kroki testera („Co sprawdzić”): the same list on both pages, „Narzędzia” first (D-055). */

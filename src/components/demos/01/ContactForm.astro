@@ -9,8 +9,8 @@
  *   - "placeholder": only a placeholder with the label text, in the default placeholder colour (1B, test version).
  * - `obligatory` (1E): „ *” in the labels of obligatory fields and `required` (native validation).
  * - `explainObligatory` (1E): „* oznacza pole obowiązkowe” before the first field, the one difference in 1E.
- * - `emptyMessage` (1A, test version, D-055): said instead of „Wiadomość wysłana…” when every field is
- *   empty. A consequence of the bug (nobody knows what to write), not validation: nothing is required.
+ * - `emptyMessage` (1A, both versions): said instead of „Wiadomość wysłana…” when every field is
+ *   empty (after trimming spaces). Not validation: nothing is required, focus stays on the button.
  *
  * Sending is intercepted: the status region (present from page load) says „Wiadomość wysłana…”,
  * focus stays on the button. Nothing leaves the browser.

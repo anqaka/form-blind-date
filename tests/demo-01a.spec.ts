@@ -26,23 +26,17 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     await expect(button).toBeFocused();
     expect(page.url()).not.toContain('?');
   });
+
+  test(`${path}: an empty form (4.1) says „Pusto? Napisz choć kilka słów.” (spaces count as empty), focus stays on the button`, async ({ page }) => {
+    await page.goto(path);
+    await page.locator('#imie').fill('   ');
+    const button = page.getByRole('button', { name: 'Wyślij wiadomość' });
+    await button.click();
+    await expect(page.getByRole('status')).toHaveText('Pusto? Napisz choć kilka słów.');
+    await expect(button).toBeFocused();
+    await expect(page.locator('[required]')).toHaveCount(0);
+  });
 }
-
-test('test version (4.2): an empty form says „Pusto? Trudno pisać, gdy nikt się nie przedstawił.” (spaces count as empty)', async ({ page }) => {
-  await page.goto(TEST);
-  await page.locator('#imie').fill('   ');
-  const button = page.getByRole('button', { name: 'Wyślij wiadomość' });
-  await button.click();
-  await expect(page.getByRole('status')).toHaveText('Pusto? Trudno pisać, gdy nikt się nie przedstawił.');
-  await expect(button).toBeFocused();
-});
-
-test('corrected version: an empty form is sent as usual (no validation, no empty-form message)', async ({ page }) => {
-  await page.goto(FIXED);
-  await page.getByRole('button', { name: 'Wyślij wiadomość' }).click();
-  await expect(page.getByRole('status')).toHaveText('Wiadomość wysłana. Pan Kontakt odpisze… kiedyś.');
-  await expect(page.locator('[required]')).toHaveCount(0);
-});
 
 test('test version: the bug (4.2): three fields without any name', async ({ page }) => {
   await page.goto(TEST);
@@ -66,8 +60,7 @@ test('corrected version (4.3): visible labels above the fields, linked with for'
 });
 
 test('only one bug: without the labels, the corrected page is the test page („Zasady dem” 1 and 2)', async ({ page }) => {
-  // The empty-form message is a consequence of the bug (4.2), so it is set aside like the labels.
-  const test_ = await mainHtml(page, TEST, (main) => main.querySelector('[data-empty-message]')?.removeAttribute('data-empty-message'));
+  const test_ = await mainHtml(page, TEST);
   const fixed = await mainHtml(page, FIXED, (main) => main.querySelectorAll('[data-demo-01-contact] label').forEach((l) => l.remove()));
   expect(fixed).toBe(test_);
 });

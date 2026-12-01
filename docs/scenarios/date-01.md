@@ -147,12 +147,14 @@ Opcje: Rano · Po południu · Wieczorem. Pytanie: **„Kiedy możemy się spotk
 - `h1`: „Napisz do Pana Kontakta”
 - Kontekst (obie wersje): „Pan Kontakt prosi o wiadomość.”
 - Formularz z 3.2.
+- Wysłanie **pustego** formularza (wszystkie pola puste po przycięciu spacji), w obu wersjach identycznie: region statusu pokazuje **„Pusto? Napisz choć kilka słów.”** zamiast „Wiadomość wysłana…”. Fokus zostaje na przycisku. Formularz z dowolnym wpisem: „Wiadomość wysłana…” jak wszędzie. Bez walidacji pól.
 
 > 🔧 Notatka dla zespołu: wcześniej wersja do testu miała inny kontekst („…Spróbuj zgadnąć, czego od Ciebie chce.”). Para bliźniaków ma identyczną treść, więc obie wersje dostały ten sam, neutralny kontekst. Zaakceptowane przez PO (2026-11-30).
 
+> 🔧 Notatka dla zespołu: wcześniej komunikat o pustym formularzu („Pusto? Trudno pisać, gdy nikt się nie przedstawił.”) był tylko w wersji do testu, a wersja poprawiona mówiła „Wiadomość wysłana…”. To była druga różnica między bliźniakami, więc obie wersje dostały ten sam komunikat. Zmienione na prośbę PO (2026-12-01).
+
 ### 4.2 Zła wersja (`/demo/01/1a`)
 - **Błąd:** trzy pola **bez etykiet**: brak `label`, `aria-label`, `aria-labelledby`, `title` i `placeholder`. Wizualnie trzy puste ramki jedna pod drugą.
-- Wysłanie **pustego** formularza (wszystkie pola puste po przycięciu spacji): region statusu pokazuje **„Pusto? Trudno pisać, gdy nikt się nie przedstawił.”** zamiast „Wiadomość wysłana…”. Formularz z dowolnym wpisem: „Wiadomość wysłana…” jak wszędzie. To skutek błędu (jak „Zapisano: opcja 2” w 1C), więc wersja poprawiona tego komunikatu nie ma. Bez walidacji pól.
 
 ### 4.3 Dobra wersja (`/demo/01/1a-fixed`)
 - Widoczne etykiety z 3.2 nad polami, powiązane przez `<label for>`.
