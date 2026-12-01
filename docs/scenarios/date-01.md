@@ -1,9 +1,11 @@
 # Scenariusz: Randka 1, „Nie przedstawił się”
 
-Status: **PACZKA A, w budowie** (gałąź `feat/date-01`) · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-052, D-053, D-055 · Poprawka wytycznych: P-10 (przyjęta, D-053)
+Status: **PACZKA A, w budowie** (gałąź `feat/date-01`) · Odczyty: **z testów PO, ujednolicone** (1A–1C, 1E dobra; D-061)
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-052, D-053, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-062 · Poprawki wytycznych: P-10 (przyjęta, D-053), P-14 (przyjęta, D-062)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
+>
+> **Słowa angielskie (D-057):** placeholder (także postać Placeholder, bez odmiany), ghosting, DevTools, VoiceOver, TalkBack, WAVE, axe DevTools, ARC Toolkit i tytuł „Labeling Controls” mają na stronie `lang="en"`.
 >
 > **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 
@@ -67,7 +69,7 @@ Nagłówek karty: „Test 1A: Jak masz na imię?” (tak samo 1B–1E). Pytanie:
 
 #### 2.5.1 Podpowiedź „skaner dostępności” (D-055)
 
-Przycisk „?” o nazwie „Co to jest skaner dostępności?” po słowach „skaner dostępności” / „skanery dostępności” (strona randki, linia „Narzędzia”; test 1A, „Co sprawdzić”). Tekst podpowiedzi:
+Przycisk „?” o nazwie „Co to jest skaner dostępności?” po słowach „skaner dostępności” / „skanery dostępności” (strona randki, linia „Narzędzia”; testy 1A–1D, „Co sprawdzić”). Tekst podpowiedzi:
 
 > Narzędzia automatyczne sprawdzające dostępność. Nie podajemy tutaj konkretnego narzędzia, ponieważ wszystkie działają podobnie. Użyj tego, które lubisz najbardziej, może być w formie wtyczki do przeglądarki, np. axe DevTools, ARC Toolkit, WAVE itd. Jeśli nie wiesz, czego użyć, sprawdź link „Narzędzia” w stopce.
 
@@ -83,11 +85,10 @@ Przycisk „?” o nazwie „Co to jest skaner dostępności?” po słowach „
 ### 2.6 Werdykt Ally (ogólny)
 
 - 🚩 **Czerwona flaga:** pole nie ma etykiety, opcja do wyboru nie ma etykiety, etykieta nie jest widoczna albo jako etykieta służy placeholder.
-- 🟡 **Żółta flaga (do weryfikacji):** brakuje informacji o tym, co oznacza oznaczenie pól obowiązkowych.
+- 🟡 **Żółta flaga:** brak nazwy grupy odpowiednio do niej przypiętej przy przyciskach opcji i polach wyboru, brak wytłumaczenia oznaczenia pól obowiązkowych.
+- 💬 **Do przegadania:** nie ma tu co przegadywać, albo istnieje etykieta, albo nie. Błędy marginalne raczej nie występują w przypadku obszaru „Etykieta obecna”.
 
-Według wytycznych prawie każdy problem w tym obszarze jest krytyczny. Wyjątek to brak wyjaśnienia oznaczenia pól obowiązkowych.
-
-🔧 Notatka dla zespołu: żółta flaga to przyjęta poprawka P-10 (D-053), zgodna z randką 4 („brakuje informacji o polach obowiązkowych” = Znaczący). Dopisek „(do weryfikacji)” jest widoczny na stronie, na prośbę PO.
+🔧 Notatka dla zespołu: żółta flaga to przyjęte poprawki P-10 (D-053, gwiazdki, zgodnie z randką 4: „brakuje informacji o polach obowiązkowych” = Znaczący) i P-14 (D-062, nazwa grupy). Bez dopisku „(do weryfikacji)” i bez zdania pod flagami (D-062).
 
 ### 2.7 Ściąga
 
@@ -117,9 +118,9 @@ Według wytycznych prawie każdy problem w tym obszarze jest krytyczny. Wyjątek
 - Baner wersji poprawionej: „**Wersja poprawiona.** Tak powinno to działać.”
 - Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
 - Po formularzu: zwinięta sekcja „Co sprawdzić” z krokami testera (ta sama lista na obu wersjach, D-044) i zwinięta sekcja „Co mówi czytnik ekranu” z odczytem tej wersji (D-036).
-- Odczyty: wersja do testu pokazuje tylko kolumnę „Zła wersja”, wersja poprawiona tylko kolumnę „Dobra wersja”, bez tych nazw, z dopiskiem „Przybliżony odczyt, do weryfikacji”. Wiersze z „nie dotyczy” pomijamy.
-- Na dole link do drugiej wersji (D-040): „Zobacz wersję poprawioną” (ikona zaznaczenia w kółku) na wersji do testu, „Zobacz wersję do testu” (ikona lupy) na wersji poprawionej.
-- Tylko na wersji do testu, na samym końcu: „Wróć do randki i oceń kandydata” (bez ikony), prowadzi do grupy „Twój werdykt” tego testu (D-042).
+- Odczyty: wersja do testu pokazuje tylko kolumnę „Zła wersja”, wersja poprawiona tylko kolumnę „Dobra wersja”, bez tych nazw. Pod nagłówkiem sekcji linia „Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.” (D-061). Wiersze z „nie dotyczy” pomijamy. Wiersz dla jednego czytnika (np. „TalkBack”) ma w danych platformę, ale bez dopisku „(Twoja platforma)” (D-058).
+- Tylko na wersji do testu, na dole jako pierwszy link (D-060): „Wróć do randki i oceń kandydata” (bez ikony), prowadzi do grupy „Twój werdykt” tego testu (D-042).
+- Pod nim link do drugiej wersji (D-040): „Zobacz wersję poprawioną” (ikona zaznaczenia w kółku) na wersji do testu, „Zobacz wersję do testu” (ikona lupy) na wersji poprawionej.
 
 ### 3.2 Formularz „Napisz do mnie” (1A, 1B, 1E)
 
@@ -165,7 +166,7 @@ Ta sama lista na obu stronach.
 
 1. **Narzędzia:**
    1. W DevTools (panel Accessibility) sprawdź „Nazwę” każdego pola.
-   2. Uruchom skaner dostępności (z podpowiedzią, 2.5.1) i zanotuj, co zgłasza.
+   2. Uruchom skaner dostępności (z podpowiedzią, 2.5.1) i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet.
 2. **Mysz:**
    1. Spójrz na formularz. Czy wiesz, co wpisać w każde pole?
    2. Kliknij w każde pole po kolei i zanotuj, czy coś mówi Ci, czego dotyczy.
@@ -177,11 +178,13 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** przejdź Tabem przez pola i zanotuj, co słychać przy każdym z nich.
    3. **TalkBack:** przesuwaj palcem w prawo przez pola i zanotuj, co TalkBack ogłasza przy każdym z nich.
 
-### 4.5 Oczekiwany wynik (≈)
+### 4.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Przejście przez pola | ≈ „Pole edycji, puste” trzy razy (przy obszarze tekstowym ≈ „Pole edycji, wiele wierszy”) | ≈ „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wiele wierszy” |
+| Przejście przez pola | „Pole edycji, puste” dwa razy, potem „Pole edycji, wielowierszowe, puste” | „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe” |
+
+> 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-01), ujednolicone (D-061).
 
 > 🔧 Notatka dla zespołu: oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa” w drzewie dostępności jest pusta, skaner zgłasza błąd „Elementy formularza muszą mieć etykiety”. Wersja poprawiona: „Nazwa” każdego pola to tekst etykiety, skaner nie zgłasza błędu.
 
@@ -203,7 +206,9 @@ Ta sama lista na obu stronach.
 
 ### 5.1 Wspólne elementy
 - `h1`: „Napisz do Pana Kontakta”
-- Kontekst: „Pan Kontakt przysłał kolegę, Placeholdera, żeby się za niego przedstawił.”
+- Kontekst: „Pan Kontakt przysłał kolegę Placeholder, żeby się za niego przedstawił.”
+
+> 🔧 Notatka dla zespołu: wcześniej „kolegę, Placeholdera”. Imię postaci jest angielskie (`lang="en"`), więc się nie odmienia (D-057).
 - Formularz z 3.2.
 
 ### 5.2 Zła wersja (`/demo/01/1b`)
@@ -219,6 +224,8 @@ Ta sama lista na obu stronach.
 
 1. **Narzędzia:**
    1. Sprawdź kontrast tekstu w pustym polu (np. w DevTools albo narzędziem do kontrastu).
+   2. W DevTools (panel Accessibility) sprawdź „Nazwę” każdego pola.
+   3. Uruchom skaner dostępności (z podpowiedzią, 2.5.1) i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet.
 2. **Mysz:**
    1. Kliknij pole „Twoje imię”, wpisz coś i kliknij następne pole. Wróć wzrokiem: czy wiesz, co to było za pole?
    2. Wypełnij wszystkie pola, a potem sprawdź, czy da się poznać przeznaczenie każdego z nich.
@@ -231,18 +238,21 @@ Ta sama lista na obu stronach.
    3. **TalkBack:** przesuwaj palcem przez puste pola, wypełnij jedno na klawiaturze ekranowej i wróć do niego. Zanotuj, co słychać w obu przypadkach.
    4. Niezależnie od tego, co słychać, spójrz na ekran: czy przy wypełnionym polu widać, czego dotyczy?
 
-### 5.5 Oczekiwany wynik (≈)
+### 5.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Puste pole | część czytników odczyta placeholder jako nazwę, np. ≈ „Twoje imię, pole edycji”. Odczyt zależy od czytnika i przeglądarki | ≈ „Twoje imię, pole edycji” |
-| Wypełnione pole | wizualnie znika jakakolwiek informacja o przeznaczeniu pola | etykieta jest widoczna i odczytywana niezależnie od tego, czy pole jest puste |
+| NVDA i VoiceOver (Chrome) | „Twoje imię, pole edycji, puste” | nie dotyczy |
+| TalkBack (platforma: Android) | „Twoje imię, pole edycji, wykryto tekst Twoje imię” | nie dotyczy |
+| Puste pole | nie dotyczy | „Twoje imię, pole edycji” |
+
+> 🔧 Notatka dla zespołu: odczyty wersji do testu z testów PO (2026-12-01), ujednolicone (D-061). NVDA i VoiceOver czytają placeholder jako nazwę pola. Wiersz „Wypełnione pole” usunięty, bo opisywał ekran, a nie czytnik. Nagłówek wiersza na stronie to sama nazwa czytnika („TalkBack”), platforma jest tylko w danych.
 
 🔧 Notatka dla zespołu: przeglądarki Chromium zwykle używają placeholdera jako nazwy zastępczej, więc czytnik może „brzmieć dobrze”. Lekcja dla testera: **ten błąd łatwo przeoczyć, testując tylko czytnikiem**. Trzeba też patrzeć. Stąd ramka przy werdykcie (5.6).
 
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** jako etykieta używany jest placeholder.
-- Ramka „Z życia audytora” przy werdykcie (w sekcji „Werdykt swatki Ally”): **„Czytnik może tu brzmieć poprawnie, bo przeglądarka użyje placeholdera jako nazwy. Dlatego ten błąd łatwo przeoczyć, testując tylko ze słuchu. Patrz też na ekran.”**
+- Ramka „Z życia audytora” przy werdykcie (w sekcji „Werdykt swatki Ally”): **„Czytnik może tu brzmieć poprawnie, bo przeglądarka użyje elementu placeholder jako nazwy. Dlatego ten błąd łatwo przeoczyć, testując tylko ze słuchu. Patrz też na ekran.”**
 
 **Komentarz Ally:** „Placeholder zniknął przy pierwszym słowie. Ghosting w formularzach boli tak samo jak na randkach.”
 
@@ -272,22 +282,28 @@ Ta sama lista na obu stronach.
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. W DevTools (panel Accessibility) sprawdź nazwę każdej opcji.
+   2. Uruchom skaner dostępności (z podpowiedzią, 2.5.1) i sprawdź, czy zgłasza błędy dotyczące opcji i ich etykiet.
+2. **Mysz:**
    1. Spójrz na opcje. Czy wiesz, co oznacza każda z nich? Czy bez ikon też byłoby to jasne?
    2. Kliknij jedną opcję i „Zapisz”. Zanotuj, co pokazuje komunikat.
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do grupy i poruszaj się strzałkami między opcjami.
    2. Zanotuj, czy przy każdej opcji widać, co się wybiera.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** wejdź Tabem w grupę i poruszaj się strzałkami. Zanotuj, co czytnik ogłasza przy każdej opcji.
    2. **VoiceOver:** wejdź Tabem w grupę i poruszaj się strzałkami. Zanotuj, co słychać przy każdej opcji.
    3. **TalkBack:** przesuwaj palcem w prawo przez opcje. Zanotuj, co TalkBack ogłasza przy każdej z nich.
 
-### 6.5 Oczekiwany wynik (≈)
+### 6.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w grupę | ≈ „Jak wolisz się kontaktować?, grupa. Przycisk opcji, niezaznaczony, 1 z 3.” Bez nazwy opcji | ≈ „Jak wolisz się kontaktować?, grupa. Telefon, przycisk opcji, niezaznaczony, 1 z 3.” |
+| NVDA (platforma: Windows) | „Jak wolisz się kontaktować?, grupa, przycisk opcji, nieoznaczony, 1 z 3, przycisk opcji, oznaczony, 2 z 3…” | „Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…” |
+| VoiceOver (platforma: macOS) | „Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…” | „Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…” |
+
+> 🔧 Notatka dla zespołu: prawdziwe odczyty z testów PO (2026-12-01), słowa bez zmian („nieoznaczony”, „oznaczony”, „zaznaczone”). Pierwsza opcja nie jest wybrana, druga zostaje wybrana po przejściu strzałką. Brak wiersza TalkBack (do uzupełnienia, sekcja 9).
 
 ### 6.6 Werdykt
 - 🚩 **Czerwona flaga:** opcja do wyboru nie ma etykiety.
@@ -321,28 +337,31 @@ Ta sama lista na obu stronach.
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. W DevTools (panel Accessibility) sprawdź nazwę grupy opcji.
+   2. Uruchom skaner dostępności (z podpowiedzią, 2.5.1) i sprawdź, czy zgłasza błędy dotyczące grupy opcji.
+2. **Mysz:**
    1. Spójrz na opcje. Czy wiesz, czego dotyczy wybór („Rano” czego)?
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pierwszej opcji i poruszaj się strzałkami.
    2. Zanotuj, czy widać pytanie, na które odpowiadasz.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** wejdź Tabem w grupę. Zanotuj, czy czytnik ogłasza nazwę grupy przed pierwszą opcją.
    2. **VoiceOver:** wejdź Tabem w grupę. Zanotuj, czy słychać nazwę grupy przed pierwszą opcją.
    3. **TalkBack:** przesuń palcem do pierwszej opcji. Zanotuj, czy TalkBack ogłasza nazwę grupy.
 
-### 7.5 Oczekiwany wynik (≈)
+### 7.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w grupę | ≈ „Rano, przycisk opcji, niezaznaczony, 1 z 3.” Bez nazwy grupy | ≈ „Kiedy możemy się spotkać?, grupa. Rano, przycisk opcji, niezaznaczony, 1 z 3.” |
+| Wejście w grupę | „Rano, przycisk opcji, niezaznaczony, 1 z 3.” Bez nazwy grupy | „Kiedy możemy się spotkać?, grupa. Rano, przycisk opcji, niezaznaczony, 1 z 3.” |
 
 ### 7.6 Werdykt
-- 🚩 **Czerwona flaga:** etykieta grupy nie jest widoczna (i nie ma jej w kodzie).
+- 🟡 **Żółta flaga:** grupa opcji nie ma widocznej nazwy ani nazwy w kodzie. Opcje mają podpisy i działają, ale pytanie trzeba zgadywać z kontekstu.
 
 **Komentarz Ally:** „»To kiedy?« bez pytania to jak zaproszenie bez daty i miejsca. Brzmi miło, ale nikt nie wie, na co się zgadza.”
 
-🔧 Notatka dla zespołu: przypadek, gdy pytanie **jest widoczne**, ale nie jest powiązane z grupą w kodzie, należy do randki 4 (🟡 żółta flaga według wytycznych).
+🔧 Notatka dla zespołu: wcześniej 🚩 czerwona flaga. Teraz 🟡 żółta flaga według przyjętej poprawki P-14 (D-062). Przypadek, gdy pytanie **jest widoczne**, ale nie jest powiązane z grupą w kodzie, należy do randki 4 (test 4D, też 🟡 żółta flaga według wytycznych). Różnica: w 1D pytania brakuje wszystkim, a w 4D tylko osobom korzystającym z czytnika ekranu.
 
 ### 7.7 Kryteria akceptacji testu
 - [ ] Opcje w obu wersjach identyczne i podpisane.
@@ -379,11 +398,13 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** czytaj od początku formularza (VO + strzałka w prawo). Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak VoiceOver odczytuje „*”.
    3. **TalkBack:** przesuwaj palcem w prawo od początku formularza. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki.
 
-### 8.5 Oczekiwany wynik (≈)
+### 8.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Od początku formularza | ≈ „Twoje imię gwiazdka, pole edycji, wymagane”. Czytnik powie „wymagane”, ale osoba patrząca nie dostaje wyjaśnienia gwiazdki | ≈ „* oznacza pole obowiązkowe”, potem ≈ „Twoje imię gwiazdka, pole edycji, wymagane” |
+| Od początku formularza | „Twoje imię gwiazdka, pole edycji, wymagane”. Czytnik powie „wymagane”, ale osoba patrząca nie dostaje wyjaśnienia gwiazdki | „gwiazdka oznacza pole obowiązkowe”, potem „Twoje imię, gwiazdka, pole edycji, wymagane” |
+
+> 🔧 Notatka dla zespołu: odczyt wersji poprawionej z testów PO (2026-12-01), ujednolicony (D-061).
 
 ### 8.6 Werdykt
 - 🟡 **Żółta flaga:** brakuje informacji o tym, co oznacza oznaczenie pól obowiązkowych.
@@ -399,6 +420,7 @@ Ta sama lista na obu stronach.
 ## 9. Po pilocie: do uzupełnienia
 
 - [ ] zweryfikowane transkrypcje dla 3 zestawów,
+- [ ] odczyt TalkBack w 1C (obie wersje),
 - [ ] jak każdy zestaw odczytuje placeholder w 1B (jako nazwę, opis, czy wcale),
 - [ ] czy czytniki odczytują znak „*” w etykiecie i jak,
 - [x] decyzja o P-10 (krytyczność 1E): 🟡 żółta flaga, D-053.

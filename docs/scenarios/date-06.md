@@ -107,9 +107,9 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 - Baner wersji poprawionej: „**Wersja poprawiona.** Tak powinno to działać.”
 - Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
 - Na dole: zwinięta sekcja `<details>` „Co sprawdzić” z krokami testera danej sceny i zwinięta sekcja „Co mówi czytnik ekranu” z odczytem tej wersji (D-036).
-- Odczyty na stronach demo: wersja do testu pokazuje tylko odczyty z kolumny „Zła wersja”, wersja poprawiona tylko z kolumny „Dobra wersja”, bez tych nazw. 6D ma jedną wersję, więc pokazuje wszystkie swoje odczyty (7.4). Wiersze z „nie dotyczy” pomijamy. Wiersz, który dotyczy jednej platformy, ma tę platformę zapisaną (pole `platform`) i dopisek „(Twoja platforma)”, gdy to platforma testera. Przypisanie wierszy: patrz notatki przy 4.5, 5.5 i 6.5.
-- Na samym dole link do drugiej wersji (D-040): na wersji poprawionej „Zobacz wersję do testu” (z ikoną lupy), na wersji do testu „Zobacz wersję poprawioną” (z ikoną zaznaczenia w kółku). 6D nie ma wersji poprawionej, więc nie ma tego linku.
-- Tylko na wersji do testu (6A–6C i 6D), na samym końcu: link „Wróć do randki i oceń kandydata” (bez ikony). Prowadzi do grupy „Twój werdykt” tego testu na stronie randki (D-042).
+- Odczyty na stronach demo: wersja do testu pokazuje tylko odczyty z kolumny „Zła wersja”, wersja poprawiona tylko z kolumny „Dobra wersja”, bez tych nazw. 6D ma jedną wersję, więc pokazuje wszystkie swoje odczyty (7.4). Wiersze z „nie dotyczy” pomijamy. Wiersz, który dotyczy jednej platformy, ma tę platformę zapisaną (pole `platform`), bez dopisku „(Twoja platforma)” (D-058). Pod nagłówkiem sekcji linia „Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.” (D-061). Przypisanie wierszy: patrz notatki przy 4.5, 5.5 i 6.5.
+- Tylko na wersji do testu (6A–6C i 6D), na dole jako pierwszy link (D-060): „Wróć do randki i oceń kandydata” (bez ikony). Prowadzi do grupy „Twój werdykt” tego testu na stronie randki (D-042).
+- Pod nim link do drugiej wersji (D-040): na wersji poprawionej „Zobacz wersję do testu” (z ikoną lupy), na wersji do testu „Zobacz wersję poprawioną” (z ikoną zaznaczenia w kółku). 6D nie ma wersji poprawionej, więc nie ma tego linku.
 
 ### 3.2 Propozycje weekendu (6A)
 

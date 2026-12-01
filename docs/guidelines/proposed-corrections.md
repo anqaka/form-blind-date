@@ -3,7 +3,7 @@
 Status: **PROPONOWANE**, czekają na akceptację PO (decyzja O-003).
 Oryginał wytycznych: `forms-audit.md` (bez zmian).
 
-Do czasu akceptacji strona korzysta z oryginalnych opisów. Wyjątki: poprawka P-01, którą obejmuje decyzja D-013, i przyjęta poprawka P-10 (D-053).
+Do czasu akceptacji strona korzysta z oryginalnych opisów. Wyjątki: poprawka P-01, którą obejmuje decyzja D-013, i przyjęte poprawki P-10 (D-053) i P-14 (D-062).
 
 🔧 Notatka dla zespołu: P-11 i P-12 (randka 8) są opisane w `scenarios/date-08.md`, ale nie ma ich jeszcze w tej tabeli.
 
@@ -19,3 +19,4 @@ Do czasu akceptacji strona korzysta z oryginalnych opisów. Wyjątki: poprawka P
 | P-08 | Podczas wprowadzania danych | Brak wzmianki, że **automatyczne przenoszenie fokusa** podczas wpisywania (np. pola daty, kodu) to też zmiana kontekstu. | Dodać punkt w „Jak testować?”: „Wpisz wartość w polu podzielonym na części (data, kod). Fokus nie może sam przeskakiwać do kolejnego pola bez uprzedzenia.” | 6 |
 | P-09 | (ogólne) Krytyczność a platformy | Brak reguły, gdy krytyczność zależy od platformy. | Dopisać zasadę z decyzji O-001 po jej przyjęciu. | 6 i kolejne |
 | P-10 | Etykieta obecna | Brak wyjaśnienia, co oznacza gwiazdka przy polach obowiązkowych, nie ma przypisanej krytyczności w tym obszarze (w obszarze „Etykieta i instrukcje zdefiniowane programistycznie” to Znaczący). | Dopisać w Znaczącym: „Brakuje informacji o tym, co oznacza oznaczenie pól obowiązkowych.” **Przyjęta: D-053** (randka 1, test 1E: 🟡 żółta flaga). | 1 |
+| P-14 | Etykieta obecna | Brak etykiety grupy przycisków opcji lub pól wyboru (gdy same opcje są podpisane) nie ma przypisanej krytyczności w tym obszarze. | Dopisać w Znaczącym: „Grupa przycisków opcji lub pól wyboru nie ma etykiety grupy (opcje są podpisane).” **Przyjęta: D-062** (randka 1, test 1D: 🟡 żółta flaga). | 1 |

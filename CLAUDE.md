@@ -28,7 +28,7 @@ Buduj tylko randki z bieżącej paczki i tylko tę, o którą prosi PO. Kolejną
 - **Node 26** (wersja na komputerze Product Ownera). Wpisz `26` do `.nvmrc` i ustaw tę samą wersję dla Netlify w `netlify.toml` (`NODE_VERSION`), żeby lokalnie i na Netlify budowało się na tym samym Node. Wersję pnpm w polu `packageManager` ustaw na zainstalowaną lokalnie (`pnpm --version`).
 - **Skrypty i wyspy Vue (D-030):**
   - **Domyślnie TypeScript w `<script>` komponentów Astro.**
-  - **Vue (wyspy) z umiarem**, tylko dla interfejsu aplikacji ze stanem współdzielonym albo dynamicznie renderowanymi listami: werdykty testera z porównaniem, ustawienie platformy, później bilans randek. Inne frameworki (React, Svelte…) nie.
+  - **Vue (wyspy) z umiarem**, tylko dla interfejsu aplikacji ze stanem współdzielonym albo dynamicznie renderowanymi listami: werdykty testera z porównaniem, później bilans randek. Inne frameworki (React, Svelte…) nie.
   - **Dema formularzy zawsze bez frameworka**, w czystym DOM, bo muszą dokładnie odtwarzać zachowanie (fokus, regiony live, kolejność w DOM).
   - **Walidacja w demach: własny kod**, bez bibliotek.
   - **Zanim dodasz Vue**, wyjaśnij Product Ownerowi, dlaczego jest potrzebne i dlaczego zwykły `<script>` nie wystarczy.
@@ -65,10 +65,9 @@ src/
   components/
     Verdict.astro                # werdykt flagowy (także osobny dla każdej platformy)
     TestSteps.astro              # „Jak sprawdzić?” / zwinięte „Co sprawdzić”
-    YourTurn.astro               # „Twoja kolej”: platforma, karty testów, czyszczenie
+    YourTurn.astro               # „Twoja kolej”: karty testów, czyszczenie
     SceneCard.astro              # karta testu: „Wersja do testu”, „Twój werdykt”, „Werdykt swatki Ally”
     TesterVerdict.astro          # „Twój werdykt” + „Porównaj z Ally”
-    PlatformSetting.astro        # „Na czym testujesz?”
     DemoLinkList.astro           # linki do dem z ikonami (wersja do testu / poprawiona)
     Icon.astro, IconLink.astro   # ikony SVG (Lucide) przy linkach
     DemoReadings.astro           # „Co mówi czytnik ekranu” na stronach demo
@@ -77,7 +76,7 @@ src/
     demos/ReloadNotice.astro     # komunikat po przeładowaniu w wersji do testu (nie region na żywo)
     demos/06/*.astro             # formularze testów 6A–6D (wspólne dla obu wersji)
   data/demos/                    # teksty i dane dem (06a.ts…), demoPage.ts
-  scripts/testerStore.ts         # platforma i werdykty testera w localStorage
+  scripts/testerStore.ts         # werdykty testera w localStorage (bez platformy, D-058)
   pages/
     index.astro
     dates/index.astro
@@ -102,6 +101,10 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Ikony (D-039): SVG w obrysie, w kolorze tekstu, `aria-hidden="true"` i `focusable="false"`, zawsze obok tekstu, nigdy zamiast niego; emoji tylko dla flag. Ta sama ikona zawsze znaczy to samo: lupa = link do wersji do testu, zaznaczenie w kółku = link do wersji poprawionej, strzałka w lewo = link powrotu, kwadrat ze strzałką wychodzącą w prawo w górę (Lucide `external-link`) = link zewnętrzny.
 - **Linki zewnętrzne (D-049):** zawsze przez komponent `ExternalLink`: `target="_blank"` z `rel="noopener"`, ikona „link zewnętrzny” na końcu linku (po tekście) (`aria-hidden="true"`, `focusable="false"`), ukryty tekst „ (otwiera się w nowej karcie)” po widocznym tekście (nazwa dostępna zaczyna się od widocznego tekstu) i podpowiedź „Otwiera się w nowej karcie” przy najechaniu i fokusie (znika po Esc, nie zasłania linku). Nigdy zwykłe `<a>` do innej domeny.
 - `@media print` dla stron randek (czytelny wydruk bez nawigacji).
+- **Słowa angielskie (D-057):** oznaczaj `lang="en"`, żeby czytnik wymawiał je poprawnie. W tekstach z treści (scenariusze, dane, frontmatter) znacznik `{en:ghosting}`, w Markdownie i w szablonach `<span lang="en">…</span>`.
+  - **Oznaczaj:** słowa angielskie i angielskie nazwy produktów: placeholder (także Placeholder jako imię postaci), ghosting, catfishing (także tytuł randki 4 w nagłówkach), DevTools, Lighthouse, axe DevTools, ARC Toolkit, WAVE, VoiceOver, TalkBack, Voice Access, Colour Contrast Analyser; angielskie tytuły stron w linkach (np. „Labeling Controls”).
+  - **Nie oznaczaj:** skrótowców (NVDA, WCAG, ARIA), kodu (już w `<code>`), słów, które weszły do polszczyzny (e-mail, newsletter, SMS), marek obecnych w codziennej polszczyźnie (Chrome, Windows, Android, macOS, GitHub, LinkedIn).
+  - Placeholder się nie odmienia („kolegę Placeholder”, „elementu placeholder”). Tytułu strony (`<title>`) nie da się oznaczyć częściowo, więc tam bez oznaczenia.
 
 ## Zasady dem (najważniejsze)
 
@@ -113,8 +116,8 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
    - baner (tekstem, nie tylko kolorem): „Wersja do testu. Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.” albo „Wersja poprawiona. Tak powinno to działać.” (D-037),
    - link „Wróć do randki 6” (ze strzałką w lewo jako ikoną), dostępny z klawiatury **przed** formularzem demo, prowadzi do karty testu na stronie randki (D-042),
    - informację: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
-   - na dole link do drugiej wersji (D-040): „Zobacz wersję poprawioną” na wersji do testu, „Zobacz wersję do testu” na wersji poprawionej. Pojedynczy test bez wersji poprawionej (np. 6D) go nie ma.
-   - tylko na wersji do testu, na samym końcu: „Wróć do randki i oceń kandydata” (albo „kandydatkę”, z `candidateLabel`), prowadzi do grupy „Twój werdykt” tego testu (D-042).
+   - tylko na wersji do testu, na dole jako pierwszy link (D-060): „Wróć do randki i oceń kandydata” (albo „kandydatkę”, z `candidateLabel`), prowadzi do grupy „Twój werdykt” tego testu (D-042),
+   - pod nim link do drugiej wersji (D-040): „Zobacz wersję poprawioną” na wersji do testu, „Zobacz wersję do testu” na wersji poprawionej. Pojedynczy test bez wersji poprawionej (np. 6D) go nie ma.
 4. **Nic nie opuszcza przeglądarki.** Formularze wysyłają się metodą GET do tej samej strony albo są przechwytywane w JS.
 5. **Żadnych pułapek klawiaturowych**, także w złych wersjach.
 6. Strony demo mają `<meta name="robots" content="noindex">`.
@@ -122,7 +125,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 8. **Po przeładowaniu w wersji do testu** komunikat (np. „Jedziemy: W góry!”) jest zwykłą treścią strony tuż przed formularzem, **nie regionem na żywo** (D-044).
 9. **Komunikaty o stanie** mówią też, co zmieniło się na stronie, jeśli ta zmiana nie jest ogłaszana inaczej (KS 4.1.3, D-044).
 10. **„Co sprawdzić”** w trzech grupach: Mysz, Klawiatura (bez czytnika ekranu), Czytnik ekranu („NVDA:”, „VoiceOver:”, „TalkBack:”), ta sama lista na obu wersjach (D-044). W testach, które tego wymagają, grupa „Narzędzia” na początku, przed „Mysz” (D-050, D-055).
-11. **Transkrypcje czytnika ekranu** w scenariuszach są przybliżone (oznaczone „≈”). Wyświetlaj je z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki scenariusz nie oznaczy ich jako zweryfikowanych. **Nigdy nie wymyślaj zweryfikowanych odczytów.**
+11. **Odczyty czytnika ekranu** („Co mówi czytnik ekranu”) bez znaku „≈”. Pod nagłówkiem sekcji zawsze jedna linia: „Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.” (D-061). Odczyty bierz ze scenariusza dosłownie. **Nigdy nie wymyślaj odczytów.** Bez dopisku „(Twoja platforma)”: strona nie zna platformy testera (D-058).
 
 ## Ton i treść
 
