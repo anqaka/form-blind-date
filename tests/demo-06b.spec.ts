@@ -135,19 +135,22 @@ test('only one difference between the two versions („Zasady dem” 1 and 2)', 
   expect(await mainHtml(TEST)).toBe(await mainHtml(FIXED));
 });
 
-test('readings: only this version, TalkBack row without „(Twoja platforma)”', async ({ page }) => {
+test('readings (D-064): one row for all screen readers on each version, the PO\'s words', async ({ page }) => {
   await page.goto(TEST);
   const readings = page.locator('[data-demo-readings]');
   await readings.locator('summary').click();
-  await expect(readings).toContainText('VoiceOver: przerywa tekst i czyta tytuł strony');
-  await expect(readings).not.toContainText('potem Tab i ≈ „Dobre jedzenie, pole wyboru, niezaznaczone”');
+  await expect(readings.locator('li')).toHaveCount(1);
+  await expect(readings).toContainText('Po wyborze opcji czytnik zaczyna ogłaszać »Sauna, zaznaczone…«, przerywa i czyta tytuł strony: »Test 6B: Co musi być na miejscu? Wersja do testu…«. Fokus czytnika ustawia się na początku strony. Do opcji »Dobre jedzenie« trzeba wracać kilkoma naciśnięciami Tab.');
   await expect(readings).not.toContainText('Zła wersja');
-  await expect(readings).toContainText('TalkBack');
-  await expect(readings).not.toContainText('Twoja platforma');
+  await expect(readings).not.toContainText('TalkBack');
+  await expect(readings).not.toContainText('≈');
 
   await page.goto(FIXED);
-  await page.locator('[data-demo-readings] summary').click();
-  await expect(page.locator('[data-demo-readings]')).toContainText('potem Tab i ≈ „Dobre jedzenie, pole wyboru, niezaznaczone”');
+  const fixed = page.locator('[data-demo-readings]');
+  await fixed.locator('summary').click();
+  await expect(fixed.locator('li')).toHaveCount(1);
+  await expect(fixed).toContainText('»Sauna, pole wyboru, zaznaczone«, potem Tab i »Dobre jedzenie, pole wyboru, niezaznaczone«.');
+  await expect(fixed).not.toContainText('≈');
 });
 
 test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
