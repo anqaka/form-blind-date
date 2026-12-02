@@ -162,7 +162,8 @@ Ta sama lista na obu stronach.
 | Wejście w pole, NVDA (Windows) i TalkBack (Android) | Data rezerwacji, pole edycji | nie dotyczy |
 | Wejście w pole, VoiceOver (macOS) | Data rezerwacji, edycja tekstu. | nie dotyczy |
 | Wejście w pole, NVDA (Windows) | nie dotyczy | Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 12 grudnia 2026 roku |
-| Wejście w pole, VoiceOver (macOS) i TalkBack (Android) | nie dotyczy | Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
+| Wejście w pole, VoiceOver (macOS) | nie dotyczy | Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
+| Wejście w pole, TalkBack (Android) | nie dotyczy | Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
 | (jeden wiersz dla wszystkich czytników) | Format poznajesz dopiero z komunikatu błędu. | nie dotyczy |
 
 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063). Czytniki grupują się inaczej w obu wersjach, stąd „nie dotyczy”.
