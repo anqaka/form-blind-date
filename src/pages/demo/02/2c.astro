@@ -1,0 +1,28 @@
+---
+/** Test 2C „Na samym dole strony”, wersja do testu (docs/scenarios/date-02.md, section 6). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import ReservationForm from '../../../components/demos/02/ReservationForm.astro';
+import ReservationRules from '../../../components/demos/02/ReservationRules.astro';
+import { texts, field, steps } from '../../../data/demos/02c';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('02', '2C', 'test');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="2C"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="test"
+  steps={steps}
+  otherHref={page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 2C „Na samym dole strony”: wersja do testu."
+>
+  <ReservationForm field={field} version="test" />
+  <ReservationRules />
+</DemoLayout>

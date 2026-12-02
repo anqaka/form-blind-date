@@ -1,0 +1,26 @@
+---
+/** Test 2A „Podaj mi datę”, wersja poprawiona (docs/scenarios/date-02.md, section 4). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import ReservationForm from '../../../components/demos/02/ReservationForm.astro';
+import { texts, field, steps } from '../../../data/demos/02a';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('02', '2A', 'fixed');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="2A"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="fixed"
+  steps={steps}
+  otherHref={page.testHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 2A „Podaj mi datę”: wersja poprawiona."
+>
+  <ReservationForm field={field} version="fixed" hint={texts.hint} />
+</DemoLayout>

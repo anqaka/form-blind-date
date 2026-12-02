@@ -1,7 +1,7 @@
 # Scenariusz: Randka 2, „Nie wiem, czego ode mnie oczekujesz”
 
-Status: **PACZKA A, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049
+Status: **PACZKA A, zbudowana i scalona z `main`** (pull request #2, 2026-12-03) · Poprawki po testach PO (2026-12-02, D-066) · Transkrypcje: **2A, 2B i 2C z testów PO** (bez „≈”, D-061, D-063)
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-063, D-066
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -101,16 +101,19 @@ Nagłówek karty: „Test 2A: Podaj mi datę” (tak samo 2B–2C). Pytanie: „
 - Link „Wróć do randki 2” (ze strzałką w lewo jako ikoną), przed formularzem, prowadzi do karty testu (D-042).
 - Banery: „**Wersja do testu.** Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.” / „**Wersja poprawiona.** Tak powinno to działać.”
 - Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
-- Po formularzu: zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tej wersji, z dopiskiem „Przybliżony odczyt, do weryfikacji” (D-036). Wiersze z „nie dotyczy” pomijamy.
-- Na dole: „Zobacz wersję poprawioną” na wersji do testu, „Zobacz wersję do testu” na wersji poprawionej (D-040).
-- Tylko na wersji do testu, na samym końcu: „Wróć do randki i oceń kandydatkę” (bez ikony), prowadzi do grupy „Twój werdykt” tego testu (D-042).
+- Po formularzu: zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tej wersji, z linią „Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.” (D-036, D-061). Wiersze z „nie dotyczy” pomijamy.
+- Tylko na wersji do testu, na dole jako pierwszy link (D-060): „Wróć do randki i oceń kandydatkę” (bez ikony), prowadzi do grupy „Twój werdykt” tego testu (D-042).
+- Pod nim: „Zobacz wersję poprawioną” na wersji do testu, „Zobacz wersję do testu” na wersji poprawionej (D-040).
 
 ### 3.2 Formularz rezerwacji
 - `h1` każdego dema: „Zarezerwuj nam stolik”
-- Każde demo ma jedno pole (temat testu), przycisk **„Zarezerwuj”** i region statusu (obecny od załadowania strony).
-- Komunikaty po wysłaniu są **identyczne w obu wersjach** (test nie dotyczy komunikatów o błędach). Fokus zostaje na przycisku:
-  - poprawnie: „Zarezerwowane: [wartość]”,
-  - niepoprawnie: tekst z kolumny „Komunikat błędu” w tabeli danego testu, powiązany z polem (`aria-describedby`) i ogłoszony w regionie statusu.
+- Każde demo ma jedno pole (temat testu), przycisk **„Zarezerwuj”** i dwa regiony statusu (`role="status"`, obecne od załadowania strony i puste): komunikat o błędzie **pod polem** i komunikat o sukcesie **pod przyciskiem** (D-066).
+- Komunikaty są **identyczne w obu wersjach** (test nie dotyczy komunikatów o błędach). Błędy tylko pod polem, sukces tylko pod przyciskiem:
+  - pole wskazuje region błędu przez `aria-describedby` (po instrukcji, jeśli jest),
+  - po „Zarezerwuj” z poprawną wartością: „Zarezerwowane: [wartość]” w regionie pod przyciskiem,
+  - po „Zarezerwuj” z błędną albo pustą wartością: tekst z wiersza „Komunikat błędu” w tabeli danego testu pod polem, ogłoszony przez region pod polem; pole dostaje `aria-invalid="true"`; stary komunikat o sukcesie znika. Fokus zostaje na przycisku (nie przenosimy go na pole, bo komunikat byłby czytany dwa razy),
+  - po wyjściu z pola z wpisaną, błędną wartością: `aria-invalid="true"` i ten sam komunikat pod polem, ogłoszony przez ten sam region. Puste pole po wyjściu nie dostaje błędu; błąd pustego pola pojawia się dopiero po „Zarezerwuj”,
+  - gdy wartość staje się poprawna (już w trakcie wpisywania): bez `aria-invalid`, komunikat pod polem znika. Opróżnienie pola nie usuwa wyświetlonego błędu.
 
 🔧 Notatka dla zespołu: w złych wersjach komunikat błędu ujawnia format dopiero po fakcie. To celowe, bo pokazuje różnicę między „powiedz wcześniej” (ta randka) a „podpowiedz po błędzie” (randka 9).
 
@@ -123,15 +126,19 @@ Nagłówek karty: „Test 2A: Podaj mi datę” (tak samo 2B–2C). Pytanie: „
 | Element | Wartość |
 |---|---|
 | Kontekst | „Pani Rezerwacja pyta o datę randki.” |
-| Pole | etykieta **„Data rezerwacji”**, `type="text"`, `inputmode="numeric"` |
+| Pole | etykieta **„Data rezerwacji”**, `type="text"`, `inputmode="text"` |
+
+🔧 Notatka dla zespołu: `inputmode="text"` zamiast `numeric` (decyzja PO, 2026-12-01). Klawiatura numeryczna na telefonie zwykle nie ma kropki ani liter, więc nie dałoby się wpisać „12.12.2026” ani „27 listopada”.
 | Poprawny format | DD.MM.RRRR, np. 12.12.2026 (dwie cyfry dnia, dwie miesiąca, cztery roku, kropki) |
-| Komunikat błędu | „Wpisz datę w formacie DD.MM.RRRR, np. 12.12.2026.” |
+| Komunikat błędu | „Wpisz dzień, miesiąc i rok, oddzielone kropkami (DD.MM.RRRR), np. 12.12.2026.” |
 
 ### 4.1 Zła wersja (`/demo/02/2a`)
 - **Błąd:** brak jakiejkolwiek informacji o formacie: bez instrukcji, przykładu i placeholdera.
 
 ### 4.2 Dobra wersja (`/demo/02/2a-fixed`)
-- Pod etykietą, nad polem, instrukcja powiązana przez `aria-describedby`: **„Format: DD.MM.RRRR, np. 12.12.2026”**.
+- Pod etykietą, nad polem, instrukcja powiązana przez `aria-describedby`: **„Wpisz dzień, miesiąc i rok, oddzielone kropkami (DD.MM.RRRR), np. 12.12.2026.”**
+
+🔧 Notatka dla zespołu: format opisany słowami, a zapis symbolami jako uzupełnienie (po testach PO, 2026-12-02). Instrukcja i komunikat błędu mają ten sam tekst.
 
 ### 4.3 Kroki testera
 
@@ -148,16 +155,25 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** przejdź Tabem do pola i zanotuj, czy słychać informację o formacie razem z etykietą.
    3. **TalkBack:** przesuń palcem do pola i zanotuj, czy TalkBack odczytuje informację o formacie razem z etykietą.
 
-### 4.4 Oczekiwany wynik (≈)
+### 4.4 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole | ≈ „Data rezerwacji, pole edycji”. Format poznajesz dopiero z komunikatu błędu | ≈ „Data rezerwacji, pole edycji. Format: DD.MM.RRRR, np. 12.12.2026” |
+| Wejście w pole, NVDA (Windows) i TalkBack (Android) | Data rezerwacji, pole edycji | nie dotyczy |
+| Wejście w pole, VoiceOver (macOS) | Data rezerwacji, edycja tekstu. | nie dotyczy |
+| Wejście w pole, NVDA (Windows) | nie dotyczy | Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 12 grudnia 2026 roku |
+| Wejście w pole, VoiceOver (macOS) | nie dotyczy | Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
+| Wejście w pole, TalkBack (Android) | nie dotyczy | Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
+| (jeden wiersz dla wszystkich czytników) | Format poznajesz dopiero z komunikatu błędu. | nie dotyczy |
+
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063). Czytniki grupują się inaczej w obu wersjach, stąd „nie dotyczy”.
 
 ### 4.5 Werdykt
 - 🚩 **Czerwona flaga:** brakuje jakiejkolwiek informacji o formacie, więc nie da się zgadnąć, czego oczekuje pole.
 
 **Komentarz Ally:** „»Przecież to oczywiste« to najgorsza odpowiedź na randce. Format, który zna tylko jedna strona, nie jest oczywisty.”
+
+**Ramka „Z życia audytora”** (w „Werdykt swatki Ally”, po komentarzu): „Format zapisany samymi symbolami, np. DD.MM.RRRR, czytnik ekranu może przeczytać niezrozumiale. VoiceOver i TalkBack pomijają kropki i czytają »DDMMRRRR«, a wszystkie trzy czytniki czytają przykład »12.12.2026« jako »12 grudnia 2026 roku«. Dlatego format najlepiej opisać słowami, a zapis symbolami dodać jako uzupełnienie.”
 
 ### 4.6 Kryteria akceptacji testu
 - [ ] Walidacja i komunikat błędu identyczne w obu wersjach.
@@ -197,12 +213,15 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.
    3. **TalkBack:** przesuń palcem do pustego pola i posłuchaj. Stuknij dwukrotnie, wpisz cyfrę na klawiaturze ekranowej, zamknij ją i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.
 
-### 5.4 Oczekiwany wynik (≈)
+### 5.4 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Puste pole | część zestawów odczyta placeholder, np. ≈ „Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48” | ≈ „Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200” |
-| Po wpisaniu pierwszej cyfry | wymaganie znika z ekranu i z odczytu | instrukcja zostaje na ekranie i w odczycie |
+| Puste pole, NVDA (Windows) i TalkBack (Android) | Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48 | Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200 |
+| Puste pole, VoiceOver (macOS) | Telefon do potwierdzenia, 9 cyfr, bez spacji, bez +48, telefon | Telefon do potwierdzenia, 9 cyfr, bez spacji i bez +48, np. 600100200, telefon |
+| Po wpisaniu pierwszej cyfry | Wymaganie znika z ekranu i z odczytu części czytników. Tylko TalkBack czyta podpowiedź z placeholdera także przy wpisanej wartości. | Instrukcja zostaje na ekranie i w odczycie. |
+
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063).
 
 ### 5.5 Werdykt
 - 🟡 **Żółta flaga:** informacja o formacie jest, ale znika w trakcie wpisywania i ma słaby kontrast, więc łatwo ją przeoczyć albo zapomnieć.
@@ -230,6 +249,11 @@ Ta sama lista na obu stronach.
 
 ### 6.1 Zła wersja (`/demo/02/2c`)
 - **Błąd:** zasada jest tylko w stopce strony, pod sekcją „Regulamin rezerwacji” (`h2`), po kilku akapitach innego tekstu regulaminu (3 krótkie akapity wypełniacza, np. o godzinach otwarcia i odwoływaniu rezerwacji): „Rezerwacje online przyjmujemy dla 1–6 osób. Większe grupy prosimy o kontakt telefoniczny.”
+- Treść regulaminu (w tej kolejności, zaakceptowana przez PO 2026-12-01):
+  1. „Restauracja jest otwarta od wtorku do niedzieli, w godzinach 12:00–22:00.”
+  2. „Rezerwację możesz odwołać bez opłat najpóźniej 24 godziny przed jej terminem.”
+  3. „Stolik czeka na Was 15 minut od godziny rezerwacji.”
+  4. „Rezerwacje online przyjmujemy dla 1–6 osób. Większe grupy prosimy o kontakt telefoniczny.”
 - Przy polu brak instrukcji.
 
 ### 6.2 Dobra wersja (`/demo/02/2c-fixed`)
@@ -252,11 +276,15 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** przejdź Tabem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
    3. **TalkBack:** przesuń palcem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
 
-### 6.4 Oczekiwany wynik (≈)
+### 6.4 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole | ≈ „Liczba osób, pole edycji”. Zasadę zna tylko ktoś, kto przeczytał regulamin na dole | ≈ „Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.” |
+| Wejście w pole, NVDA (Windows) i TalkBack (Android) | Liczba osób, pole edycji | Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie. |
+| Wejście w pole, VoiceOver (macOS) | Liczba osób, edycja tekstu | Liczba osób. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie. Edycja tekstu |
+| (jeden wiersz dla wszystkich czytników) | Zasadę zna tylko ktoś, kto przeczytał regulamin na dole strony. Informacja przy polu jest ogłaszana dopiero po wpisaniu błędnej wartości. | nie dotyczy |
+
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063).
 
 ### 6.5 Werdykt
 - 💬 **Do przegadania:** informacja jest podana, ale trudno ją znaleźć, bo jest daleko od pola.
@@ -271,6 +299,7 @@ Ta sama lista na obu stronach.
 
 ## 7. Po pilocie: do uzupełnienia
 
-- [ ] zweryfikowane transkrypcje dla 3 zestawów,
-- [ ] jak każdy zestaw odczytuje placeholder w 2B, gdy pole ma etykietę (jako opis czy wcale),
+- [x] odczyty 2A po teście nowej instrukcji (słownie), dla 3 zestawów,
+- [x] odczyty 2B i 2C z testów PO (2026-12-02),
+- [x] jak każdy zestaw odczytuje placeholder w 2B, gdy pole ma etykietę (patrz 5.4),
 - [ ] czy TalkBack odczytuje instrukcję z `aria-describedby` od razu, czy po pauzie.

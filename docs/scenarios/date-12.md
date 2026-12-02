@@ -1,6 +1,6 @@
 # Scenariusz: Randka 12, „Quiz z pamięci na drugiej randce”
 
-Status: **PACZKA D, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane** (bez „”, D-061)
+Status: **PACZKA D, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane** (bez „≈”, D-061)
 Decyzje: D-012, D-014, D-015, D-016, D-021, D-023, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050 · Otwarte: O-007 (12E) · Poprawki wytycznych: P-06, P-07 (**w przeglądzie PO**, do tego czasu oryginalne brzmienie)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
