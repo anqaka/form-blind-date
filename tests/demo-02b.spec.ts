@@ -4,6 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
+import { expectReservationMessages } from './helpers/reservation';
 
 const TEST = '/demo/02/2b';
 const FIXED = '/demo/02/2b-fixed';
@@ -22,27 +23,15 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     await expect(field).toHaveAttribute('autocomplete', 'tel-national');
   });
 
-  test(`${path}: validation identical in both versions (5.6), focus stays on the button`, async ({ page }) => {
-    await page.goto(path);
-    const field = page.getByRole('textbox', { name: 'Telefon do potwierdzenia', exact: true });
-    const button = page.getByRole('button', { name: 'Zarezerwuj' });
-    const status = page.getByRole('status');
-
-    for (const wrong of ['600 100 200', '+48600100200', '60010020', '']) {
-      await field.fill(wrong);
-      await button.click();
-      await expect(status).toHaveText(ERROR);
-      await expect(button).toBeFocused();
-      await expect(page.locator('#telefon-blad')).toBeVisible();
-      await expect(field).toHaveAccessibleDescription(new RegExp(ERROR.replace(/[.+]/g, '\\$&')));
-    }
-
-    await field.fill('600100200');
-    await button.click();
-    await expect(status).toHaveText('Zarezerwowane: 600100200');
-    await expect(button).toBeFocused();
-    await expect(page.locator('#telefon-blad')).toBeHidden();
-    await expect(field).not.toHaveAccessibleDescription(/Numer musi/);
+  test(`${path}: messages identical in both versions (3.2, D-066): error under the field, success under the button`, async ({ page }) => {
+    await expectReservationMessages(page, path, {
+      label: 'Telefon do potwierdzenia',
+      id: 'telefon',
+      wrong: ['600 100 200', '+48600100200', '60010020'],
+      valid: '600100200',
+      error: ERROR,
+      hint: path === FIXED ? HINT : undefined,
+    });
   });
 }
 
@@ -50,7 +39,9 @@ test('test version: the bug (5.1): the requirement only in the placeholder, whic
   await page.goto(TEST);
   const field = page.getByRole('textbox', { name: 'Telefon do potwierdzenia', exact: true });
   await expect(field).toHaveAttribute('placeholder', PLACEHOLDER);
-  for (const attr of ['aria-describedby', 'title']) await expect(field).not.toHaveAttribute(attr);
+  // Only the (empty) error region (D-066).
+  await expect(field).toHaveAttribute('aria-describedby', 'telefon-blad');
+  for (const attr of ['title']) await expect(field).not.toHaveAttribute(attr);
   await expect(page.locator('[data-hint]')).toHaveCount(0);
   await expect(page.locator('[data-demo-02-reservation]')).not.toContainText('9 cyfr');
   expect(await field.evaluate((el) => el.matches(':placeholder-shown'))).toBe(true);
@@ -86,7 +77,8 @@ test('only one bug: placeholder instead of the instruction is the only differenc
   const test_ = await mainHtml(page, TEST, (main) => main.querySelectorAll('[placeholder]').forEach((el) => el.removeAttribute('placeholder')));
   const fixed = await mainHtml(page, FIXED, (main) => {
     main.querySelectorAll('[data-hint]').forEach((el) => el.remove());
-    main.querySelectorAll('[aria-describedby]').forEach((el) => el.removeAttribute('aria-describedby'));
+    // Both versions point to the error region (D-066); the corrected one has the instruction first.
+    main.querySelectorAll('[aria-describedby]').forEach((el) => el.setAttribute('aria-describedby', el.getAttribute('aria-describedby')!.replace(/^\S+-instrukcja /, '')));
   });
   expect(fixed).toBe(test_);
 });

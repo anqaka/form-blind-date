@@ -4,6 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
+import { expectReservationMessages } from './helpers/reservation';
 
 const TEST = '/demo/02/2c';
 const FIXED = '/demo/02/2c-fixed';
@@ -38,34 +39,24 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     expect(order.every(Boolean)).toBe(true);
   });
 
-  test(`${path}: validation identical in both versions, focus stays on the button`, async ({ page }) => {
-    await page.goto(path);
-    const field = page.getByRole('textbox', { name: 'Liczba osób', exact: true });
-    const button = page.getByRole('button', { name: 'Zarezerwuj' });
-    const status = page.getByRole('status');
-
-    for (const wrong of ['8', '0', '7', 'dwie', '']) {
-      await field.fill(wrong);
-      await button.click();
-      await expect(status).toHaveText(ERROR);
-      await expect(button).toBeFocused();
-      await expect(page.locator('#liczba-osob-blad')).toBeVisible();
-      await expect(field).toHaveAccessibleDescription(path === FIXED ? `${HINT} ${ERROR}` : ERROR);
-    }
-
-    await field.fill('6');
-    await button.click();
-    await expect(status).toHaveText('Zarezerwowane: 6');
-    await expect(button).toBeFocused();
-    await expect(page.locator('#liczba-osob-blad')).toBeHidden();
-    await expect(field).toHaveAccessibleDescription(path === FIXED ? HINT : '');
+  test(`${path}: messages identical in both versions (3.2, D-066): error under the field, success under the button`, async ({ page }) => {
+    await expectReservationMessages(page, path, {
+      label: 'Liczba osób',
+      id: 'liczba-osob',
+      wrong: ['8', '0', '7', 'dwie'],
+      valid: '6',
+      error: ERROR,
+      hint: path === FIXED ? HINT : undefined,
+    });
   });
 }
 
 test('test version: the bug (6.1): no instruction at the field', async ({ page }) => {
   await page.goto(TEST);
   const field = page.getByRole('textbox', { name: 'Liczba osób', exact: true });
-  for (const attr of ['placeholder', 'aria-describedby', 'title']) await expect(field).not.toHaveAttribute(attr);
+  // Only the (empty) error region (D-066).
+  await expect(field).toHaveAttribute('aria-describedby', 'liczba-osob-blad');
+  for (const attr of ['placeholder', 'title']) await expect(field).not.toHaveAttribute(attr);
   await expect(page.locator('[data-demo-02-reservation]')).not.toContainText('6 osób');
 });
 
@@ -84,7 +75,8 @@ test('only one bug: the instruction at the field is the only difference; the rul
   const test_ = await mainHtml(page, TEST);
   const fixed = await mainHtml(page, FIXED, (main) => {
     main.querySelectorAll('[data-hint]').forEach((el) => el.remove());
-    main.querySelectorAll('[aria-describedby]').forEach((el) => el.removeAttribute('aria-describedby'));
+    // Both versions point to the error region (D-066); the corrected one has the instruction first.
+    main.querySelectorAll('[aria-describedby]').forEach((el) => el.setAttribute('aria-describedby', el.getAttribute('aria-describedby')!.replace(/^\S+-instrukcja /, '')));
   });
   expect(fixed).toBe(test_);
 });
