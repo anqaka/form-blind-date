@@ -83,11 +83,14 @@ test('readings: only this version; screen readers grouped as in PO tests (D-063)
   for (const text of [
     'Wejście w pole, NVDA (Windows)',
     'Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 12 grudnia 2026 roku',
-    'Wejście w pole, VoiceOver (macOS) i TalkBack (Android)',
+    'Wejście w pole, VoiceOver (macOS)',
     'Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku',
+    'Wejście w pole, TalkBack (Android)',
+    'Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku',
   ]) expect(fixedReadings).toContain(text);
   expect(fixedReadings).not.toContain('dopiero z komunikatu');
   expect(fixedReadings).not.toContain('NVDA (Windows) i TalkBack');
+  expect(fixedReadings).not.toContain('VoiceOver (macOS) i TalkBack');
 });
 
 test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
