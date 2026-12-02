@@ -86,12 +86,21 @@ test('axe: the scanner does not catch the test version; the corrected version pa
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: only this version', async ({ page }) => {
+test('readings: only this version; NVDA and TalkBack, VoiceOver, one row for all (PO tests, D-063)', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
-  expect(testReadings).toContain('Zasadę zna tylko ktoś, kto przeczytał regulamin na dole');
+  for (const text of [
+    'Wejście w pole, NVDA (Windows) i TalkBack (Android)',
+    'Liczba osób, pole edycji',
+    'Wejście w pole, VoiceOver (macOS)',
+    'Liczba osób, edycja tekstu',
+    'Zasadę zna tylko ktoś, kto przeczytał regulamin na dole strony. Informacja przy polu jest ogłaszana dopiero po wpisaniu błędnej wartości.',
+  ]) expect(testReadings).toContain(text);
   expect(testReadings).not.toContain(HINT);
   const fixedReadings = await readingsText(page, FIXED);
-  expect(fixedReadings).toContain(HINT);
+  for (const text of [
+    'Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.',
+    'Liczba osób. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie. Edycja tekstu',
+  ]) expect(fixedReadings).toContain(text);
   expect(fixedReadings).not.toContain('regulamin na dole');
 });
 
