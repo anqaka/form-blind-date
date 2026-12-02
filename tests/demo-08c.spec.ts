@@ -44,11 +44,14 @@ test('only one bug: the pages are the same until you correct a value („Zasady 
   expect(await mainHtml(page, FIXED, normalize)).toBe(await mainHtml(page, TEST, normalize));
 });
 
-test('readings: only this version', async ({ page }) => {
+test('readings: only this version (PO tests, D-063); the address is plain text, not a link', async ({ page }) => {
   const t = await readingsText(page, TEST);
-  expect(t).toContain('mimo że adres jest już poprawny');
-  expect(t).not.toContain('bez błędu');
-  expect(await readingsText(page, FIXED)).toContain('„E-mail gwiazdka, pole edycji, wymagane, ola@example.com”, bez błędu');
+  expect(t).toContain('Błąd: Adres e-mail musi zawierać znak @…”, mimo że adres jest już poprawny.');
+  expect(t).not.toContain('błąd się nie wyświetla');
+  const f = await readingsText(page, FIXED);
+  expect(f).toContain('»E-mail gwiazdka, pole edycji, wymagane, ola@example.com«. Gdy wartość jest poprawna, błąd się nie wyświetla.');
+  expect(f).not.toContain('mimo że');
+  await expect(page.locator('[data-demo-readings] a')).toHaveCount(0);
 });
 
 test('„Co sprawdzić”: three groups, the same on both pages', async ({ page }) => {
