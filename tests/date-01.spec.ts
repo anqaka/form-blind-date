@@ -81,13 +81,12 @@ test('1E: Ally’s answer is the yellow flag', async ({ page }) => {
   await expect(page.locator('#test-1e [data-compare-status]')).toHaveText('Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.');
 });
 
-test('navigation: no previous date, date 2 „Wkrótce” without a link; date 1 card has „Przejdź do randki 1” on / and /dates (D-056)', async ({ page }) => {
+test('navigation: no previous date, date 2 is a link; date 1 card has „Przejdź do randki 1” on / and /dates (D-056)', async ({ page }) => {
   await page.goto('/dates/01');
   const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
   await expect(nav).not.toContainText('Poprzednia randka');
-  await expect(nav).toContainText('Następna randka');
-  await expect(nav).toContainText('Wkrótce');
-  await expect(nav.locator('a[href="/dates/02"]')).toHaveCount(0);
+  await expect(nav).not.toContainText('Wkrótce');
+  await expect(nav.getByRole('link', { name: /Następna randka/ })).toHaveAttribute('href', '/dates/02');
   for (const path of ['/', '/dates']) {
     await page.goto(path);
     // The card heading is plain text; the only link in the card is „Przejdź do randki 1”.
@@ -98,7 +97,7 @@ test('navigation: no previous date, date 2 „Wkrótce” without a link; date 1
     await expect(card.getByRole('link')).toHaveCount(1);
     await expect(card.getByRole('link', { name: 'Przejdź do randki 1', exact: true })).toHaveAttribute('href', '/dates/01');
     // „Wkrótce” cards have no link.
-    const soon = page.locator('main li').filter({ has: page.getByRole('heading', { name: /^Randka 2:/ }) });
+    const soon = page.locator('main li').filter({ has: page.getByRole('heading', { name: /^Randka 3:/ }) });
     await expect(soon.getByRole('link')).toHaveCount(0);
   }
 });

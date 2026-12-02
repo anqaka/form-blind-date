@@ -1,0 +1,13 @@
+---
+/**
+ * Test 2C: „Regulamin rezerwacji” at the end of the demo, before „Co sprawdzić”
+ * (docs/scenarios/date-02.md, 6.1 and the team note under 6.2: not the site footer).
+ * Identical in both versions (6.6).
+ */
+import { rules } from '../../../data/demos/02c';
+---
+
+<section data-demo-02-rules aria-labelledby="regulamin" class="flex flex-col gap-3 border-t border-border pt-6">
+  <h2 id="regulamin" class="text-xl font-bold">{rules.heading}</h2>
+  {rules.paragraphs.map((p) => <p>{p}</p>)}
+</section>

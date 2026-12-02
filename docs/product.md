@@ -45,7 +45,7 @@ Pod tekstem jest siatka 12 randek. Nagłówek karty nie jest linkiem; na końcu 
 | # | Tytuł | Kandydat / kontekst | Obszar wytycznych | KS | Status scenariusza |
 |---|---|---|---|---|---|
 | 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | scenariusz: `scenarios/date-01.md` (paczka A, w budowie) |
-| 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | scenariusz: `scenarios/date-02.md` (paczka A, do akceptacji) |
+| 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | scenariusz: `scenarios/date-02.md` (paczka A, w budowie) |
 | 3 | Mówi ogólnikami | Pan Ankieta, ankieta satysfakcji | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | do przygotowania (paczka B) |
 | 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | do przygotowania (paczka B) |
 | 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | do przygotowania (paczka C) |
@@ -199,6 +199,15 @@ Strona demo zawiera:
 **Strony etapów** (randki 7 i 8, D-050): zwykły baner wersji do testu albo wersji poprawionej, a pod nim neutralna linia „Etap 2 z 4: Megafon”. Tytuł strony: „Test 7A: Co ugotujemy? · Wersja do testu: Etap 2, Megafon · Randka w ciemno z formularzem”, okruszki „Randka 7 › Test 7A, Etap 2”. Na dole złego etapu (D-060): „Wróć do randki i oceń kandydatkę” do grupy werdyktu tego etapu, potem link do kolejnego etapu (np. „Poproś, żeby mówiła, co się dzieje”) i „Zobacz wersję poprawioną” (tylko gdy kolejny etap nie jest już końcowym). Etap końcowy ma „Zobacz wersję do testu” (do etapu 1). Gdy test ma kilka wersji poprawionych (7E), linki mają dopisek po dwukropku: „Zobacz wersję poprawioną: fokus”.
 
 **Komunikaty o stanie** (`role="status"`) mówią nie tylko, co wybrano, ale też, co zmieniło się na stronie, jeśli zmiana nie jest ogłaszana inaczej (KS 4.1.3), np. „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.” (D-044).
+
+**Komunikaty o błędzie w demach z jednym polem** (randka 2, D-066), identyczne w obu wersjach, gdy test nie dotyczy komunikatów:
+- błąd tylko pod polem, w regionie na żywo (`role="status"`) obecnym od załadowania strony, pustym na start i powiązanym z polem przez `aria-describedby` (po instrukcji, jeśli jest),
+- po przycisku wysyłania z błędną albo pustą wartością: komunikat pod polem, `aria-invalid="true"`, fokus zostaje na przycisku,
+- po wyjściu z pola z wpisaną, błędną wartością: ten sam komunikat i `aria-invalid="true"`; puste pole po wyjściu nie dostaje błędu,
+- gdy wartość staje się poprawna: bez `aria-invalid`, komunikat znika,
+- komunikat o sukcesie tylko we własnym regionie statusu pod przyciskiem.
+
+Randki 8 i 9 mają własny wzorzec ze scenariusza (fokus na pierwsze błędne pole, bez regionu na żywo). Komunikaty o całym formularzu, bez sprawdzania pojedynczego pola (np. 1A, 1D, 6C), zostają pod przyciskiem.
 
 Zasady dem: patrz `CLAUDE.md` → „Zasady dem”.
 
