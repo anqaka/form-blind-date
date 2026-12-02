@@ -59,7 +59,7 @@ test('8A „Werdykt swatki Ally”: each stage with its own comment, the auditor
   const text = await details.innerText();
   const order = [
     'Wersja do testu: Etap 1, Foch',
-    'nie pojawia się żaden komunikat, a pole jest tylko wyróżnione kolorem.',
+    'nie pojawia się żaden komunikat, a pole jest tylko wyróżnione kolorem. Narusza też KS 1.4.1 Użycie koloru: błąd jest sygnalizowany wyłącznie kolorem ramki.',
     'Czerwienienie się ze złości to jeszcze nie komunikacja.',
     'Wersja do testu: Etap 2, Po prośbie',
     'komunikat się pojawia, ale nie mówi, które pole jest nieprawidłowe ani co jest nie tak.',

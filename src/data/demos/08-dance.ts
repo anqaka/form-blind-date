@@ -64,7 +64,7 @@ export const danceError = (name: DanceField['name'], raw: string): string | null
 /**
  * How a version shows errors: the base behaviour (3.5) minus one element.
  * - fixed: the base behaviour (every corrected version, 8A stage 3),
- * - color-only: 8A stage 1 „Foch”: only the red border, focus as in the base,
+ * - color-only: 8A stage 1 „Foch”: only the red border, focus stays on the button, nothing is said (D-067),
  * - color-and-general: 8A stage 2 „Po prośbie”: red borders and one general message in role="alert",
  *   focus stays on the button,
  * - forgetful: 8B: the error disappears when you leave the field, even if the value is still wrong,

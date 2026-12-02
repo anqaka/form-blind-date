@@ -152,6 +152,8 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
         return;
       }
       clearRegion(status);
+      // 8A stage 1 (D-067): only the border colour changes; focus stays on the button, nothing is said.
+      if (mode === 'color-only') return;
       if (mode === 'color-and-general') {
         // One general message; focus stays on the button (there is no field to point to).
         announce(alert!, [danceTexts.general]);

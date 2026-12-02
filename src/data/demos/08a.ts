@@ -60,8 +60,8 @@ export const steps: TestStep[] = [
   {
     text: '**Czytnik ekranu:**',
     substeps: [
-      '**NVDA:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i na polu, na którym jest fokus, i czy wiesz, które pole poprawić.',
-      '**{en:VoiceOver}:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i na polu, na którym jest kursor {en:VoiceOver}, i czy wiesz, które pole poprawić.',
+      '**NVDA:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.',
+      '**{en:VoiceOver}:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest kursor {en:VoiceOver}. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.',
       '**{en:TalkBack}:** wyślij formularz jak wyżej i przesuwaj palcem przez pola. Zanotuj, co słychać po wysłaniu i czy {en:TalkBack} informuje o błędzie przy polu.',
     ],
   },

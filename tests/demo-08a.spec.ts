@@ -38,14 +38,15 @@ for (const [path, title, breadcrumb, stageLine, context] of PAGES) {
   });
 }
 
-test('stage 1 „Foch” (4.1): only the red border; focus on the first wrong field', async ({ page }) => {
+test('stage 1 „Foch” (4.1, D-067): only the red border; focus stays on the button, nothing is said', async ({ page }) => {
   await page.goto(S1);
   await submit(page, { imie: '', email: 'ola', telefon: '' });
   expect(await redFields(page)).toEqual(['imie', 'email', 'telefon']);
   expect(await invalidFields(page)).toEqual([]);
   expect(await errorTexts(page)).toEqual([]);
   await expect(page.locator('main svg[class*="size-5"]')).toHaveCount(0);
-  await expect(field(page, 'Twoje imię *')).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Zapisz nas' })).toBeFocused();
+  for (const region of await page.locator('main [role="status"], main [role="alert"]').all()) await expect(region).toBeEmpty();
   await expect(field(page, 'Twoje imię *')).toHaveAccessibleDescription('');
   // The border alone has enough contrast, so the bug is only the missing text (4.1, team note).
   expect(await borderContrast(page, 'imie')).toBeGreaterThanOrEqual(3);
@@ -146,22 +147,58 @@ test('rating link of stage 2 lands on its own verdict group with focus', async (
   await expect(page.getByRole('group', { name: 'Twój werdykt: test 8A, Etap 2, Po prośbie' })).toBeFocused();
 });
 
-test('readings: each stage only its own rows', async ({ page }) => {
+test('readings: each stage only its own rows (PO tests, D-063, D-067)', async ({ page }) => {
   const r1 = await readingsText(page, S1);
-  expect(r1).toContain('„Twoje imię gwiazdka, pole edycji, wymagane”. Nic nie wskazuje na błąd');
+  for (const text of [
+    'Po »Zapisz nas«',
+    'Nic nie jest ogłaszane. Fokus zostaje na przycisku.',
+    'Po powrocie do pola, NVDA (Windows)',
+    'Twoje imię gwiazdka, pole edycji, wymagane',
+    'Po powrocie do pola, VoiceOver (macOS)',
+    'Twoje imię gwiazdka, wymagane, edycja tekstu',
+    'Po powrocie do pola, TalkBack (Android)',
+    'Wymagany, Twoje imię gwiazdka, pole edycji',
+    'Nic nie wskazuje na błąd.',
+  ]) expect(r1).toContain(text);
+  // Site order: NVDA, VoiceOver, TalkBack.
+  expect(r1.indexOf('NVDA (Windows)')).toBeLessThan(r1.indexOf('VoiceOver (macOS)'));
+  expect(r1.indexOf('VoiceOver (macOS)')).toBeLessThan(r1.indexOf('TalkBack (Android)'));
   expect(r1).not.toContain('Nieprawidłowe dane');
+
   const r2 = await readingsText(page, S2);
-  expect(r2).toContain('„Nieprawidłowe dane. Popraw formularz.” Nie wiadomo, które pole ani co poprawić');
+  expect(r2).toContain('Po »Zapisz nas« z nieprawidłowymi danymi');
+  expect(r2).toContain('»Nieprawidłowe dane. Popraw formularz.« Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku.');
   expect(r2).not.toContain('Nic nie wskazuje');
+
   const r3 = await readingsText(page, FIXED);
-  expect(r3).toContain('„Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowe. Błąd: Wpisz swoje imię.”');
-  expect(r3).toContain('Po ponownym wysłaniu (e-mail pusty)');
+  for (const text of [
+    'Fokus przechodzi na pierwsze błędne pole (np. »Twoje imię«).',
+    'Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz swoje imię.',
+    'Twoje imię gwiazdka. Błąd, wpisz swoje imię, wymagane, nieprawidłowe dane, edycja tekstu.',
+    'Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji. Błąd: wpisz swoje imię.',
+    'Po ponownym wysłaniu (imię uzupełnione, e-mail pusty)',
+    'Fokus przechodzi na pole »E-mail«.',
+    'E-mail gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz adres e-mail.',
+    'E-mail gwiazdka. Błąd, wpisz adres e-mail, wymagane, nieprawidłowe dane, e-mail.',
+    'Błąd, nieprawidłowy wpis. Wymagany. E-mail gwiazdka, pole edycji. Błąd: wpisz adres e-mail.',
+  ]) expect(r3).toContain(text);
+  expect(r3).not.toContain('(Windows)');
   expect(r3).not.toContain('Skala szarości');
+
+  // Readers under a situation: headed with the name only, inside the situation's box (D-067).
+  await page.goto(FIXED);
+  const box = page.locator('[data-demo-readings] > div > ul > li').filter({ hasText: 'Po ponownym wysłaniu' });
+  await expect(box.locator('li p.font-bold')).toHaveText(['NVDA', 'VoiceOver', 'TalkBack']);
+  await expect(box.locator('li p.font-bold [lang="en"]')).toHaveText(['VoiceOver', 'TalkBack']);
 });
 
 test('„Co sprawdzić”: tools first, grayscale ways with links, the same list on every stage', async ({ page }) => {
   const steps = await stepsText(page, S1);
   const groups = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((g) => steps.indexOf(g));
+  // D-067: in stages 1 and 2 focus stays on the button, so the steps do not assume it is on a field.
+  expect(steps).toContain('Zanotuj, co słychać po wysłaniu i gdzie jest fokus. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.');
+  expect(steps).toContain('Zanotuj, co słychać po wysłaniu i gdzie jest kursor VoiceOver. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.');
+  expect(steps).not.toContain('na polu, na którym jest');
   expect(groups.every((at, i) => at >= 0 && (i === 0 || at > groups[i - 1]))).toBe(true);
   expect(await stepsText(page, S2)).toBe(steps);
   expect(await stepsText(page, FIXED)).toBe(steps);
