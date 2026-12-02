@@ -159,12 +159,14 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole, NVDA (Windows) i TalkBack (Android) | Data rezerwacji, pole edycji | nie dotyczy |
-| Wejście w pole, VoiceOver (macOS) | Data rezerwacji, edycja tekstu. | nie dotyczy |
-| Wejście w pole, NVDA (Windows) | nie dotyczy | Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 12 grudnia 2026 roku |
-| Wejście w pole, VoiceOver (macOS) | nie dotyczy | Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
-| Wejście w pole, TalkBack (Android) | nie dotyczy | Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
-| (jeden wiersz dla wszystkich czytników) | Format poznajesz dopiero z komunikatu błędu. | nie dotyczy |
+| Wejście w pole | | |
+| NVDA i TalkBack | Data rezerwacji, pole edycji | nie dotyczy |
+| NVDA | nie dotyczy | Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 12 grudnia 2026 roku |
+| VoiceOver | Data rezerwacji, edycja tekstu. | Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
+| TalkBack | nie dotyczy | Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
+| (na końcu, dla wszystkich czytników) | Format poznajesz dopiero z komunikatu błędu. | nie dotyczy |
+
+🔧 Notatka dla zespołu: układ jak na stronie (D-068): wiersz sytuacji, pod nim czytniki tylko z nazwą (NVDA, VoiceOver, TalkBack), na końcu komentarz dla wszystkich czytników w tym samym polu.
 
 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063). Czytniki grupują się inaczej w obu wersjach, stąd „nie dotyczy”.
 
@@ -217,8 +219,9 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Puste pole, NVDA (Windows) i TalkBack (Android) | Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48 | Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200 |
-| Puste pole, VoiceOver (macOS) | Telefon do potwierdzenia, 9 cyfr, bez spacji, bez +48, telefon | Telefon do potwierdzenia, 9 cyfr, bez spacji i bez +48, np. 600100200, telefon |
+| Puste pole | | |
+| NVDA i TalkBack | Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48 | Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200 |
+| VoiceOver | Telefon do potwierdzenia, 9 cyfr, bez spacji, bez +48, telefon | Telefon do potwierdzenia, 9 cyfr, bez spacji i bez +48, np. 600100200, telefon |
 | Po wpisaniu pierwszej cyfry | Wymaganie znika z ekranu i z odczytu części czytników. Tylko TalkBack czyta podpowiedź z placeholdera także przy wpisanej wartości. | Instrukcja zostaje na ekranie i w odczycie. |
 
 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063).
@@ -280,9 +283,10 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole, NVDA (Windows) i TalkBack (Android) | Liczba osób, pole edycji | Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie. |
-| Wejście w pole, VoiceOver (macOS) | Liczba osób, edycja tekstu | Liczba osób. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie. Edycja tekstu |
-| (jeden wiersz dla wszystkich czytników) | Zasadę zna tylko ktoś, kto przeczytał regulamin na dole strony. Informacja przy polu jest ogłaszana dopiero po wpisaniu błędnej wartości. | nie dotyczy |
+| Wejście w pole | | |
+| NVDA i TalkBack | Liczba osób, pole edycji | Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie. |
+| VoiceOver | Liczba osób, edycja tekstu | Liczba osób. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie. Edycja tekstu |
+| (na końcu, dla wszystkich czytników) | Zasadę zna tylko ktoś, kto przeczytał regulamin na dole strony. Informacja przy polu jest ogłaszana dopiero po wpisaniu błędnej wartości. | nie dotyczy |
 
 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063).
 

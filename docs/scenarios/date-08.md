@@ -136,7 +136,7 @@ Jak w randce 6 (`docs/scenarios/date-06.md`, 3.1), z numerem 8:
 - tytuł strony: „Test 8B: Zapominalski · Wersja do testu · Randka w ciemno z formularzem” (na wersji poprawionej „… · Wersja poprawiona · …”),
 - okruszki „Randka 8 › Test 8B”, link „Wróć do randki 8” przed formularzem (D-042),
 - banery wersji do testu i wersji poprawionej (D-037), informacja „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
-- zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tylko tej wersji. Pod nagłówkiem sekcji linia: „Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.” Gdy czytniki mówią to samo, jeden wiersz; gdy się różnią, wiersze „NVDA (Windows)”, „{en:VoiceOver} (macOS)”, „{en:TalkBack} (Android)” (D-061, D-063),
+- zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tylko tej wersji. Pod nagłówkiem sekcji linia: „Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.” Gdy czytniki mówią to samo, sam tekst; gdy się różnią, jedno pole na sytuację z wierszami czytników z samą nazwą („NVDA”, „{en:VoiceOver}”, „{en:TalkBack}”), komentarz dla wszystkich na końcu tego pola (D-061, D-063, D-068),
 - na dole, tylko na wersji do testu, najpierw „Wróć do randki i oceń kandydata” (D-042, D-060), pod nim „Zobacz wersję poprawioną”. Na wersji poprawionej „Zobacz wersję do testu” (D-040).
 
 ### 3.2 Strony etapów (8A, D-050)
@@ -241,10 +241,11 @@ Każda strona etapu pokazuje tylko swoje wiersze.
 | Etap | Sytuacja | Co słychać |
 |---|---|---|
 | 1. Foch | Po »Zapisz nas« | Nic nie jest ogłaszane. Fokus zostaje na przycisku. |
-| 1. Foch | Po powrocie do pola, NVDA (Windows) | Twoje imię gwiazdka, pole edycji, wymagane |
-| 1. Foch | Po powrocie do pola, VoiceOver (macOS) | Twoje imię gwiazdka, wymagane, edycja tekstu |
-| 1. Foch | Po powrocie do pola, TalkBack (Android) | Wymagany, Twoje imię gwiazdka, pole edycji |
-| 1. Foch | (jeden wiersz dla wszystkich czytników) | Nic nie wskazuje na błąd. |
+| 1. Foch | Po powrocie do pola | |
+| 1. Foch | NVDA | Twoje imię gwiazdka, pole edycji, wymagane |
+| 1. Foch | VoiceOver | Twoje imię gwiazdka, wymagane, edycja tekstu |
+| 1. Foch | TalkBack | Wymagany, Twoje imię gwiazdka, pole edycji |
+| 1. Foch | (na końcu, dla wszystkich czytników) | Nic nie wskazuje na błąd. |
 | 2. Po prośbie | Po »Zapisz nas« z nieprawidłowymi danymi | »Nieprawidłowe dane. Popraw formularz.« Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku. |
 | 3. Idealnie | Po »Zapisz nas« z nieprawidłowymi danymi | Fokus przechodzi na pierwsze błędne pole (np. »Twoje imię«). |
 | 3. Idealnie | NVDA | Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz swoje imię. |
@@ -255,7 +256,7 @@ Każda strona etapu pokazuje tylko swoje wiersze.
 | 3. Idealnie | VoiceOver | E-mail gwiazdka. Błąd, wpisz adres e-mail, wymagane, nieprawidłowe dane, e-mail. |
 | 3. Idealnie | TalkBack | Błąd, nieprawidłowy wpis. Wymagany. E-mail gwiazdka, pole edycji. Błąd: wpisz adres e-mail. |
 
-🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), słowo w słowo (D-063). Różnice między czytnikami zostają dokładnie tak, jak w testach: „wymagany” w {en:TalkBack}, „wymagane” w NVDA i {en:VoiceOver}, „nieprawidłowy wpis” w NVDA i {en:TalkBack}, „nieprawidłowe dane” w {en:VoiceOver}. Końcowe „e-mail” w odczycie {en:VoiceOver} to typ pola. Wiersze czytników pod wierszem sytuacji mają nagłówek z samą nazwą czytnika (D-067).
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), słowo w słowo (D-063). Różnice między czytnikami zostają dokładnie tak, jak w testach: „wymagany” w {en:TalkBack}, „wymagane” w NVDA i {en:VoiceOver}, „nieprawidłowy wpis” w NVDA i {en:TalkBack}, „nieprawidłowe dane” w {en:VoiceOver}. Końcowe „e-mail” w odczycie {en:VoiceOver} to typ pola. Wiersze czytników pod wierszem sytuacji mają nagłówek z samą nazwą czytnika (D-067, D-068).
 
 🔧 Notatka dla zespołu: wynik w skali szarości (etapy 1 i 2: ramka jest ledwo odróżnialna; etap 3: tekst błędu i ikona są widoczne) to obserwacja wzrokowa, a nie odczyt czytnika, więc nie trafia do „Co mówi czytnik ekranu” (D-055).
 
@@ -376,7 +377,7 @@ Ta sama lista na obu stronach.
 | NVDA | Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis | Twoje imię gwiazdka, pole edycji, wymagane |
 | VoiceOver | Twoje imię gwiazdka, wymagane, nieprawidłowe dane, edycja tekstu. | Twoje imię gwiazdka, wymagane, edycja tekstu. |
 | TalkBack | Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji. | Wymagany. Twoje imię gwiazdka, pole edycji. |
-| (jeden wiersz dla wszystkich czytników) | Jeszcze przed wpisaniem czegokolwiek. | nie dotyczy |
+| (na końcu, dla wszystkich czytników) | Jeszcze przed wpisaniem czegokolwiek. | nie dotyczy |
 
 🔧 Notatka dla zespołu: odczyty 8B–8D z testów PO (2026-12-03), słowo w słowo (D-063); 8C wersja do testu bez zmian, z kropką na końcu. Na stronie wiersz „Pierwsze pole przed wpisaniem” jest nagłówkiem sytuacji, a pod nim wiersze czytników.
 
