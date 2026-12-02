@@ -69,13 +69,25 @@ test('axe: the scanner does not catch the test version; the corrected version pa
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: only this version', async ({ page }) => {
+test('readings: only this version; screen readers grouped as in PO tests (D-063)', async ({ page }) => {
   const testReadings = await readingsText(page, TEST);
-  expect(testReadings).toContain('Format poznajesz dopiero z komunikatu błędu');
-  expect(testReadings).not.toContain('12.12.2026');
+  for (const text of [
+    'Wejście w pole, NVDA (Windows) i TalkBack (Android)',
+    'Data rezerwacji, pole edycji',
+    'Wejście w pole, VoiceOver (macOS)',
+    'Data rezerwacji, edycja tekstu.',
+    'Format poznajesz dopiero z komunikatu błędu.',
+  ]) expect(testReadings).toContain(text);
+  expect(testReadings).not.toContain('Wpisz dzień');
   const fixedReadings = await readingsText(page, FIXED);
-  expect(fixedReadings).toContain('Format: DD.MM.RRRR, np. 12.12.2026');
+  for (const text of [
+    'Wejście w pole, NVDA (Windows)',
+    'Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 12 grudnia 2026 roku',
+    'Wejście w pole, VoiceOver (macOS) i TalkBack (Android)',
+    'Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku',
+  ]) expect(fixedReadings).toContain(text);
   expect(fixedReadings).not.toContain('dopiero z komunikatu');
+  expect(fixedReadings).not.toContain('NVDA (Windows) i TalkBack');
 });
 
 test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
