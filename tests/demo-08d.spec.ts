@@ -43,12 +43,30 @@ test('only one bug: aria-invalid on load is the only difference („Zasady dem�
   expect(await mainHtml(page, FIXED, normalizeMode)).toBe(await mainHtml(page, TEST, normalize));
 });
 
-test('readings: only this version', async ({ page }) => {
+test('readings: only this version, screen readers under the situation (PO tests, D-063, D-067)', async ({ page }) => {
   const t = await readingsText(page, TEST);
-  expect(t).toContain('„Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowe”, jeszcze przed wpisaniem czegokolwiek');
+  for (const text of [
+    'Pierwsze pole przed wpisaniem',
+    'Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis',
+    'Twoje imię gwiazdka, wymagane, nieprawidłowe dane, edycja tekstu.',
+    'Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji.',
+    'Jeszcze przed wpisaniem czegokolwiek.',
+  ]) expect(t).toContain(text);
   const f = await readingsText(page, FIXED);
-  expect(f).toContain('„Twoje imię gwiazdka, pole edycji, wymagane”');
-  expect(f).not.toContain('nieprawidłowe');
+  for (const text of [
+    'Pierwsze pole przed wpisaniem',
+    'Twoje imię gwiazdka, pole edycji, wymagane',
+    'Twoje imię gwiazdka, wymagane, edycja tekstu.',
+    'Wymagany. Twoje imię gwiazdka, pole edycji.',
+  ]) expect(f).toContain(text);
+  expect(f).not.toContain('nieprawidłow');
+  expect(f).not.toContain('Jeszcze przed');
+
+  for (const path of [TEST, FIXED]) {
+    await page.goto(path);
+    const box = page.locator('[data-demo-readings] > div > ul > li').filter({ hasText: 'Pierwsze pole przed wpisaniem' });
+    await expect(box.locator('li p.font-bold')).toHaveText(['NVDA', 'VoiceOver', 'TalkBack']);
+  }
 });
 
 test('„Co sprawdzić”: tools first, then three groups, the same on both pages', async ({ page }) => {
