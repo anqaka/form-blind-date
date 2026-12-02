@@ -1,0 +1,437 @@
+# Scenariusz: Randka 9, „Mówi, co możesz poprawić”
+
+Status: **PACZKA B, do akceptacji PO** · Transkrypcje: **niezweryfikowane (≈)**
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050 · Poprawka wytycznych: P-03 (w przeglądzie PO)
+
+> **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
+>
+> **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
+
+---
+
+## 1. Metadane
+
+| Pole | Wartość |
+|---|---|
+| Numer | 9 |
+| Adres strony randki | `/dates/09` |
+| Tytuł | Mówi, co możesz poprawić |
+| Kandydatka | Pani Hasło |
+| Kontekst | Pani Hasło zakłada Wam wspólne konto w aplikacji „Kalendarz randek” |
+| Obszar wytycznych | Sugestie korekty błędów |
+| KS | 3.3.3 Sugestie korekty błędów (AA). Pomocniczo: 3.3.1 Identyfikacja błędu (A), 1.4.13 Treść spod kursora lub fokusu (AA) |
+| Narzędzia | drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome |
+| Liczba mikro-scen | 6 testów: 9A–9E jako pary (wersja do testu i wersja poprawiona), 9F jako pojedynczy test (tylko wersja do testu) |
+
+🔧 Notatka dla zespołu: granica z randką 8. Tam sprawdzamy, **czy błąd jest wskazany i opisany** (które pole, co jest nie tak). Tutaj błąd jest zawsze wskazany i opisany, a sprawdzamy, **czy komunikat mówi, jak go poprawić**. Dlatego we wszystkich wersjach (także złych) pole z błędem jest oznaczone (`aria-invalid`), a komunikat stoi przy polu. Wyjątkiem jest 9D, gdzie celowym błędem jest właśnie brak powiązania sugestii z polem.
+
+🔧 Notatka dla zespołu: zmiana kontekstu względem opisu z czatu. „Ustawianie hasła” stało się zakładaniem wspólnego konta, żeby w jednej randce zmieściły się hasło, data, kod, telefon, liczba gości i logowanie.
+
+---
+
+## 2. Treść strony randki (`/dates/09`)
+
+### 2.1 Kandydatka w skrócie
+- **Kandydatka:** Pani Hasło
+- **Kontekst:** wspólne konto w aplikacji „Kalendarz randek”
+- **Obszar:** Sugestie korekty błędów
+- **Kryterium sukcesu:** 3.3.3 Sugestie korekty błędów (AA)
+
+### 2.2 Scena
+
+> Pani Hasło zakłada Wam wspólne konto w aplikacji „Kalendarz randek”. „Wymyśl hasło”, mówi. Wpisujesz. „Za słabe”. Dodajesz cyfrę. „Za słabe”. Dodajesz wykrzyknik. „Za słabe”. Dopiero po szóstej próbie przyznaje, że chodziło o wielką literę.
+>
+> Potem prosi o datę Waszej rocznicy i podpowiada format, tylko że nie ten, którego sama oczekuje. Przy kodzie zaproszenia szepcze wskazówkę w dymku, który znika, gdy tylko odwrócisz wzrok. „Numer musi mieć 9 cyfr” mówi gdzieś w bok, nie do Ciebie. Na pytanie o liczbę gości odpowiada: „Błąd walidacji: wartość spoza zakresu”. Tylko przy logowaniu zachowuje się bez zarzutu: nie zdradza, jakie jest hasło, nawet gdy bardzo prosisz.
+
+**Ally:** „Krytykować łatwo. Sztuka to powiedzieć, co dokładnie poprawić, i to tak, żeby druga strona zrozumiała”.
+
+### 2.3 A w formularzu to znaczy…
+
+Gdy formularz wykryje błąd i wie, jak go poprawić, musi to powiedzieć **w treści komunikatu**: jaki format, jaki zakres, czego brakuje. Sama informacja „nieprawidłowe dane” nie wystarcza. Sugestia nie może być schowana w dymku po najechaniu ani w placeholderze, musi być prawdziwa i powiązana z polem (`aria-describedby`), żeby czytnik ekranu ją odczytał. Wyjątek: gdy sugestia zagrażałaby bezpieczeństwu albo celowi formularza, np. przy logowaniu nie podpowiadamy, jakie jest hasło.
+
+### 2.4 Mikro-sceny (lista na stronie randki)
+
+Nagłówek karty: „Test 9A: Za słabe” (tak samo 9B–9F). Pytanie: „Twój werdykt: test 9A” (D-037).
+
+| Test | Tytuł | Jedno zdanie | „Wersja do testu” (pod opisem) | „Wersja poprawiona” (na końcu karty) |
+|---|---|---|---|---|
+| 9A | Za słabe | Hasło odrzucone bez słowa, czego brakuje. | `/demo/09/9a` | `/demo/09/9a-fixed` |
+| 9B | Nie ten format | Podpowiedź, która wprowadza w błąd. | `/demo/09/9b` | `/demo/09/9b-fixed` |
+| 9C | Szept w dymku | Wskazówka schowana w dymku po najechaniu. | `/demo/09/9c` | `/demo/09/9c-fixed` |
+| 9D | Mówi w bok | Sugestia widoczna, ale niepowiązana z polem. | `/demo/09/9d` | `/demo/09/9d-fixed` |
+| 9E | Żargon | Sugestia jest, ale trudno ją zrozumieć. | `/demo/09/9e` | `/demo/09/9e-fixed` |
+| 9F | Nie zdradza sekretów | Logowanie, które celowo nie podpowiada. | `/demo/09/9f` | brak |
+
+### 2.5 Jak sprawdzić?
+
+**Narzędzia:** drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
+
+> 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048).
+
+1. **Wywołaj błędy walidacji.** Celowo wpisz złe dane:
+   1. zły format: „abc” w polu daty, litery w polu telefonu,
+   2. wartość spoza zakresu, np. rok spoza dozwolonego przedziału,
+   3. brak wymaganych danych: zostaw pola obowiązkowe puste,
+   4. niezgodność ze wzorem: hasło bez wymaganych znaków.
+2. **Sprawdź, czy komunikat mówi, JAK poprawić błąd,** np.:
+   1. „Wpisz datę w formacie DD.MM.RRRR” (a nie tylko „Nieprawidłowa data”),
+   2. „Hasło musi mieć co najmniej 8 znaków i zawierać cyfrę” (a nie tylko „Hasło jest zbyt słabe”),
+   3. „Wybierz wartość od 1 do 100”.
+3. **Gdzie jest sugestia:** w samej treści komunikatu, a nie w dymku po najechaniu ani w placeholderze.
+4. **Czytnik ekranu:** sprawdź, czy sugestia jest odczytywana, gdy fokus trafia na pole z błędem albo na podsumowanie błędów.
+5. **Powiązanie z polem:** w DevTools sprawdź, czy pole ma `aria-describedby` wskazujące element z sugestią.
+6. **Wyjątek:** to kryterium nie obowiązuje, gdy sugestia zagrażałaby bezpieczeństwu albo celowi treści (np. podpowiedź hasła przy logowaniu).
+
+### 2.6 Jak ocenić? (skala dla obszaru)
+
+- 🚩 **Czerwona flaga:** sugestia jest błędna albo wprowadza w błąd. Brakuje informacji, jak poprawić dane (ocena subiektywna).
+- 🟡 **Żółta flaga:** brakuje informacji, jak poprawić dane (ocena subiektywna), pojawia się tylko ogólny komunikat. Sugestia nie jest powiązana z polem przez `aria-describedby`.
+- 💬 **Do przegadania:** sugestie są, ale można je ulepszyć.
+
+🔧 Notatka dla zespołu: oryginalne brzmienie wytycznych. Według poprawki P-03 (w przeglądzie PO) zdanie „Brakuje informacji, jak poprawić dane” zostaje tylko w żółtej fladze. Werdykty testów w tej randce są już zgodne z P-03: sam ogólny komunikat (9A) to 🟡 żółta flaga, a 🚩 czerwona flaga tylko dla sugestii błędnej (9B).
+
+### 2.7 Ściąga
+
+> 🔧 Notatka dla zespołu: każdy link poza stronę przez komponent `ExternalLink` (D-049).
+
+- **KS 3.3.3 Sugestie korekty błędów (AA):** https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html
+- **KS 3.3.1 Identyfikacja błędu (A), powiązane:** https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html
+- **KS 1.4.13 Treść spod kursora lub fokusu (AA), powiązane z 9C:** https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html
+- **Techniki:**
+  - G85: opis tekstowy, gdy dane są w złym formacie albo spoza dozwolonych wartości
+  - G177: proponowany, poprawiony tekst
+  - G84: opis tekstowy, gdy wartość jest spoza listy dozwolonych
+  - ARIA18: `role="alertdialog"` do identyfikacji błędów
+  - ARIA21: `aria-invalid` do oznaczenia pola z błędem
+  - zalecane: G139 (mechanizm przejścia do błędów), G199 (komunikat o udanym wysłaniu)
+- **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android)
+
+---
+
+## 3. Wspólne dane dla dem
+
+### 3.1 Teksty w każdym demie (z `DemoLayout`)
+Jak w randce 1 (`date-01.md`, 3.1), z numerem randki 9:
+- tytuł strony: „Test 9A: Za słabe · Wersja do testu · Randka w ciemno z formularzem” / „… · Wersja poprawiona · …”,
+- okruszki: „Randka 9 › Test 9A”,
+- link „Wróć do randki 9”, banery, informacja, „Co sprawdzić”, „Co mówi czytnik ekranu”, link do drugiej wersji (9F bez tego linku),
+- na końcu wersji do testu (także 9F): „Wróć do randki i oceń kandydatkę”.
+
+### 3.2 Zachowanie bazowe walidacji (wszystkie testy, obie wersje)
+1. Formularz ma `novalidate` (walidacja tylko nasza, bez dymków przeglądarki).
+2. Po naciśnięciu przycisku z błędną wartością:
+   - pod polem pojawia się komunikat błędu z ikoną ostrzeżenia (ikona `aria-hidden`, a tekst zaczyna się od „Błąd:” w `sr-only`),
+   - pole dostaje czerwoną ramkę i `aria-invalid="true"`,
+   - komunikat jest powiązany z polem przez `aria-describedby` (obok ewentualnej instrukcji), **z wyjątkiem złej wersji 9D**,
+   - fokus przechodzi na pole z błędem.
+3. Komunikat znika, gdy wartość staje się poprawna (sprawdzane przy każdej zmianie po pierwszym wysłaniu), a `aria-invalid` jest usuwane.
+4. Przy poprawnej wartości region statusu pod przyciskiem (obecny od załadowania strony) pokazuje komunikat sukcesu z danego testu. Fokus zostaje na przycisku.
+
+Treść komunikatu błędu to jedyna różnica między wersjami (w 9D: powiązanie, w 9C: miejsce sugestii).
+
+### 3.3 Ramka „Twoja notatka” (9F)
+Komponent `NoteBox` jak w randce 12: „Dane do demo, fikcyjne. Możesz je zaznaczyć i skopiować.” E-mail: `ola.test@example.com`, hasło: `Rower-Plaza-42`.
+
+---
+
+## 4. Test 9A: „Za słabe”
+
+**Cel:** komunikat mówi, że hasło jest złe, ale nie mówi, czego brakuje.
+
+### 4.1 Wspólne elementy
+- `h1`: „Załóż wspólne konto”
+- Kontekst (obie wersje): „Pani Hasło prosi o hasło do Waszego wspólnego kalendarza.”
+- Pole `type="password"` z etykietą **„Hasło do kalendarza”** i `autocomplete="new-password"`, pod etykietą instrukcja (powiązana przez `aria-describedby`, w obu wersjach): **„Co najmniej 8 znaków, w tym cyfra i wielka litera.”**
+- Przycisk przełączający **„Pokaż hasło”** (`aria-pressed`, tekst zmienia się na „Ukryj hasło”).
+- Przycisk **„Załóż konto”**. Sukces: „Konto założone. Pani Hasło jest pod wrażeniem.”
+- Reguła: co najmniej 8 znaków, co najmniej jedna cyfra, co najmniej jedna wielka litera.
+
+### 4.2 Zła wersja (`/demo/09/9a`)
+- **Błąd:** komunikat zawsze ten sam: **„Hasło jest zbyt słabe.”**
+
+### 4.3 Dobra wersja (`/demo/09/9a-fixed`)
+- Komunikat wymienia, czego brakuje: **„Hasło jest zbyt słabe. Brakuje: [lista].”** Elementy listy w tej kolejności: „co najmniej 8 znaków”, „cyfry”, „wielkiej litery”, oddzielone przecinkami, z „i” przed ostatnim. Przykład dla „rower1”: „Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.”
+
+### 4.4 Kroki testera
+
+Ta sama lista na obu stronach.
+
+1. **Mysz:**
+   1. Wpisz „rower” i kliknij „Załóż konto”. Przeczytaj komunikat.
+   2. Popraw hasło tylko na podstawie komunikatu (bez czytania instrukcji). Ile prób było potrzebnych?
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Wpisz „rower1”, przejdź Tabem do „Załóż konto” i naciśnij Enter. Zanotuj, gdzie jest fokus i co mówi komunikat.
+3. **Czytnik ekranu:**
+   1. **NVDA:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać, gdy fokus wraca na pole.
+   2. **VoiceOver:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać.
+   3. **TalkBack:** wpisz „rower1” na klawiaturze ekranowej, stuknij dwukrotnie „Załóż konto” i zanotuj, co TalkBack ogłasza.
+
+### 4.5 Oczekiwany wynik (≈)
+
+| | Zła wersja | Dobra wersja |
+|---|---|---|
+| Po wysłaniu „rower1” | ≈ „Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe.” | ≈ „Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.” |
+
+### 4.6 Werdykt
+- 🟡 **Żółta flaga:** pojawia się tylko ogólny komunikat, który nie mówi, co poprawić.
+
+🔧 Notatka dla zespołu: instrukcja przed polem jest w obu wersjach, żeby zła wersja miała tylko jeden błąd. Ogólny komunikat nadal zmusza do porównywania hasła z instrukcją na własną rękę.
+
+**Komentarz Ally:** „»Za słabe« sześć razy z rzędu to nie rozmowa, to zgadywanka. Wystarczyło powiedzieć: brakuje wielkiej litery.”
+
+### 4.7 Kryteria akceptacji testu
+- [ ] Instrukcja, walidacja i zachowanie identyczne w obu wersjach. Różni się tylko treść komunikatu.
+- [ ] Dobra wersja: lista braków poprawna dla każdej kombinacji.
+
+---
+
+## 5. Test 9B: „Nie ten format”
+
+**Cel:** sugestia jest, ale błędna.
+
+### 5.1 Wspólne elementy
+- `h1`: „Wasza rocznica”
+- Kontekst (obie wersje): „Pani Hasło zapisuje datę Waszej rocznicy.”
+- Pole tekstowe z etykietą **„Data rocznicy”**, `inputmode="numeric"`, pod etykietą instrukcja (powiązana, w obu wersjach): **„Format: DD.MM.RRRR”**.
+- Przycisk **„Zapisz datę”**. Sukces: „Zapisano: [data]. Pani Hasło już kupuje kwiaty.”
+- Reguła: dokładnie DD.MM.RRRR (dwie cyfry, kropka, dwie cyfry, kropka, cztery cyfry), bez sprawdzania, czy data istnieje.
+
+### 5.2 Zła wersja (`/demo/09/9b`)
+- **Błąd:** komunikat podaje inny format niż oczekiwany: **„Wpisz datę w formacie MM/DD/RRRR, np. 02/14/2027.”** Wpisanie daty w tym formacie znowu daje błąd.
+
+### 5.3 Dobra wersja (`/demo/09/9b-fixed`)
+- Komunikat: **„Wpisz datę w formacie DD.MM.RRRR, np. 14.02.2027.”**
+
+### 5.4 Kroki testera
+
+Ta sama lista na obu stronach.
+
+1. **Mysz:**
+   1. Wpisz „14 lutego” i kliknij „Zapisz datę”. Przeczytaj komunikat.
+   2. Popraw datę dokładnie według komunikatu i zapisz ponownie. Zanotuj, co się stało.
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Zrób to samo klawiaturą. Zanotuj, czy komunikat zgadza się z instrukcją nad polem.
+3. **Czytnik ekranu:**
+   1. **NVDA:** wpisz „14 lutego”, wyślij i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.
+   2. **VoiceOver:** to samo. Zanotuj, czy instrukcja i komunikat mówią to samo.
+   3. **TalkBack:** to samo na klawiaturze ekranowej.
+
+### 5.5 Oczekiwany wynik (≈)
+
+| | Zła wersja | Dobra wersja |
+|---|---|---|
+| Po „14 lutego” | ≈ „Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie MM/DD/RRRR, np. 02/14/2027.” | ≈ „Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie DD.MM.RRRR, np. 14.02.2027.” |
+| Po wpisaniu daty według komunikatu | ≈ ten sam błąd jeszcze raz | ≈ „Zapisano: 14.02.2027. Pani Hasło już kupuje kwiaty.” |
+
+### 5.6 Werdykt
+- 🚩 **Czerwona flaga:** sugestia jest błędna i wprowadza w błąd. Kto jej posłucha, nadal nie wypełni formularza.
+
+**Komentarz Ally:** „Podać zły format i dziwić się, że nikt nie trafia? Z taką mapą nie dojedziesz nawet na pierwszą randkę.”
+
+### 5.7 Kryteria akceptacji testu
+- [ ] Reguła walidacji i instrukcja identyczne w obu wersjach.
+- [ ] Zła wersja: data w formacie z komunikatu też jest odrzucana.
+
+---
+
+## 6. Test 9C: „Szept w dymku”
+
+**Cel:** sugestia schowana w dymku, który pokazuje się tylko po najechaniu myszą.
+
+### 6.1 Wspólne elementy
+- `h1`: „Dołącz do kalendarza”
+- Kontekst (obie wersje): „Pani Hasło wysłała Ci kod zaproszenia do wspólnego kalendarza.”
+- Pole tekstowe z etykietą **„Kod zaproszenia”**, `autocomplete="off"`, `autocapitalize="characters"`.
+- Przycisk **„Dołącz”**. Sukces: „Dołączono do kalendarza. Pierwsza randka już w planach.”
+- Reguła: dokładnie 6 znaków, tylko litery A–Z i cyfry (wielkość liter bez znaczenia).
+
+### 6.2 Zła wersja (`/demo/09/9c`)
+- **Błąd:** komunikat: **„Nieprawidłowy kod.”**, a obok niego mała ikona „i” (obrazek z tekstem alternatywnym „Więcej informacji”). Wskazówka **„Kod ma 6 znaków: litery i cyfry, np. AB12CD.”** jest tylko w atrybucie `title` ikony, czyli w dymku po najechaniu myszą. Ikona nie jest fokusowalna.
+
+### 6.3 Dobra wersja (`/demo/09/9c-fixed`)
+- Komunikat zawiera wskazówkę: **„Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.”** Bez ikony „i”.
+
+🔧 Notatka dla zespołu: to jeden wzorzec: wskazówka tylko w `title` niefokusowalnej ikony. Nie budujemy dostępnego dymku w złej wersji, bo lekcja dotyczy właśnie tego, że takiej wskazówki nie da się niezawodnie przeczytać.
+
+### 6.4 Kroki testera
+
+Ta sama lista na obu stronach.
+
+1. **Mysz:**
+   1. Wpisz „123” i kliknij „Dołącz”. Przeczytaj komunikat.
+   2. Poszukaj wskazówki, jak poprawić kod. Gdzie jest?
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Wpisz „123” i wyślij formularz. Spróbuj dotrzeć do wskazówki samą klawiaturą.
+3. **Czytnik ekranu:**
+   1. **NVDA:** wpisz „123”, wyślij i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.
+   2. **VoiceOver:** to samo. Zanotuj, czy słychać, jaki kod jest poprawny.
+   3. **TalkBack:** to samo. Spróbuj też dotknąć ikony „i” i zanotuj, co się stało.
+
+### 6.5 Oczekiwany wynik (≈)
+
+| | Zła wersja | Dobra wersja |
+|---|---|---|
+| Po „123” | ≈ „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod.” Wskazówka pojawia się tylko po najechaniu myszą na ikonę | ≈ „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.” |
+| Ikona „i” | klawiaturą nie da się do niej dotrzeć. Na telefonie dotknięcie zwykle nie pokazuje dymku | brak ikony |
+
+🔧 Notatka dla zespołu: platformy wierszy: „Ikona »i«” bez jednej platformy. Do sprawdzenia w pilocie, jak czytniki odczytują `title` obrazka (część może go odczytać jako opis).
+
+### 6.6 Werdykt
+- 🟡 **Żółta flaga:** wskazówka istnieje, ale jest schowana w dymku, do którego nie dotrze klawiatura ani telefon, więc dla wielu osób brakuje informacji, jak poprawić kod.
+
+**Komentarz Ally:** „Szeptanie wskazówek do dymku to urocze w liściku, ale nie w formularzu. Jeśli wiesz, jak pomóc, powiedz to na głos.”
+
+### 6.7 Kryteria akceptacji testu
+- [ ] Reguła walidacji identyczna w obu wersjach.
+- [ ] Zła wersja: wskazówka wyłącznie w `title`, ikona niefokusowalna.
+
+---
+
+## 7. Test 9D: „Mówi w bok”
+
+**Cel:** sugestia widoczna przy polu, ale niepowiązana z nim w kodzie.
+
+### 7.1 Wspólne elementy
+- `h1`: „Numer do przypomnień”
+- Kontekst (obie wersje): „Pani Hasło będzie przypominać SMS-em o randkach.”
+- Pole `type="tel"` z etykietą **„Telefon do przypomnień”**, `autocomplete="tel-national"`.
+- Przycisk **„Zapisz numer”**. Sukces: „Zapisano numer. Przypomnienia już się szykują.”
+- Reguła: dokładnie 9 cyfr (spacje są usuwane przed sprawdzeniem). Komunikat (obie wersje): **„Numer musi mieć 9 cyfr, np. 600100200.”**
+
+### 7.2 Zła wersja (`/demo/09/9d`)
+- **Błąd:** komunikat jest widoczny pod polem, a pole ma `aria-invalid="true"`, ale **bez `aria-describedby`** wskazującego komunikat. Jedyna różnica względem bazy (3.2).
+
+### 7.3 Dobra wersja (`/demo/09/9d-fixed`)
+- Zachowanie bazowe z `aria-describedby`.
+
+### 7.4 Kroki testera
+
+Ta sama lista na obu stronach.
+
+1. **Mysz:**
+   1. Wpisz „600 100” i kliknij „Zapisz numer”. Czy wizualnie widać różnicę między wersjami?
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus.
+3. **Czytnik ekranu:**
+   1. **NVDA:** wpisz „600 100” i wyślij. Zanotuj, co słychać, gdy fokus wraca na pole. Potem przejdź Tabem dalej i z powrotem (Shift + Tab).
+   2. **VoiceOver:** to samo. Zanotuj, co słychać.
+   3. **TalkBack:** to samo. Zanotuj, co TalkBack ogłasza.
+4. **Narzędzia:**
+   1. W DevTools sprawdź „Opis” pola z błędem.
+
+### 7.5 Oczekiwany wynik (≈)
+
+| | Zła wersja | Dobra wersja |
+|---|---|---|
+| Fokus na polu po błędzie | ≈ „Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100”. Bez sugestii | ≈ „Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100. Błąd: Numer musi mieć 9 cyfr, np. 600100200.” |
+| DevTools | „Opis” pusty | „Opis”: treść komunikatu |
+
+### 7.6 Werdykt
+- 🟡 **Żółta flaga:** sugerowana poprawka nie jest powiązana z polem, więc użytkownik czytnika słyszy, że pole jest nieprawidłowe, ale nie słyszy, jak to naprawić.
+
+**Komentarz Ally:** „Powiedziała, co poprawić, tylko odwrócona w drugą stronę. Kto nie patrzył, ten nie usłyszał.”
+
+### 7.7 Kryteria akceptacji testu
+- [ ] Zła wersja: jedyną różnicą jest brak `aria-describedby`.
+
+---
+
+## 8. Test 9E: „Żargon”
+
+**Cel:** sugestia jest i jest poprawna, ale napisana językiem programisty.
+
+### 8.1 Wspólne elementy
+- `h1`: „Przyjęcie rocznicowe”
+- Kontekst (obie wersje): „Pani Hasło rezerwuje salę na przyjęcie z okazji rocznicy.”
+- Pole tekstowe z etykietą **„Liczba gości”**, `inputmode="numeric"`.
+- Przycisk **„Zarezerwuj salę”**. Sukces: „Sala zarezerwowana dla [liczba] gości.”
+- Reguła: liczba całkowita od 1 do 12.
+
+### 8.2 Zła wersja (`/demo/09/9e`)
+- **Błąd:** komunikat: **„Błąd walidacji: wartość spoza zakresu [1;12].”**
+
+### 8.3 Dobra wersja (`/demo/09/9e-fixed`)
+- Komunikat: **„Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.”**
+
+### 8.4 Kroki testera
+
+Ta sama lista na obu stronach.
+
+1. **Mysz:**
+   1. Wpisz „20” i kliknij „Zarezerwuj salę”. Przeczytaj komunikat. Czy od razu wiesz, co wpisać?
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Zrób to samo klawiaturą.
+3. **Czytnik ekranu:**
+   1. **NVDA:** wpisz „20”, wyślij i posłuchaj komunikatu. Zanotuj, jak czytnik odczytuje „[1;12]”.
+   2. **VoiceOver:** to samo. Zanotuj, jak VoiceOver odczytuje „[1;12]”.
+   3. **TalkBack:** to samo.
+
+### 8.5 Oczekiwany wynik (≈)
+
+| | Zła wersja | Dobra wersja |
+|---|---|---|
+| Po „20” | ≈ „Liczba gości, pole edycji, nieprawidłowe. Błąd: Błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.” (zależnie od ustawień interpunkcji czytnika) | ≈ „Liczba gości, pole edycji, nieprawidłowe. Błąd: Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.” |
+
+### 8.6 Werdykt
+- 💬 **Do przegadania:** sugestia jest poprawna i powiązana z polem, ale napisana żargonem, więc nie każdy ją zrozumie.
+
+**Komentarz Ally:** „Powiedziała prawdę, tylko w języku, którego nikt przy stole nie zna. Następnym razem prościej, proszę.”
+
+### 8.7 Kryteria akceptacji testu
+- [ ] Reguła walidacji identyczna w obu wersjach.
+
+---
+
+## 9. Test 9F: „Nie zdradza sekretów” (zielona flaga)
+
+**Cel:** pokazać wyjątek z 3.3.3: przy logowaniu celowo nie podpowiadamy, jakie jest hasło.
+
+**Typ:** pojedyncza wersja (`/demo/09/9f`), czyli wersja do testu, z banerem wersji do testu. Bez wersji poprawionej. Na stronie randki pytanie „Twój werdykt: test 9F” i „Porównaj z Ally”.
+
+### 9.1 Elementy
+- `h1`: „Zaloguj się do kalendarza”
+- Kontekst: „Pani Hasło pilnuje Waszego kalendarza. Spróbuj się zalogować.”
+- Ramka „Twoja notatka” (3.3).
+- Pola: **„E-mail”** (`type="email"`, `autocomplete="username"`), **„Hasło”** (`type="password"`, `autocomplete="current-password"`), przycisk „Pokaż hasło” (jak w 9A), przycisk **„Zaloguj się”**, link **„Nie pamiętasz hasła?”** (pokazuje krótki tekst na tej samej stronie: „W prawdziwym serwisie na Twój e-mail przyszedłby teraz link do ustawienia nowego hasła.”).
+- Błędne dane: komunikat nad formularzem, powiązany z oboma polami (`aria-describedby`), oba pola z `aria-invalid="true"`, fokus na polu „E-mail”: **„Nieprawidłowy e-mail lub hasło.”** Komunikat celowo nie mówi, które pole jest złe ani jakie jest hasło.
+- Poprawne dane: region statusu „Zalogowano. Witaj w Waszym kalendarzu!”, fokus zostaje na przycisku.
+
+🔧 Notatka dla zespołu: „Nie pamiętasz hasła?” to przycisk rozwijający (`aria-expanded`), wystylowany jak link, bo niczego nie otwiera ani nie przenosi.
+
+### 9.2 Kroki testera
+
+1. **Mysz:**
+   1. Wpisz e-mail z notatki i hasło „Rower-Plaza-41”. Kliknij „Zaloguj się” i przeczytaj komunikat.
+   2. Zastanów się: czy komunikat powinien podpowiedzieć, jak poprawić hasło?
+2. **Klawiatura (bez czytnika ekranu):**
+   1. Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus po błędzie.
+3. **Czytnik ekranu:**
+   1. **NVDA:** zaloguj się z błędnym hasłem i posłuchaj, co słychać na polu „E-mail” i „Hasło”.
+   2. **VoiceOver:** to samo.
+   3. **TalkBack:** to samo.
+
+### 9.3 Oczekiwany wynik (≈)
+- ≈ „E-mail, pole edycji, nieprawidłowe, ola.test@example.com. Nieprawidłowy e-mail lub hasło.”
+- Komunikat nie mówi, czy błąd jest w e-mailu, czy w haśle, ani jakie jest hasło.
+
+### 9.4 Werdykt
+- ✅ **Zielona flaga:** to wyjątek przewidziany w 3.3.3. Podpowiedź, jakie jest hasło albo które pole jest złe, ułatwiłaby włamanie, więc ogólny komunikat jest tu właściwy.
+- Ramka przy werdykcie: **„Nie każdy brak podpowiedzi to błąd. Przy logowaniu ogólny komunikat chroni konto. Gdyby formularz powiedział »Hasło powinno zaczynać się od R«, pomógłby każdemu, kto próbuje się włamać.”**
+
+🔧 Notatka dla zespołu: w porównaniu „Porównaj z Ally” odpowiedzią Ally jest ✅ Zielona flaga.
+
+**Komentarz Ally:** „Są sekrety, których nie zdradza się nawet na trzeciej randce. Hasło do wspólnego kalendarza jest jednym z nich.”
+
+### 9.5 Kryteria akceptacji testu
+- [ ] Komunikat identyczny dla złego e-maila i złego hasła.
+- [ ] „Nie pamiętasz hasła?” rozwija tekst w miejscu, bez przenoszenia fokusa.
+
+---
+
+## 10. Do uzupełnienia
+
+- [ ] zweryfikowane transkrypcje dla 3 zestawów,
+- [ ] jak czytniki odczytują `title` ikony w 9C (czy w ogóle),
+- [ ] jak czytniki odczytują nawiasy i średnik w 9E przy domyślnych ustawieniach interpunkcji,
+- [ ] czy dopisek „Błąd:” w `sr-only` nie dubluje się z „nieprawidłowe” w odczycie (wspólne z randką 8),
+- [ ] decyzja PO o P-03.

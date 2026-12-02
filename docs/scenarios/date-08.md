@@ -1,7 +1,7 @@
 # Scenariusz: Randka 8, „Ma focha i nie mówi o co”
 
 Status: **PACZKA A, zaakceptowany przez PO (2026-12-02), wariant B, w budowie (gałąź `feat/date-08`)** · Transkrypcje: **niezweryfikowane** (bez „≈”, D-061)
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065 · Poprawki wytycznych: P-11 i P-12 (przyjęte, D-065)
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067 · Poprawki wytycznych: P-11 i P-12 (przyjęte, D-065)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -47,6 +47,9 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 - **Kontekst:** zapis na kurs tańca dla par
 - **Obszar:** Identyfikacja błędów
 - **Kryterium sukcesu:** 3.3.1 Identyfikacja błędu (poziom A)
+  - Powiązane: 1.4.1 Użycie koloru (A)
+
+🔧 Notatka dla zespołu: „Powiązane” to dodatkowy punkt na liście KS karty, nie osobna linia (D-067).
 
 ### 2.2 Scena
 
@@ -195,9 +198,11 @@ Każda zła wersja (i każdy zły etap) odbiera **jeden** z tych elementów (opi
 
 | Etap | URL | Kontekst | Zachowanie | Werdykt |
 |---|---|---|---|---|
-| 1. Foch | `/demo/08/8a-1` | „Pan Rejestracja czerwienieje. Ale nie mówi, o co chodzi.” | po wysłaniu pola z błędem mają **tylko czerwoną ramkę**: bez tekstu, ikony, `aria-invalid` i `aria-describedby`. Fokus przechodzi na pierwsze pole z błędem (jak w bazie) | 🚩 Czerwona flaga |
+| 1. Foch | `/demo/08/8a-1` | „Pan Rejestracja czerwienieje. Ale nie mówi, o co chodzi.” | po wysłaniu pola z błędem mają **tylko czerwoną ramkę**: bez tekstu, ikony, `aria-invalid` i `aria-describedby`. **Fokus zostaje na przycisku**, nic nie jest ogłaszane (D-067) | 🚩 Czerwona flaga |
 | 2. Po prośbie | `/demo/08/8a-2` | „Po prośbie, żeby powiedział, o co chodzi.” | czerwone ramki jak w etapie 1 **plus** komunikat nad formularzem w `role="alert"`: **„Nieprawidłowe dane. Popraw formularz.”** Bez tekstów przy polach i bez `aria-invalid`. Fokus zostaje na przycisku | 🚩 Czerwona flaga |
 | 3. Idealnie | `/demo/08/8a-fixed` | „Za trzecim razem: mówi, co i gdzie.” | zachowanie bazowe | ✅ Zielona flaga |
+
+🔧 Notatka dla zespołu: etapy budują się na sobie (D-067): etap 1 to fokus na przycisku i tylko kolor, etap 2 to fokus na przycisku i ogólny komunikat, etap 3 (wersja poprawiona) to fokus na pierwszym błędnym polu i konkretny komunikat przy polu.
 
 🔧 Notatka dla zespołu: etap 2 łączy dwa błędy (kolor i ogólny komunikat), bo to historia poprawki. Fokus zostaje na przycisku, bo nie ma pola, na które można by go przenieść. Element `role="alert"` istnieje od załadowania strony (pusty), żeby ogłoszenie było niezawodne. Czerwona ramka w etapach 1 i 2 ma kontrast co najmniej 3:1 z tłem, żeby błąd dotyczył wyłącznie braku tekstu.
 
@@ -223,8 +228,8 @@ Ta sama lista na wszystkich trzech etapach (połączone kroki dawnych testów 8A
    1. Zostaw imię puste, wpisz e-mail bez „@”, przejdź Tabem do „Zapisz nas” i naciśnij Enter.
    2. Zanotuj, gdzie jest fokus i czy przy polu widać, co jest nie tak.
 4. **Czytnik ekranu:**
-   1. **NVDA:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i na polu, na którym jest fokus, i czy wiesz, które pole poprawić.
-   2. **{en:VoiceOver}:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i na polu, na którym jest kursor {en:VoiceOver}, i czy wiesz, które pole poprawić.
+   1. **NVDA:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.
+   2. **{en:VoiceOver}:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest kursor {en:VoiceOver}. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.
    3. **{en:TalkBack}:** wyślij formularz jak wyżej i przesuwaj palcem przez pola. Zanotuj, co słychać po wysłaniu i czy {en:TalkBack} informuje o błędzie przy polu.
 
 🔧 Notatka dla zespołu: w „Co sprawdzić” linki do dokumentacji przez `ExternalLink` (D-049), link „Narzędzia” to zwykły link wewnętrzny. Teksty linków: „Instrukcja: {en:Emulate vision deficiencies}”, „Windows: filtry kolorów”, „macOS: filtry kolorów”, „{en:Pour}”, „Android: korekcja kolorów, opcja Skala szarości”, „iPhone: filtry kolorów”, „Narzędzia”.
@@ -235,15 +240,27 @@ Każda strona etapu pokazuje tylko swoje wiersze.
 
 | Etap | Sytuacja | Co słychać |
 |---|---|---|
-| 1. Foch | Pole po wysłaniu | „Twoje imię gwiazdka, pole edycji, wymagane”. Nic nie wskazuje na błąd |
-| 2. Po prośbie | Po „Zapisz nas” | „Nieprawidłowe dane. Popraw formularz.” Nie wiadomo, które pole ani co poprawić |
-| 3. Idealnie | Pole po wysłaniu | „Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowe. Błąd: Wpisz swoje imię.” |
-| 3. Idealnie | Po ponownym wysłaniu (e-mail pusty) | fokus na „E-mail gwiazdka, pole edycji, wymagane, nieprawidłowe. Błąd: Wpisz adres e-mail.” |
+| 1. Foch | Po »Zapisz nas« | Nic nie jest ogłaszane. Fokus zostaje na przycisku. |
+| 1. Foch | Po powrocie do pola, NVDA (Windows) | Twoje imię gwiazdka, pole edycji, wymagane |
+| 1. Foch | Po powrocie do pola, VoiceOver (macOS) | Twoje imię gwiazdka, wymagane, edycja tekstu |
+| 1. Foch | Po powrocie do pola, TalkBack (Android) | Wymagany, Twoje imię gwiazdka, pole edycji |
+| 1. Foch | (jeden wiersz dla wszystkich czytników) | Nic nie wskazuje na błąd. |
+| 2. Po prośbie | Po »Zapisz nas« z nieprawidłowymi danymi | »Nieprawidłowe dane. Popraw formularz.« Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku. |
+| 3. Idealnie | Po »Zapisz nas« z nieprawidłowymi danymi | Fokus przechodzi na pierwsze błędne pole (np. »Twoje imię«). |
+| 3. Idealnie | NVDA | Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz swoje imię. |
+| 3. Idealnie | VoiceOver | Twoje imię gwiazdka. Błąd, wpisz swoje imię, wymagane, nieprawidłowe dane, edycja tekstu. |
+| 3. Idealnie | TalkBack | Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji. Błąd: wpisz swoje imię. |
+| 3. Idealnie | Po ponownym wysłaniu (imię uzupełnione, e-mail pusty) | Fokus przechodzi na pole »E-mail«. |
+| 3. Idealnie | NVDA | E-mail gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz adres e-mail. |
+| 3. Idealnie | VoiceOver | E-mail gwiazdka. Błąd, wpisz adres e-mail, wymagane, nieprawidłowe dane, e-mail. |
+| 3. Idealnie | TalkBack | Błąd, nieprawidłowy wpis. Wymagany. E-mail gwiazdka, pole edycji. Błąd: wpisz adres e-mail. |
+
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), słowo w słowo (D-063). Różnice między czytnikami zostają dokładnie tak, jak w testach: „wymagany” w {en:TalkBack}, „wymagane” w NVDA i {en:VoiceOver}, „nieprawidłowy wpis” w NVDA i {en:TalkBack}, „nieprawidłowe dane” w {en:VoiceOver}. Końcowe „e-mail” w odczycie {en:VoiceOver} to typ pola. Wiersze czytników pod wierszem sytuacji mają nagłówek z samą nazwą czytnika (D-067).
 
 🔧 Notatka dla zespołu: wynik w skali szarości (etapy 1 i 2: ramka jest ledwo odróżnialna; etap 3: tekst błędu i ikona są widoczne) to obserwacja wzrokowa, a nie odczyt czytnika, więc nie trafia do „Co mówi czytnik ekranu” (D-055).
 
 ### 4.4 Werdykt (osobny dla każdego złego etapu)
-- **Etap 1, Foch:** 🚩 **Czerwona flaga:** nie pojawia się żaden komunikat, a pole jest tylko wyróżnione kolorem.
+- **Etap 1, Foch:** 🚩 **Czerwona flaga:** nie pojawia się żaden komunikat, a pole jest tylko wyróżnione kolorem. Narusza też KS 1.4.1 Użycie koloru: błąd jest sygnalizowany wyłącznie kolorem ramki.
   **Komentarz Ally:** „Czerwienienie się ze złości to jeszcze nie komunikacja. Powiedz, o co chodzi.”
 - **Etap 2, Po prośbie:** 🚩 **Czerwona flaga:** komunikat się pojawia, ale nie mówi, które pole jest nieprawidłowe ani co jest nie tak.
   **Komentarz Ally:** „»Coś jest nie tak« bez szczegółów to zaproszenie do zgadywania. A zgadywanie na kursie tańca kończy się nadepnięciem na stopę.”
@@ -252,7 +269,7 @@ Każda strona etapu pokazuje tylko swoje wiersze.
 
 ### 4.5 Kryteria akceptacji testu
 - [ ] Wszystkie 3 etapy mają identyczny formularz, teksty i reguły. Różni się tylko sposób pokazania błędu.
-- [ ] Etap 1: tylko kolor ramki (kontrast co najmniej 3:1), fokus jak w bazie.
+- [ ] Etap 1: tylko kolor ramki (kontrast co najmniej 3:1), fokus zostaje na przycisku, nic nie jest ogłaszane (D-067).
 - [ ] Etap 2: ramki z etapu 1 i jeden ogólny komunikat w `role="alert"` (obecnym od początku), fokus zostaje na przycisku.
 - [ ] Linki „Poproś, żeby powiedział, o co chodzi” i „Daj mu jeszcze jedną szansę” prowadzą do kolejnych etapów (3.2).
 
@@ -283,7 +300,7 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po wyjściu z pola i powrocie | błąd przy imieniu znika. Po powrocie „Twoje imię gwiazdka, pole edycji, wymagane”, bez błędu | błąd zostaje. Po powrocie „…nieprawidłowe. Błąd: Wpisz swoje imię.” |
+| Po wyjściu z pola i powrocie | Błąd przy polu znika. Po powrocie: »Twoje imię gwiazdka, pole edycji, wymagane«. Brak informacji o błędzie, mimo że wartość nie została poprawiona. | Błąd zostaje. Po powrocie do pola: »…nieprawidłowy wpis. Błąd: Wpisz swoje imię.« Komunikat znika dopiero wtedy, gdy w polu jest poprawna wartość. |
 
 ### 5.3 Werdykt
 - 🟡 **Żółta flaga:** komunikat o błędzie znika, zanim dane zostaną poprawione.
@@ -319,7 +336,7 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po poprawieniu e-maila | „E-mail gwiazdka, pole edycji, wymagane, nieprawidłowe, ola@example.com. Błąd: Adres e-mail musi zawierać znak @…”, mimo że adres jest już poprawny | „E-mail gwiazdka, pole edycji, wymagane, ola@example.com”, bez błędu |
+| Po poprawieniu e-maila | „E-mail gwiazdka, pole edycji, wymagane, nieprawidłowe, ola@example.com. Błąd: Adres e-mail musi zawierać znak @…”, mimo że adres jest już poprawny. | »E-mail gwiazdka, pole edycji, wymagane, ola@example.com«. Gdy wartość jest poprawna, błąd się nie wyświetla. |
 
 ### 6.3 Werdykt
 - 🟡 **Żółta flaga:** komunikat o błędzie pozostaje widoczny po poprawieniu danych.
@@ -355,7 +372,13 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pierwsze pole przed wpisaniem | „Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowe”, jeszcze przed wpisaniem czegokolwiek | „Twoje imię gwiazdka, pole edycji, wymagane” |
+| Pierwsze pole przed wpisaniem | | |
+| NVDA | Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis | Twoje imię gwiazdka, pole edycji, wymagane |
+| VoiceOver | Twoje imię gwiazdka, wymagane, nieprawidłowe dane, edycja tekstu. | Twoje imię gwiazdka, wymagane, edycja tekstu. |
+| TalkBack | Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji. | Wymagany. Twoje imię gwiazdka, pole edycji. |
+| (jeden wiersz dla wszystkich czytników) | Jeszcze przed wpisaniem czegokolwiek. | nie dotyczy |
+
+🔧 Notatka dla zespołu: odczyty 8B–8D z testów PO (2026-12-03), słowo w słowo (D-063); 8C wersja do testu bez zmian, z kropką na końcu. Na stronie wiersz „Pierwsze pole przed wpisaniem” jest nagłówkiem sytuacji, a pod nim wiersze czytników.
 
 ### 7.3 Werdykt
 - 🟡 **Żółta flaga:** pole jest oznaczone jako nieprawidłowe, zanim użytkownik cokolwiek zrobił. Wprowadza to w błąd użytkowników czytników.
@@ -368,7 +391,7 @@ Ta sama lista na obu stronach.
 
 ## 8. Po budowie: do uzupełnienia
 
-- [ ] zweryfikowane transkrypcje dla 3 zestawów,
+- [x] odczyty z testów PO dla 3 zestawów (2026-12-03, D-067),
 - [ ] jak zestawy odczytują `sr-only` „Błąd:” przed tekstem błędu,
 - [ ] polskie nazwy menu skali szarości w {en:DevTools} (przy polskim interfejsie Chrome), Windows, macOS, Androidzie i iPhonie,
 - [ ] co dokładnie symuluje wtyczka {en:Pour} i czy nie wysyła treści strony poza przeglądarkę (przed publikacją).

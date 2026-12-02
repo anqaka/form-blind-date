@@ -91,7 +91,7 @@ Strona prowadzi od nauki do ćwiczenia: najpierw metoda, potem samodzielny test,
 Od góry do dołu:
 1. **Ścieżka nawigacyjna:** Start › Randki › Randka 6
 2. **Nagłówek `h1`:** Randka 6: „Wychodzi z restauracji w połowie zdania”
-3. **Kandydat / Kandydatka w skrócie:** karta wizualnie oddzielona od reszty (ramka): imię, kontekst, obszar wytycznych, KS
+3. **Kandydat / Kandydatka w skrócie:** karta wizualnie oddzielona od reszty (ramka): imię, kontekst, obszar wytycznych, KS. Na liście KS opcjonalnie dodatkowy punkt „Powiązane: …” z KS pomocniczymi, np. „Powiązane: 1.4.1 Użycie koloru (A)” w randce 8 (D-067)
 4. **Scena:** narracja (ok. 80–150 słów) i komentarz Ally
 5. **A w formularzu to znaczy…:** przełożenie na język techniczny (2–4 zdania)
 6. **Jak sprawdzić?:** numerowane kroki z wytycznych, z narzędziami
