@@ -4,7 +4,8 @@
  * not give the answer away before the test. Only this version's readings (readingsForVersion),
  * without version labels. No „(Twoja platforma)”: the site does not know the tester's platform (D-058).
  * Under the heading, always the same line about approximate readings (D-061, D-063, CLAUDE.md,
- * "Zasady dem" 11). No „≈” in the readings. A row may list screen readers under its situation (D-067).
+ * "Zasady dem" 11). No „≈” in the readings. One box per situation: text for every screen reader,
+ * then the screen readers that differ (names only, NVDA, VoiceOver, TalkBack), then a closing comment (D-068).
  */
 import InlineText from './InlineText.astro';
 import type { DemoReadingRow } from '../data/readings';
@@ -24,30 +25,35 @@ const { rows } = Astro.props;
         <p>Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.</p>
         <ul class="flex flex-col gap-3">
           {rows.map((row) => (
-            <li class="rounded-lg border border-border bg-bg p-4">
+            <li data-reading-box class="rounded-lg border border-border bg-bg p-4">
               {row.situation && (
-                <p class="mb-1 font-bold">
+                <p data-reading-situation class="mb-1 font-bold">
                   <InlineText text={row.situation} />
                 </p>
               )}
               {row.text && (
-                <p>
+                <p data-reading-text>
                   <InlineText text={row.text} />
                 </p>
               )}
               {row.readers && (
                 <ul class="mt-2 flex flex-col gap-2">
                   {row.readers.map((reader) => (
-                    <li>
-                      <p class="font-bold">
+                    <li data-reader>
+                      <p data-reader-name class="font-bold">
                         <InlineText text={reader.situation} />
                       </p>
-                      <p>
+                      <p data-reader-text>
                         <InlineText text={reader.text} />
                       </p>
                     </li>
                   ))}
                 </ul>
+              )}
+              {row.after && (
+                <p data-reading-after class="mt-2">
+                  <InlineText text={row.after} />
+                </p>
               )}
             </li>
           ))}

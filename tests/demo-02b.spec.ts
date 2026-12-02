@@ -3,7 +3,7 @@
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
-import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
+import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, expectDemoLinks, readingBoxes } from './helpers/demo';
 import { expectReservationMessages } from './helpers/reservation';
 
 const TEST = '/demo/02/2b';
@@ -88,24 +88,45 @@ test('axe: the scanner does not catch the test version; the corrected version pa
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: only this version; NVDA and TalkBack, VoiceOver, after the first digit (PO tests, D-063)', async ({ page }) => {
-  const testReadings = await readingsText(page, TEST);
-  for (const text of [
-    'Puste pole, NVDA (Windows) i TalkBack (Android)',
-    'Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48',
-    'Puste pole, VoiceOver (macOS)',
-    'Telefon do potwierdzenia, 9 cyfr, bez spacji, bez +48, telefon',
-    'Po wpisaniu pierwszej cyfry',
-    'Wymaganie znika z ekranu i z odczytu części czytników. Tylko TalkBack czyta podpowiedź z placeholdera także przy wpisanej wartości.',
-  ]) expect(testReadings).toContain(text);
-  expect(testReadings).not.toContain('Instrukcja zostaje');
-  const fixedReadings = await readingsText(page, FIXED);
-  for (const text of [
-    'Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200',
-    'Telefon do potwierdzenia, 9 cyfr, bez spacji i bez +48, np. 600100200, telefon',
-    'Instrukcja zostaje na ekranie i w odczycie.',
-  ]) expect(fixedReadings).toContain(text);
-  expect(fixedReadings).not.toContain('placeholder');
+test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Puste pole",
+      "readers": [
+        [
+          "NVDA i TalkBack",
+          "Telefon do potwierdzenia, pole edycji, 9 cyfr, bez spacji, bez +48"
+        ],
+        [
+          "VoiceOver",
+          "Telefon do potwierdzenia, 9 cyfr, bez spacji, bez +48, telefon"
+        ]
+      ]
+    },
+    {
+      "situation": "Po wpisaniu pierwszej cyfry",
+      "text": "Wymaganie znika z ekranu i z odczytu części czytników. Tylko TalkBack czyta podpowiedź z placeholdera także przy wpisanej wartości."
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Puste pole",
+      "readers": [
+        [
+          "NVDA i TalkBack",
+          "Telefon do potwierdzenia, pole edycji. 9 cyfr, bez spacji i bez +48, np. 600100200"
+        ],
+        [
+          "VoiceOver",
+          "Telefon do potwierdzenia, 9 cyfr, bez spacji i bez +48, np. 600100200, telefon"
+        ]
+      ]
+    },
+    {
+      "situation": "Po wpisaniu pierwszej cyfry",
+      "text": "Instrukcja zostaje na ekranie i w odczycie."
+    }
+  ]);
 });
 
 test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {

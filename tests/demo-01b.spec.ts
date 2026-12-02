@@ -3,7 +3,7 @@
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
-import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
+import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, expectDemoLinks, readingBoxes } from './helpers/demo';
 
 const TEST = '/demo/01/1b';
 const FIXED = '/demo/01/1b-fixed';
@@ -74,22 +74,28 @@ test('date page: „Z życia audytora” box in „Werdykt swatki Ally” of 1B'
   await expect(details.getByRole('heading', { name: 'Z życia audytora' })).toBeVisible();
 });
 
-test('readings: only this version', async ({ page }) => {
-  const testReadings = await readingsText(page, TEST);
-  // D-061: readings from the PO's tests; the „Wypełnione pole” row is gone (it described the screen).
-  expect(testReadings).toContain('NVDA (Windows) i VoiceOver (macOS)');
-  expect(testReadings).toContain('TalkBack (Android)');
-  expect(testReadings).toContain('„Twoje imię, pole edycji, puste”');
-  expect(testReadings).toContain('TalkBack');
-  expect(testReadings).toContain('„Twoje imię, pole edycji, wykryto tekst Twoje imię”');
-  expect(testReadings).not.toContain('Wypełnione pole');
-  expect(testReadings).not.toContain('Puste pole');
-  expect(testReadings).not.toContain('≈');
-  const fixedReadings = await readingsText(page, FIXED);
-  expect(fixedReadings).toContain('Puste pole');
-  expect(fixedReadings).toContain('„Twoje imię, pole edycji”');
-  expect(fixedReadings).not.toContain('TalkBack');
-  expect(fixedReadings).not.toContain('Wypełnione pole');
+test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Puste pole",
+      "readers": [
+        [
+          "NVDA i VoiceOver",
+          "„Twoje imię, pole edycji, puste”"
+        ],
+        [
+          "TalkBack",
+          "„Twoje imię, pole edycji, wykryto tekst Twoje imię”"
+        ]
+      ]
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Puste pole",
+      "text": "„Twoje imię, pole edycji”"
+    }
+  ]);
 });
 
 test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {

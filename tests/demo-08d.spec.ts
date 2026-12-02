@@ -3,7 +3,7 @@
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
-import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
+import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, expectDemoLinks, readingBoxes } from './helpers/demo';
 import { field, submit, invalidFields, redFields, expectBaseErrors, expectSent } from './helpers/dance';
 
 const TEST = '/demo/08/8d';
@@ -43,30 +43,49 @@ test('only one bug: aria-invalid on load is the only difference („Zasady dem�
   expect(await mainHtml(page, FIXED, normalizeMode)).toBe(await mainHtml(page, TEST, normalize));
 });
 
-test('readings: only this version, screen readers under the situation (PO tests, D-063, D-067)', async ({ page }) => {
-  const t = await readingsText(page, TEST);
-  for (const text of [
-    'Pierwsze pole przed wpisaniem',
-    'Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis',
-    'Twoje imię gwiazdka, wymagane, nieprawidłowe dane, edycja tekstu.',
-    'Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji.',
-    'Jeszcze przed wpisaniem czegokolwiek.',
-  ]) expect(t).toContain(text);
-  const f = await readingsText(page, FIXED);
-  for (const text of [
-    'Pierwsze pole przed wpisaniem',
-    'Twoje imię gwiazdka, pole edycji, wymagane',
-    'Twoje imię gwiazdka, wymagane, edycja tekstu.',
-    'Wymagany. Twoje imię gwiazdka, pole edycji.',
-  ]) expect(f).toContain(text);
-  expect(f).not.toContain('nieprawidłow');
-  expect(f).not.toContain('Jeszcze przed');
-
-  for (const path of [TEST, FIXED]) {
-    await page.goto(path);
-    const box = page.locator('[data-demo-readings] > div > ul > li').filter({ hasText: 'Pierwsze pole przed wpisaniem' });
-    await expect(box.locator('li p.font-bold')).toHaveText(['NVDA', 'VoiceOver', 'TalkBack']);
-  }
+test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Pierwsze pole przed wpisaniem",
+      "readers": [
+        [
+          "NVDA",
+          "Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis"
+        ],
+        [
+          "VoiceOver",
+          "Twoje imię gwiazdka, wymagane, nieprawidłowe dane, edycja tekstu."
+        ],
+        [
+          "TalkBack",
+          "Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji."
+        ]
+      ],
+      "after": "Jeszcze przed wpisaniem czegokolwiek."
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Pierwsze pole przed wpisaniem",
+      "readers": [
+        [
+          "NVDA",
+          "Twoje imię gwiazdka, pole edycji, wymagane"
+        ],
+        [
+          "VoiceOver",
+          "Twoje imię gwiazdka, wymagane, edycja tekstu."
+        ],
+        [
+          "TalkBack",
+          "Wymagany. Twoje imię gwiazdka, pole edycji."
+        ]
+      ]
+    }
+  ]);
+  // Reader names in English are marked lang="en" (D-057).
+  await page.goto(FIXED);
+  await expect(page.locator('[data-reader-name] [lang="en"]').first()).toHaveText('VoiceOver');
 });
 
 test('„Co sprawdzić”: tools first, then three groups, the same on both pages', async ({ page }) => {

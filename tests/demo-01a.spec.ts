@@ -3,7 +3,7 @@
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
-import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
+import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, expectDemoLinks, readingBoxes } from './helpers/demo';
 
 const TEST = '/demo/01/1a';
 const FIXED = '/demo/01/1a-fixed';
@@ -70,26 +70,32 @@ test('axe: the test version fails only on labels, the corrected version passes',
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: only this version, only what the screen reader says (no tool results, D-055)', async ({ page }) => {
-  const testReadings = await readingsText(page, TEST);
-  // D-063: one row per screen reader, the PO's readings word for word.
-  expect(testReadings).toContain('NVDA (Windows)');
-  expect(testReadings).toContain('„Pole edycji, pusta” dwa razy, potem „Pole edycji wielowierszowe, pusta”');
-  expect(testReadings).toContain('VoiceOver (macOS)');
-  expect(testReadings).toContain('„Edycja tekstu, puste”, „email, puste”, „Obszar wprowadzania tekstu, puste”');
-  expect(testReadings).toContain('TalkBack (Android)');
-  expect(testReadings).toContain('„Pole edycji” trzy razy');
-  expect(testReadings).not.toContain('Przejście przez pola');
-  expect(testReadings).not.toContain('≈');
-  expect(testReadings).not.toContain('Narzędzia');
-  expect(testReadings).not.toContain('Skaner');
-  expect(testReadings).toContain('Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.');
-  expect(testReadings).not.toContain('„Twoje imię, pole edycji”');
-  const fixedReadings = await readingsText(page, FIXED);
-  expect(fixedReadings).toContain('„Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe”');
-  expect(fixedReadings).not.toContain('≈');
-  expect(fixedReadings).not.toContain('Skaner');
-  expect(fixedReadings).not.toContain('NVDA (Windows)');
+test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Przejście przez pola",
+      "readers": [
+        [
+          "NVDA",
+          "„Pole edycji, pusta” dwa razy, potem „Pole edycji wielowierszowe, pusta”"
+        ],
+        [
+          "VoiceOver",
+          "„Edycja tekstu, puste”, „email, puste”, „Obszar wprowadzania tekstu, puste”"
+        ],
+        [
+          "TalkBack",
+          "„Pole edycji” trzy razy"
+        ]
+      ]
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Przejście przez pola",
+      "text": "„Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe”"
+    }
+  ]);
 });
 
 test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {

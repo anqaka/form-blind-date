@@ -3,7 +3,7 @@
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
-import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
+import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, expectDemoLinks, readingBoxes } from './helpers/demo';
 import { expectReservationMessages } from './helpers/reservation';
 
 const TEST = '/demo/02/2c';
@@ -86,22 +86,38 @@ test('axe: the scanner does not catch the test version; the corrected version pa
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: only this version; NVDA and TalkBack, VoiceOver, one row for all (PO tests, D-063)', async ({ page }) => {
-  const testReadings = await readingsText(page, TEST);
-  for (const text of [
-    'Wejście w pole, NVDA (Windows) i TalkBack (Android)',
-    'Liczba osób, pole edycji',
-    'Wejście w pole, VoiceOver (macOS)',
-    'Liczba osób, edycja tekstu',
-    'Zasadę zna tylko ktoś, kto przeczytał regulamin na dole strony. Informacja przy polu jest ogłaszana dopiero po wpisaniu błędnej wartości.',
-  ]) expect(testReadings).toContain(text);
-  expect(testReadings).not.toContain(HINT);
-  const fixedReadings = await readingsText(page, FIXED);
-  for (const text of [
-    'Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.',
-    'Liczba osób. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie. Edycja tekstu',
-  ]) expect(fixedReadings).toContain(text);
-  expect(fixedReadings).not.toContain('regulamin na dole');
+test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Wejście w pole",
+      "readers": [
+        [
+          "NVDA i TalkBack",
+          "Liczba osób, pole edycji"
+        ],
+        [
+          "VoiceOver",
+          "Liczba osób, edycja tekstu"
+        ]
+      ],
+      "after": "Zasadę zna tylko ktoś, kto przeczytał regulamin na dole strony. Informacja przy polu jest ogłaszana dopiero po wpisaniu błędnej wartości."
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Wejście w pole",
+      "readers": [
+        [
+          "NVDA i TalkBack",
+          "Liczba osób, pole edycji. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie."
+        ],
+        [
+          "VoiceOver",
+          "Liczba osób. Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie. Edycja tekstu"
+        ]
+      ]
+    }
+  ]);
 });
 
 test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {

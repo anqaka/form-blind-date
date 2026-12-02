@@ -137,32 +137,34 @@ const scene = z
   });
 
 /**
- * A reading: label ("Zła wersja") is optional (7A has one column).
- * `platform`: the row belongs to one platform (e.g. „Po strzałce w dół (Windows)”), so the demo
- * page can add „(Twoja platforma)” for the tester's platform. Rows about several platforms have none.
- * `link`: the row belongs to one stage page only (staged tests, 8A: a link id such as "8a-2").
- * `readers`: screen readers under the situation, each headed with its name only (D-067, 8A, 8D).
+ * Readings (D-063, D-068). One row = one box for one situation. Inside, in this order: `readings`
+ * (for every screen reader), `readers` (what differs: one line per screen reader or group, headed
+ * with names only, „NVDA”, „VoiceOver i TalkBack”; the page sorts them NVDA, VoiceOver, TalkBack),
+ * `after` (a closing comment for every screen reader). A label („Zła wersja”) is optional (8A stages
+ * have one column). `link`: the row belongs to one stage page only (staged tests, 8A: "8a-2").
  */
 const reading = z.object({ label: text.optional(), text });
 const sameLabels = (readings: { label?: string }[]) => readings.every((x) => x.label) || readings.every((x) => !x.label);
+const readings = z.array(reading).refine(sameLabels, { message: 'either every reading has a label or none does' });
+/** Reader headings name screen readers only, without the system (D-068). */
+const readerName = text.refine((t) => !/\((Windows|macOS|Android)\)/.test(t), {
+  message: 'a reader heading names the screen reader only, without the system (D-068)',
+});
 
-/** A screen reader under a row's situation (D-067): `situation` is its name only, e.g. „NVDA”. */
-const transcriptReader = z
-  .object({ situation: text, readings: z.array(reading).min(1) })
-  .refine((r) => sameLabels(r.readings), { message: 'in one reader, either every reading has a label or none does' });
+const transcriptReader = z.object({ situation: readerName, readings: readings.min(1) });
 
 const transcriptRow = z
   .object({
     situation: text.optional(),
-    platform: platformId.optional(),
     link: z.string().optional(),
-    readings: z.array(reading).default([]),
+    readings: readings.default([]),
     readers: z.array(transcriptReader).optional(),
+    after: readings.default([]),
   })
   .refine((r) => r.readings.length > 0 || (r.readers?.length ?? 0) > 0, { message: 'a reading row needs readings or readers' })
-  .refine((r) => r.readings.length > 0 || r.situation, { message: 'a row with readers only needs a situation' })
-  .refine((r) => sameLabels(r.readings), {
-    message: 'in one row, either every reading has a label or none does',
+  .refine((r) => r.after.length === 0 || (r.readers?.length ?? 0) > 0, { message: '`after` closes a box with readers' })
+  .refine((r) => !r.situation || !/\((Windows|macOS|Android)\)/.test(r.situation), {
+    message: 'screen readers go in `readers`, not in the situation (D-068)',
   });
 
 const dateSchema = z
