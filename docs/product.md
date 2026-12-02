@@ -200,6 +200,15 @@ Strona demo zawiera:
 
 **Komunikaty o stanie** (`role="status"`) mówią nie tylko, co wybrano, ale też, co zmieniło się na stronie, jeśli zmiana nie jest ogłaszana inaczej (KS 4.1.3), np. „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.” (D-044).
 
+**Komunikaty o błędzie w demach z jednym polem** (randka 2, D-066), identyczne w obu wersjach, gdy test nie dotyczy komunikatów:
+- błąd tylko pod polem, w regionie na żywo (`role="status"`) obecnym od załadowania strony, pustym na start i powiązanym z polem przez `aria-describedby` (po instrukcji, jeśli jest),
+- po przycisku wysyłania z błędną albo pustą wartością: komunikat pod polem, `aria-invalid="true"`, fokus zostaje na przycisku,
+- po wyjściu z pola z wpisaną, błędną wartością: ten sam komunikat i `aria-invalid="true"`; puste pole po wyjściu nie dostaje błędu,
+- gdy wartość staje się poprawna: bez `aria-invalid`, komunikat znika,
+- komunikat o sukcesie tylko we własnym regionie statusu pod przyciskiem.
+
+Randki 8 i 9 mają własny wzorzec ze scenariusza (fokus na pierwsze błędne pole, bez regionu na żywo). Komunikaty o całym formularzu, bez sprawdzania pojedynczego pola (np. 1A, 1D, 6C), zostają pod przyciskiem.
+
 Zasady dem: patrz `CLAUDE.md` → „Zasady dem”.
 
 Typy scen:
