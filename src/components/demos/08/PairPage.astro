@@ -1,0 +1,42 @@
+---
+/**
+ * A demo page of tests 8B–8D (docs/scenarios/date-08.md, sections 5–7): the test version shows
+ * one bug (`mode`), the corrected version the base behaviour (3.5). Everything else is shared.
+ */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import DanceClassForm from './DanceClassForm.astro';
+import type { TestStep } from '../../TestSteps.astro';
+import { danceTexts, type DanceMode } from '../../../data/demos/08-dance';
+import { demoPageData } from '../../../data/demos/demoPage';
+import type { DemoKind } from '../../../data/scenes';
+
+interface Props {
+  sceneId: '8B' | '8C' | '8D';
+  kind: DemoKind;
+  /** The bug of the test version. */
+  bug: DanceMode;
+  context: string;
+  steps: TestStep[];
+}
+
+const { sceneId, kind, bug, context, steps } = Astro.props;
+const page = await demoPageData('08', sceneId, kind);
+const versionText = kind === 'test' ? 'wersja do testu' : 'wersja poprawiona';
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId={sceneId}
+  testTitle={page.testTitle}
+  sceneTitle={danceTexts.h1}
+  context={context}
+  kind={kind}
+  steps={steps}
+  otherHref={kind === 'fixed' ? page.testHref : page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description={`Test ${sceneId} „${page.testTitle}”: ${versionText}.`}
+>
+  <DanceClassForm mode={kind === 'test' ? bug : 'fixed'} />
+</DemoLayout>
