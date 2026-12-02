@@ -35,3 +35,13 @@ export const formatTestSet = (id: PlatformId): string => {
   const p = platforms[id];
   return `${readerText(p)} + ${p.browser} (${p.system})`;
 };
+
+/** A verdict may name one platform or several (6A: macOS and Android, D-064). */
+export const platformList = <T extends string>(platform: T | T[] | undefined): T[] =>
+  platform === undefined ? [] : Array.isArray(platform) ? platform : [platform];
+
+/** "macOS (VoiceOver + Chrome) i Android (TalkBack + Chrome)"; three: "a, b i c". Page text: render with InlineText. */
+export const formatPlatforms = (ids: PlatformId[]): string => {
+  const names = ids.map(formatPlatform);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} i ${names.at(-1)}` : (names[0] ?? '');
+};

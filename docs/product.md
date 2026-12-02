@@ -129,7 +129,7 @@ Przy druku skrypt rozwija wszystkie sekcje, a po wydruku zwija je z powrotem.
 - Grupy „Twój werdykt” są widoczne od razu.
 - Gdy werdykt Ally nie zależy od platformy, porównanie działa jak dotąd (5.4).
 - Gdy werdykt Ally zależy od platformy (np. 6A), porównanie sprawdza werdykt testera ze wszystkimi werdyktami platform i mówi, z którymi się zgadza (5.4). Werdykty dla każdej platformy zostają w „Werdykt swatki Ally”.
-- Przewidywany werdykt Ally (pole `predicted: true`, 6A dla Androida): sposób pokazania w porównaniu do ustalenia przy poprawkach randki 6.
+- Werdykt Ally może dotyczyć kilku platform naraz (6A: macOS i Android, D-064). Porównanie i tak sprawdza każdą platformę osobno.
 
 ### 5.3 Zapis werdyktów (D-033)
 
