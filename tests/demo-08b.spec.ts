@@ -45,11 +45,14 @@ test('only one bug: the pages are the same until you leave a field („Zasady de
   expect(await mainHtml(page, FIXED, normalize)).toBe(await mainHtml(page, TEST, normalize));
 });
 
-test('readings: only this version', async ({ page }) => {
+test('readings: only this version (PO tests, D-063)', async ({ page }) => {
   const t = await readingsText(page, TEST);
-  expect(t).toContain('błąd przy imieniu znika. Po powrocie „Twoje imię gwiazdka, pole edycji, wymagane”, bez błędu');
-  expect(t).not.toContain('błąd zostaje');
-  expect(await readingsText(page, FIXED)).toContain('błąd zostaje. Po powrocie „…nieprawidłowe. Błąd: Wpisz swoje imię.”');
+  expect(t).toContain('Po wyjściu z pola i powrocie');
+  expect(t).toContain('Błąd przy polu znika. Po powrocie: »Twoje imię gwiazdka, pole edycji, wymagane«. Brak informacji o błędzie, mimo że wartość nie została poprawiona.');
+  expect(t).not.toContain('Błąd zostaje');
+  const f = await readingsText(page, FIXED);
+  expect(f).toContain('Błąd zostaje. Po powrocie do pola: »…nieprawidłowy wpis. Błąd: Wpisz swoje imię.« Komunikat znika dopiero wtedy, gdy w polu jest poprawna wartość.');
+  expect(f).not.toContain('Błąd przy polu znika');
 });
 
 test('„Co sprawdzić”: three groups, the same on both pages', async ({ page }) => {
