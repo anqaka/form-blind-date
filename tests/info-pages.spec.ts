@@ -66,11 +66,12 @@ test('/about: h1, „Kontakt” at /about#kontakt, GitHub and LinkedIn links, no
   await expect(page.getByRole('link', { name: 'Na czym testować?', exact: true }).first()).toHaveAttribute('href', '/test-setups');
 });
 
-test('footer: „O stronie · Na czym testować? · Kontakt” on date, info and demo pages', async ({ page }) => {
+test('footer: „O stronie · Na czym testować? · Narzędzia · Kontakt” on date, info and demo pages', async ({ page }) => {
   for (const path of ['/', '/dates/06', '/about', '/demo/06/6a']) {
     await page.goto(path);
     const nav = page.getByRole('navigation', { name: 'Informacje o stronie' });
-    await expect(nav.getByRole('link')).toHaveText(['O stronie', 'Na czym testować?', 'Kontakt']);
+    await expect(nav.getByRole('link')).toHaveText(['O stronie', 'Na czym testować?', 'Narzędzia', 'Kontakt']);
+    await expect(nav.getByRole('link', { name: 'Narzędzia' })).toHaveAttribute('href', '/tools');
     await expect(nav.getByRole('link', { name: 'Kontakt' })).toHaveAttribute('href', '/about#kontakt');
   }
   await page.goto('/dates/06');
@@ -181,4 +182,12 @@ test('320 px: no sideways scrolling on the info pages', async ({ page }) => {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
+});
+
+test('/tools: h1 „Narzędzia”, temporary text, breadcrumbs', async ({ page }) => {
+  await page.goto('/tools');
+  await expect(page).toHaveTitle('Narzędzia · Randka w ciemno z formularzem');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Narzędzia');
+  await expect(page.locator('main')).toContainText('Treść w przygotowaniu.');
+  await expect(page.getByRole('navigation', { name: 'Ścieżka nawigacyjna' })).toContainText('Narzędzia');
 });

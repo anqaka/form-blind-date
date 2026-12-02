@@ -5,7 +5,8 @@
  * - the dev-only marker or a link to /dev/ in any built file,
  * - an import from src/dev/ in any source file outside src/dev/.
  * Also fails on a demo address ending in -bad or -good (D-038: addresses never give the answer away)
- * and on a link to another site that is not an ExternalLink (D-049).
+ * and on a link to another site that is not an ExternalLink (D-049), and on an unrendered {en:…}
+ * marker (D-057).
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -37,6 +38,8 @@ for (const file of walk(join(root, 'dist'))) {
       }
     }
   }
+  // D-057: an English-word marker that was not rendered (text shown without InlineText).
+  if (path.endsWith('.html') && content.includes('{en:')) problems.push(`dist/${path}: unrendered {en:…} marker (D-057)`);
   // D-038: demo addresses never say "bad" or "good" (they would give the answer away).
   if (/\/demo\/[^"'\s>]*-(bad|good)\b/.test(content)) problems.push(`dist/${path}: demo address with -bad or -good (D-038)`);
 }

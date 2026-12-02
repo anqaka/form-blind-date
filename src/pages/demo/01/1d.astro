@@ -1,0 +1,26 @@
+---
+/** Test 1D „»To kiedy?«”, wersja do testu (docs/scenarios/date-01.md). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import ChoiceForm from '../../../components/demos/01/ChoiceForm.astro';
+import { texts, steps, options } from '../../../data/demos/01d';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('01', '1D', 'test');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="1D"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="test"
+  steps={steps}
+  otherHref={page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 1D „»To kiedy?«”: wersja do testu."
+>
+  <ChoiceForm name="kiedy" options={options} optionLabels />
+</DemoLayout>

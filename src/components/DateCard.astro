@@ -1,4 +1,6 @@
 ---
+import InlineText from './InlineText.astro';
+import ButtonLink from './ButtonLink.astro';
 import { type BlindDate, dateUrl } from '../data/dates';
 import { formatCriterion } from '../data/wcag';
 
@@ -22,7 +24,7 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
   ]}
 >
   <Heading class="text-lg">
-    {isActive ? <a href={dateUrl(date)}>{heading}</a> : heading}
+    <InlineText text={heading} />
   </Heading>
 
   {
@@ -49,4 +51,13 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
       {date.criteria.map((id) => <dd>{formatCriterion(id)}</dd>)}
     </div>
   </dl>
+
+  {
+    /* D-056: the heading is not a link; a link with its own text at the end of the card. */
+    isActive && (
+      <p class="mt-auto pt-1">
+        <ButtonLink href={dateUrl(date)}>Przejdź do randki {date.number}</ButtonLink>
+      </p>
+    )
+  }
 </li>

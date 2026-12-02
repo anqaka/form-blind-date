@@ -1,0 +1,15 @@
+---
+/**
+ * A link that looks like a button (D-056): it goes to another page, so it stays a link
+ * (role "link", opens with Enter, can open in a new tab). Same look as Button.
+ * Any other attribute (data-*, aria-*) is passed through.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { buttonClass } from './buttonStyle';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+
+const { class: extraClass, ...attributes } = Astro.props;
+---
+
+<a class:list={[buttonClass, extraClass]} {...attributes}><slot /></a>

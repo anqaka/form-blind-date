@@ -1,6 +1,6 @@
 # Scenariusz: Randka 8, „Ma focha i nie mówi o co”
 
-Status: **PACZKA A, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane (≈)**
+Status: **PACZKA A, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane** (bez „”, D-061)
 Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050 · Otwarte: **O-004 (wariant A czy B, patrz sekcja 0)** · Proponowane poprawki wytycznych: P-11, P-12 (w przeglądzie PO)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -124,8 +124,8 @@ Jak w randce 6 (`docs/scenarios/date-06.md`, 3.1), z numerem 8:
 - tytuł strony: „Test 8A: Foch · Wersja do testu · Randka w ciemno z formularzem” (na wersji poprawionej „… · Wersja poprawiona · …”),
 - okruszki „Randka 8 › Test 8A”, link „Wróć do randki 8” przed formularzem (D-042),
 - banery wersji do testu i wersji poprawionej (D-037), informacja „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
-- zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tylko tej wersji, z dopiskiem „Przybliżony odczyt, do weryfikacji” (D-036),
-- na dole „Zobacz wersję poprawioną” / „Zobacz wersję do testu” (D-040), a na wersji do testu na samym końcu „Wróć do randki i oceń kandydata” (D-042).
+- zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tylko tej wersji, z linią „Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.” (D-036, D-061),
+- na dole, tylko na wersji do testu, najpierw „Wróć do randki i oceń kandydata” (D-042, D-060), pod nim „Zobacz wersję poprawioną” / „Zobacz wersję do testu” (D-040).
 
 ### 3.2 Formularz „Zapisz nas na kurs tańca”
 - `h1`: „Zapisz nas na kurs tańca”
@@ -176,24 +176,24 @@ Każda zła wersja odbiera **jeden** z tych elementów (opis w testach).
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. Włącz skalę szarości (macOS: Ustawienia → Dostępność → Ekran → Filtry kolorów; Android: Ustawienia → Ułatwienia dostępu → Korekcja kolorów lub Skala szarości) i jeszcze raz sprawdź, czy widać, które pole jest błędne.
+2. **Mysz:**
    1. Zostaw imię puste, wpisz e-mail bez „@” i kliknij „Zapisz nas”.
    2. Spójrz: czy wiesz, co i gdzie poprawić?
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Wypełnij formularz jak wyżej, przejdź Tabem do „Zapisz nas” i naciśnij Enter.
    2. Zanotuj, gdzie jest fokus i czy przy polu widać, co jest nie tak.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** wyślij formularz jak wyżej i zanotuj, co słychać na polu, na które trafił fokus.
    2. **VoiceOver:** wyślij formularz jak wyżej i zanotuj, co słychać na polu, na które trafił kursor VoiceOver.
    3. **TalkBack:** wyślij formularz jak wyżej i przesuwaj palcem przez pola. Zanotuj, czy TalkBack informuje o błędzie.
-4. **Narzędzia:**
-   1. Włącz skalę szarości (macOS: Ustawienia → Dostępność → Ekran → Filtry kolorów; Android: Ustawienia → Ułatwienia dostępu → Korekcja kolorów lub Skala szarości) i jeszcze raz sprawdź, czy widać, które pole jest błędne.
 
-### 4.2 Oczekiwany wynik (≈)
+### 4.2 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pole po wysłaniu | ≈ „Twoje imię gwiazdka, pole edycji, wymagane”. Nic nie wskazuje na błąd | ≈ „Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowe. Błąd: Wpisz swoje imię.” |
+| Pole po wysłaniu | „Twoje imię gwiazdka, pole edycji, wymagane”. Nic nie wskazuje na błąd | „Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowe. Błąd: Wpisz swoje imię.” |
 | Skala szarości | ramka jest ledwo odróżnialna | tekst błędu i ikona są widoczne |
 
 ### 4.3 Werdykt
@@ -230,11 +230,11 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** wyślij formularz jak wyżej. Zanotuj, co słychać i czy wiesz, które pole poprawić.
    3. **TalkBack:** wyślij formularz jak wyżej. Zanotuj, co słychać i czy wiesz, które pole poprawić.
 
-### 5.2 Oczekiwany wynik (≈)
+### 5.2 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po „Zapisz nas” | ≈ „Nieprawidłowe dane. Popraw formularz.” Nie wiadomo, które pole ani co poprawić | fokus na ≈ „E-mail gwiazdka, pole edycji, wymagane, nieprawidłowe. Błąd: Wpisz adres e-mail.” |
+| Po „Zapisz nas” | „Nieprawidłowe dane. Popraw formularz.” Nie wiadomo, które pole ani co poprawić | fokus na „E-mail gwiazdka, pole edycji, wymagane, nieprawidłowe. Błąd: Wpisz adres e-mail.” |
 
 ### 5.3 Werdykt
 - 🚩 **Czerwona flaga:** komunikat się pojawia, ale nie mówi, które pole jest nieprawidłowe ani co jest nie tak.
@@ -264,11 +264,11 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** wyślij pusty formularz, naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
    3. **TalkBack:** wyślij pusty formularz, przesuń palcem w prawo, a potem w lewo. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
 
-### 6.2 Oczekiwany wynik (≈)
+### 6.2 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po wyjściu z pola i powrocie | błąd przy imieniu znika. Po powrocie ≈ „Twoje imię gwiazdka, pole edycji, wymagane”, bez błędu | błąd zostaje. Po powrocie ≈ „…nieprawidłowe. Błąd: Wpisz swoje imię.” |
+| Po wyjściu z pola i powrocie | błąd przy imieniu znika. Po powrocie „Twoje imię gwiazdka, pole edycji, wymagane”, bez błędu | błąd zostaje. Po powrocie „…nieprawidłowe. Błąd: Wpisz swoje imię.” |
 
 ### 6.3 Werdykt
 - 🟡 **Żółta flaga:** komunikat o błędzie znika, zanim dane zostaną poprawione.
@@ -300,11 +300,11 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** po poprawieniu e-maila wyjdź z pola i wróć do niego. Zanotuj, czy nadal słychać błąd.
    3. **TalkBack:** po poprawieniu e-maila zamknij klawiaturę ekranową, przesuń palcem do innego pola i wróć. Zanotuj, czy nadal słychać błąd.
 
-### 7.2 Oczekiwany wynik (≈)
+### 7.2 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po poprawieniu e-maila | ≈ „E-mail gwiazdka, pole edycji, wymagane, nieprawidłowe, ola@example.com. Błąd: Adres e-mail musi zawierać znak @…”, mimo że adres jest już poprawny | ≈ „E-mail gwiazdka, pole edycji, wymagane, ola@example.com”, bez błędu |
+| Po poprawieniu e-maila | „E-mail gwiazdka, pole edycji, wymagane, nieprawidłowe, ola@example.com. Błąd: Adres e-mail musi zawierać znak @…”, mimo że adres jest już poprawny | „E-mail gwiazdka, pole edycji, wymagane, ola@example.com”, bez błędu |
 
 ### 7.3 Werdykt
 - 🟡 **Żółta flaga:** komunikat o błędzie pozostaje widoczny po poprawieniu danych.
@@ -323,22 +323,22 @@ Ta sama lista na obu stronach.
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. W DevTools sprawdź atrybut `aria-invalid` przed jakąkolwiek interakcją.
+2. **Mysz:**
    1. Spójrz na formularz przed wpisaniem czegokolwiek. Czy coś wskazuje na błąd?
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola, nic nie wpisując. Zanotuj, czy coś wskazuje na błąd.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** zaraz po wejściu na stronę przejdź Tabem do pierwszego pola. Zanotuj, co słychać.
    2. **VoiceOver:** zaraz po wejściu na stronę przejdź Tabem do pierwszego pola. Zanotuj, co słychać.
    3. **TalkBack:** zaraz po wejściu na stronę przesuń palcem do pierwszego pola. Zanotuj, co słychać.
-4. **Narzędzia:**
-   1. W DevTools sprawdź atrybut `aria-invalid` przed jakąkolwiek interakcją.
 
-### 8.2 Oczekiwany wynik (≈)
+### 8.2 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pierwsze pole przed wpisaniem | ≈ „Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowe”, jeszcze przed wpisaniem czegokolwiek | ≈ „Twoje imię gwiazdka, pole edycji, wymagane” |
+| Pierwsze pole przed wpisaniem | „Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowe”, jeszcze przed wpisaniem czegokolwiek | „Twoje imię gwiazdka, pole edycji, wymagane” |
 
 ### 8.3 Werdykt
 - 🟡 **Żółta flaga:** pole jest oznaczone jako nieprawidłowe, zanim użytkownik cokolwiek zrobił. Wprowadza to w błąd użytkowników czytników.
@@ -364,8 +364,8 @@ Ta sama lista na obu stronach.
 3. **Strony etapów** jak w randce 7 (`docs/scenarios/date-07.md`, 3.2, D-050):
    - tytuł strony: „Test 8A: Foch i „Nieprawidłowe dane” · Wersja do testu: Etap 2, Po prośbie · Randka w ciemno z formularzem”, na etapie końcowym „… · Wersja poprawiona · …”,
    - okruszki „Randka 8 › Test 8A, Etap 2”, linia etapu pod banerem: „Etap 2 z 3: Po prośbie”,
-   - na dole etapu 1: „Poproś, żeby powiedział, o co chodzi” (do etapu 2, ikona lupy), „Zobacz wersję poprawioną”, „Wróć do randki i oceń kandydata”,
-   - na dole etapu 2: „Daj mu jeszcze jedną szansę” (do etapu końcowego, ikona zaznaczenia w kółku), „Wróć do randki i oceń kandydata”,
+   - na dole etapu 1 (D-060): „Wróć do randki i oceń kandydata”, „Poproś, żeby powiedział, o co chodzi” (do etapu 2, ikona lupy), „Zobacz wersję poprawioną”,
+   - na dole etapu 2 (D-060): „Wróć do randki i oceń kandydata”, „Daj mu jeszcze jedną szansę” (do etapu końcowego, ikona zaznaczenia w kółku),
    - na dole etapu końcowego: „Zobacz wersję do testu” (do etapu 1).
    - Kroki testera: lista z testów 8A i 8B połączona w jedną, ta sama na wszystkich trzech etapach.
 

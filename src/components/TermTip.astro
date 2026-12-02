@@ -1,0 +1,134 @@
+---
+/**
+ * A phrase with a „?” button that explains it (D-055), following Deque's tooltip pattern
+ * (https://dequeuniversity.com/library/aria/tooltip):
+ * - the trigger is a real button; its name says what it explains („Co to jest skaner dostępności?”),
+ * - the tooltip has role="tooltip" and is the button's description (aria-describedby); focus never
+ *   moves into it, and it holds no links or buttons,
+ * - it shows on hover and on keyboard focus, stays while the pointer is over the tooltip
+ *   (hoverable) or the button has focus (persistent), and Esc hides it (dismissible): KS 1.4.13,
+ * - added for touch screens (not in Deque): pressing the button toggles it; touching anything else
+ *   closes it.
+ * The tooltip stays inside the viewport (shifted left when needed) and is hidden in print.
+ * Used through InlineText: [[skaner dostępności]].
+ */
+import { langPieces } from '../data/lang';
+import { findTerm, nextTermTipId } from '../data/glossary';
+
+interface Props {
+  phrase: string;
+}
+
+const { phrase } = Astro.props;
+const term = findTerm(phrase);
+const id = nextTermTipId();
+---
+
+<span class="term-tip">{phrase}<span class="term-tip-anchor" data-term-tip><button
+      type="button"
+      class="term-tip-button print:hidden"
+      aria-label={term.buttonName}
+      aria-describedby={id}
+      data-term-tip-button><span aria-hidden="true">?</span></button><span role="tooltip" id={id} class="term-tip-bubble" data-term-tip-bubble>{langPieces(term.text).map((piece) => (piece.lang ? <span lang={piece.lang}>{piece.text}</span> : piece.text))}</span></span></span>
+
+<script>
+  interface TipState {
+    hover: boolean;
+    focus: boolean;
+    pinned: boolean;
+    dismissed: boolean;
+    openOnPointerDown: boolean;
+    timer?: number;
+  }
+
+  const states = new Map<HTMLElement, TipState>();
+
+  /** Keeps the tooltip inside the viewport: shifts it left when it would stick out on the right. */
+  const place = (bubble: HTMLElement) => {
+    bubble.style.left = '0px';
+    const margin = 8;
+    const rect = bubble.getBoundingClientRect();
+    const overflow = rect.right - (document.documentElement.clientWidth - margin);
+    if (overflow > 0) bubble.style.left = `${-Math.min(overflow, rect.left - margin)}px`;
+  };
+
+  const render = (anchor: HTMLElement) => {
+    const s = states.get(anchor)!;
+    const open = !s.dismissed && (s.pinned || s.hover || s.focus);
+    const bubble = anchor.querySelector<HTMLElement>('[data-term-tip-bubble]')!;
+    if (open === anchor.hasAttribute('data-open')) return;
+    anchor.toggleAttribute('data-open', open);
+    if (open) place(bubble);
+  };
+
+  const isOpen = (anchor: HTMLElement) => anchor.hasAttribute('data-open');
+
+  document.querySelectorAll<HTMLElement>('[data-term-tip]').forEach((anchor) => {
+    const button = anchor.querySelector<HTMLButtonElement>('[data-term-tip-button]')!;
+    const state: TipState = { hover: false, focus: false, pinned: false, dismissed: false, openOnPointerDown: false };
+    states.set(anchor, state);
+
+    // Hover over the button or the tooltip (the tooltip is inside the anchor, so it is hoverable).
+    anchor.addEventListener('mouseenter', () => {
+      window.clearTimeout(state.timer);
+      state.hover = true;
+      render(anchor);
+    });
+    anchor.addEventListener('mouseleave', () => {
+      // A short delay, so the pointer can cross the gap between the button and the tooltip.
+      state.timer = window.setTimeout(() => {
+        state.hover = false;
+        if (!state.focus) state.dismissed = false;
+        render(anchor);
+      }, 300);
+    });
+
+    button.addEventListener('focus', () => {
+      state.focus = true;
+      render(anchor);
+    });
+    button.addEventListener('blur', () => {
+      state.focus = false;
+      state.pinned = false;
+      if (!state.hover) state.dismissed = false;
+      render(anchor);
+    });
+
+    // Press: toggle. The state is read before the press, because a tap also focuses the button.
+    button.addEventListener('pointerdown', () => {
+      state.openOnPointerDown = isOpen(anchor);
+    });
+    button.addEventListener('click', (event) => {
+      const wasOpen = event.detail === 0 ? isOpen(anchor) : state.openOnPointerDown;
+      if (wasOpen) {
+        state.pinned = false;
+        state.dismissed = true;
+      } else {
+        state.pinned = true;
+        state.dismissed = false;
+      }
+      render(anchor);
+    });
+  });
+
+  // Esc hides every open tooltip (dismissible). It comes back on the next focus or hover.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    states.forEach((s, anchor) => {
+      if (!isOpen(anchor)) return;
+      s.pinned = false;
+      s.dismissed = true;
+      render(anchor);
+    });
+  });
+
+  // Touching anything else closes a tooltip opened by a press.
+  document.addEventListener('pointerdown', (event) => {
+    states.forEach((s, anchor) => {
+      if (s.pinned && !anchor.contains(event.target as Node)) {
+        s.pinned = false;
+        render(anchor);
+      }
+    });
+  });
+</script>

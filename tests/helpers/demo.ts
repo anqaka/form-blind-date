@@ -1,0 +1,100 @@
+/**
+ * Shared checks for demo pages (date 1 onwards). Not a test file itself (no .spec).
+ */
+import { expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+
+/** Parts of the frame that differ between the two versions by design (D-037, D-040, D-042, D-036). */
+const FRAME = '[data-demo-banner], [data-demo-readings], [data-demo-other-link], [data-demo-rate-link]';
+
+/**
+ * HTML of <main> without the frame differences, whitespace collapsed. `normalize` runs in the page
+ * on the copy of <main> and removes the one expected difference of a test („Zasady dem” 1 and 2).
+ * It must not use variables from outside (it is sent to the browser as text).
+ */
+export const mainHtml = (page: Page, path: string, normalize?: (main: HTMLElement) => void) =>
+  page.goto(path).then(() =>
+    page.evaluate(
+      ([frame, source]) => {
+        const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
+        main.querySelectorAll(frame).forEach((el) => el.remove());
+        main.querySelectorAll('[data-version]').forEach((el) => el.removeAttribute('data-version'));
+        if (source) (0, eval)(`(${source})`)(main);
+        // Tooltip ids are a running number across the whole build (glossary.ts), not part of the demo.
+        return main.innerHTML.replace(/term-tip-\d+/g, 'term-tip-N').replace(/\s+/g, ' ').replace(/> </g, '><');
+      },
+      [FRAME, normalize?.toString()] as const,
+    ),
+  );
+
+/** Title, h1, breadcrumbs, banner and the information line of a demo page. */
+export const expectFrame = async (page: Page, path: string, title: string, h1: string, breadcrumb: string) => {
+  await page.goto(path);
+  await expect(page).toHaveTitle(title);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
+  await expect(page.getByRole('navigation', { name: 'Ścieżka nawigacyjna' })).toContainText(breadcrumb);
+  await expect(page.locator('[data-demo-banner]')).toContainText(path.endsWith('-fixed') ? 'Wersja poprawiona.' : 'Wersja do testu.');
+  await expect(page.getByText('Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.')).toBeVisible();
+};
+
+/** Ids of the axe rules that fail on the page (all collapsible sections open). */
+export const axeRuleIds = async (page: Page, path: string): Promise<string[]> => {
+  await page.goto(path);
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+  const result = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+  expect(result.passes.length).toBeGreaterThan(20);
+  return [...new Set(result.violations.map((v) => v.id))].sort();
+};
+
+/** Text of the opened „Co sprawdzić” section. */
+export const stepsText = async (page: Page, path: string) => {
+  await page.goto(path);
+  const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
+  await details.locator('summary').click();
+  return details.innerText();
+};
+
+/** Text of the opened „Co mówi czytnik ekranu” section. */
+export const readingsText = async (page: Page, path: string) => {
+  await page.goto(path);
+  const readings = page.locator('[data-demo-readings]');
+  await readings.locator('summary').click();
+  return readings.innerText();
+};
+
+/** 320 px and 400 % zoom: no sideways scrolling, controls at least 24 × 24 px (KS 2.5.8). */
+export const expectNarrowOk = async (page: Page, paths: string[]) => {
+  for (const width of [320, 1280 / 4]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of paths) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width);
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll('main a, main button, main summary, main input:not([type="radio"]):not([type="checkbox"]), main textarea, main label')]
+          .map((el) => el.getBoundingClientRect())
+          .filter((r) => r.width > 0 && (r.width < 24 || r.height < 24)).length,
+      );
+      expect(small, path).toBe(0);
+    }
+  }
+};
+
+/** Back link, link to the other version, rating link only on the test page (D-040, D-042). */
+export const expectDemoLinks = async (page: Page, date: number, id: string, candidate: 'kandydata' | 'kandydatkę') => {
+  const slug = String(date).padStart(2, '0');
+  const test = `/demo/${slug}/${id}`;
+  const fixed = `${test}-fixed`;
+  await page.goto(test);
+  await expect(page.getByRole('link', { name: `Wróć do randki ${date}`, exact: true })).toHaveAttribute('href', `/dates/${slug}#test-${id}`);
+  await expect(page.getByRole('link', { name: 'Zobacz wersję poprawioną' })).toHaveAttribute('href', fixed);
+  await expect(page.getByRole('link', { name: `Wróć do randki i oceń ${candidate}` })).toHaveAttribute('href', `/dates/${slug}#werdykt-${id}`);
+  // D-060: the rating link first, „Zobacz wersję poprawioną” below it, at the very end.
+  const lastTwo = await page.evaluate(() => [...document.querySelectorAll('main a')].slice(-2).map((a) => a.textContent?.trim()));
+  expect(lastTwo).toEqual([`Wróć do randki i oceń ${candidate}`, 'Zobacz wersję poprawioną']);
+  await page.goto(fixed);
+  await expect(page.getByRole('link', { name: `Wróć do randki ${date}`, exact: true })).toHaveAttribute('href', `/dates/${slug}#test-${id}`);
+  await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', test);
+  await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
+};

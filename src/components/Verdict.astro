@@ -15,14 +15,14 @@
 import InlineText from './InlineText.astro';
 import Callout, { type CalloutData } from './Callout.astro';
 import { type FlagType, flags, flagBorderClass } from '../data/flags';
-import { type PlatformId, formatPlatform } from '../data/platforms';
-import { yourTurnTexts } from '../data/yourTurnTexts';
+import { type PlatformId, formatPlatforms, platformList } from '../data/platforms';
 
 export interface VerdictItem {
   flag: FlagType;
   /** Scenario text; **bold** allowed. */
   text?: string;
-  platform?: PlatformId;
+  /** One platform or several (6A: macOS and Android share one verdict, D-064). */
+  platform?: PlatformId | PlatformId[];
   /** What the flag is about when it isn't a platform, e.g. "Etap 1: Milczy (zła wersja)". */
   subject?: string;
   /** e.g. "przewidywana, do potwierdzenia" */
@@ -63,7 +63,7 @@ const allCallouts =
     {
       items.map((item) => {
         const flag = flags[item.flag];
-        const target = item.platform ? formatPlatform(item.platform) : item.subject;
+        const target = item.platform ? formatPlatforms(platformList(item.platform)) : item.subject;
         const label = (
           <>
             <span aria-hidden="true">{flag.emoji}</span> {flag.label}
@@ -76,10 +76,6 @@ const allCallouts =
               <>
                 <p class="font-bold">
                   {label}: <InlineText text={target} />
-                  {item.platform && (
-                    // Shown by CSS only for the tester's platform (global.css, product.md 5.1).
-                    <span data-your-platform={item.platform}> {yourTurnTexts.yourPlatform}</span>
-                  )}
                 </p>
                 {item.note && <p class="text-muted italic">({item.note})</p>}
                 {item.text && (
@@ -90,11 +86,10 @@ const allCallouts =
               </>
             ) : (
               <p>
-                <strong>
-                  {label}
-                  {item.text && ':'}
-                </strong>
+                {/* The note stands before the colon: „🟡 Żółta flaga (Znaczący) (do weryfikacji): …” (date 1). */}
+                <strong>{label}</strong>
                 {item.note && <span class="text-muted italic"> ({item.note})</span>}
+                {item.text && <strong>:</strong>}
                 {item.text && (
                   <>
                     {' '}

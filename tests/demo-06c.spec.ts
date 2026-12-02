@@ -6,7 +6,6 @@ import { test, expect, type Page } from '@playwright/test';
 
 const TEST = '/demo/06/6c';
 const FIXED = '/demo/06/6c-fixed';
-const PLATFORM_KEY = 'form-blind-date:v1:platform';
 
 const field = (page: Page, name: string) => page.getByRole('textbox', { name, exact: true });
 
@@ -20,7 +19,7 @@ test.describe('frame and shared form', () => {
       await expect(page).toHaveTitle(title);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kiedy jedziemy?');
       const group = page.getByRole('group', { name: 'Kiedy jedziemy?' });
-      await expect(group).toHaveAccessibleDescription('Na przykład 12 06 2026');
+      await expect(group).toHaveAccessibleDescription('Na przykład 13 01 2027');
       for (const name of ['Dzień', 'Miesiąc', 'Rok']) {
         const input = field(page, name);
         await expect(input).toHaveAttribute('inputmode', 'numeric');
@@ -85,12 +84,12 @@ test.describe('„Zapisz termin” (both versions)', () => {
       const button = page.getByRole('button', { name: 'Zapisz termin' });
       await button.click();
       await expect(page.getByRole('status')).toHaveText('Uzupełnij dzień, miesiąc i rok.');
-      await field(page, 'Dzień').fill(' 5');
-      await field(page, 'Miesiąc').fill('06 ');
-      await field(page, 'Rok').fill('2026');
+      await field(page, 'Dzień').fill(' 13');
+      await field(page, 'Miesiąc').fill('01 ');
+      await field(page, 'Rok').fill('2027');
       await button.focus();
       await page.keyboard.press('Enter');
-      await expect(page.getByRole('status')).toHaveText('Zapisano termin: 5.06.2026');
+      await expect(page.getByRole('status')).toHaveText('Zapisano termin: 13.01.2027');
       await expect(button).toBeFocused();
       await field(page, 'Rok').fill('');
       await button.click();
@@ -113,15 +112,24 @@ test('identical HTML in both versions; only the script differs („Zasady dem”
   expect(await mainHtml(TEST)).toBe(await mainHtml(FIXED));
 });
 
-test('readings: only this version, hint with month 06, TalkBack row for Android testers', async ({ page }) => {
+test('readings (D-064): one row for all screen readers on each version, new hint, no „≈”', async ({ page }) => {
+  await page.goto(TEST);
+  const testReadings = page.locator('[data-demo-readings]');
+  await testReadings.locator('summary').click();
+  await expect(testReadings.locator('li')).toHaveCount(1);
+  await expect(testReadings).toContainText(
+    'Po wpisaniu np. „13” od razu „Miesiąc, pole edycji” (NVDA), „Miesiąc, edycja tekstu” (VoiceOver) albo „Edytowanie. Miesiąc. Pole edycji” (TalkBack).',
+  );
+  await expect(testReadings).not.toContainText('≈');
+
   await page.goto(FIXED);
-  await page.evaluate((key) => localStorage.setItem(key, 'android'), PLATFORM_KEY);
-  await page.reload();
   const readings = page.locator('[data-demo-readings]');
   await readings.locator('summary').click();
-  await expect(readings).toContainText('Na przykład 12 06 2026. Dzień, pole edycji');
-  await expect(readings).not.toContainText('od razu ≈ „Miesiąc, pole edycji”');
-  await expect(readings.locator('[data-your-platform]:visible').locator('xpath=..')).toContainText('TalkBack (Twoja platforma)');
+  await expect(readings.locator('li')).toHaveCount(1);
+  await expect(readings).toContainText('„Kiedy jedziemy?, grupa. Na przykład 13 01 2027. Dzień, pole edycji”');
+  await expect(readings).not.toContainText('od razu „Miesiąc');
+  await expect(readings).not.toContainText('≈');
+  await expect(readings).not.toContainText('klawiaturze ekranowej');
 });
 
 test('links: back to the date, other version, rating link only on the test page', async ({ page }) => {
@@ -134,7 +142,7 @@ test('links: back to the date, other version, rating link only on the test page'
   await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
 });
 
-test('„Co sprawdzić”: three groups, hint with month 06, the same on both pages', async ({ page }) => {
+test('„Co sprawdzić”: three groups, the new hint (D-064), the same on both pages', async ({ page }) => {
   const steps = async (path: string) => {
     await page.goto(path);
     const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
@@ -142,7 +150,7 @@ test('„Co sprawdzić”: three groups, hint with month 06, the same on both pa
     return details.innerText();
   };
   const testSteps = await steps(TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', '„Na przykład 12 06 2026”', 'Zapisz termin']) {
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', '„Na przykład 13 01 2027”', 'Zapisz termin']) {
     expect(testSteps).toContain(text);
   }
   expect(await steps(FIXED)).toBe(testSteps);

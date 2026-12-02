@@ -1,6 +1,6 @@
 # Randka w ciemno z formularzem: opis produktu
 
-Wersja: 2026-11-29 · Status: **zaakceptowany kierunek, etap PILOT (randka 6)**
+Wersja: 2026-12-01 · Status: **zaakceptowany kierunek, etap PACZKA A (randki 1, 2, 8)**; pilot (randka 6) zaakceptowany: GO (D-052)
 Decyzje szczegółowe: `decisions.md`
 
 ---
@@ -35,7 +35,7 @@ Narratorka całej serii. Imię to gra słów: *a11y* czyta się jak „ally”, 
 > Ally, Twoja swatka, umówiła Cię na 12 randek. Twoje zadanie: sprawdzić, czy kandydat naprawdę jest taki, za jakiego się podaje.
 > Weź ze sobą klawiaturę, czytnik ekranu i DevTools. Zdrowy sceptycyzm też się przyda.
 
-Pod tekstem jest siatka 12 randek oraz przyciski „Zacznij od pierwszej randki” i „Przejdź do bilansu randek”.
+Pod tekstem jest siatka 12 randek. Nagłówek karty nie jest linkiem; na końcu karty aktywnej randki jest link wyglądający jak przycisk, „Przejdź do randki 1” (z numerem tej karty, D-056). Pod siatką przyciski „Zacznij od pierwszej randki” i „Przejdź do bilansu randek”.
 **W pilocie:** aktywna jest tylko randka 6, pozostałe karty pokazujemy jako „Wkrótce” (bez linku).
 
 ---
@@ -44,12 +44,12 @@ Pod tekstem jest siatka 12 randek oraz przyciski „Zacznij od pierwszej randki�
 
 | # | Tytuł | Kandydat / kontekst | Obszar wytycznych | KS | Status scenariusza |
 |---|---|---|---|---|---|
-| 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | scenariusz: `scenarios/date-01.md` (paczka A, do akceptacji) |
+| 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | scenariusz: `scenarios/date-01.md` (paczka A, w budowie) |
 | 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | scenariusz: `scenarios/date-02.md` (paczka A, do akceptacji) |
 | 3 | Mówi ogólnikami | Pan Ankieta, ankieta satysfakcji | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | do przygotowania (paczka B) |
 | 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | do przygotowania (paczka B) |
 | 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | do przygotowania (paczka C) |
-| **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **gotowy: `scenarios/date-06.md` (PILOT)** |
+| **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **zbudowana: `scenarios/date-06.md` (pilot, GO)** |
 | 7 | Nie mówi, co się zmieniło | Pani Wyszukiwarka, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
 | 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | scenariusz: `scenarios/date-08.md` (paczka A, do akceptacji, wariant do wyboru) |
 | 9 | Mówi, co możesz poprawić | Pani Hasło, ustawianie hasła | Sugestie korekty błędów | 3.3.3 | do przygotowania (paczka B) |
@@ -75,9 +75,10 @@ Każda randka ma stały adres (`/dates/06`), więc łatwo ją podlinkować.
 
 **Strony informacyjne (D-048):**
 - **„O stronie”** (`/about`, treść: `docs/pages/about.md`), z sekcją „Kontakt” pod adresem `/about#kontakt`,
-- **„Na czym testować?”** (`/test-setups`, treść: `docs/pages/test-setups.md`).
+- **„Na czym testować?”** (`/test-setups`, treść: `docs/pages/test-setups.md`),
+- **„Narzędzia”** (`/tools`, treść: `docs/pages/tools.md`, D-055).
 
-W stopce każdej strony linki w tej kolejności: **„O stronie · Na czym testować? · Kontakt”** (Kontakt prowadzi do `/about#kontakt`). Na każdej stronie randki, przy linii „Narzędzia” w sekcji „Jak sprawdzić?”, jest link **„Dlaczego te zestawy?”** do `/test-setups`.
+W stopce każdej strony linki w tej kolejności: **„O stronie · Na czym testować? · Narzędzia · Kontakt”** (D-055) (Kontakt prowadzi do `/about#kontakt`). Na każdej stronie randki, przy linii „Narzędzia” w sekcji „Jak sprawdzić?”, jest link **„Dlaczego te zestawy?”** do `/test-setups`.
 
 **Linki zewnętrzne (D-049):** każdy link prowadzący poza stronę (np. LinkedIn, GitHub, WebAIM, W3C, GOV.UK, linki w „Ściądze”) otwiera się w nowej karcie i jest wyraźnie oznaczony: ikona „link zewnętrzny” na końcu linku (po tekście), ukryty tekst „ (otwiera się w nowej karcie)” po widocznym tekście oraz podpowiedź „Otwiera się w nowej karcie” po najechaniu i przy fokusie.
 
@@ -96,9 +97,8 @@ Od góry do dołu:
 6. **Jak sprawdzić?:** numerowane kroki z wytycznych, z narzędziami
 7. **Jak ocenić?:** skala flag dla tego obszaru (dawny „werdykt ogólny”): co jest czerwoną flagą, żółtą flagą i co jest „do przegadania”
 8. **Twoja kolej:** nagłówek „Twoja kolej”, pod nim „Przetestuj kandydata samodzielnie” albo „Przetestuj kandydatkę samodzielnie” (z pola `candidateLabel`). Zawiera:
-   - wskaźnik platformy: „Testujesz na: NVDA + Chrome · Zmień” (patrz 5.2),
    - **karty mikro-scen** (patrz 5.1),
-   - przycisk **„Wyczyść moje werdykty z tej randki (wszystkie platformy)”** (patrz 5.3)
+   - przycisk **„Wyczyść moje werdykty z tej randki”** (patrz 5.3)
 9. **Ściąga:** KS, techniki WCAG, linki
 10. **Nawigacja:** poprzednia i następna randka
 
@@ -114,7 +114,7 @@ W tekstach dla użytkownika ćwiczenie to **„test”** („Test 6A”, „Twó
    - wybór opcji tylko zapisuje werdykt: bez przeładowania, bez przeniesienia fokusa i bez automatycznego porównania (nasza strona też musi spełniać 3.2.2).
 4. Przycisk **„Porównaj z Ally”**, **jeden przy każdej grupie werdyktu** (także w scenach etapowych). Po naciśnięciu fokus zostaje na przycisku, a region komunikatu (`role="status"`, obecny od załadowania strony) pokazuje jeden z tekstów z 5.4. Potem rozwija się sekcja **„Werdykt swatki Ally”**. Bez punktów i bez oceniania.
 5. Sekcja rozwijana **„Werdykt swatki Ally”** (`<details>`, dostępna też bez wybierania werdyktu):
-   - werdykt Ally, przy scenach zależnych od platformy **dla każdej platformy**, z dopiskiem **„(Twoja platforma)”** przy platformie testera. Tekst werdyktu to pierwsze, rzeczowe zdanie,
+   - werdykt Ally, przy scenach zależnych od platformy **dla każdej platformy** (bez dopisku o platformie testera, D-058). Tekst werdyktu to pierwsze, rzeczowe zdanie,
    - **komentarz Ally** (pole `allyComment`): jeden na test, po werdykcie, a przy werdyktach dla platform raz, po wszystkich (D-037),
    - ramki przypięte do sceny lub werdyktu (np. „Dlaczego różne werdykty?”, „Z życia audytora”). Ramka „Dlaczego różne werdykty?” zostaje na stronie randki, w tej sekcji, bo wyjaśnia werdykt, a nie odczyt.
 6. Pod sekcją „Werdykt swatki Ally”, **poza nią** (widoczny bez rozwijania): link **„Wersja poprawiona”**, na końcu karty. W scenach etapowych jeden link do końcowego, dobrego etapu. Scena bez wersji poprawionej (np. 6D) nie ma tego linku.
@@ -123,22 +123,20 @@ Werdykt Ally jest w części rozwijanej celowo: widoczny od razu zdradzałby odp
 
 Przy druku skrypt rozwija wszystkie sekcje, a po wydruku zwija je z powrotem.
 
-### 5.2 Platforma testera (D-032)
+### 5.2 Werdykty a platformy (D-058)
 
-- Ustawienie globalne: **„Na czym testujesz?”** (NVDA + Chrome / VoiceOver + Chrome / TalkBack + Chrome), zapamiętane w przeglądarce dla wszystkich randek.
-- Gdzie: **w stopce** (stałe miejsce na stronach aplikacji, **bez stron demo**) oraz jako wskaźnik **„Testujesz na: … · Zmień”** na górze sekcji „Twoja kolej”.
-- **„Zmień”** to przycisk rozwijający (`aria-expanded`), który pokazuje wybór platformy **w miejscu**, w sekcji „Twoja kolej”. Fokus nie przeskakuje do stopki. Oba miejsca wyboru są zsynchronizowane, także między otwartymi kartami przeglądarki.
-- Jeśli platforma nie jest jeszcze wybrana, w miejscu grup werdyktów pojawia się wybór platformy z tekstem z 5.4.
-- Zmiana platformy aktualizuje stronę bez przenoszenia fokusa: wskaźnik, zaznaczenia w grupach werdyktów i dopisek „(Twoja platforma)”.
-- Werdykty zapisują się **osobno dla każdej platformy**. Po zmianie platformy widać werdykty zapisane dla nowej platformy, a te dla poprzedniej zostają.
-- Porównanie z Ally używa werdyktu Ally dla wybranej platformy. Gdy werdykt nie zależy od platformy, jest taki sam wszędzie. Gdy werdykt Ally jest przewidywany (pole `predicted: true`, np. 6A dla Androida), komunikat to mówi (5.4).
+- Strona **nie pyta, na czym testujesz**. Werdykty zapisują się w jednej przeglądarce, a różne czytniki i tak testuje się na różnych urządzeniach, więc podział na platformy nic nie daje. Ustawienie platformy, wskaźnik „Testujesz na: … · Zmień” i dopisek „(Twoja platforma)” zostały usunięte.
+- Grupy „Twój werdykt” są widoczne od razu.
+- Gdy werdykt Ally nie zależy od platformy, porównanie działa jak dotąd (5.4).
+- Gdy werdykt Ally zależy od platformy (np. 6A), porównanie sprawdza werdykt testera ze wszystkimi werdyktami platform i mówi, z którymi się zgadza (5.4). Werdykty dla każdej platformy zostają w „Werdykt swatki Ally”.
+- Werdykt Ally może dotyczyć kilku platform naraz (6A: macOS i Android, D-064). Porównanie i tak sprawdza każdą platformę osobno.
 
 ### 5.3 Zapis werdyktów (D-033)
 
 - Werdykty zapisują się **od razu** po wyborze, w przeglądarce testera (`localStorage`). Bez konta, bez bazy danych i bez wysyłania gdziekolwiek.
-- Zapis: randka, scena, wersja lub etap, platforma, werdykt, data.
-- Każdy wybór nadpisuje poprzedni dla tej samej randki, wersji i platformy.
-- **„Wyczyść moje werdykty z tej randki (wszystkie platformy)”** usuwa werdykty tej randki ze wszystkich platform, bez okna potwierdzenia. Fokus zostaje na przycisku. W bilansie randek będzie „Wyczyść wszystkie moje werdykty”.
+- Zapis: randka, scena, wersja lub etap, werdykt, data (bez platformy, D-058; wcześniej zapisane dane pomijamy).
+- Każdy wybór nadpisuje poprzedni dla tej samej randki i wersji.
+- **„Wyczyść moje werdykty z tej randki”** usuwa werdykty tej randki, bez okna potwierdzenia. Fokus zostaje na przycisku. W bilansie randek będzie „Wyczyść wszystkie moje werdykty”.
 - Gdy przeglądarka blokuje zapis (np. w trybie prywatnym), ocenianie działa dalej bez zapisu, z komunikatem z 5.4.
 - Kod zapisu to osobny moduł w zwykłym TypeScripcie (`testerStore`), żeby bilans randek mógł go później użyć bez zmian. Vue dopiero w bilansie (D-030).
 - Te same dane zasilą później **bilans randek**.
@@ -149,11 +147,9 @@ Przy druku skrypt rozwija wszystkie sekcje, a po wydruku zwija je z powrotem.
 |---|---|
 | werdykt zgodny | „Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.” |
 | werdykt inny | „Ally widzi to inaczej: 🟡 Żółta flaga. Zobacz dlaczego poniżej.” |
-| werdykt Ally przewidywany, zgodny | „Przewidywany werdykt Ally dla tej platformy: 🟡 Żółta flaga (do potwierdzenia). Zgadza się z Twoim.” |
-| werdykt Ally przewidywany, inny | „Ally przewiduje inaczej: 🟡 Żółta flaga (do potwierdzenia). Zobacz dlaczego poniżej.” |
+| werdykt Ally zależy od platformy, zgodny z częścią platform | „Zgadza się z werdyktem Ally dla: Windows (NVDA + Chrome). Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.” (wszystkie zgodne platformy, po przecinku) |
+| werdykt Ally zależy od platformy, niezgodny z żadną | „Ally widzi to inaczej. Zobacz werdykty dla poszczególnych platform poniżej.” |
 | „Porównaj” bez wybranego werdyktu | „Najpierw wybierz swój werdykt.” |
-| przed wyborem platformy | „Wybierz najpierw, na czym testujesz. Twoje werdykty zapiszą się osobno dla każdej platformy.” |
-| dopisek przy platformie testera | „(Twoja platforma)” |
 | po wyczyszczeniu | „Wyczyszczono Twoje werdykty z tej randki.” |
 | przeglądarka blokuje zapis | „Ta przeglądarka nie pozwala zapisywać werdyktów. Możesz oceniać dalej, ale po zamknięciu strony werdykty znikną.” |
 
@@ -195,12 +191,12 @@ Strona demo zawiera:
 3. informację „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
 4. krótki kontekst sceny (1–2 zdania),
 5. formularz demo. Komunikat, który wersja do testu pokazuje po własnym przeładowaniu (np. „Jedziemy: W góry!”), stoi tuż przed formularzem, po kontekście, i jest **zwykłą treścią strony, nie regionem na żywo** (bez `role="status"` i `aria-live`): po przeładowaniu nic nie jest ogłaszane, tak jak opisuje scenariusz (D-044),
-6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście. Kroki w trzech grupach: **Mysz**, **Klawiatura (bez czytnika ekranu)**, **Czytnik ekranu** (z podpunktami „NVDA:”, „VoiceOver:”, „TalkBack:”). W testach, które tego wymagają, czwarta grupa **Narzędzia** (DevTools, skaner, menedżer haseł, filtry kolorów), po „Czytnik ekranu” (D-050). Ta sama lista na obu wersjach, więc nie nazywa przycisku, który ma tylko wersja poprawiona (D-044),
-7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Odczyt z dopiskiem „Przybliżony odczyt, do weryfikacji”, dopóki go nie zweryfikujemy. Każda strona demo pokazuje tylko odczyt swojej wersji (kolumna „Zła wersja” albo „Dobra wersja” ze scenariusza), bez tych nazw. Wiersze z „nie dotyczy” pomijamy. Wiersz, który dotyczy jednej platformy, ma dopisek „(Twoja platforma)”, gdy to platforma testera; strona demo tylko odczytuje zapisaną platformę i nigdy jej nie ustawia. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1),
-8. link na dole do drugiej wersji (D-040): na stronie wersji poprawionej **„Zobacz wersję do testu”** z ikoną lupy, na stronie wersji do testu **„Zobacz wersję poprawioną”** z ikoną zaznaczenia w kółku. Pojedynczy test bez wersji poprawionej (np. 6D) nie ma tego linku.
-9. tylko na stronie wersji do testu (także pojedynczej, np. 6D), na samym końcu: link **„Wróć do randki i oceń kandydata”** albo **„Wróć do randki i oceń kandydatkę”** (z pola `candidateLabel`), bez ikony. Prowadzi do grupy „Twój werdykt” tego testu na stronie randki, a fokus trafia na tę grupę. Jeśli platforma nie jest jeszcze wybrana, fokus trafia na „Na czym testujesz?” w „Twojej kolei” (D-042).
+6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście. Kroki w trzech grupach: **Mysz**, **Klawiatura (bez czytnika ekranu)**, **Czytnik ekranu** (z podpunktami „NVDA:”, „VoiceOver:”, „TalkBack:”). W testach, które tego wymagają, dodatkowa grupa **Narzędzia** (DevTools, skaner, menedżer haseł, filtry kolorów) **na początku**, przed „Mysz” (D-050, D-055). Przy określeniu „skaner dostępności” przycisk „?” z podpowiedzią (D-055). Ta sama lista na obu wersjach, więc nie nazywa przycisku, który ma tylko wersja poprawiona (D-044),
+7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Pod nagłówkiem sekcji jedna linia: „Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.” Odczyty bez znaku „≈” (D-061, D-063). Gdy wszystkie czytniki mówią to samo, jeden wiersz; gdy się różnią, osobne wiersze „NVDA (Windows)”, „VoiceOver (macOS)”, „TalkBack (Android)” (D-063). Tylko to, co mówi czytnik; wyniki narzędzi (DevTools, skaner) nie trafiają do tej sekcji (D-055). Każda strona demo pokazuje tylko odczyt swojej wersji (kolumna „Zła wersja” albo „Dobra wersja” ze scenariusza), bez tych nazw. Wiersze z „nie dotyczy” pomijamy. Wiersz może dotyczyć jednego czytnika (np. „TalkBack (Android)”), bez dopisku o platformie testera (D-058). Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1),
+8. tylko na stronie wersji do testu (także pojedynczej, np. 6D), na dole jako pierwszy link (D-060): **„Wróć do randki i oceń kandydata”** albo **„Wróć do randki i oceń kandydatkę”** (z pola `candidateLabel`), bez ikony. Prowadzi do grupy „Twój werdykt” tego testu na stronie randki, a fokus trafia na tę grupę (D-042).
+9. pod nim link do drugiej wersji (D-040, D-060): na stronie wersji do testu **„Zobacz wersję poprawioną”** z ikoną zaznaczenia w kółku, na stronie wersji poprawionej **„Zobacz wersję do testu”** z ikoną lupy. Pojedynczy test bez wersji poprawionej (np. 6D) nie ma tego linku.
 
-**Strony etapów** (randki 7 i 8, D-050): zwykły baner wersji do testu albo wersji poprawionej, a pod nim neutralna linia „Etap 2 z 4: Megafon”. Tytuł strony: „Test 7A: Co ugotujemy? · Wersja do testu: Etap 2, Megafon · Randka w ciemno z formularzem”, okruszki „Randka 7 › Test 7A, Etap 2”. Na dole złego etapu: link do kolejnego etapu (np. „Poproś, żeby mówiła, co się dzieje”), „Zobacz wersję poprawioną” (tylko gdy kolejny etap nie jest już końcowym) i „Wróć do randki i oceń kandydatkę” do grupy werdyktu tego etapu. Etap końcowy ma „Zobacz wersję do testu” (do etapu 1). Gdy test ma kilka wersji poprawionych (7E), linki mają dopisek po dwukropku: „Zobacz wersję poprawioną: fokus”.
+**Strony etapów** (randki 7 i 8, D-050): zwykły baner wersji do testu albo wersji poprawionej, a pod nim neutralna linia „Etap 2 z 4: Megafon”. Tytuł strony: „Test 7A: Co ugotujemy? · Wersja do testu: Etap 2, Megafon · Randka w ciemno z formularzem”, okruszki „Randka 7 › Test 7A, Etap 2”. Na dole złego etapu (D-060): „Wróć do randki i oceń kandydatkę” do grupy werdyktu tego etapu, potem link do kolejnego etapu (np. „Poproś, żeby mówiła, co się dzieje”) i „Zobacz wersję poprawioną” (tylko gdy kolejny etap nie jest już końcowym). Etap końcowy ma „Zobacz wersję do testu” (do etapu 1). Gdy test ma kilka wersji poprawionych (7E), linki mają dopisek po dwukropku: „Zobacz wersję poprawioną: fokus”.
 
 **Komunikaty o stanie** (`role="status"`) mówią nie tylko, co wybrano, ale też, co zmieniło się na stronie, jeśli zmiana nie jest ogłaszana inaczej (KS 4.1.3), np. „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.” (D-044).
 
@@ -217,7 +213,7 @@ Typy scen:
 
 ### Funkcjonalne
 - strona startowa, lista randek, strony randek, strony dem,
-- sekcja „Twoja kolej” z werdyktami testera, porównaniem z Ally i wyborem platformy (sekcja 5),
+- sekcja „Twoja kolej” z werdyktami testera i porównaniem z Ally (sekcja 5),
 - (później) bilans randek: werdykty testera z wszystkich randek i checklista, z zapisem w przeglądarce (`localStorage`), przycisk „Wyczyść wszystkie moje werdykty”, wersja do druku,
 - (później) finał „Ten jedyny”,
 - stałe adresy URL oparte na numerach.
@@ -234,7 +230,7 @@ Typy scen:
 - responsywność, powiększenie do 400%, szerokość 320 px,
 - tryb ciemny, ograniczony ruch, wersja do druku,
 - statyczne pliki, brak zewnętrznych zasobów, cookies i analityki (Tailwind budowany lokalnie, bez CDN),
-- język polski.
+- język polski; słowa angielskie oznaczone `lang="en"` (D-057).
 
 ### Poza zakresem (na teraz)
 Rodzina Formularzowskich, wersja angielska, nagrania audio czytnika, analityka, quizy, tryb „Znajdź czerwoną flagę” (pomysł na później).
@@ -243,8 +239,10 @@ Rodzina Formularzowskich, wersja angielska, nagrania audio czytnika, analityka, 
 
 ## 8. Kryteria akceptacji pilota (randka 6)
 
+**Decyzja: GO (D-052).** Kryteria 4 i 5 (ręczne testy na zestawach i zweryfikowane odczyty) zostają otwarte do późniejszych testów.
+
 1. Działa szkielet: strona startowa, lista randek (6 aktywna, reszta „Wkrótce”), strona randki 6 i 7 stron demo (6A, 6B, 6C: wersja do testu i wersja poprawiona, 6D: jedna wersja do testu).
-2. Strona randki 6 ma strukturę z sekcji 5 (10 elementów), w tym działającą sekcję „Twoja kolej” z wyborem platformy, zapisem werdyktów i porównaniem z Ally.
+2. Strona randki 6 ma strukturę z sekcji 5 (10 elementów), w tym działającą sekcję „Twoja kolej” z ~~wyborem platformy,~~ zapisem werdyktów i porównaniem z Ally (wybór platformy usunięty, D-058).
 3. Każda zła wersja rzeczywiście zawiera opisany błąd i **tylko ten błąd**.
 4. Każda dobra wersja przechodzi test klawiaturą (Windows, macOS) oraz z czytnikami: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021).
 5. Odczyty czytnika na 3 zestawach testowych są zapisane, a transkrypcje „≈” zastąpione zweryfikowanymi albo opisane różnice.
@@ -260,7 +258,7 @@ Rodzina Formularzowskich, wersja angielska, nagrania audio czytnika, analityka, 
 | Ryzyko | Co robimy |
 |---|---|
 | Złe dema psują wyniki skanerów | osobne strony `/demo/...` z `noindex`, skanujemy tylko strony randek i dobre wersje |
-| Różnice między czytnikami i przeglądarkami | testy na 3 zestawach (D-021), werdykty per platforma, transkrypcje per czytnik |
+| Różnice między czytnikami i przeglądarkami | testy na 3 zestawach (D-021), werdykty Ally per platforma, transkrypcje per czytnik |
 | VoiceOver z przeglądarką Chromium (Chrome) działa mniej przewidywalnie niż z Safari, którą Apple traktuje jako podstawową | różnice zapisujemy w transkrypcjach i nie uogólniamy ich na „VoiceOver w ogóle” |
 | TalkBack: obsługa gestami i ekranowa klawiatura zmieniają przebieg testu | osobne kroki testera „TalkBack” w każdej scenie |
 | Humor spłyca temat albo kogoś urazi | zasada tonu, przegląd przed publikacją |

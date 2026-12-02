@@ -4,11 +4,13 @@
  * Order: breadcrumbs → h1 → Kandydat w skrócie (card) → Scena → A w formularzu to znaczy…
  * → Jak sprawdzić? → Jak ocenić? → Twoja kolej (scene cards) → Ściąga → previous / next date.
  */
+import { plainText } from '../../data/lang';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TestSteps from '../../components/TestSteps.astro';
 import Verdict, { type VerdictItem } from '../../components/Verdict.astro';
 import Callout from '../../components/Callout.astro';
+import InlineText from '../../components/InlineText.astro';
 import YourTurn from '../../components/YourTurn.astro';
 import SceneCard from '../../components/SceneCard.astro';
 import CheatSheet from '../../components/CheatSheet.astro';
@@ -80,8 +82,8 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
 ---
 
 <BaseLayout
-  title={title}
-  description={`${title}. ${date.candidate}, ${date.context}. Obszar: ${date.area}.`}
+  title={plainText(title)}
+  description={`${plainText(title)}. ${date.candidate}, ${date.context}. Obszar: ${date.area}.`}
   breadcrumbs={[
     { label: 'Start', href: '/' },
     { label: 'Randki', href: '/dates' },
@@ -89,7 +91,7 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
   ]}
 >
   <article class="flex max-w-3xl flex-col gap-12">
-    <h1 class="text-3xl sm:text-4xl">{title}</h1>
+    <h1 class="text-3xl sm:text-4xl"><InlineText text={title} /></h1>
 
     <section class="flex flex-col gap-3 rounded-lg border-2 border-border bg-surface p-5">
       <h2 class="text-2xl">{date.candidateLabel} w skrócie</h2>
@@ -120,7 +122,13 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
       heading="Jak ocenić?"
       headingLevel={2}
       callouts={data.howToRate.callouts}
-    />
+    >
+      {data.howToRate.summary && (
+        <p>
+          <InlineText text={data.howToRate.summary} />
+        </p>
+      )}
+    </Verdict>
 
     <YourTurn date={date.slug} candidateLabel={date.candidateLabel}>
       {

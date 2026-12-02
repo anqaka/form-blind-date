@@ -55,8 +55,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** przejdź Tabem do listy i posłuchaj, czy uprzedzenie zostało odczytane. Zmień wybór strzałką i sprawdź, czy komunikat został odczytany, a fokus został na liście.',
-      '**VoiceOver:** przejdź do listy i posłuchaj uprzedzenia. Otwórz listę **VO + spacja**, wybierz „Pizza” i zatwierdź. Sprawdź, czy komunikat został odczytany i gdzie jest kursor VoiceOver.',
-      '**TalkBack:** przesuń palcem do listy i posłuchaj uprzedzenia. Stuknij dwukrotnie, wybierz „Pizza” i stuknij dwukrotnie. Sprawdź, czy komunikat został odczytany i gdzie jest fokus TalkBack.',
+      '**{en:VoiceOver}:** przejdź do listy i posłuchaj uprzedzenia. Otwórz listę **VO + spacja**, wybierz „Pizza” i zatwierdź. Sprawdź, czy komunikat został odczytany i gdzie jest kursor {en:VoiceOver}.',
+      '**{en:TalkBack}:** przesuń palcem do listy i posłuchaj uprzedzenia. Stuknij dwukrotnie, wybierz „Pizza” i stuknij dwukrotnie. Sprawdź, czy komunikat został odczytany i gdzie jest fokus {en:TalkBack}.',
     ],
   },
 ];

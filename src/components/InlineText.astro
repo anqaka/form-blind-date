@@ -4,7 +4,9 @@
  * - **bold** → <strong> (scenarios use bold mid-sentence),
  * - "≈" stays visible but is hidden from screen readers
  *   (otherwise NVDA reads "almost equal to" before every approximate reading),
- * - flag emojis stay visible but are hidden from screen readers (aria-hidden).
+ * - flag emojis stay visible but are hidden from screen readers (aria-hidden),
+ * - [[skaner dostępności]] → the phrase with a „?” button and tooltip (TermTip, D-055),
+ * - {en:ghosting} → <span lang="en">ghosting</span>, so screen readers say it in English (D-057).
  * Produces no other HTML, so it is safe for any string.
  *
  * Flag rule (product.md "Słownik flag"): a flag emoji is allowed only when the flag name
@@ -12,6 +14,9 @@
  * "💬 do przegadania"). A screen reader hears only the name. A standalone emoji fails the build.
  */
 import { findStandaloneFlagEmoji, FLAG_EMOJI_PATTERN } from '../data/flags';
+import { TERM_MARKER } from '../data/glossary';
+import { EN_MARKER } from '../data/lang';
+import TermTip from './TermTip.astro';
 
 interface Props {
   text: string;
@@ -31,15 +36,25 @@ const HIDDEN = new RegExp(`(≈|(?:${FLAG_EMOJI_PATTERN})\\uFE0F?)`, 'u');
 
 const segments = text.split('**').map((chunk, index) => ({
   bold: index % 2 === 1,
-  // split with a capture group: odd indexes are the hidden symbols
-  pieces: chunk.split(HIDDEN),
+  // split with capture groups: [[term]] markers, then {en:…} markers, then the hidden symbols (odd indexes)
+  parts: chunk.split(TERM_MARKER).flatMap((part) =>
+    TERM_MARKER.test(part)
+      ? [{ term: part.slice(2, -2) }]
+      : part.split(EN_MARKER).map((piece, i) => (i % 2 === 1 ? { en: piece.slice(4, -1) } : { pieces: piece.split(HIDDEN) })),
+  ),
 }));
 ---
 
 {
-  segments.map(({ bold, pieces }) => {
-    const content = pieces.map((piece, i) =>
-      i % 2 === 1 ? <span aria-hidden="true">{piece}</span> : piece,
+  segments.map(({ bold, parts }) => {
+    const content = parts.map((part) =>
+      'term' in part ? (
+        <TermTip phrase={part.term} />
+      ) : 'en' in part ? (
+        <span lang="en">{part.en}</span>
+      ) : (
+        part.pieces.map((piece, i) => (i % 2 === 1 ? <span aria-hidden="true">{piece}</span> : piece))
+      ),
     );
     return bold ? <strong>{content}</strong> : content;
   })

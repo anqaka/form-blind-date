@@ -25,9 +25,9 @@ export const texts = {
   context: 'Pan Filtr pyta o datę wyjazdu. Powiedz mu to w swoim tempie.',
   legend: 'Kiedy jedziemy?',
   /** Linked to the fieldset with aria-describedby, in both versions. */
-  hint: 'Na przykład 12 06 2026',
+  hint: 'Na przykład 13 01 2027',
   button: 'Zapisz termin',
-  /** The date exactly as typed (trimmed), joined with dots: „Zapisano termin: 5.06.2026” */
+  /** The date exactly as typed (trimmed), joined with dots: „Zapisano termin: 13.01.2027” */
   saved: (day: string, month: string, year: string) => `Zapisano termin: ${day}.${month}.${year}`,
   /** Any field empty */
   missing: 'Uzupełnij dzień, miesiąc i rok.',
@@ -56,9 +56,9 @@ export const steps: TestStep[] = [
   {
     text: '**Czytnik ekranu:**',
     substeps: [
-      '**NVDA:** przejdź Tabem do „Dzień”, posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 12 06 2026”, i wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.',
-      '**VoiceOver:** przejdź do „Dzień”, posłuchaj podpowiedzi i wpisz „13”. Zanotuj, w którym polu jest kursor VoiceOver.',
-      '**TalkBack:** stuknij dwukrotnie w pole „Dzień”, wpisz „13” na klawiaturze ekranowej i spróbuj poprawić. Zwróć uwagę, czy klawiatura ekranowa się nie zamyka i czy TalkBack informuje o zmianie pola.',
+      '**NVDA:** przejdź Tabem do „Dzień”, posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”, i wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.',
+      '**{en:VoiceOver}:** przejdź do „Dzień”, posłuchaj podpowiedzi i wpisz „13”. Zanotuj, w którym polu jest kursor {en:VoiceOver}.',
+      '**{en:TalkBack}:** stuknij dwukrotnie w pole „Dzień”, wpisz „13” na klawiaturze ekranowej i spróbuj poprawić. Zwróć uwagę, czy klawiatura ekranowa się nie zamyka i czy {en:TalkBack} informuje o zmianie pola.',
       'Naciśnij „Zapisz termin” i sprawdź, czy czytnik ogłasza komunikat, a fokus zostaje na przycisku.',
     ],
   },

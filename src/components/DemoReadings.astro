@@ -2,20 +2,18 @@
 /**
  * „Co mówi czytnik ekranu” on a demo page (D-036, scenario date-06.md 3.1): collapsed, so it does
  * not give the answer away before the test. Only this version's readings (readingsForVersion),
- * without version labels. A row that belongs to one platform gets „(Twoja platforma)” when it is
- * the tester's saved platform; the page only reads that setting (BaseLayout head script + CSS).
- * Unverified readings say „Przybliżony odczyt, do weryfikacji” (CLAUDE.md, "Zasady dem" 8).
+ * without version labels. No „(Twoja platforma)”: the site does not know the tester's platform (D-058).
+ * Under the heading, always the same line about approximate readings (D-061, D-063, CLAUDE.md,
+ * "Zasady dem" 11). No „≈” in the readings.
  */
 import InlineText from './InlineText.astro';
 import type { DemoReadingRow } from '../data/readings';
-import { yourTurnTexts } from '../data/yourTurnTexts';
 
 interface Props {
   rows: DemoReadingRow[];
-  verified: boolean;
 }
 
-const { rows, verified } = Astro.props;
+const { rows } = Astro.props;
 ---
 
 {
@@ -23,23 +21,13 @@ const { rows, verified } = Astro.props;
     <details data-demo-readings class="rounded-lg border border-border bg-surface p-4">
       <summary class="cursor-pointer py-1 font-bold">Co mówi czytnik ekranu</summary>
       <div class="mt-3 flex flex-col gap-3">
-        {!verified && (
-          <p>
-            <span class="inline-block rounded border border-border px-2 text-sm font-semibold">
-              Przybliżony odczyt, do weryfikacji
-            </span>
-          </p>
-        )}
+        <p>Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.</p>
         <ul class="flex flex-col gap-3">
           {rows.map((row) => (
             <li class="rounded-lg border border-border bg-bg p-4">
               {row.situation && (
                 <p class="mb-1 font-bold">
                   <InlineText text={row.situation} />
-                  {row.platform && (
-                    // Shown by CSS only for the tester's platform (global.css).
-                    <span data-your-platform={row.platform}> {yourTurnTexts.yourPlatform}</span>
-                  )}
                 </p>
               )}
               <p>

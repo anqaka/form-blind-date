@@ -94,8 +94,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** przejdź Tabem do listy, posłuchaj, co czytnik ogłasza, i naciśnij strzałkę w dół. Zanotuj, co słychać i gdzie jest fokus.',
-      '**VoiceOver:** przejdź do listy, otwórz ją **VO + spacja**, wybierz „Do Pragi” i zatwierdź. Zanotuj, co słychać i gdzie jest kursor VoiceOver.',
-      '**TalkBack:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus TalkBack.',
+      '**{en:VoiceOver}:** przejdź do listy, otwórz ją **VO + spacja**, wybierz „Do Pragi” i zatwierdź. Zanotuj, co słychać i gdzie jest kursor {en:VoiceOver}.',
+      '**{en:TalkBack}:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus {en:TalkBack}.',
       'Jeśli formularz ma przycisk, naciśnij go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.',
     ],
   },

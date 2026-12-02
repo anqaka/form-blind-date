@@ -5,7 +5,8 @@
  * - Choosing a flag only saves it (testerStore): no reload, no focus move, no comparison (3.2.2).
  * - „Porównaj z Ally”: focus stays on the button, the status region (present from page load)
  *   gets a 5.4 message, then the scene's „Werdykt swatki Ally” opens.
- * - Hidden until the tester has chosen a platform (data-requires-platform, global.css).
+ * - No tester platform (D-058): when Ally's flag depends on the platform, the message says which
+ *   platforms match (compareMessage).
  */
 import Button from './Button.astro';
 import { flags, type FlagType } from '../data/flags';
@@ -30,7 +31,6 @@ const name = `verdict-${date}-${link.id}`;
 
 <div
   data-tester-verdict
-  data-requires-platform
   data-date={date}
   data-scene={sceneId}
   data-link={link.id}
@@ -78,10 +78,7 @@ const name = `verdict-${date}-${link.id}`;
     const button = root.querySelector<HTMLButtonElement>('[data-compare]')!;
     const status = root.querySelector<HTMLElement>('[data-compare-status]')!;
 
-    const savedFlag = () => {
-      const platform = testerStore.getPlatform();
-      return platform ? testerStore.getVerdict(date, link, platform)?.flag : undefined;
-    };
+    const savedFlag = () => testerStore.getVerdict(date, link)?.flag;
 
     const restore = () => {
       const flag = savedFlag();
@@ -91,38 +88,30 @@ const name = `verdict-${date}-${link.id}`;
     // Choosing a flag: save only. The old comparison no longer applies, so clear it.
     root.addEventListener('change', (event) => {
       const radio = event.target as HTMLInputElement;
-      const platform = testerStore.getPlatform();
-      if (!radio.checked || !platform || !isFlag(radio.value)) return;
+      if (!radio.checked || !isFlag(radio.value)) return;
       clearRegion(status);
       testerStore.setVerdict({
         date,
         scene,
         link,
         stage: stage === undefined ? undefined : Number(stage),
-        platform,
         flag: radio.value,
       });
     });
 
     // „Porównaj z Ally”: message in the status region, focus stays on the button, then open details.
     button.addEventListener('click', () => {
-      const platform = testerStore.getPlatform();
-      if (!platform) return;
       const chosen = radios.find((radio) => radio.checked)?.value;
       if (!chosen || !isFlag(chosen)) {
         announce(status, [yourTurnTexts.noChoice]);
         return;
       }
-      announce(status, compareMessage(chosen, answers[platform]));
+      announce(status, compareMessage(chosen, answers));
       const details = document.getElementById(detailsId);
       if (details instanceof HTMLDetailsElement) details.open = true;
     });
 
     testerStore.subscribe((change) => {
-      if (change === 'platform') {
-        restore();
-        clearRegion(status);
-      }
       if (change === 'verdicts') {
         restore();
         // Cleared (this date) or changed in another tab: an old comparison would be wrong.

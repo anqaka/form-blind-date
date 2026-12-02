@@ -1,6 +1,6 @@
 /**
  * The 12 dates of the series. Source: docs/product.md, section 3.
- * Pilot stage (D-017): only date 6 is active.
+ * Active dates are built (date 6: pilot, D-017, GO D-052; then package A, starting with date 1).
  */
 import type { CriterionId } from './wcag';
 
@@ -24,10 +24,10 @@ export interface BlindDate {
 type DateInput = Omit<BlindDate, 'slug'>;
 
 const entries: DateInput[] = [
-  { number: 1, title: 'Nie przedstawił się', candidateLabel: 'Kandydat', candidate: 'Pan Kontakt', context: 'formularz kontaktowy', area: 'Etykieta obecna', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'soon' },
+  { number: 1, title: 'Nie przedstawił się', candidateLabel: 'Kandydat', candidate: 'Pan Kontakt', context: 'formularz kontaktowy', area: 'Etykieta obecna', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'active' },
   { number: 2, title: 'Nie wiem, czego ode mnie oczekujesz', candidateLabel: 'Kandydatka', candidate: 'Pani Rezerwacja', context: 'rezerwacja stolika na randkę', area: 'Pole posiada instrukcje', criteria: ['3.3.2'], status: 'soon' },
   { number: 3, title: 'Mówi ogólnikami', candidateLabel: 'Kandydat', candidate: 'Pan Ankieta', context: 'ankieta satysfakcji', area: 'Etykiety i instrukcje są zrozumiałe', criteria: ['3.3.2', '2.4.6'], status: 'soon' },
-  { number: 4, title: 'Catfishing', candidateLabel: 'Kandydat', candidate: 'Pan Profil', context: 'edycja profilu', area: 'Etykieta i instrukcje zdefiniowane programistycznie', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'soon' },
+  { number: 4, title: '{en:Catfishing}', candidateLabel: 'Kandydat', candidate: 'Pan Profil', context: 'edycja profilu', area: 'Etykieta i instrukcje zdefiniowane programistycznie', criteria: ['1.3.1', '3.3.2', '4.1.2'], status: 'soon' },
   { number: 5, title: 'Pamięta, co lubisz', candidateLabel: 'Kandydatka', candidate: 'Pani Dostawa', context: 'adres wysyłki', area: 'Określenie pożądanej wartości', criteria: ['1.3.5'], status: 'soon' },
   { number: 6, title: 'Wychodzi z restauracji w połowie zdania', candidateLabel: 'Kandydat', candidate: 'Pan Filtr', context: 'planowanie wspólnego weekendu', area: 'Podczas wprowadzania danych', criteria: ['3.2.2'], status: 'active' },
   { number: 7, title: 'Nie mówi, co się zmieniło', candidateLabel: 'Kandydatka', candidate: 'Pani Wyszukiwarka', context: 'wspólne gotowanie', area: 'Walidacja dynamiczna i powiadomienie o zmianach', criteria: ['4.1.2', '4.1.3'], status: 'soon' },

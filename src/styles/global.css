@@ -186,6 +186,72 @@
   }
 }
 
+/*
+ * „?” button with a tooltip (TermTip.astro, D-055). The tooltip sits below the button, never over
+ * the phrase; the transparent top border bridges the gap so the pointer can move onto it (1.4.13).
+ * Same colours as .external-tooltip. The outline keeps the box visible in forced colours.
+ */
+@layer components {
+  .term-tip-anchor {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .term-tip-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: 0.25rem;
+    border: 2px solid var(--color-link);
+    border-radius: 9999px;
+    background-color: var(--color-bg);
+    color: var(--color-link);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: help;
+  }
+
+  .term-tip-button:hover {
+    background-color: var(--color-surface);
+  }
+
+  .term-tip-bubble {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    display: none;
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 2rem));
+    border-top: 0.375rem solid transparent;
+    background-clip: padding-box;
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    border-radius: 4px;
+    outline: 1px solid transparent;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .term-tip-anchor[data-open] .term-tip-bubble {
+    display: block;
+  }
+
+  @media print {
+    .term-tip-bubble {
+      display: none !important;
+    }
+  }
+}
+
 /* A wide data table: scrolls inside its own box at narrow widths, never the page (KS 1.4.10). */
 @layer components {
   .table-scroll {
@@ -246,34 +312,6 @@
   .date-body p {
     max-width: 70ch;
   }
-}
-
-/*
- * Tester platform (product.md 5.2). <html data-tester-platform="windows|macos|android"> is set
- * before first paint (BaseLayout) and kept in sync by PlatformSetting.
- * Unlayered on purpose: these rules must win over layout utilities such as `flex`.
- */
-html:not([data-tester-platform]) [data-requires-platform],
-html[data-tester-platform] [data-requires-no-platform] {
-  display: none;
-}
-
-/* Inline platform choice in „Twoja kolej”: open via „Zmień”, always open while no platform is set. */
-[data-platform-panel]:not([data-open]) {
-  display: none;
-}
-html:not([data-tester-platform]) [data-platform-panel] {
-  display: block;
-}
-
-/* „(Twoja platforma)” next to the tester's platform in Ally's per-platform verdict. */
-[data-your-platform] {
-  display: none;
-}
-html[data-tester-platform='windows'] [data-your-platform='windows'],
-html[data-tester-platform='macos'] [data-your-platform='macos'],
-html[data-tester-platform='android'] [data-your-platform='android'] {
-  display: inline;
 }
 
 /* Reduced motion: switch off animations and smooth scrolling everywhere. */

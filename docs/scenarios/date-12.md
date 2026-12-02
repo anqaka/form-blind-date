@@ -1,6 +1,6 @@
 # Scenariusz: Randka 12, „Quiz z pamięci na drugiej randce”
 
-Status: **PACZKA D, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane (≈)**
+Status: **PACZKA D, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane** (bez „”, D-061)
 Decyzje: D-012, D-014, D-015, D-016, D-021, D-023, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050 · Otwarte: O-007 (12E) · Poprawki wytycznych: P-06, P-07 (**w przeglądzie PO**, do tego czasu oryginalne brzmienie)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -136,8 +136,8 @@ Jak w randce 6 (`docs/scenarios/date-06.md`, 3.1), z numerem 12:
 - tytuł strony: „Test 12A: Wklej hasło · Wersja do testu · Randka w ciemno z formularzem” (na wersji poprawionej „… · Wersja poprawiona · …”),
 - okruszki „Randka 12 › Test 12A”, link „Wróć do randki 12” przed formularzem (D-042),
 - banery wersji do testu i wersji poprawionej (D-037), informacja „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
-- zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tylko tej wersji, z dopiskiem „Przybliżony odczyt, do weryfikacji” (D-036),
-- na dole „Zobacz wersję poprawioną” / „Zobacz wersję do testu” (D-040), a na wersji do testu na samym końcu „Wróć do randki i oceń kandydata” (D-042).
+- zwinięte „Co sprawdzić” (ta sama lista na obu wersjach, D-044) i „Co mówi czytnik ekranu” z odczytem tylko tej wersji, z linią „Przybliżony odczyt, ujednolicony dla osób, które nie korzystają z czytnika ekranu na co dzień.” (D-036, D-061),
+- na dole, tylko na wersji do testu, najpierw „Wróć do randki i oceń kandydata” (D-042, D-060), pod nim „Zobacz wersję poprawioną” / „Zobacz wersję do testu” (D-040).
 
 ### 3.2 Ramka „Twoja notatka” (na każdej stronie demo, D-015)
 Komponent `NoteBox`, wyraźnie oznaczony jako dane fikcyjne:
@@ -206,12 +206,12 @@ Ta sama lista na obu stronach.
    3. **TalkBack:** przytrzymaj tekst hasła w notatce, wybierz „Kopiuj”, potem w polu hasła użyj „Wklej” z menu kontekstowego albo z menu TalkBack. Zanotuj, co jest w polu.
    4. Spróbuj się zalogować i zanotuj, co słychać.
 
-### 4.5 Oczekiwany wynik (≈)
+### 4.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po wklejeniu | pole zostaje puste. ≈ „Hasło do albumu, pole edycji chronione, puste” | pole zawiera hasło |
-| „Pokaż hasło” i logowanie | pole puste, logowanie tylko po ręcznym wpisaniu | ≈ „Pokaż hasło, przycisk przełącznika, wciśnięty”, a logowanie się udaje: ≈ „Nasze zdjęcia, nagłówek poziom 2” |
+| Po wklejeniu | pole zostaje puste. „Hasło do albumu, pole edycji chronione, puste” | pole zawiera hasło |
+| „Pokaż hasło” i logowanie | pole puste, logowanie tylko po ręcznym wpisaniu | „Pokaż hasło, przycisk przełącznika, wciśnięty”, a logowanie się udaje: „Nasze zdjęcia, nagłówek poziom 2” |
 
 ### 4.6 Werdykt
 - 🚩 **Czerwona flaga:** jeśli to jedyna droga logowania, bo zostaje tylko pamięć i przepisywanie znak po znaku.
@@ -271,11 +271,11 @@ Ta sama lista na obu stronach, więc nie nazywa pól, które ma tylko jedna wers
    2. **VoiceOver:** przejdź przez logowanie i zanotuj, co VoiceOver ogłasza przy polach hasła i czy menedżer haseł pomaga.
    3. **TalkBack:** stuknij dwukrotnie w „E-mail” i sprawdź, czy menedżer haseł Google proponuje dane nad klawiaturą ekranową. Przejdź logowanie do końca.
 
-### 5.5 Oczekiwany wynik (≈)
+### 5.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Menedżer haseł | menedżer może wypełnić e-mail, ale nie wypełni znaków hasła. ≈ „Znak 2, pole edycji chronione”. Trzeba liczyć litery w pamięci | przeglądarka proponuje zapisane konto, a logowanie trwa kilka naciśnięć klawisza |
+| Menedżer haseł | menedżer może wypełnić e-mail, ale nie wypełni znaków hasła. „Znak 2, pole edycji chronione”. Trzeba liczyć litery w pamięci | przeglądarka proponuje zapisane konto, a logowanie trwa kilka naciśnięć klawisza |
 
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** test poznawczy bez alternatywy i bez mechanizmu pomocniczego.
@@ -335,12 +335,12 @@ Ta sama lista na obu stronach, więc nie nazywa przycisków, które ma tylko wer
 
 Odpowiedź na pytanie: Kawiarnia Pod Filiżanką.
 
-### 6.5 Oczekiwany wynik (≈)
+### 6.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Błędna odpowiedź | ≈ „Odpowiedź nieprawidłowa.” Bez dokładnej odpowiedzi nie ma dalszej drogi | ≈ „Odpowiedź nieprawidłowa.” |
-| Inna droga logowania | brak | ≈ „Link logowania, nagłówek poziom 3”, potem ≈ „Udawaj, że link został kliknięty, przycisk”, a na końcu ≈ „Nasze zdjęcia, nagłówek poziom 2” |
+| Błędna odpowiedź | „Odpowiedź nieprawidłowa.” Bez dokładnej odpowiedzi nie ma dalszej drogi | „Odpowiedź nieprawidłowa.” |
+| Inna droga logowania | brak | „Link logowania, nagłówek poziom 3”, potem „Udawaj, że link został kliknięty, przycisk”, a na końcu „Nasze zdjęcia, nagłówek poziom 2” |
 
 🔧 Notatka dla zespołu: wiersz „Inna droga logowania” na wersji do testu pomijamy („brak” = nie dotyczy).
 
@@ -398,12 +398,12 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** wpisz kod w normalnym tempie i zanotuj, co słychać po każdej cyfrze i czy VoiceOver informuje o czasie ważności kodu.
    3. **TalkBack:** wpisz kod na klawiaturze ekranowej. Zwróć uwagę, czy przeskok fokusa nie zamyka klawiatury i czy TalkBack ogłasza kolejne pola.
 
-### 7.5 Oczekiwany wynik (≈)
+### 7.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
 | Wklejenie | nic nie daje | działa, logowanie się udaje |
-| Wpisywanie | po każdej cyfrze ≈ „Cyfra 2 z 6, pole edycji” itd. Kod potrafi wygasnąć w trakcie: ≈ „Kod wygasł.” | ≈ „Kod z SMS-a, pole edycji. Kod ma 6 cyfr i jest ważny 5 minut.” |
+| Wpisywanie | po każdej cyfrze „Cyfra 2 z 6, pole edycji” itd. Kod potrafi wygasnąć w trakcie: „Kod wygasł.” | „Kod z SMS-a, pole edycji. Kod ma 6 cyfr i jest ważny 5 minut.” |
 
 ### 7.6 Werdykt
 - 🟡 **Żółta flaga:** kod jest „do przepisania”, a nie „do zapamiętania”, ale blokada wklejania i przeskakiwanie mocno utrudniają.
@@ -424,7 +424,7 @@ Werdykt końcowy dla wersji do testu: 🚩 Czerwona flaga, bo liczy się najwyż
 
 ## 8. Po pilocie: do uzupełnienia
 
-- [ ] zweryfikowane transkrypcje dla 3 zestawów (zastępują „≈”), w tym dokładne brzmienie pustego pola hasła (4.5) i czy „Kod wygasł.” jest odczytywany (7.5),
+- [ ] zweryfikowane transkrypcje dla 3 zestawów, w tym dokładne brzmienie pustego pola hasła (4.5) i czy „Kod wygasł.” jest odczytywany (7.5),
 - [ ] czy przeglądarki proponują zapisanie hasła po logowaniu w 12B (wersja poprawiona),
 - [ ] nazwy menu menedżera haseł w Chrome (5.1),
 - [ ] zachowanie klawiatury ekranowej TalkBack przy przeskakiwaniu w 12E,

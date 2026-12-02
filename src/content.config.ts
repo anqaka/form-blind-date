@@ -58,7 +58,7 @@ const callout = z
 const callouts = z.array(callout).default([]);
 
 /**
- * One flag in a verdict. Optional: platform (6A), link (one flag per stage or version, 7A),
+ * One flag in a verdict. Optional: platform (6A; one id or a list, e.g. [macos, android], D-064), link (one flag per stage or version, 7A),
  * subject (free text for a case with no demo, 12D), text (7A and 7C give only the flag),
  * predicted (Ally's verdict is a prediction, 6A Android: product.md 5.2, 5.4),
  * answer (this is the flag "Porównaj z Ally" compares with, when a version has several flags).
@@ -67,7 +67,7 @@ const verdictItem = z
   .object({
     flag: flagType,
     text: text.optional(),
-    platform: platformId.optional(),
+    platform: z.union([platformId, z.array(platformId).min(2)]).optional(),
     note: text.optional(),
     link: z.string().optional(),
     subject: text.optional(),
@@ -152,9 +152,13 @@ const dateSchema = z
     tools: text,
     scenes: z.array(scene).min(1),
     howToCheck: z.object({ steps: z.array(step).min(1), callouts }),
-    /** „Jak ocenić?”: the flag scale for this area (the former general verdict, D-031). */
-    howToRate: z.object({ items: z.array(verdictItem).min(1), callouts }),
+    /**
+     * „Jak ocenić?”: the flag scale for this area (the former general verdict, D-031).
+     * `summary`: an optional sentence after the flags (none on date 1 since D-062).
+     */
+    howToRate: z.object({ items: z.array(verdictItem).min(1), summary: text.optional(), callouts }),
     transcripts: z.object({
+      /** For the team only (scenario status); the site does not show it (D-061). */
       verified: z.boolean().default(false),
       scenes: z.array(z.object({ scene: z.string(), rows: z.array(transcriptRow).min(1) })).default([]),
     }),
@@ -168,7 +172,8 @@ const dateSchema = z
           scene: z.string(),
           items: z.array(verdictItem).min(1),
           allyComment: text
-            .refine((t) => !/^[„"»]/.test(t), { message: 'allyComment is written without the opening quotation mark' })
+            // Only the outer „ or " is forbidden; an inner »…« may open the comment (1D: »To kiedy?« …).
+            .refine((t) => !/^[„"]/.test(t), { message: 'allyComment is written without the opening quotation mark' })
             .optional(),
           callouts,
         }),

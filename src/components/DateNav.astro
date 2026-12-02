@@ -2,6 +2,7 @@
 /**
  * Previous / next date. A neighbour that is not ready yet is shown as text with "Wkrótce", without a link.
  */
+import InlineText from './InlineText.astro';
 import { type BlindDate, dates, dateUrl } from '../data/dates';
 
 interface Props {
@@ -19,7 +20,7 @@ const neighbours = [
   { date: next, label: 'Następna randka', arrow: '→', rel: 'next' },
 ].filter((n): n is typeof n & { date: BlindDate } => Boolean(n.date));
 
-const title = (d: BlindDate) => `Randka ${d.number}: „${d.title}”`;
+const title = (d: BlindDate) => `Randka ${d.number}: „${d.title}”`; // may hold {en:…} (D-057): render with InlineText
 ---
 
 <nav aria-label="Poprzednia i następna randka" class="flex flex-col gap-4 print:hidden">
@@ -34,12 +35,12 @@ const title = (d: BlindDate) => `Randka ${d.number}: „${d.title}”`;
                 {label}
                 {rel === 'next' && <span aria-hidden="true"> {arrow}</span>}
               </span>
-              <span class="font-semibold">{title(date)}</span>
+              <span class="font-semibold"><InlineText text={title(date)} /></span>
             </a>
           ) : (
             <p class="flex flex-col">
               <span class="text-sm text-muted">{label}</span>
-              <span class="font-semibold">{title(date)}</span>
+              <span class="font-semibold"><InlineText text={title(date)} /></span>
               <span>
                 <span class="inline-block rounded border border-border px-2 text-sm font-semibold">
                   Wkrótce

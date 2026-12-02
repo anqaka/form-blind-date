@@ -1,6 +1,6 @@
 # Scenariusz: Randka 7, „Nie mówi, co się zmieniło”
 
-Status: **PACZKA D, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane (≈)**
+Status: **PACZKA D, do akceptacji PO** (nie budować przed decyzją go po pilocie) · Transkrypcje: **niezweryfikowane** (bez „”, D-061)
 Decyzje: D-011, D-051, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050 · Poprawka wytycznych: P-01 (objęta decyzją D-013)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -127,7 +127,7 @@ Jak w randce 6 (`docs/scenarios/date-06.md`, 3.1), z numerem 7:
 - okruszki „Randka 7 › Test 7B”, link „Wróć do randki 7” przed formularzem (D-042),
 - banery wersji do testu i wersji poprawionej (D-037), informacja „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
 - zwinięte „Co sprawdzić” (ta sama lista na wszystkich wersjach i etapach testu, D-044) i „Co mówi czytnik ekranu” z odczytem tylko tej wersji lub etapu (D-036),
-- na dole „Zobacz wersję poprawioną” / „Zobacz wersję do testu” (D-040), a na wersji do testu na samym końcu „Wróć do randki i oceń kandydatkę” (D-042).
+- na dole, tylko na wersji do testu, najpierw „Wróć do randki i oceń kandydatkę” (D-042, D-060), pod nim „Zobacz wersję poprawioną” / „Zobacz wersję do testu” (D-040).
 
 **7E (dwie wersje poprawione):** na dole wersji do testu dwa linki: „Zobacz wersję poprawioną: fokus” i „Zobacz wersję poprawioną: komunikat”. Obie wersje poprawione mają „Zobacz wersję do testu” (do `/demo/07/7e`).
 
@@ -136,12 +136,12 @@ Jak w randce 6 (`docs/scenarios/date-06.md`, 3.1), z numerem 7:
 - **Okruszki:** „Randka 7 › Test 7A, Etap 2” („Randka 7” to link).
 - **Baner:** zwykły baner wersji do testu (etapy złe) albo wersji poprawionej (etap końcowy), bez nazw roboczych i bez opisu błędu.
 - **Linia etapu** pod banerem, zwykły tekst: „Etap 2 z 4: Megafon” (7A: Milczy, Megafon, Roztargniona, Idealnie; 7C: „Etap N z 3”: Milczy, Megafon, Idealnie).
-- **Na dole złego etapu**, w tej kolejności:
-  1. link do kolejnego etapu z prośbą do Pani Wyszukiwarki (ikona lupy, gdy prowadzi do złego etapu, ikona zaznaczenia w kółku, gdy prowadzi do etapu końcowego):
+- **Na dole złego etapu**, w tej kolejności (D-060):
+  1. „Wróć do randki i oceń kandydatkę”, prowadzi do grupy „Twój werdykt: test 7A, Etap N, Nazwa” tego etapu,
+  2. link do kolejnego etapu z prośbą do Pani Wyszukiwarki (ikona lupy, gdy prowadzi do złego etapu, ikona zaznaczenia w kółku, gdy prowadzi do etapu końcowego):
      - 7A: etap 1 → 2 „Poproś, żeby mówiła, co się dzieje”, etap 2 → 3 „Poproś, żeby się uspokoiła”, etap 3 → 4 „Daj jej jeszcze jedną szansę”,
      - 7C: etap 1 → 2 „Poproś, żeby mówiła, co się dzieje”, etap 2 → 3 „Poproś, żeby się uspokoiła”,
-  2. „Zobacz wersję poprawioną” (do etapu końcowego), **tylko gdy kolejny etap nie jest już etapem końcowym** (inaczej dwa linki prowadziłyby w to samo miejsce),
-  3. „Wróć do randki i oceń kandydatkę”, prowadzi do grupy „Twój werdykt: test 7A, Etap N, Nazwa” tego etapu.
+  3. „Zobacz wersję poprawioną” (do etapu końcowego), **tylko gdy kolejny etap nie jest już etapem końcowym** (inaczej dwa linki prowadziłyby w to samo miejsce).
 - **Na dole etapu końcowego:** „Zobacz wersję do testu” (ikona lupy), prowadzi do etapu 1. Bez linku dalej i bez drugiego linku powrotu.
 
 ---
@@ -218,16 +218,16 @@ Ta sama lista na wszystkich czterech etapach.
    3. **TalkBack:** stuknij dwukrotnie w pole, wpisuj „pomidor” na klawiaturze ekranowej i nie zamykaj jej. Zanotuj, czy komunikaty nie zagłuszają echa klawiatury.
    4. Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie. Zanotuj, czy komunikat pada znowu.
 
-### 5.5 Oczekiwany wynik (≈)
+### 5.5 Oczekiwany wynik
 
 Każda strona etapu pokazuje tylko swój wiersz.
 
 | Etap | Co słychać |
 |---|---|
 | 1. Milczy | tylko echo wpisywanych liter |
-| 2. Megafon | ≈ „p… 21 przepisów… o… 9 przepisów… m… 4 przepisy…”. Komunikaty przerywają echo liter |
+| 2. Megafon | „p… 21 przepisów… o… 9 przepisów… m… 4 przepisy…”. Komunikaty przerywają echo liter |
 | 3. Roztargniona | niestabilnie: część zestawów odczyta pierwszy komunikat, część nie. **To właśnie pokazujemy.** |
-| 4. Idealnie | echo liter, a po przerwie ≈ „Znaleźliśmy 4 przepisy”. Dla „xyz”: ≈ „Nie mamy przepisu na: xyz” |
+| 4. Idealnie | echo liter, a po przerwie „Znaleźliśmy 4 przepisy”. Dla „xyz”: „Nie mamy przepisu na: xyz” |
 
 > 🔧 Notatka dla zespołu: liczby w etapie 2 są przykładowe, a dokładne zależą od listy. Nie wpisuj ich w transkrypcję przed pomiarem. Żaden wiersz nie jest przypisany do jednej platformy.
 
@@ -293,12 +293,12 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** wybierz strzałką „Tak” i posłuchaj. Naciśnij Tab i zanotuj, co słychać.
    3. **TalkBack:** przesuń palcem do „Tak”, stuknij dwukrotnie, a potem przesuń w prawo. Zanotuj, jaki element jest następny.
 
-### 6.5 Oczekiwany wynik (≈)
+### 6.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wybór „Tak” | brak informacji o nowym polu | ≈ „Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytamy, na co.”, potem komunikat ≈ „Dodano pole: Na co masz alergię?” |
-| Tab po „Tak” | ≈ „Gotujemy!, przycisk”. Pole o alergii jest „za plecami” | ≈ „Na co masz alergię?, pole edycji, wymagane” |
+| Wybór „Tak” | brak informacji o nowym polu | „Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytamy, na co.”, potem komunikat „Dodano pole: Na co masz alergię?” |
+| Tab po „Tak” | „Gotujemy!, przycisk”. Pole o alergii jest „za plecami” | „Na co masz alergię?, pole edycji, wymagane” |
 | TalkBack: przesunięcie w prawo po „Tak” | następny element to przycisk, a pole pojawia się dopiero za nim | następny element to pole „Na co masz alergię?” |
 
 > 🔧 Notatka dla zespołu: platforma wiersza „TalkBack: przesunięcie w prawo po „Tak”” → Android. Pozostałe bez platformy.
@@ -353,15 +353,15 @@ Ta sama lista na wszystkich trzech etapach.
    2. **VoiceOver:** wpisz „ola” w polu e-mail i posłuchaj przy każdej literze. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy VoiceOver informuje o błędzie i kiedy.
    3. **TalkBack:** wpisz „ola” na klawiaturze ekranowej, zamknij ją, przesuń palcem do pola telefonu, a potem z powrotem do e-maila. Zanotuj, czy TalkBack informuje o błędzie.
 
-### 7.4 Oczekiwany wynik (≈)
+### 7.4 Oczekiwany wynik
 
 Każda strona etapu pokazuje tylko swój wiersz.
 
 | Etap | Co słychać |
 |---|---|
-| 1. Milczy | po powrocie ≈ „Twój e-mail (wyślę listę zakupów), pole edycji, ola”, bez informacji o błędzie |
-| 2. Megafon | już po „o” ≈ „Adres musi zawierać znak @…” i tak przy każdej literze |
-| 3. Idealnie | po Tab ≈ „E-mail: brakuje znaku @”. Po powrocie ≈ „Twój e-mail (wyślę listę zakupów), pole edycji, nieprawidłowe, ola. Adres musi zawierać znak @, np. ola@example.com” |
+| 1. Milczy | po powrocie „Twój e-mail (wyślę listę zakupów), pole edycji, ola”, bez informacji o błędzie |
+| 2. Megafon | już po „o” „Adres musi zawierać znak @…” i tak przy każdej literze |
+| 3. Idealnie | po Tab „E-mail: brakuje znaku @”. Po powrocie „Twój e-mail (wyślę listę zakupów), pole edycji, nieprawidłowe, ola. Adres musi zawierać znak @, np. ola@example.com” |
 
 ### 7.5 Werdykt (osobny dla każdego złego etapu)
 - **Etap 1, Milczy:** 🚩 **Czerwona flaga.**
@@ -424,12 +424,12 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** bez wypełniania naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest kursor VoiceOver. Potem aktywuj pierwszy link w podsumowaniu.
    3. **TalkBack:** stuknij dwukrotnie „Umówmy się” i zanotuj, co słychać i gdzie jest fokus TalkBack.
 
-### 8.5 Oczekiwany wynik (≈)
+### 8.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po „Umówmy się” | cisza po naciśnięciu. Fokus na ≈ „Umówmy się, przycisk” | ≈ „Brakuje jeszcze 3 rzeczy, nagłówek poziom 2. Lista, 3 elementy. Twoje imię: jak się do Ciebie zwracać?, link…” |
-| Po pierwszym linku w podsumowaniu | ≈ „Twoje imię, pole edycji, wymagane, nieprawidłowe. Twoje imię: jak się do Ciebie zwracać?” | ≈ „Twoje imię, pole edycji, wymagane, nieprawidłowe. Twoje imię: jak się do Ciebie zwracać?” |
+| Po „Umówmy się” | cisza po naciśnięciu. Fokus na „Umówmy się, przycisk” | „Brakuje jeszcze 3 rzeczy, nagłówek poziom 2. Lista, 3 elementy. Twoje imię: jak się do Ciebie zwracać?, link…” |
+| Po pierwszym linku w podsumowaniu | „Twoje imię, pole edycji, wymagane, nieprawidłowe. Twoje imię: jak się do Ciebie zwracać?” | „Twoje imię, pole edycji, wymagane, nieprawidłowe. Twoje imię: jak się do Ciebie zwracać?” |
 
 ### 8.6 Werdykt
 - 🚩 **Czerwona flaga:** użytkownik czytnika nie dowiaduje się, że formularz nie został wysłany ani co poprawić.
@@ -475,15 +475,15 @@ Ta sama lista na wszystkich trzech stronach.
    2. **VoiceOver:** naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest kursor VoiceOver. Naciśnij Tab i zanotuj, dokąd prowadzi.
    3. **TalkBack:** stuknij dwukrotnie „Umówmy się” i przesuń palcem w prawo. Zanotuj, co słychać i gdzie jest fokus TalkBack.
 
-### 9.4 Oczekiwany wynik (≈)
+### 9.4 Oczekiwany wynik
 
 Każda strona pokazuje tylko swój wiersz.
 
 | Wersja | Co słychać |
 |---|---|
 | Zła | cisza albo odczyt od początku strony. Kolejny Tab prowadzi w nieprzewidywalne miejsce, zależnie od zestawu |
-| Dobra: fokus | ≈ „Umówione! Sobota, 18:00…, nagłówek poziom 2” |
-| Dobra: komunikat | ≈ „Umówione! Sobota, 18:00…”, a fokus nadal na ≈ „Umówmy się, przycisk” |
+| Dobra: fokus | „Umówione! Sobota, 18:00…, nagłówek poziom 2” |
+| Dobra: komunikat | „Umówione! Sobota, 18:00…”, a fokus nadal na „Umówmy się, przycisk” |
 
 ### 9.5 Werdykt
 - 🟡 **Żółta flaga:** po zapisaniu formularz znika razem z fokusem, a czytnik nie dostaje informacji o sukcesie, więc nie wiadomo, czy randka jest umówiona.
@@ -501,7 +501,7 @@ Każda strona pokazuje tylko swój wiersz.
 
 ## 10. Po pilocie: do uzupełnienia
 
-- [ ] zweryfikowane transkrypcje dla 3 zestawów (zastępują „≈”),
+- [ ] zweryfikowane transkrypcje dla 3 zestawów,
 - [ ] wynik etapu „roztargniona” na każdym zestawie (który odczytuje, który nie),
 - [ ] zachowanie fokusa w 7E (zła wersja) na każdym zestawie (dokąd prowadzi kolejny Tab),
 - [ ] dokładne liczby w transkrypcji etapu 2 testu 7A (po pomiarze),

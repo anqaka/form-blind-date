@@ -3,6 +3,8 @@
  * The id "macos" stays when the browser changes, so saved verdicts keep working.
  */
 
+import { en } from './lang';
+
 export type PlatformId = 'windows' | 'macos' | 'android';
 
 export interface Platform {
@@ -19,20 +21,27 @@ export const platforms: Record<PlatformId, Platform> = {
 
 export const platformOrder: PlatformId[] = ['windows', 'macos', 'android'];
 
-/** "Windows (NVDA + Chrome)", as in per-platform verdicts. */
+/** Screen reader name as page text: VoiceOver and TalkBack are English (D-057), NVDA is an acronym. */
+const readerText = (p: Platform): string => (p.screenReader === 'NVDA' ? p.screenReader : en(p.screenReader));
+
+/** "Windows (NVDA + Chrome)", as in per-platform verdicts. Page text: render with InlineText or announce. */
 export const formatPlatform = (id: PlatformId): string => {
   const p = platforms[id];
-  return `${p.system} (${p.screenReader} + ${p.browser})`;
+  return `${p.system} (${readerText(p)} + ${p.browser})`;
 };
 
-/** "NVDA + Chrome", as in „Na czym testujesz?” and „Testujesz na: …” (product.md 5.2). */
-export const formatSetShort = (id: PlatformId): string => {
-  const p = platforms[id];
-  return `${p.screenReader} + ${p.browser}`;
-};
-
-/** "NVDA + Chrome (Windows)", as in the cheat sheet's list of test sets. */
+/** "NVDA + Chrome (Windows)", as in the cheat sheet's list of test sets. Page text: render with InlineText. */
 export const formatTestSet = (id: PlatformId): string => {
   const p = platforms[id];
-  return `${p.screenReader} + ${p.browser} (${p.system})`;
+  return `${readerText(p)} + ${p.browser} (${p.system})`;
+};
+
+/** A verdict may name one platform or several (6A: macOS and Android, D-064). */
+export const platformList = <T extends string>(platform: T | T[] | undefined): T[] =>
+  platform === undefined ? [] : Array.isArray(platform) ? platform : [platform];
+
+/** "macOS (VoiceOver + Chrome) i Android (TalkBack + Chrome)"; three: "a, b i c". Page text: render with InlineText. */
+export const formatPlatforms = (ids: PlatformId[]): string => {
+  const names = ids.map(formatPlatform);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} i ${names.at(-1)}` : (names[0] ?? '');
 };

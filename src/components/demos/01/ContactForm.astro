@@ -1,0 +1,90 @@
+---
+/**
+ * Date 1, form „Napisz do mnie” (docs/scenarios/date-01.md, 3.2), shared by tests 1A, 1B and 1E,
+ * so the versions cannot drift apart. Plain DOM, no framework.
+ *
+ * - `labels`: how the fields are named, the one difference in 1A and 1B:
+ *   - "visible": <label for> above each field (every corrected version, and both versions of 1E),
+ *   - "none": no label, aria-label, aria-labelledby, title or placeholder (1A, test version),
+ *   - "placeholder": only a placeholder with the label text, in the default placeholder colour (1B, test version).
+ * - `obligatory` (1E): „ *” in the labels of obligatory fields and `required` (native validation).
+ * - `explainObligatory` (1E): „* oznacza pole obowiązkowe” before the first field, the one difference in 1E.
+ * - `emptyMessage` (1A, both versions): said instead of „Wiadomość wysłana…” when every field is
+ *   empty (after trimming spaces). Not validation: nothing is required, focus stays on the button.
+ *
+ * Sending is intercepted: the status region (present from page load) says „Wiadomość wysłana…”,
+ * focus stays on the button. Nothing leaves the browser.
+ */
+import { contactFields, contactTexts as t } from '../../../data/demos/01-contact';
+
+interface Props {
+  labels: 'visible' | 'none' | 'placeholder';
+  obligatory?: boolean;
+  explainObligatory?: boolean;
+  emptyMessage?: string;
+}
+
+const { labels, obligatory = false, explainObligatory = false, emptyMessage } = Astro.props;
+const fieldClass = 'w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+---
+
+<div data-demo-01-contact data-empty-message={emptyMessage} class="flex flex-col gap-6">
+  <form data-form class="flex flex-col gap-4">
+    {explainObligatory && <p data-obligatory-note>{t.requiredNote}</p>}
+    {
+      contactFields.map((f) => {
+        const required = obligatory && f.obligatory;
+        const labelText = required ? `${f.label} *` : f.label;
+        const placeholder = labels === 'placeholder' ? f.label : undefined;
+        return (
+          <div class="flex flex-col gap-1">
+            {labels === 'visible' && <label for={f.name}>{labelText}</label>}
+            {f.type === 'textarea' ? (
+              <textarea id={f.name} name={f.name} rows={4} placeholder={placeholder} required={required} class:list={[fieldClass, 'py-2']} />
+            ) : (
+              <input
+                id={f.name}
+                name={f.name}
+                type={f.type}
+                autocomplete={f.autocomplete}
+                placeholder={placeholder}
+                required={required}
+                class:list={[fieldClass, 'min-h-11']}
+              />
+            )}
+          </div>
+        );
+      })
+    }
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {t.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { contactTexts } from '../../../data/demos/01-contact';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-01-contact]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    // Identical in every version (3.2). With `required` (1E), the browser checks first.
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const empty = fields.every((f) => f.value.trim() === '');
+      const emptyMessage = root.dataset.emptyMessage;
+      announce(status, [empty && emptyMessage ? emptyMessage : contactTexts.sent]);
+    });
+  }
+</script>

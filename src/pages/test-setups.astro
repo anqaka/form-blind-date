@@ -6,6 +6,7 @@
  * Tables: column headers th scope="col", the first cell of each row th scope="row" (the setup).
  * The bold labels „Komputer” and „Telefon i tablet” are the captions of their tables.
  */
+import InlineText from '../components/InlineText.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Callout from '../components/Callout.astro';
 import ExternalLink from '../components/ExternalLink.astro';
@@ -14,18 +15,18 @@ const breadcrumbs = [{ label: 'Start', href: '/' }, { label: 'Na czym testować?
 
 const ourSetups = [
   ['NVDA + Chrome', 'Windows', 'komputer', 'klawiatura i czytnik ekranu'],
-  ['VoiceOver + Chrome', 'macOS', 'komputer', 'klawiatura i czytnik ekranu'],
-  ['TalkBack + Chrome', 'Android', 'telefon', 'gesty i czytnik ekranu'],
+  ['{en:VoiceOver} + Chrome', 'macOS', 'komputer', 'klawiatura i czytnik ekranu'],
+  ['{en:TalkBack} + Chrome', 'Android', 'telefon', 'gesty i czytnik ekranu'],
 ];
 const desktopSetups = [
   ['JAWS + Chrome lub Edge', 'Windows'],
   ['NVDA + Chrome lub Firefox', 'Windows'],
-  ['VoiceOver + Safari', 'macOS'],
+  ['{en:VoiceOver} + Safari', 'macOS'],
   ['Narrator + Edge (opcjonalnie)', 'Windows'],
 ];
 const mobileSetups = [
-  ['VoiceOver + Safari', 'iOS i iPadOS'],
-  ['TalkBack + Chrome', 'Android'],
+  ['{en:VoiceOver} + Safari', 'iOS i iPadOS'],
+  ['{en:TalkBack} + Chrome', 'Android'],
 ];
 
 const sectionHeading = 'text-2xl';
@@ -69,7 +70,7 @@ const caption = 'caption-top pb-2 text-left font-bold';
               {
                 ourSetups.map(([set, ...rest]) => (
                   <tr>
-                    <th scope="row" class={cell}>{set}</th>
+                    <th scope="row" class={cell}><InlineText text={set} /></th>
                     {rest.map((value) => <td class={cell}>{value}</td>)}
                   </tr>
                 ))
@@ -84,12 +85,12 @@ const caption = 'caption-top pb-2 text-left font-bold';
       <p><strong>To zakres minimalny, a nie pełny.</strong> Nie testujemy na nim:</p>
       <ul class="flex list-disc flex-col gap-1 pl-6">
         <li>JAWS-a, najpopularniejszego czytnika ekranu na komputerach,</li>
-        <li>VoiceOvera na iPhonie, najpopularniejszego czytnika na telefonach,</li>
+        <li><span lang="en">VoiceOvera</span> na iPhonie, najpopularniejszego czytnika na telefonach,</li>
         <li>przeglądarek Safari, Firefox i Edge.</li>
       </ul>
       <p>
-        <strong>Uwaga o VoiceOverze:</strong> Apple projektuje VoiceOvera przede wszystkim pod Safari. Używamy Chrome, więc
-        nasze wyniki dla „VoiceOver + Chrome” nie zawsze przenoszą się na VoiceOvera z Safari.
+        <strong>Uwaga o <span lang="en">VoiceOverze</span>:</strong> Apple projektuje <span lang="en">VoiceOvera</span> przede wszystkim pod Safari. Używamy Chrome, więc
+        nasze wyniki dla „<span lang="en">VoiceOver</span> + Chrome” nie zawsze przenoszą się na <span lang="en">VoiceOvera</span> z Safari.
       </p>
     </section>
 
@@ -112,7 +113,7 @@ const caption = 'caption-top pb-2 text-left font-bold';
             <tbody>
               {(rows as string[][]).map(([set, system]) => (
                 <tr>
-                  <th scope="row" class={cell}>{set}</th>
+                  <th scope="row" class={cell}><InlineText text={set} /></th>
                   <td class={cell}>{system}</td>
                 </tr>
               ))}
@@ -128,7 +129,7 @@ const caption = 'caption-top pb-2 text-left font-bold';
           macOS i iOS),
         </li>
         <li>
-          sterują komputerem lub telefonem głosem (Sterowanie głosem w macOS i iOS, Voice Access w Androidzie, Dragon w
+          sterują komputerem lub telefonem głosem (Sterowanie głosem w macOS i iOS, <span lang="en">Voice Access</span> w Androidzie, Dragon w
           Windows),
         </li>
         <li>korzystają z trybów wysokiego kontrastu (np. motywy kontrastowe w Windows),</li>
@@ -143,15 +144,15 @@ const caption = 'caption-top pb-2 text-left font-bold';
         Najczęściej cytowane dane pochodzą z ankiety WebAIM wśród użytkowników czytników ekranu. Ostatnia edycja odbyła się
         w lipcu i sierpniu 2026 roku i zebrała 1780 odpowiedzi.
       </p>
-      <p><strong>Główny czytnik ekranu na komputerze:</strong> JAWS 55,0%, NVDA 32,9%, VoiceOver 6,5%.</p>
+      <p><strong>Główny czytnik ekranu na komputerze:</strong> JAWS 55,0%, NVDA 32,9%, <span lang="en">VoiceOver</span> 6,5%.</p>
       <p>
         <strong>Najczęstsze połączenia czytnika i przeglądarki:</strong> JAWS z Chrome 31,2%, NVDA z Chrome 17,3%, JAWS z
-        Edge 17,0%, NVDA z Firefoksem 9,1%, NVDA z Edge 5,4%, JAWS z Firefoksem 5,0%, VoiceOver z Safari 4,3%, VoiceOver z
+        Edge 17,0%, NVDA z Firefoksem 9,1%, NVDA z Edge 5,4%, JAWS z Firefoksem 5,0%, <span lang="en">VoiceOver</span> z Safari 4,3%, <span lang="en">VoiceOver</span> z
         Chrome 1,6%.
       </p>
       <p>
-        <strong>Telefony i tablety:</strong> iOS 73,3%, Android 24,0%. Najczęściej używane czytniki mobilne: VoiceOver 72,2%,
-        TalkBack 29,5%.
+        <strong>Telefony i tablety:</strong> iOS 73,3%, Android 24,0%. Najczęściej używane czytniki mobilne: <span lang="en">VoiceOver</span> 72,2%,{" "}
+        <span lang="en">TalkBack</span> 29,5%.
       </p>
       <p>
         <strong>Jak czytać te liczby:</strong> to dobrowolna, ogólnoświatowa ankieta. Nie pokazuje dokładnie, z czego
@@ -175,7 +176,7 @@ const caption = 'caption-top pb-2 text-left font-bold';
         <li><strong>Uzupełnij danymi z badań</strong>, np. z ankiety WebAIM.</li>
         <li>
           <strong>Zasada minimum:</strong> co najmniej jeden zestaw na komputer i jeden na telefon. Wybieraj połączenia, które
-          twórcy czytników wspierają najlepiej: NVDA lub JAWS z Chrome, Edge albo Firefoksem, VoiceOver z Safari, TalkBack z
+          twórcy czytników wspierają najlepiej: NVDA lub JAWS z Chrome, Edge albo Firefoksem, <span lang="en">VoiceOver</span> z Safari, <span lang="en">TalkBack</span> z
           Chrome.
         </li>
         <li>

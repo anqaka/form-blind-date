@@ -31,7 +31,7 @@ scenes.forEach(validateSceneLinks);
     scenes.map((scene) => (
       <li class="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4">
         <Heading class="text-xl">
-          Test {scene.id}: {scene.title}
+          Test {scene.id}: <InlineText text={scene.title} />
         </Heading>
         <p>
           <InlineText text={scene.summary} />

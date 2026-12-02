@@ -6,7 +6,6 @@ import { test, expect, type Page } from '@playwright/test';
 
 const TEST = '/demo/06/6a';
 const FIXED = '/demo/06/6a-fixed';
-const PLATFORM_KEY = 'form-blind-date:v1:platform';
 
 const activeElementTag = (page: Page) => page.evaluate(() => document.activeElement?.tagName);
 
@@ -195,37 +194,42 @@ test.describe('„Co mówi czytnik ekranu” (D-036)', () => {
     const readings = page.locator('[data-demo-readings]');
     await expect(readings).not.toHaveAttribute('open', '');
     await readings.locator('summary').click();
-    await expect(readings).toContainText('Przybliżony odczyt, do weryfikacji');
-    await expect(readings).toContainText('od razu przeładowanie na „W góry”');
+    await expect(readings).toContainText('Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.');
+    // D-064: the PO's readings, word for word.
+    await expect(readings).toContainText('NVDA (Windows), po strzałce w dół na liście');
+    // The reload belongs to NVDA, so it is part of the NVDA row (PO, 2026-12-02): two rows in all.
+    await expect(readings.locator('li')).toHaveCount(2);
+    await expect(readings.locator('li').first()).toHaveText(
+      'NVDA (Windows), po strzałce w dół na liścieZmiana opcji na „W góry” i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji „Do Pragi” nie da się dojść strzałkami. Po przeładowaniu: „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu.',
+    );
+    await expect(readings).toContainText('VoiceOver (macOS) i TalkBack (Android)');
+    await expect(readings).toContainText('Po wybraniu opcji strona się przeładowuje, fokus czytnika wraca na początek strony (odczyt tytułu strony albo pierwszego elementu).');
     await expect(readings).not.toContainText('nic więcej się nie dzieje');
     await expect(readings).not.toContainText('nie dotyczy');
-    await expect(readings).not.toContainText('Po „Wybieram, gdzie chcę jechać”');
+    await expect(readings).not.toContainText('Wybieram, gdzie chcę jechać');
+    await expect(readings).not.toContainText('Otwarcie listy i Enter');
+    await expect(readings).not.toContainText('≈');
     await expect(readings).not.toContainText('Zła wersja');
 
     await page.goto(FIXED);
     await page.locator('[data-demo-readings] summary').click();
-    await expect(page.locator('[data-demo-readings]')).toContainText('≈ „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”, fokus zostaje na przycisku');
-    await expect(page.locator('[data-demo-readings]')).not.toContainText('od razu przeładowanie');
+    const fixedReadings = page.locator('[data-demo-readings]');
+    await expect(fixedReadings).toContainText('„W góry”, nic więcej się nie dzieje. Można przejść do kolejnych opcji i zatwierdzić wybór w kolejnym kroku. Brak przeładowania.');
+    await expect(fixedReadings).toContainText('Po wybraniu opcji nie ma przeładowania. Wybraną opcję można zatwierdzić przyciskiem.');
+    await expect(fixedReadings).toContainText('„Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.”, fokus zostaje na przycisku.');
+    await expect(fixedReadings).not.toContainText('Po przeładowaniu');
+    await expect(fixedReadings).not.toContainText('≈');
+    await expect(fixedReadings).not.toContainText('od razu przeładowanie');
     await expect(page.locator('[data-demo-readings]')).not.toContainText('Dobra wersja');
   });
 
-  test('„(Twoja platforma)” only on the tester platform row, read-only, and none without a platform', async ({ page }) => {
+  test('platform rows without „(Twoja platforma)” (D-058), no platform choice', async ({ page }) => {
     await page.goto(TEST);
-    await page.locator('[data-demo-readings] summary').click();
-    await expect(page.locator('[data-demo-readings] [data-your-platform]:visible')).toHaveCount(0);
-
-    await page.evaluate((key) => localStorage.setItem(key, 'windows'), PLATFORM_KEY);
-    await page.reload();
-    await page.locator('[data-demo-readings] summary').click();
-    const visible = page.locator('[data-demo-readings] [data-your-platform]:visible');
-    await expect(visible).toHaveCount(1);
-    await expect(visible.locator('xpath=..')).toContainText('Po strzałce w dół (Windows) (Twoja platforma)');
-
-    await page.evaluate((key) => localStorage.setItem(key, 'android'), PLATFORM_KEY);
-    await page.reload();
-    await page.locator('[data-demo-readings] summary').click();
-    await expect(visible.locator('xpath=..')).toContainText('TalkBack: wybór w oknie wyboru (Twoja platforma)');
-    // Demo pages never offer the platform choice.
+    const readings = page.locator('[data-demo-readings]');
+    await readings.locator('summary').click();
+    await expect(readings).toContainText('NVDA (Windows), po strzałce w dół na liście');
+    await expect(readings).toContainText('VoiceOver (macOS) i TalkBack (Android)');
+    await expect(readings).not.toContainText('Twoja platforma');
     await expect(page.getByRole('group', { name: 'Na czym testujesz?' })).toHaveCount(0);
   });
 });
