@@ -56,6 +56,19 @@ test('Ally’s answers: 2A red, 2B yellow, 2C „Do przegadania”', async ({ pa
   }
 });
 
+test('2A: „Z życia audytora” box inside „Werdykt swatki Ally”, after Ally’s comment', async ({ page }) => {
+  await page.goto('/dates/02');
+  const details = page.locator('#ally-2a');
+  await details.locator('summary').click();
+  const box = details.getByRole('heading', { name: 'Z życia audytora' });
+  await expect(box).toBeVisible();
+  await expect(details).toContainText('VoiceOver i TalkBack pomijają kropki i czytają »DDMMRRRR«');
+  await expect(details).toContainText('Dlatego format najlepiej opisać słowami, a zapis symbolami dodać jako uzupełnienie.');
+  for (const word of ['VoiceOver', 'TalkBack']) await expect(details.locator('[lang="en"]', { hasText: word })).toHaveCount(1);
+  const text = await details.innerText();
+  expect(text.indexOf('Format, który zna tylko jedna strona')).toBeLessThan(text.indexOf('Z życia audytora'));
+});
+
 test('cheat sheet: 3.3.2, four techniques, the W3C tutorial as an external link', async ({ page }) => {
   await page.goto('/dates/02');
   const section = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Ściąga', level: 2 }) });

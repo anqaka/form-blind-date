@@ -8,8 +8,8 @@ import { expectReservationMessages } from './helpers/reservation';
 
 const TEST = '/demo/02/2a';
 const FIXED = '/demo/02/2a-fixed';
-const HINT = 'Format: DD.MM.RRRR, np. 12.12.2026';
-const ERROR = 'Wpisz datę w formacie DD.MM.RRRR, np. 12.12.2026.';
+const HINT = 'Wpisz dzień, miesiąc i rok, oddzielone kropkami (DD.MM.RRRR), np. 12.12.2026.';
+const ERROR = HINT;
 
 for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja poprawiona']] as const) {
   test(`${path}: frame, context, the field`, async ({ page }) => {
