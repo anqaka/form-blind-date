@@ -50,6 +50,7 @@ type SourceItem = (typeof data.howToRate.items)[number];
 const verdictItems = (sceneId: string | undefined, items: SourceItem[]): VerdictItem[] =>
   items.map(({ link, platform, predicted: _predicted, answer: _answer, ...item }) => ({
     ...item,
+    linkId: link,
     platform: platform as VerdictItem['platform'],
     subject:
       item.subject ??
@@ -104,6 +105,7 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
           <p><strong>{criteriaLabel}:</strong></p>
           <ul class="list-disc pl-6">
             {data.criteria.map((id) => <li>{formatCriterion(id)}</li>)}
+            {data.relatedCriteria.length > 0 && <li>Powiązane: {data.relatedCriteria.map(formatCriterion).join(', ')}</li>}
           </ul>
         </div>
       </div>

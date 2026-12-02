@@ -9,6 +9,8 @@
  * - `text` is optional (date 7 gives only a flag for some stages).
  * - `allyComment` (D-037): one comment per test, after all flags and before the callouts,
  *   shown like Ally's line in „Scena”: **Ally:** „…”.
+ * - Staged tests (D-065): an item may have its own `allyComment` (that stage's comment), and a callout
+ *   with `link` is shown right after the item with the same `linkId`, after its comment.
  * - `heading={false}`: no heading of its own (inside „Werdykt swatki Ally”, whose summary names it);
  *   `headingLevel` is then the level of the enclosing heading, and callouts go one level below it.
  */
@@ -27,6 +29,10 @@ export interface VerdictItem {
   subject?: string;
   /** e.g. "przewidywana, do potwierdzenia" */
   note?: string;
+  /** Staged tests: the stage's link id ("8a-2"), so callouts with that `link` follow this item. */
+  linkId?: string;
+  /** Staged tests: Ally's comment on this stage, without quotation marks (D-065). */
+  allyComment?: string;
 }
 
 interface Props {
@@ -48,10 +54,13 @@ const { items, heading = 'Werdykt Ally', headingLevel, callouts = [], allyCommen
 const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 const calloutLevel = (headingLevel + 1) as 3 | 4 | 5;
 const isPerPlatform = items.some((item) => item.platform);
+const linkedCallouts = (linkId?: string) => (linkId ? callouts.filter((c) => c.link === linkId) : []);
+const unlinked = callouts.filter((c) => !c.link || !items.some((item) => item.linkId === c.link));
 const allCallouts =
-  isPerPlatform && !callouts.some((c) => c.kind === 'why-different')
-    ? [...callouts, DEFAULT_WHY_DIFFERENT]
-    : callouts;
+  isPerPlatform && !unlinked.some((c) => c.kind === 'why-different')
+    ? [...unlinked, DEFAULT_WHY_DIFFERENT]
+    : unlinked;
+const boxClass = (item: VerdictItem) => ['rounded-r-lg border-l-4 bg-surface p-4', flagBorderClass[item.flag]];
 ---
 
 <section class="flex flex-col gap-4">
@@ -70,9 +79,8 @@ const allCallouts =
             {flag.severity && <span class="font-normal"> ({flag.severity})</span>}
           </>
         );
-        return (
-          <li class:list={['rounded-r-lg border-l-4 bg-surface p-4', flagBorderClass[item.flag]]}>
-            {target ? (
+        const extras = linkedCallouts(item.linkId);
+        const content = target ? (
               <>
                 <p class="font-bold">
                   {label}: <InlineText text={target} />
@@ -97,8 +105,16 @@ const allCallouts =
                   </>
                 )}
               </p>
-            )}
+            );
+        // A stage with its own comment or box: the flag box first, then the comment, then the box.
+        return item.allyComment || extras.length > 0 ? (
+          <li class="flex flex-col gap-3">
+            <div class:list={boxClass(item)}>{content}</div>
+            {item.allyComment && <Callout callout={{ kind: 'ally', text: `„${item.allyComment}”` }} headingLevel={calloutLevel} />}
+            {extras.map((callout) => <Callout callout={callout} headingLevel={calloutLevel} />)}
           </li>
+        ) : (
+          <li class:list={boxClass(item)}>{content}</li>
         );
       })
     }

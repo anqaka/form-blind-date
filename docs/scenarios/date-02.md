@@ -1,6 +1,6 @@
 # Scenariusz: Randka 2, „Nie wiem, czego ode mnie oczekujesz”
 
-Status: **PACZKA A, zaakceptowany przez PO (2026-12-01), zbudowana (gałąź `feat/date-02`, pull request)** · Poprawki po testach PO (2026-12-02, D-066) · Transkrypcje: **2A, 2B i 2C z testów PO** (bez „≈”, D-061, D-063)
+Status: **PACZKA A, zbudowana i scalona z `main`** (pull request #2, 2026-12-03) · Poprawki po testach PO (2026-12-02, D-066) · Transkrypcje: **2A, 2B i 2C z testów PO** (bez „≈”, D-061, D-063)
 Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-063, D-066
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.

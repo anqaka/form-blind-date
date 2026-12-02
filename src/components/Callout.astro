@@ -12,6 +12,8 @@ export interface CalloutData {
   kind: 'why-different' | 'auditor' | 'ally' | 'note';
   title?: string;
   text: string;
+  /** Staged tests: the stage (link id) the box belongs to; Verdict shows it right after that stage. */
+  link?: string;
 }
 
 interface Props {

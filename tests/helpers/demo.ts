@@ -6,8 +6,8 @@ import AxeBuilder from '@axe-core/playwright';
 
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
-/** Parts of the frame that differ between the two versions by design (D-037, D-040, D-042, D-036). */
-const FRAME = '[data-demo-banner], [data-demo-readings], [data-demo-other-link], [data-demo-rate-link]';
+/** Parts of the frame that differ between the versions by design (D-037, D-040, D-042, D-036, D-050). */
+const FRAME = '[data-demo-banner], [data-demo-stage], [data-demo-readings], [data-demo-other-link], [data-demo-rate-link], [data-demo-next-link]';
 
 /**
  * HTML of <main> without the frame differences, whitespace collapsed. `normalize` runs in the page

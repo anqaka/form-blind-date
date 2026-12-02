@@ -44,14 +44,14 @@ Pod tekstem jest siatka 12 randek. Nagłówek karty nie jest linkiem; na końcu 
 
 | # | Tytuł | Kandydat / kontekst | Obszar wytycznych | KS | Status scenariusza |
 |---|---|---|---|---|---|
-| 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | scenariusz: `scenarios/date-01.md` (paczka A, w budowie) |
-| 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | scenariusz: `scenarios/date-02.md` (paczka A, w budowie) |
+| 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | zbudowana i scalona: `scenarios/date-01.md` (paczka A, pull request #1) |
+| 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | zbudowana i scalona: `scenarios/date-02.md` (paczka A, pull request #2) |
 | 3 | Mówi ogólnikami | Pan Ankieta, ankieta satysfakcji | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | do przygotowania (paczka B) |
 | 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | do przygotowania (paczka B) |
 | 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | do przygotowania (paczka C) |
 | **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **zbudowana: `scenarios/date-06.md` (pilot, GO)** |
 | 7 | Nie mówi, co się zmieniło | Pani Wyszukiwarka, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
-| 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | scenariusz: `scenarios/date-08.md` (paczka A, do akceptacji, wariant do wyboru) |
+| 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | scenariusz: `scenarios/date-08.md` (paczka A, zaakceptowany, wariant B, D-065, w budowie) |
 | 9 | Mówi, co możesz poprawić | Pani Hasło, ustawianie hasła | Sugestie korekty błędów | 3.3.3 | do przygotowania (paczka B) |
 | 10 | Oświadczyny na pierwszej randce | Pan Zamówienie, koszyk i płatność | Zapobieganie błędom prawnym i finansowym | 3.3.4 | do przygotowania (paczka C) |
 | 11 | Trzeci raz pyta, jak masz na imię | Pani Kreator, wieloetapowy wniosek | Ponowne wprowadzanie danych | 3.3.7 | do przygotowania (paczka C) |
@@ -91,7 +91,7 @@ Strona prowadzi od nauki do ćwiczenia: najpierw metoda, potem samodzielny test,
 Od góry do dołu:
 1. **Ścieżka nawigacyjna:** Start › Randki › Randka 6
 2. **Nagłówek `h1`:** Randka 6: „Wychodzi z restauracji w połowie zdania”
-3. **Kandydat / Kandydatka w skrócie:** karta wizualnie oddzielona od reszty (ramka): imię, kontekst, obszar wytycznych, KS
+3. **Kandydat / Kandydatka w skrócie:** karta wizualnie oddzielona od reszty (ramka): imię, kontekst, obszar wytycznych, KS. Na liście KS opcjonalnie dodatkowy punkt „Powiązane: …” z KS pomocniczymi, np. „Powiązane: 1.4.1 Użycie koloru (A)” w randce 8 (D-067)
 4. **Scena:** narracja (ok. 80–150 słów) i komentarz Ally
 5. **A w formularzu to znaczy…:** przełożenie na język techniczny (2–4 zdania)
 6. **Jak sprawdzić?:** numerowane kroki z wytycznych, z narzędziami

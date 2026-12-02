@@ -1,9 +1,16 @@
 ---
-/** Numbered list of tester steps with optional sub-steps. Used by TestSteps. */
+/**
+ * Numbered list of tester steps with optional sub-steps. Used by TestSteps.
+ * A sub-step may have a bulleted list of options and a line after them (date 8, 8A:
+ * „Włącz skalę szarości. Możesz to zrobić na kilka sposobów:” → ways → link to „Narzędzia”).
+ */
 import InlineText from './InlineText.astro';
 
+/** A sub-step: text, or text with bullets (ways to do it) and an optional line after them. */
+export type TestSubstep = string | { text: string; bullets: string[]; after?: string };
+
 /** A step is scenario text (**bold** allowed), optionally with numbered sub-steps. */
-export type TestStep = string | { text: string; substeps: string[] };
+export type TestStep = string | { text: string; substeps: TestSubstep[] };
 
 interface Props {
   steps: TestStep[];
@@ -23,11 +30,29 @@ const { steps } = Astro.props;
         <li>
           <InlineText text={step.text} />
           <ol class="mt-2 flex list-decimal flex-col gap-1 pl-6">
-            {step.substeps.map((sub) => (
-              <li>
-                <InlineText text={sub} />
-              </li>
-            ))}
+            {step.substeps.map((sub) =>
+              typeof sub === 'string' ? (
+                <li>
+                  <InlineText text={sub} />
+                </li>
+              ) : (
+                <li>
+                  <InlineText text={sub.text} />
+                  <ul class="mt-1 flex list-disc flex-col gap-2 pl-6">
+                    {sub.bullets.map((bullet) => (
+                      <li>
+                        <InlineText text={bullet} />
+                      </li>
+                    ))}
+                  </ul>
+                  {sub.after && (
+                    <p class="mt-2">
+                      <InlineText text={sub.after} />
+                    </p>
+                  )}
+                </li>
+              ),
+            )}
           </ol>
         </li>
       ),

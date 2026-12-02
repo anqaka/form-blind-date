@@ -28,6 +28,11 @@
   --color-flag-talk: #5b4fa8;
   --color-flag-green: #1e7a3c;
 
+  /* Error text and the red field border in demo forms (date 8, D-065). Same values as flag-red,
+     own meaning. Text >= 4.5:1 and border >= 3:1 on bg and surface:
+     light 6.53 / 5.86, dark 8.10 / 7.13. */
+  --color-error: #b3261e;
+
   --font-sans:
     system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
@@ -49,6 +54,7 @@
     --color-flag-yellow: #ffd166;
     --color-flag-talk: #b8a9ff;
     --color-flag-green: #7ddc99;
+    --color-error: #ff8a80;
   }
 }
 

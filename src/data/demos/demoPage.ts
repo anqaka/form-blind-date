@@ -1,30 +1,65 @@
 /**
  * What every demo page of a date needs from the date's content (src/content/dates/NN.md):
  * the test's name (for the page title), its links and this version's readings.
+ * Staged tests (8A, later 7A and 7C, D-050) pass the page's link id ("8a-2", "8a-fixed"),
+ * so the page knows its stage, its „Twój werdykt” group and the next stage.
  */
 import { getEntry } from 'astro:content';
 import { readingsForVersion } from '../readings';
-import { verdictAnchorId, type DemoKind } from '../scenes';
+import { verdictAnchorId, parseStageLabel, type DemoKind } from '../scenes';
 import { dates } from '../dates';
 
-export const demoPageData = async (dateSlug: string, sceneId: string, kind: DemoKind) => {
+export interface StageInfo {
+  /** 2 */
+  number: number;
+  /** 3 (bad stages + the final, good stage) */
+  total: number;
+  /** „Po prośbie” (from the link label); the final stage gets its name from the page. */
+  name?: string;
+}
+
+export const demoPageData = async (dateSlug: string, sceneId: string, kind: DemoKind, linkId?: string) => {
   const entry = await getEntry('dates', dateSlug);
   if (!entry) throw new Error(`No content for date ${dateSlug}`);
   const scene = entry.data.scenes.find((s) => s.id === sceneId);
   if (!scene) throw new Error(`Date ${dateSlug} has no test ${sceneId}`);
-  const testLink = scene.links.find((l) => l.kind === 'test' && l.stage === undefined);
+  const testLinks = scene.links.filter((l) => l.kind === 'test');
   const fixedLinks = scene.links.filter((l) => l.kind === 'fixed');
+  const staged = testLinks.some((l) => l.stage !== undefined);
+  if (staged && !linkId) throw new Error(`${sceneId} is a staged test: give the page's link id`);
+  const thisLink = linkId ? scene.links.find((l) => l.id === linkId) : undefined;
+  if (linkId && !thisLink) throw new Error(`${sceneId} has no link "${linkId}"`);
+  const testLink = staged ? thisLink?.kind === 'test' ? thisLink : undefined : testLinks[0];
   const rows = entry.data.transcripts.scenes.find((t) => t.scene === sceneId)?.rows ?? [];
   const date = dates.find((d) => d.number === entry.data.number)!;
+
+  let stage: StageInfo | undefined;
+  let next: { href: string; kind: DemoKind } | undefined;
+  if (staged && thisLink) {
+    const total = testLinks.length + 1;
+    if (thisLink.kind === 'test') {
+      stage = { number: thisLink.stage!, total, name: parseStageLabel(thisLink.label)?.name };
+      const following = testLinks.find((l) => l.stage === thisLink.stage! + 1);
+      next = following ? { href: following.href, kind: 'test' } : { href: fixedLinks[0].href, kind: 'fixed' };
+    } else {
+      stage = { number: total, total };
+    }
+  }
+
   return {
     date: entry.data.number,
     candidateLabel: date.candidateLabel,
-    /** Test pages: „Wróć do randki i oceń kandydata” → this test's „Twój werdykt” group (D-042). */
+    /** Test pages: „Wróć do randki i oceń kandydata” → this test's (or stage's) „Twój werdykt” group (D-042). */
     rateHref: testLink ? `/dates/${dateSlug}#${verdictAnchorId(testLink.id)}` : undefined,
     testTitle: scene.title,
-    testHref: testLink?.href,
+    /** The test version; in staged tests stage 1 („Zobacz wersję do testu” on the final stage, D-050). */
+    testHref: testLinks[0]?.href,
     /** The one corrected version, if there is exactly one (several variants are linked from the card). */
     fixedHref: fixedLinks.length === 1 ? fixedLinks[0].href : undefined,
-    readings: readingsForVersion(rows, kind),
+    /** Staged tests only. */
+    stage,
+    /** Staged tests, bad stages only: the next stage (a bad one, or the final, good one). */
+    next,
+    readings: readingsForVersion(rows, kind, linkId),
   };
 };

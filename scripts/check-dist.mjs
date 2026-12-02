@@ -40,6 +40,8 @@ for (const file of walk(join(root, 'dist'))) {
   }
   // D-057: an English-word marker that was not rendered (text shown without InlineText).
   if (path.endsWith('.html') && content.includes('{en:')) problems.push(`dist/${path}: unrendered {en:…} marker (D-057)`);
+  // A link marker [text](address) that was not rendered (text shown without InlineText).
+  if (path.endsWith('.html') && /\]\((https?:\/\/|\/)/.test(content)) problems.push(`dist/${path}: unrendered [text](address) link marker`);
   // D-038: demo addresses never say "bad" or "good" (they would give the answer away).
   if (/\/demo\/[^"'\s>]*-(bad|good)\b/.test(content)) problems.push(`dist/${path}: demo address with -bad or -good (D-038)`);
 }
