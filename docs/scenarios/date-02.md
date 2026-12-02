@@ -1,6 +1,6 @@
 # Scenariusz: Randka 2, „Nie wiem, czego ode mnie oczekujesz”
 
-Status: **PACZKA A, zaakceptowany przez PO (2026-12-01), zbudowana (gałąź `feat/date-02`, pull request)** · Poprawki po testach PO (2026-12-02, D-066) · Transkrypcje: **2B i 2C z testów PO, 2A do uzupełnienia** (bez „≈”, D-061, D-063)
+Status: **PACZKA A, zaakceptowany przez PO (2026-12-01), zbudowana (gałąź `feat/date-02`, pull request)** · Poprawki po testach PO (2026-12-02, D-066) · Transkrypcje: **2A, 2B i 2C z testów PO** (bez „≈”, D-061, D-063)
 Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-063, D-066
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -159,9 +159,13 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole | „Data rezerwacji, pole edycji”. Format poznajesz dopiero z komunikatu błędu | „Data rezerwacji, pole edycji. Format: DD.MM.RRRR, np. 12.12.2026” |
+| Wejście w pole, NVDA (Windows) i TalkBack (Android) | Data rezerwacji, pole edycji | nie dotyczy |
+| Wejście w pole, VoiceOver (macOS) | Data rezerwacji, edycja tekstu. | nie dotyczy |
+| Wejście w pole, NVDA (Windows) | nie dotyczy | Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 12 grudnia 2026 roku |
+| Wejście w pole, VoiceOver (macOS) i TalkBack (Android) | nie dotyczy | Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku |
+| (jeden wiersz dla wszystkich czytników) | Format poznajesz dopiero z komunikatu błędu. | nie dotyczy |
 
-🔧 Notatka dla zespołu: odczyty 2A do uzupełnienia po teście nowej instrukcji
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063). Czytniki grupują się inaczej w obu wersjach, stąd „nie dotyczy”.
 
 ### 4.5 Werdykt
 - 🚩 **Czerwona flaga:** brakuje jakiejkolwiek informacji o formacie, więc nie da się zgadnąć, czego oczekuje pole.
@@ -294,7 +298,7 @@ Ta sama lista na obu stronach.
 
 ## 7. Po pilocie: do uzupełnienia
 
-- [ ] odczyty 2A po teście nowej instrukcji (słownie, D-066), dla 3 zestawów,
+- [x] odczyty 2A po teście nowej instrukcji (słownie), dla 3 zestawów,
 - [x] odczyty 2B i 2C z testów PO (2026-12-02),
 - [x] jak każdy zestaw odczytuje placeholder w 2B, gdy pole ma etykietę (patrz 5.4),
 - [ ] czy TalkBack odczytuje instrukcję z `aria-describedby` od razu, czy po pauzie.
