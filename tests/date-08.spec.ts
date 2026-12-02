@@ -4,12 +4,22 @@
  */
 import { test, expect } from '@playwright/test';
 
-test('h1, candidate card with 3.3.1', async ({ page }) => {
+test('h1, candidate card with 3.3.1 and „Powiązane: 1.4.1” as a second bullet (D-067)', async ({ page }) => {
   await page.goto('/dates/08');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Randka 8: „Ma focha i nie mówi o co”');
   const card = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Kandydat w skrócie' }) });
   await expect(card).toContainText('Kandydat: Pan Rejestracja');
-  await expect(card).toContainText('3.3.1 Identyfikacja błędu');
+  await expect(card).toContainText('Kryterium sukcesu WCAG:');
+  await expect(card.locator('li')).toHaveText(['3.3.1 Identyfikacja błędu (A)', 'Powiązane: 1.4.1 Użycie koloru (A)']);
+});
+
+test('other dates have no „Powiązane” yet (D-067)', async ({ page }) => {
+  for (const slug of ['01', '02', '06']) {
+    await page.goto(`/dates/${slug}`);
+    const card = page.locator('section').filter({ has: page.getByRole('heading', { name: /^Kandydat(ka)? w skrócie$/ }) });
+    await expect(card).toContainText('Kryteri');
+    await expect(card).not.toContainText('Powiązane');
+  }
 });
 
 test('„Jak ocenić?” (D-065): the yellow flag covers P-12 and P-11, no „do weryfikacji”', async ({ page }) => {

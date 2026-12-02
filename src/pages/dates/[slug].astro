@@ -105,6 +105,7 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
           <p><strong>{criteriaLabel}:</strong></p>
           <ul class="list-disc pl-6">
             {data.criteria.map((id) => <li>{formatCriterion(id)}</li>)}
+            {data.relatedCriteria.length > 0 && <li>Powiązane: {data.relatedCriteria.map(formatCriterion).join(', ')}</li>}
           </ul>
         </div>
       </div>

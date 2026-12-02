@@ -4,7 +4,7 @@
  * not give the answer away before the test. Only this version's readings (readingsForVersion),
  * without version labels. No „(Twoja platforma)”: the site does not know the tester's platform (D-058).
  * Under the heading, always the same line about approximate readings (D-061, D-063, CLAUDE.md,
- * "Zasady dem" 11). No „≈” in the readings.
+ * "Zasady dem" 11). No „≈” in the readings. A row may list screen readers under its situation (D-067).
  */
 import InlineText from './InlineText.astro';
 import type { DemoReadingRow } from '../data/readings';
@@ -30,9 +30,25 @@ const { rows } = Astro.props;
                   <InlineText text={row.situation} />
                 </p>
               )}
-              <p>
-                <InlineText text={row.text} />
-              </p>
+              {row.text && (
+                <p>
+                  <InlineText text={row.text} />
+                </p>
+              )}
+              {row.readers && (
+                <ul class="mt-2 flex flex-col gap-2">
+                  {row.readers.map((reader) => (
+                    <li>
+                      <p class="font-bold">
+                        <InlineText text={reader.situation} />
+                      </p>
+                      <p>
+                        <InlineText text={reader.text} />
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
