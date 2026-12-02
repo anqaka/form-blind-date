@@ -87,7 +87,7 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 ## Plan etapów
 
 1. **Pilot:** randka 6, szkielet strony, wspólne komponenty, testy na 3 zestawach, decyzja go/no-go. **Zakończony: GO (D-052).**
-2. **Paczka A (bieżąca):** randki 1, 2, 8. Scenariusze gotowe (`scenarios/date-01.md`, `date-02.md`, `date-08.md`). Randka 1 zbudowana (pull request otwarty), randka 2 w budowie.
+2. **Paczka A (bieżąca):** randki 1, 2, 8. Scenariusze gotowe (`scenarios/date-01.md`, `date-02.md`, `date-08.md`). Randka 1 zbudowana i scalona z `main` (pull request #1, razem z poprawkami randki 6, D-064), randka 2 zbudowana (pull request otwarty), randka 8 do zbudowania.
 3. **Paczka B:** randki 3, 4, 9.
 4. **Paczka C:** randki 5, 10, 11.
 5. **Paczka D:** randki 7 i 12. Scenariusze gotowe (`scenarios/date-07.md`, `date-12.md`), czekają na akceptację PO i decyzję go po pilocie.

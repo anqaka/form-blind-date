@@ -50,6 +50,7 @@ test('on a first visit (nothing saved) the rating link lands on the verdict grou
 test('„Co mówi czytnik ekranu” on every demo page: the line about approximate readings right under the heading, no „do weryfikacji” (D-061, D-063)', async ({ page }) => {
   const pages = ['1a', '1a-fixed', '1b', '1b-fixed', '1c', '1c-fixed', '1d', '1d-fixed', '1e', '1e-fixed'].map((id) => `/demo/01/${id}`);
   pages.push(...['6a', '6a-fixed', '6b', '6b-fixed', '6c', '6c-fixed', '6d'].map((id) => `/demo/06/${id}`));
+  pages.push(...['2a', '2a-fixed', '2b', '2b-fixed', '2c', '2c-fixed'].map((id) => `/demo/02/${id}`));
   for (const path of pages) {
     await page.goto(path);
     const readings = page.locator('[data-demo-readings]');
