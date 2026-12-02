@@ -10,6 +10,12 @@
  * - The link to the corrected version is only at the very bottom, after the test (D-040).
  *   The banner, the tab title and the address never say "bad".
  * - Single tests (6D) are test pages.
+ * Stage pages (8A, later 7A and 7C, D-050, D-060): the banner is the usual one, a neutral line
+ * „Etap 2 z 3: Po prośbie” follows it, the title says „Wersja do testu: Etap 2, Po prośbie”, the
+ * breadcrumbs „Test 8A, Etap 2”. At the bottom of a bad stage: „Wróć do randki i oceń…”, the link to
+ * the next stage (magnifier to a bad stage, check mark to the final one), then „Zobacz wersję
+ * poprawioną” only if the next stage is not already the final one. The final stage has „Zobacz
+ * wersję do testu” (to stage 1).
  * Always noindex. The form and any <script> come from the page via the default slot.
  */
 import BaseLayout from './BaseLayout.astro';
@@ -47,6 +53,10 @@ interface Props {
   /** This version's readings (readingsForVersion). */
   readings: DemoReadingRow[];
   description: string;
+  /** Staged tests: this page's stage („Etap 2 z 3: Po prośbie”). `name` is required. */
+  stage?: { number: number; total: number; name: string };
+  /** Bad stages: the link to the next stage, with its text from the scenario („Poproś, żeby…”). */
+  next?: { href: string; kind: DemoKind; label: string };
 }
 
 const BANNERS: Record<DemoKind, { title: string; text: string; inTitle: string; border: string }> = {
@@ -65,8 +75,13 @@ const BANNERS: Record<DemoKind, { title: string; text: string; inTitle: string; 
   },
 };
 
-const { date, sceneId, testTitle, sceneTitle, context, kind, steps, otherHref, rateHref, candidateLabel, readings, description } =
+const { date, sceneId, testTitle, sceneTitle, context, kind, steps, otherHref, rateHref, candidateLabel, readings, description, stage, next } =
   Astro.props;
+
+if (stage && kind === 'test' && !next) throw new Error(`DemoLayout: stage ${stage.number} of ${sceneId} needs the link to the next stage.`);
+if (next && !stage) throw new Error(`DemoLayout: ${sceneId}: a next-stage link belongs to a stage page.`);
+// D-050: no „Zobacz wersję poprawioną” when the next stage is already the corrected one (both would lead to the same page).
+const showOther = otherHref && !(next && next.kind === 'fixed');
 
 if (kind === 'test' && !rateHref) {
   throw new Error(`DemoLayout: the test version of ${sceneId} needs rateHref (D-042).`);
@@ -79,8 +94,12 @@ if (kind === 'fixed' && !otherHref) {
 const banner = BANNERS[kind];
 const slug = String(date).padStart(2, '0');
 // BaseLayout appends „· Randka w ciemno z formularzem”.
-const pageTitle = `Test ${sceneId}: ${plainText(testTitle)} · ${banner.inTitle}`;
-const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { label: `Test ${sceneId}` }];
+const versionInTitle = stage && kind === 'test' ? `${banner.inTitle}: Etap ${stage.number}, ${stage.name}` : banner.inTitle;
+const pageTitle = `Test ${sceneId}: ${plainText(testTitle)} · ${versionInTitle}`;
+const breadcrumbs = [
+  { label: `Randka ${date}`, href: `/dates/${slug}` },
+  { label: stage ? `Test ${sceneId}, Etap ${stage.number}` : `Test ${sceneId}` },
+];
 ---
 
 <BaseLayout title={pageTitle} description={description} breadcrumbs={breadcrumbs} noindex>
@@ -96,6 +115,8 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
     <p data-demo-banner class:list={['rounded-r-lg border-l-4 bg-surface p-4', banner.border]}>
       <strong>{banner.title}</strong>{' '}{banner.text}
     </p>
+
+    {stage && <p data-demo-stage>Etap {stage.number} z {stage.total}: {stage.name}</p>}
 
     <p class="text-muted">Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.</p>
 
@@ -119,7 +140,27 @@ const breadcrumbs = [{ label: `Randka ${date}`, href: `/dates/${slug}` }, { labe
     }
 
     {
-      otherHref && (
+      next && (
+        <p data-demo-next-link>
+          {next.kind === 'test' ? (
+            <IconLink href={next.href} icon="search" class="inline-flex min-h-11 items-center font-semibold">
+              {next.label}
+            </IconLink>
+          ) : (
+            <IconLink
+              href={next.href}
+              icon="circle-check"
+              class="inline-flex min-h-11 items-center font-semibold text-link-fixed hover:text-link-fixed-hover"
+            >
+              {next.label}
+            </IconLink>
+          )}
+        </p>
+      )
+    }
+
+    {
+      showOther && (
         <p data-demo-other-link>
           {kind === 'fixed' ? (
             <IconLink href={otherHref} icon="search" class="inline-flex min-h-11 items-center font-semibold">

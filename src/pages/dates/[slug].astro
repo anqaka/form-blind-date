@@ -50,6 +50,7 @@ type SourceItem = (typeof data.howToRate.items)[number];
 const verdictItems = (sceneId: string | undefined, items: SourceItem[]): VerdictItem[] =>
   items.map(({ link, platform, predicted: _predicted, answer: _answer, ...item }) => ({
     ...item,
+    linkId: link,
     platform: platform as VerdictItem['platform'],
     subject:
       item.subject ??

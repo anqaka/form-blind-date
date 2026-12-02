@@ -23,8 +23,8 @@ export interface FailureRef {
 
 export interface RelatedCriterion {
   criterion: CriterionId;
-  /** Why it is related, verbatim from the scenario. */
-  note: string;
+  /** Why it is related, verbatim from the scenario. Optional (date 8 names 1.4.1 without a note). */
+  note?: string;
 }
 
 export interface CheatSheetLink {
@@ -138,8 +138,8 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
             <li>
               <ExternalLink href={wcag[r.criterion].understandingUrl} hreflang="en">
                 {formatCriterion(r.criterion)}
-              </ExternalLink>{' '}
-              <InlineText text={r.note} />
+              </ExternalLink>
+              {r.note && <>{' '}<InlineText text={r.note} /></>}
             </li>
           ))}
         </ul>

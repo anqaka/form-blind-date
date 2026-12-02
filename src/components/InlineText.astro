@@ -6,7 +6,12 @@
  *   (otherwise NVDA reads "almost equal to" before every approximate reading),
  * - flag emojis stay visible but are hidden from screen readers (aria-hidden),
  * - [[skaner dostępności]] → the phrase with a „?” button and tooltip (TermTip, D-055),
- * - {en:ghosting} → <span lang="en">ghosting</span>, so screen readers say it in English (D-057).
+ * - {en:ghosting} → <span lang="en">ghosting</span>, so screen readers say it in English (D-057),
+ * - `code` → <code>code</code> (attribute names such as `aria-invalid`, like Markdown; D-057: code
+ *   needs no lang="en"),
+ * - [text](https://…) → ExternalLink (new tab, icon, hidden text, D-049); [text](/tools) → a normal
+ *   link inside the site, at least 24 px high (KS 2.5.8). The text may contain {en:…} (date 8, 8A:
+ *   links to documentation).
  * Produces no other HTML, so it is safe for any string.
  *
  * Flag rule (product.md "Słownik flag"): a flag emoji is allowed only when the flag name
@@ -17,6 +22,8 @@ import { findStandaloneFlagEmoji, FLAG_EMOJI_PATTERN } from '../data/flags';
 import { TERM_MARKER } from '../data/glossary';
 import { EN_MARKER } from '../data/lang';
 import TermTip from './TermTip.astro';
+import ExternalLink from './ExternalLink.astro';
+import { LINK_MARKER, parseLinkMarker } from '../data/inlineLinks';
 
 interface Props {
   text: string;
@@ -31,6 +38,9 @@ if (standalone) {
   );
 }
 
+// `code` spans: split with a capture group, the code lands on odd indexes.
+const CODE = /(`[^`]+`)/u;
+
 // "≈" and flag emojis (with an optional variation selector) become aria-hidden spans.
 const HIDDEN = new RegExp(`(≈|(?:${FLAG_EMOJI_PATTERN})\\uFE0F?)`, 'u');
 
@@ -40,7 +50,17 @@ const segments = text.split('**').map((chunk, index) => ({
   parts: chunk.split(TERM_MARKER).flatMap((part) =>
     TERM_MARKER.test(part)
       ? [{ term: part.slice(2, -2) }]
-      : part.split(EN_MARKER).map((piece, i) => (i % 2 === 1 ? { en: piece.slice(4, -1) } : { pieces: piece.split(HIDDEN) })),
+      : part.split(LINK_MARKER).flatMap((linkPart, li) =>
+          li % 2 === 1
+            ? [{ link: parseLinkMarker(linkPart) }]
+            : linkPart.split(CODE).flatMap((codePart, ci) =>
+                ci % 2 === 1
+                  ? [{ code: codePart.slice(1, -1) }]
+                  : codePart
+                      .split(EN_MARKER)
+                      .map((piece, i) => (i % 2 === 1 ? { en: piece.slice(4, -1) } : { pieces: piece.split(HIDDEN) })),
+              ),
+        ),
   ),
 }));
 ---
@@ -50,6 +70,14 @@ const segments = text.split('**').map((chunk, index) => ({
     const content = parts.map((part) =>
       'term' in part ? (
         <TermTip phrase={part.term} />
+      ) : 'link' in part ? (
+        part.link.external ? (
+          <ExternalLink href={part.link.href}><Astro.self text={part.link.text} /></ExternalLink>
+        ) : (
+          <a href={part.link.href} class="inline-flex min-h-6 items-center"><Astro.self text={part.link.text} /></a>
+        )
+      ) : 'code' in part ? (
+        <code>{part.code}</code>
       ) : 'en' in part ? (
         <span lang="en">{part.en}</span>
       ) : (

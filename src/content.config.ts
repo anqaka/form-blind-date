@@ -61,7 +61,9 @@ const callouts = z.array(callout).default([]);
  * One flag in a verdict. Optional: platform (6A; one id or a list, e.g. [macos, android], D-064), link (one flag per stage or version, 7A),
  * subject (free text for a case with no demo, 12D), text (7A and 7C give only the flag),
  * predicted (Ally's verdict is a prediction, 6A Android: product.md 5.2, 5.4),
- * answer (this is the flag "Porównaj z Ally" compares with, when a version has several flags).
+ * answer (this is the flag "Porównaj z Ally" compares with, when a version has several flags),
+ * allyComment (staged tests: Ally's comment on this stage, shown right after its flag, D-065;
+ * written without the quotation marks, like the test's allyComment).
  */
 const verdictItem = z
   .object({
@@ -73,8 +75,12 @@ const verdictItem = z
     subject: text.optional(),
     predicted: z.boolean().optional(),
     answer: z.boolean().optional(),
+    allyComment: text
+      .refine((t) => !/^[„"]/.test(t), { message: 'allyComment is written without the opening quotation mark' })
+      .optional(),
   })
-  .refine((i) => !(i.platform && i.link), { message: 'use either platform or link, not both' });
+  .refine((i) => !(i.platform && i.link), { message: 'use either platform or link, not both' })
+  .refine((i) => !i.allyComment || i.link, { message: 'a per-item allyComment belongs to a stage: give it a link' });
 
 const demoLink = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, 'link id: lowercase letters, digits and dashes'),
@@ -134,11 +140,13 @@ const scene = z
  * A reading: label ("Zła wersja") is optional (7A has one column).
  * `platform`: the row belongs to one platform (e.g. „Po strzałce w dół (Windows)”), so the demo
  * page can add „(Twoja platforma)” for the tester's platform. Rows about several platforms have none.
+ * `link`: the row belongs to one stage page only (staged tests, 8A: a link id such as "8a-2").
  */
 const transcriptRow = z
   .object({
     situation: text.optional(),
     platform: platformId.optional(),
+    link: z.string().optional(),
     readings: z.array(z.object({ label: text.optional(), text })).min(1),
   })
   .refine((r) => r.readings.every((x) => x.label) || r.readings.every((x) => !x.label), {
@@ -182,7 +190,7 @@ const dateSchema = z
     cheatSheet: z.object({
       techniques: z.array(z.object({ code: z.string().optional(), text })).default([]),
       failures: z.array(z.object({ code: z.string(), text })).default([]),
-      related: z.array(z.object({ criterion: criterionId, note: text })).default([]),
+      related: z.array(z.object({ criterion: criterionId, note: text.optional() })).default([]),
       links: z.array(externalLink).default([]),
     }),
   })
@@ -214,7 +222,14 @@ const dateSchema = z
     // Readings and verdicts point to scenes (and links) that exist.
     const sceneById = new Map(d.scenes.map((s) => [s.id, s]));
     for (const t of d.transcripts.scenes) {
-      if (!sceneById.has(t.scene)) issue(`readings point to unknown scene "${t.scene}"`);
+      const s = sceneById.get(t.scene);
+      if (!s) {
+        issue(`readings point to unknown scene "${t.scene}"`);
+        continue;
+      }
+      for (const row of t.rows) {
+        if (row.link && !s.links.some((l) => l.id === row.link)) issue(`readings of ${t.scene} point to unknown link "${row.link}"`);
+      }
     }
     for (const v of d.sceneVerdicts) {
       const s = sceneById.get(v.scene);
@@ -229,7 +244,7 @@ const dateSchema = z
       }
     }
     for (const item of d.howToRate.items) {
-      if (item.link || item.platform || item.predicted || item.answer) {
+      if (item.link || item.platform || item.predicted || item.answer || item.allyComment) {
         issue('„Jak ocenić?” items have no platform, link, predicted or answer');
       }
     }

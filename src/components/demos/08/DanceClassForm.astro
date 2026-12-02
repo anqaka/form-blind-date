@@ -1,0 +1,180 @@
+---
+/**
+ * Date 8, form „Zapisz nas na kurs tańca” (docs/scenarios/date-08.md, 3.3–3.5), shared by every
+ * demo page of the date, so the versions cannot drift apart. Plain DOM, own validation, no framework.
+ *
+ * Base behaviour (`mode="fixed"`, 3.5):
+ * 1. „Zapisz nas” with errors: under each wrong field an error text with a warning icon (icon
+ *    aria-hidden, the text starts with a visually hidden „Błąd:”), the field gets a red border,
+ *    aria-invalid="true" and aria-describedby pointing to the error (after the instruction, if any),
+ *    and focus moves to the first wrong field.
+ * 2. After the first submission, every change of a wrong field is checked again: once the value is
+ *    correct, the error and aria-invalid go away (a still wrong value may change the error text).
+ *    New errors appear only after the next „Zapisz nas”.
+ * 3. Leaving a field never removes its error.
+ * 4. On page load no field has aria-invalid.
+ * 5. A correct submission: the status region (present from page load) says „Zapisani! …”, focus
+ *    stays on the button.
+ * Every other `mode` removes one of these (08-dance.ts, DanceMode).
+ *
+ * Error texts are created in the DOM after „Zapisz nas” (technique SCR32), so on page load the
+ * versions differ only in what the test is about. Nothing leaves the browser.
+ */
+import Icon from '../../Icon.astro';
+import { danceFields, danceTexts as t, type DanceMode } from '../../../data/demos/08-dance';
+
+interface Props {
+  mode: DanceMode;
+}
+
+const { mode } = Astro.props;
+const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+---
+
+<div data-demo-08-form data-mode={mode} class="flex flex-col gap-6">
+  {
+    mode === 'color-and-general' && (
+      // 8A, stage 2: present from page load, empty, so the message is announced reliably (4.1).
+      <p role="alert" data-alert class="font-semibold" />
+    )
+  }
+
+  <form data-form novalidate class="flex flex-col gap-4">
+    <p>{t.requiredNote}</p>
+    {
+      danceFields.map((f) => (
+        <div class="flex flex-col gap-1" data-field={f.name}>
+          <label for={f.name}>{f.label}</label>
+          {f.hint && (
+            <p id={`${f.name}-hint`} class="text-muted">
+              {f.hint}
+            </p>
+          )}
+          <input
+            id={f.name}
+            name={f.name}
+            type={f.type}
+            autocomplete={f.autocomplete}
+            required
+            aria-describedby={f.hint ? `${f.name}-hint` : undefined}
+            aria-invalid={mode === 'offended' ? 'true' : undefined}
+            class={inputClass}
+          />
+        </div>
+      ))
+    }
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {t.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+
+  <!-- The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). -->
+  <template data-error-icon><Icon name="circle-alert" /></template>
+</div>
+
+<script>
+  import { danceFields, danceTexts, danceError, type DanceField, type DanceMode } from '../../../data/demos/08-dance';
+  import { announce, clearRegion } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-08-form]');
+  if (root) {
+    const mode = root.dataset.mode as DanceMode;
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const alert = root.querySelector<HTMLElement>('[data-alert]');
+    const iconTemplate = root.querySelector<HTMLTemplateElement>('[data-error-icon]')!;
+    const inputs = new Map(
+      danceFields.map((f) => [f.name, form.querySelector<HTMLInputElement>(`#${f.name}`)!] as const),
+    );
+    const hintId = (f: DanceField) => (f.hint ? `${f.name}-hint` : undefined);
+    // Modes that show the error in words at the field (text, aria-invalid, aria-describedby).
+    const inWords = mode !== 'color-only' && mode !== 'color-and-general';
+    let submitted = false;
+
+    const errorElement = (f: DanceField) => root.querySelector<HTMLElement>(`#${f.name}-error`);
+    const hasError = (f: DanceField) => inputs.get(f.name)!.classList.contains('border-error');
+
+    const showError = (f: DanceField, message: string) => {
+      const input = inputs.get(f.name)!;
+      input.classList.replace('border-border', 'border-error');
+      if (!inWords) return;
+      let error = errorElement(f);
+      if (!error) {
+        error = document.createElement('p');
+        error.id = `${f.name}-error`;
+        error.className = 'flex items-start gap-2 font-semibold text-error';
+        const icon = iconTemplate.content.firstElementChild!.cloneNode(true) as SVGElement;
+        icon.classList.add('size-5', 'mt-0.5', 'shrink-0');
+        const text = document.createElement('span');
+        text.dataset.errorText = '';
+        error.append(icon, text);
+        input.after(error);
+      }
+      const text = error.querySelector<HTMLElement>('[data-error-text]')!;
+      const prefix = document.createElement('span');
+      prefix.className = 'sr-only';
+      prefix.textContent = danceTexts.errorPrefix;
+      text.replaceChildren(prefix, ` ${message}`);
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', [hintId(f), error.id].filter(Boolean).join(' '));
+    };
+
+    const clearError = (f: DanceField) => {
+      const input = inputs.get(f.name)!;
+      input.classList.replace('border-error', 'border-border');
+      errorElement(f)?.remove();
+      input.removeAttribute('aria-invalid');
+      const hint = hintId(f);
+      if (hint) input.setAttribute('aria-describedby', hint);
+      else input.removeAttribute('aria-describedby');
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submitted = true;
+      const errors = danceFields.map((f) => ({ f, message: danceError(f.name, inputs.get(f.name)!.value) }));
+      for (const { f, message } of errors) {
+        if (message) showError(f, message);
+        else clearError(f);
+      }
+      const first = errors.find((e) => e.message);
+      if (!first) {
+        if (alert) clearRegion(alert);
+        announce(status, [danceTexts.sent]);
+        return;
+      }
+      clearRegion(status);
+      if (mode === 'color-and-general') {
+        // One general message; focus stays on the button (there is no field to point to).
+        announce(alert!, [danceTexts.general]);
+        return;
+      }
+      inputs.get(first.f.name)!.focus();
+    });
+
+    for (const f of danceFields) {
+      const input = inputs.get(f.name)!;
+      input.addEventListener('input', () => {
+        // 8C: the error stays until the next „Zapisz nas”.
+        if (!submitted || !hasError(f) || mode === 'grudge') return;
+        const message = danceError(f.name, input.value);
+        if (!message) clearError(f);
+        else if (inWords) showError(f, message);
+      });
+      if (mode === 'forgetful') {
+        // 8B: leaving the field removes the error, even if the value is still wrong.
+        input.addEventListener('blur', () => {
+          if (hasError(f)) clearError(f);
+        });
+      }
+    }
+  }
+</script>
