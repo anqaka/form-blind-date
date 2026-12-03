@@ -505,5 +505,5 @@ Ta sama lista na obu stronach.
 **Po budowie (testy PO):**
 - [x] odczyty z testów PO na 3 zestawach dla 3A–3E (2026-12-03, D-063), układ według D-068,
 - [x] odczyt 3F z testów PO (2026-12-03),
-- [ ] jak {en:TalkBack} odczytuje listy pól i przycisków (czy jest odpowiednik listy pól, np. w menu {en:TalkBack}) i czy kroki w 5.4 i 8.4 trzeba uzupełnić (kroki {en:VoiceOver} uzupełnione według D-071),
+- [x] {en:TalkBack} w 5.4 i 8.4: zostaje prosty krok z przesuwaniem palcem, bez elementów sterowania czytaniem (PO, 2026-12-03).
 - [ ] czy ucięcie w 3D wygląda identycznie na wszystkich zestawach.
