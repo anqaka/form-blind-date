@@ -28,7 +28,10 @@ export const newsletterForm = {
 export const buttons = (version: 'test' | 'fixed') =>
   version === 'test' ? { survey: 'Wyślij', newsletter: 'Wyślij' } : { survey: 'Wyślij ankietę', newsletter: 'Zapisz się do newslettera' };
 
-/** 8.4 Kroki testera („Co sprawdzić”): the same list on both pages. */
+/**
+ * 8.4 Kroki testera („Co sprawdzić”): the same list on both pages. VoiceOver on macOS: „lista elementów
+ * (VO + U)”, „pokrętło” only on iPhone (D-071).
+ */
 export const steps: TestStep[] = [
   {
     text: '**Mysz:**',
@@ -42,7 +45,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** otwórz listę przycisków (NVDA + F7, „Przyciski”). Zanotuj, czy da się je odróżnić.',
-      '**{en:VoiceOver}:** otwórz pokrętło (VO + U) i przejdź do „Przycisków” albo „Pól formularza”. Zanotuj, czy da się je odróżnić.',
+      '**{en:VoiceOver} (macOS):** przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać przycisków.',
+      '**{en:VoiceOver} (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Przyciski«, a potem przesuwaj palcem w górę lub w dół.',
       '**{en:TalkBack}:** przesuwaj palcem przez stronę. Zanotuj, co {en:TalkBack} ogłasza przy każdym przycisku.',
     ],
   },

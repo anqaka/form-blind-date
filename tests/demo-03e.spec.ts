@@ -60,30 +60,20 @@ test('axe: no rule catches two buttons with the same name; both versions pass', 
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings (D-068): one box, NVDA and VoiceOver together on the list of buttons, then TalkBack', async ({ page }) => {
-  expect(await readingBoxes(page, TEST)).toEqual([
-    {
-      situation: 'Przyciski',
-      readers: [
-        ['NVDA i VoiceOver, na liście przycisków', '„Wyślij, przycisk”, „Wyślij, przycisk”'],
-        ['TalkBack', '„Wyślij, przycisk” dwa razy'],
-      ],
-    },
-  ]);
+test('readings from the PO tests (2026-12-03): one box, the same text for every screen reader', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Przyciski', text: '»Wyślij, przycisk«, dwa razy' }]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    {
-      situation: 'Przyciski',
-      readers: [
-        ['NVDA i VoiceOver, na liście przycisków', '„Wyślij ankietę, przycisk”, „Zapisz się do newslettera, przycisk”'],
-        ['TalkBack', '„Wyślij ankietę, przycisk”, potem „Zapisz się do newslettera, przycisk”'],
-      ],
-    },
+    { situation: 'Przyciski', text: '»Wyślij ankietę, przycisk«, »Zapisz się do newslettera, przycisk«' },
   ]);
 });
 
 test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA + F7, „Przyciski”', 'VO + U']) expect(steps).toContain(text);
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA + F7, „Przyciski”', 'listę elementów (VO + U)', 'pokrętło i wybierz pozycję »Przyciski«']) {
+    expect(steps).toContain(text);
+  }
+  // D-071: on macOS VO + U is the list of elements, never „pokrętło”.
+  expect(steps).not.toMatch(/pokrętło \(VO/);
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 
