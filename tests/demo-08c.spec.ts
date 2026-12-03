@@ -49,7 +49,7 @@ test('readings: only this version (PO tests, D-063); the address is plain text, 
   expect(t).toContain('Błąd: Adres e-mail musi zawierać znak @…”, mimo że adres jest już poprawny.');
   expect(t).not.toContain('błąd się nie wyświetla');
   const f = await readingsText(page, FIXED);
-  expect(f).toContain('»E-mail gwiazdka, pole edycji, wymagane, ola@example.com«. Gdy wartość jest poprawna, błąd się nie wyświetla.');
+  expect(f).toContain('„E-mail gwiazdka, pole edycji, wymagane, ola@example.com”. Gdy wartość jest poprawna, błąd się nie wyświetla.');
   expect(f).not.toContain('mimo że');
   await expect(page.locator('[data-demo-readings] a')).toHaveCount(0);
 });
