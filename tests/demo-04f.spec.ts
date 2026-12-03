@@ -73,14 +73,78 @@ test('axe: the scanner finds the unnamed checkboxes only in the test version', a
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings (not verified yet): two boxes, one text for every screen reader', async ({ page }) => {
+test('readings (PO tests, 2026-12-03, D-068): two boxes, one line per screen reader', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Przejście przez pola', text: '„pole wyboru, niezaznaczone”, sześć razy' },
-    { situation: 'Poruszanie się po tabeli', text: 'Czytnik nie ogłasza nagłówków.' },
+    {
+      "situation": "Wejście w pierwsze pole",
+      "readers": [
+        [
+          "NVDA",
+          "„Sekcja Kiedy masz czas?, tabela z 4 wierszami i 3 kolumnami, linia 2, kolumna 2, pole wyboru, nieoznaczone”"
+        ],
+        [
+          "VoiceOver",
+          "„Niezaznaczone, pole wyboru, Kiedy masz czas?, tabela, 3 kolumny, 4 wiersze”"
+        ],
+        [
+          "TalkBack",
+          "„Nie zaznaczono, pole wyboru, wiersz 2, kolumna 2. W siatce. 4 wiersze, 3 kolumny”"
+        ]
+      ]
+    },
+    {
+      "situation": "Kolejne pola (nawigacja po polach formularza)",
+      "readers": [
+        [
+          "NVDA",
+          "„Kolumna 3, pole wyboru, nieoznaczone”, „Linia 3, kolumna 2, pole wyboru, nieoznaczone”"
+        ],
+        [
+          "VoiceOver",
+          "„Niezaznaczone, pole wyboru”, pięć razy"
+        ],
+        [
+          "TalkBack",
+          "„Nie zaznaczono, pole wyboru, kolumna 3”"
+        ]
+      ]
+    }
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Przejście przez pola', text: '„Piątek Rano, pole wyboru, niezaznaczone”, „Piątek Wieczorem, pole wyboru, niezaznaczone”…' },
-    { situation: 'Poruszanie się po tabeli', text: '„Wieczorem, kolumna 3, Piątek, wiersz 2…”. Dokładna forma zależy od czytnika.' },
+    {
+      "situation": "Wejście w pierwsze pole",
+      "readers": [
+        [
+          "NVDA",
+          "„Sekcja Kiedy masz czas?, tabela z 4 wierszami i 3 kolumnami, Piątek, linia 2, Rano, kolumna 2, pole wyboru, nieoznaczone”"
+        ],
+        [
+          "VoiceOver",
+          "„Piątek Rano, niezaznaczone, pole wyboru, Kiedy masz czas?, tabela, 3 kolumny, 4 wiersze”"
+        ],
+        [
+          "TalkBack",
+          "„Nie zaznaczono, Piątek Rano, pole wyboru, Piątek, Rano. W siatce. 4 wiersze, 3 kolumny”"
+        ]
+      ]
+    },
+    {
+      "situation": "Kolejne pola (nawigacja po polach formularza)",
+      "readers": [
+        [
+          "NVDA",
+          "„Wieczorem, kolumna 3, Piątek Wieczorem, pole wyboru, nieoznaczone”, „Sobota, linia 3, Rano, kolumna 2, Sobota Rano, pole wyboru, nieoznaczone”"
+        ],
+        [
+          "VoiceOver",
+          "„Piątek Wieczorem, niezaznaczone, pole wyboru”"
+        ],
+        [
+          "TalkBack",
+          "„Nie zaznaczono, Piątek Wieczorem, pole wyboru, Wieczorem”"
+        ]
+      ]
+    }
   ]);
 });
 
