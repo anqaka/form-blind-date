@@ -1,6 +1,6 @@
 # Randka w ciemno z formularzem: opis produktu
 
-Wersja: 2026-12-01 · Status: **zaakceptowany kierunek, etap PACZKA A (randki 1, 2, 8)**; pilot (randka 6) zaakceptowany: GO (D-052)
+Wersja: 2026-12-03 · Status: **zaakceptowany kierunek, etap PACZKA B (randki 3, 4, 9), D-069**; paczka A (randki 1, 2, 8) zakończona; pilot (randka 6) zaakceptowany: GO (D-052)
 Decyzje szczegółowe: `decisions.md`
 
 ---
@@ -46,13 +46,13 @@ Pod tekstem jest siatka 12 randek. Nagłówek karty nie jest linkiem; na końcu 
 |---|---|---|---|---|---|
 | 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | zbudowana i scalona: `scenarios/date-01.md` (paczka A, pull request #1) |
 | 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | zbudowana i scalona: `scenarios/date-02.md` (paczka A, pull request #2) |
-| 3 | Mówi ogólnikami | Pan Ankieta, ankieta satysfakcji | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | do przygotowania (paczka B) |
-| 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | do przygotowania (paczka B) |
+| 3 | Mówi ogólnikami | Pan Ankieta, ankieta satysfakcji | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | scenariusz: `scenarios/date-03.md` (paczka B, bieżąca, do akceptacji) |
+| 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | scenariusz: `scenarios/date-04.md` (paczka B, do akceptacji) |
 | 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | do przygotowania (paczka C) |
 | **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **zbudowana: `scenarios/date-06.md` (pilot, GO)** |
 | 7 | Nie mówi, co się zmieniło | Pani Wyszukiwarka, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
-| 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | scenariusz: `scenarios/date-08.md` (paczka A, zaakceptowany, wariant B, D-065, w budowie) |
-| 9 | Mówi, co możesz poprawić | Pani Hasło, ustawianie hasła | Sugestie korekty błędów | 3.3.3 | do przygotowania (paczka B) |
+| 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | zbudowana i scalona: `scenarios/date-08.md` (paczka A, wariant B, D-065, pull request #3) |
+| 9 | Mówi, co możesz poprawić | Pani Hasło, ustawianie hasła | Sugestie korekty błędów | 3.3.3 | scenariusz: `scenarios/date-09.md` (paczka B, do akceptacji) |
 | 10 | Oświadczyny na pierwszej randce | Pan Zamówienie, koszyk i płatność | Zapobieganie błędom prawnym i finansowym | 3.3.4 | do przygotowania (paczka C) |
 | 11 | Trzeci raz pyta, jak masz na imię | Pani Kreator, wieloetapowy wniosek | Ponowne wprowadzanie danych | 3.3.7 | do przygotowania (paczka C) |
 | 12 | Quiz z pamięci na drugiej randce | Pan Logowanie, album „Nasze zdjęcia” | Dostępne uwierzytelnianie (minimum) | 3.3.8 | scenariusz: `scenarios/date-12.md` (paczka D, do akceptacji) |
