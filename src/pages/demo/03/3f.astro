@@ -1,0 +1,27 @@
+---
+/** Test 3F „Koperta zamiast słów”, wersja do testu (docs/scenarios/date-03.md). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import SurveyForm from '../../../components/demos/03/SurveyForm.astro';
+import { surveyTexts } from '../../../data/demos/03-survey';
+import { texts, steps, fields } from '../../../data/demos/03f';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('03', '3F', 'test');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="3F"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="test"
+  steps={steps}
+  otherHref={page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 3F „Koperta zamiast słów”: wersja do testu."
+>
+  <SurveyForm fields={fields('test')} button={surveyTexts.button} />
+</DemoLayout>
