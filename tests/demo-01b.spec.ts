@@ -77,24 +77,22 @@ test('date page: „Z życia audytora” box in „Werdykt swatki Ally” of 1B'
 test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      "situation": "Puste pole",
-      "readers": [
-        [
-          "NVDA i VoiceOver",
-          "„Twoje imię, pole edycji, puste”"
-        ],
-        [
-          "TalkBack",
-          "„Twoje imię, pole edycji, wykryto tekst Twoje imię”"
-        ]
-      ]
-    }
+      situation: 'Puste pole',
+      readers: [
+        ['NVDA', '„Twoje imię, pole edycji, pusta”'],
+        ['VoiceOver', '„Twoje imię, edycja tekstu, puste”'],
+        ['TalkBack', '„Twoje imię, pole edycji, wykryto tekst Twoje imię”'],
+      ],
+    },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      "situation": "Puste pole",
-      "text": "„Twoje imię, pole edycji”"
-    }
+      situation: 'Puste pole',
+      readers: [
+        ['NVDA i TalkBack', '„Twoje imię, pole edycji”'],
+        ['VoiceOver', '„Twoje imię, edycja tekstu”'],
+      ],
+    },
   ]);
 });
 
