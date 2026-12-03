@@ -8,7 +8,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PAGES = ['/', '/dates', '/dates/01', '/dates/02', '/dates/03', '/dates/04', '/dates/06', '/dates/08', '/dates/09', '/about', '/test-setups', '/tools', '/demo/01/1a-fixed', '/demo/01/1b-fixed', '/demo/01/1c-fixed', '/demo/01/1d-fixed', '/demo/01/1e-fixed', '/demo/02/2a-fixed', '/demo/02/2b-fixed', '/demo/02/2c-fixed', '/demo/06/6a-fixed', '/demo/06/6b-fixed', '/demo/06/6c-fixed', '/demo/06/6d', '/demo/08/8a-fixed', '/demo/08/8b-fixed', '/demo/08/8c-fixed', '/demo/08/8d-fixed', '/demo/09/9a-fixed', '/demo/09/9b-fixed', '/demo/09/9c-fixed'];
+const PAGES = ['/', '/dates', '/dates/01', '/dates/02', '/dates/03', '/dates/04', '/dates/06', '/dates/08', '/dates/09', '/about', '/test-setups', '/tools', '/demo/01/1a-fixed', '/demo/01/1b-fixed', '/demo/01/1c-fixed', '/demo/01/1d-fixed', '/demo/01/1e-fixed', '/demo/02/2a-fixed', '/demo/02/2b-fixed', '/demo/02/2c-fixed', '/demo/06/6a-fixed', '/demo/06/6b-fixed', '/demo/06/6c-fixed', '/demo/06/6d', '/demo/08/8a-fixed', '/demo/08/8b-fixed', '/demo/08/8c-fixed', '/demo/08/8d-fixed', '/demo/09/9a-fixed', '/demo/09/9b-fixed', '/demo/09/9c-fixed', '/demo/09/9d-fixed'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 const openAll = (page: Page) => page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
