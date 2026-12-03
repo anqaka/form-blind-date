@@ -20,7 +20,10 @@ export const fields = (version: 'test' | 'fixed'): SurveyField[] => [
   { name: 'imie-swatki', label: version === 'test' ? 'Imię' : 'Imię osoby, która Was umówiła', type: 'text' },
 ];
 
-/** 5.4 Kroki testera („Co sprawdzić”): the same list on both pages. */
+/**
+ * 5.4 Kroki testera („Co sprawdzić”): the same list on both pages. VoiceOver on macOS: „lista elementów
+ * (VO + U)”, „pokrętło” only on iPhone (D-071).
+ */
 export const steps: TestStep[] = [
   {
     text: '**Mysz:**',
@@ -34,7 +37,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu:**',
     substeps: [
       '**NVDA:** otwórz listę pól formularza (NVDA + F7, „Pola formularza”). Zanotuj, czy pola da się odróżnić na liście.',
-      '**{en:VoiceOver}:** otwórz pokrętło (VO + U) i przejdź do „Pól formularza”. Zanotuj, czy pola da się odróżnić.',
+      '**{en:VoiceOver} (macOS):** przejdź Tabem przez pola formularza i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać pól formularza.',
+      '**{en:VoiceOver} (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Pola formularza«, a potem przesuwaj palcem w górę lub w dół.',
       '**{en:TalkBack}:** przesuwaj palcem przez pola. Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.',
     ],
   },

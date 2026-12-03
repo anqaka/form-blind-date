@@ -47,13 +47,13 @@ test('axe: no rule catches two identical labels; the corrected version passes', 
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings (D-068): one box, NVDA and VoiceOver together on the list of form fields, then TalkBack', async ({ page }) => {
+test('readings from the PO tests (2026-12-03): one box, NVDA and TalkBack together, then VoiceOver', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
       situation: 'Pola formularza',
       readers: [
-        ['NVDA i VoiceOver, na liście pól formularza', '„Imię, pole edycji”, „Imię, pole edycji”'],
-        ['TalkBack', '„Imię, pole edycji” dwa razy'],
+        ['NVDA i TalkBack', '„Imię, pole edycji”, dwa razy'],
+        ['VoiceOver', '„Imię, edycja tekstu”, dwa razy'],
       ],
     },
   ]);
@@ -61,17 +61,21 @@ test('readings (D-068): one box, NVDA and VoiceOver together on the list of form
     {
       situation: 'Pola formularza',
       readers: [
-        ['NVDA i VoiceOver, na liście pól formularza', '„Twoje imię, pole edycji”, „Imię osoby, która Was umówiła, pole edycji”'],
-        ['TalkBack', '„Twoje imię, pole edycji”, potem „Imię osoby, która Was umówiła, pole edycji”'],
+        ['NVDA i TalkBack', '„Twoje imię, pole edycji”, „Imię osoby, która Was umówiła, pole edycji”'],
+        ['VoiceOver', '„Twoje imię, edycja tekstu”, „Imię osoby, która Was umówiła, edycja tekstu”'],
       ],
     },
   ]);
 });
 
-test('„Co sprawdzić”: mouse, keyboard, screen reader (no tools); the same on both pages', async ({ page }) => {
+test('„Co sprawdzić”: mouse, keyboard, screen reader (no tools; VoiceOver on macOS and iPhone, D-071); the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
   expect(steps).not.toContain('Narzędzia:');
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA + F7', 'VO + U']) expect(steps).toContain(text);
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA + F7', 'listę elementów (VO + U)', 'pokrętło i wybierz pozycję »Pola formularza«']) {
+    expect(steps).toContain(text);
+  }
+  // D-071: on macOS VO + U is the list of elements, never „pokrętło”.
+  expect(steps).not.toMatch(/pokrętło \(VO/);
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 
