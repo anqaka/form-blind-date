@@ -40,7 +40,7 @@ const Label = linked ? 'label' : 'div';
 const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
 ---
 
-<div data-demo-04 data-demo-04-profile data-obligatory={obligatory} class="flex flex-col gap-6">
+<div data-demo-04 data-demo-04-profile data-obligatory={obligatory ? '' : undefined} class="flex flex-col gap-6">
   <form data-form novalidate class="flex flex-col gap-4">
     {obligatory && <p>{t.requiredNote}</p>}
     {
@@ -90,7 +90,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
     const inputs = [...form.querySelectorAll<HTMLInputElement>('input')];
     const empty = (input: HTMLInputElement) => input.value.trim() === '';
 
-    if (!root.dataset.obligatory) {
+    if (root.dataset.obligatory === undefined) {
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         announce(status, [inputs.every(empty) ? profileTexts.empty : profileTexts.saved]);
