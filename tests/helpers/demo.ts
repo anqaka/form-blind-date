@@ -64,6 +64,37 @@ export const readingsText = async (page: Page, path: string) => {
   return readings.innerText();
 };
 
+/** One „Co mówi czytnik ekranu” box (D-068): situation, text for every reader, reader lines, closing comment. */
+export interface ReadingBox {
+  situation?: string;
+  text?: string;
+  readers?: [string, string][];
+  after?: string;
+}
+
+/** The boxes of „Co mówi czytnik ekranu” on a demo page, in page order; empty parts are left out. */
+export const readingBoxes = async (page: Page, path: string): Promise<ReadingBox[]> => {
+  await page.goto(path);
+  return page.locator('[data-demo-readings] [data-reading-box]').evaluateAll((boxes) =>
+    boxes.map((box) => {
+      const text = (selector: string) => box.querySelector(selector)?.textContent?.replace(/\s+/g, ' ').trim();
+      const readers = [...box.querySelectorAll('[data-reader]')].map((r) => [
+        r.querySelector('[data-reader-name]')!.textContent!.replace(/\s+/g, ' ').trim(),
+        r.querySelector('[data-reader-text]')!.textContent!.replace(/\s+/g, ' ').trim(),
+      ]);
+      const result: Record<string, unknown> = {};
+      const situation = text(':scope > [data-reading-situation]');
+      const own = text(':scope > [data-reading-text]');
+      const after = text(':scope > [data-reading-after]');
+      if (situation) result.situation = situation;
+      if (own) result.text = own;
+      if (readers.length) result.readers = readers;
+      if (after) result.after = after;
+      return result;
+    }),
+  ) as Promise<ReadingBox[]>;
+};
+
 /** 320 px and 400 % zoom: no sideways scrolling, controls at least 24 × 24 px (KS 2.5.8). */
 export const expectNarrowOk = async (page: Page, paths: string[]) => {
   for (const width of [320, 1280 / 4]) {

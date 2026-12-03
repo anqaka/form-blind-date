@@ -3,7 +3,7 @@
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
-import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
+import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, expectDemoLinks, readingBoxes } from './helpers/demo';
 
 const TEST = '/demo/01/1c';
 const FIXED = '/demo/01/1c-fixed';
@@ -78,18 +78,25 @@ test('axe: the test version fails only on labels, the corrected version passes',
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: only this version', async ({ page }) => {
-  const testReadings = await readingsText(page, TEST);
-  // D-061: real readings from the PO's tests, words kept as heard („nieoznaczony”, „oznaczony”, „zaznaczone”).
-  expect(testReadings).toContain('„Jak wolisz się kontaktować?, grupa, przycisk opcji, nieoznaczony, 1 z 3, przycisk opcji, oznaczony, 2 z 3…”');
-  expect(testReadings).toContain('„Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…”');
-  expect(testReadings).not.toContain('Telefon, przycisk opcji');
-  expect(testReadings).not.toContain('TalkBack');
-  expect(testReadings).toContain('NVDA (Windows)');
-  expect(testReadings).toContain('VoiceOver (macOS)');
-  const fixedReadings = await readingsText(page, FIXED);
-  expect(fixedReadings).toContain('„Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…”');
-  expect(fixedReadings).toContain('„Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…”');
+test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      readers: [
+        ['NVDA', '„Jak wolisz się kontaktować?, grupa, przycisk opcji, nieoznaczony, 1 z 3, przycisk opcji, oznaczony, 2 z 3…”'],
+        ['VoiceOver', '„Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…”'],
+        ['TalkBack', 'Niezaznaczono. W grupie opcji 1 z 3. Przycisk opcji. Jak wolisz się kontaktować?'],
+      ],
+    },
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      readers: [
+        ['NVDA', '„Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…”'],
+        ['VoiceOver', '„Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…”'],
+        ['TalkBack', 'Niezaznaczono. W grupie opcji 1 z 3. Telefon. Przycisk opcji. Jak wolisz się kontaktować?'],
+      ],
+    },
+  ]);
 });
 
 test('„Co sprawdzić”: tools first (D-059), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {

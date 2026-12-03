@@ -3,7 +3,7 @@
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
-import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
+import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, expectDemoLinks, readingBoxes } from './helpers/demo';
 import { expectReservationMessages } from './helpers/reservation';
 
 const TEST = '/demo/02/2a';
@@ -69,28 +69,42 @@ test('axe: the scanner does not catch the test version; the corrected version pa
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: only this version; screen readers grouped as in PO tests (D-063)', async ({ page }) => {
-  const testReadings = await readingsText(page, TEST);
-  for (const text of [
-    'Wejście w pole, NVDA (Windows) i TalkBack (Android)',
-    'Data rezerwacji, pole edycji',
-    'Wejście w pole, VoiceOver (macOS)',
-    'Data rezerwacji, edycja tekstu.',
-    'Format poznajesz dopiero z komunikatu błędu.',
-  ]) expect(testReadings).toContain(text);
-  expect(testReadings).not.toContain('Wpisz dzień');
-  const fixedReadings = await readingsText(page, FIXED);
-  for (const text of [
-    'Wejście w pole, NVDA (Windows)',
-    'Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 12 grudnia 2026 roku',
-    'Wejście w pole, VoiceOver (macOS)',
-    'Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku',
-    'Wejście w pole, TalkBack (Android)',
-    'Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku',
-  ]) expect(fixedReadings).toContain(text);
-  expect(fixedReadings).not.toContain('dopiero z komunikatu');
-  expect(fixedReadings).not.toContain('NVDA (Windows) i TalkBack');
-  expect(fixedReadings).not.toContain('VoiceOver (macOS) i TalkBack');
+test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Wejście w pole",
+      "readers": [
+        [
+          "NVDA i TalkBack",
+          "Data rezerwacji, pole edycji"
+        ],
+        [
+          "VoiceOver",
+          "Data rezerwacji, edycja tekstu."
+        ]
+      ],
+      "after": "Format poznajesz dopiero z komunikatu błędu."
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Wejście w pole",
+      "readers": [
+        [
+          "NVDA",
+          "Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 12 grudnia 2026 roku"
+        ],
+        [
+          "VoiceOver",
+          "Data rezerwacji, edycja tekstu. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku"
+        ],
+        [
+          "TalkBack",
+          "Data rezerwacji, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 12 grudnia 2026 roku"
+        ]
+      ]
+    }
+  ]);
 });
 
 test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {

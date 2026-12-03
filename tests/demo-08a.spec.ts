@@ -3,7 +3,7 @@
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
-import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk } from './helpers/demo';
+import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, readingBoxes } from './helpers/demo';
 import { field, button, submit, redFields, invalidFields, errorTexts, borderContrast, expectBaseErrors, expectSent } from './helpers/dance';
 
 const S1 = '/demo/08/8a-1';
@@ -147,49 +147,78 @@ test('rating link of stage 2 lands on its own verdict group with focus', async (
   await expect(page.getByRole('group', { name: 'Twój werdykt: test 8A, Etap 2, Po prośbie' })).toBeFocused();
 });
 
-test('readings: each stage only its own rows (PO tests, D-063, D-067)', async ({ page }) => {
-  const r1 = await readingsText(page, S1);
-  for (const text of [
-    'Po »Zapisz nas«',
-    'Nic nie jest ogłaszane. Fokus zostaje na przycisku.',
-    'Po powrocie do pola, NVDA (Windows)',
-    'Twoje imię gwiazdka, pole edycji, wymagane',
-    'Po powrocie do pola, VoiceOver (macOS)',
-    'Twoje imię gwiazdka, wymagane, edycja tekstu',
-    'Po powrocie do pola, TalkBack (Android)',
-    'Wymagany, Twoje imię gwiazdka, pole edycji',
-    'Nic nie wskazuje na błąd.',
-  ]) expect(r1).toContain(text);
-  // Site order: NVDA, VoiceOver, TalkBack.
-  expect(r1.indexOf('NVDA (Windows)')).toBeLessThan(r1.indexOf('VoiceOver (macOS)'));
-  expect(r1.indexOf('VoiceOver (macOS)')).toBeLessThan(r1.indexOf('TalkBack (Android)'));
-  expect(r1).not.toContain('Nieprawidłowe dane');
-
-  const r2 = await readingsText(page, S2);
-  expect(r2).toContain('Po »Zapisz nas« z nieprawidłowymi danymi');
-  expect(r2).toContain('»Nieprawidłowe dane. Popraw formularz.« Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku.');
-  expect(r2).not.toContain('Nic nie wskazuje');
-
-  const r3 = await readingsText(page, FIXED);
-  for (const text of [
-    'Fokus przechodzi na pierwsze błędne pole (np. »Twoje imię«).',
-    'Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz swoje imię.',
-    'Twoje imię gwiazdka. Błąd, wpisz swoje imię, wymagane, nieprawidłowe dane, edycja tekstu.',
-    'Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji. Błąd: wpisz swoje imię.',
-    'Po ponownym wysłaniu (imię uzupełnione, e-mail pusty)',
-    'Fokus przechodzi na pole »E-mail«.',
-    'E-mail gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz adres e-mail.',
-    'E-mail gwiazdka. Błąd, wpisz adres e-mail, wymagane, nieprawidłowe dane, e-mail.',
-    'Błąd, nieprawidłowy wpis. Wymagany. E-mail gwiazdka, pole edycji. Błąd: wpisz adres e-mail.',
-  ]) expect(r3).toContain(text);
-  expect(r3).not.toContain('(Windows)');
-  expect(r3).not.toContain('Skala szarości');
-
-  // Readers under a situation: headed with the name only, inside the situation's box (D-067).
+test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
+  expect(await readingBoxes(page, S1)).toEqual([
+    {
+      "situation": "Po »Zapisz nas«",
+      "text": "Nic nie jest ogłaszane. Fokus zostaje na przycisku."
+    },
+    {
+      "situation": "Po powrocie do pola",
+      "readers": [
+        [
+          "NVDA",
+          "Twoje imię gwiazdka, pole edycji, wymagane"
+        ],
+        [
+          "VoiceOver",
+          "Twoje imię gwiazdka, wymagane, edycja tekstu"
+        ],
+        [
+          "TalkBack",
+          "Wymagany, Twoje imię gwiazdka, pole edycji"
+        ]
+      ],
+      "after": "Nic nie wskazuje na błąd."
+    }
+  ]);
+  expect(await readingBoxes(page, S2)).toEqual([
+    {
+      "situation": "Po »Zapisz nas« z nieprawidłowymi danymi",
+      "text": "»Nieprawidłowe dane. Popraw formularz.« Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku."
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Po »Zapisz nas« z nieprawidłowymi danymi",
+      "text": "Fokus przechodzi na pierwsze błędne pole (np. »Twoje imię«).",
+      "readers": [
+        [
+          "NVDA",
+          "Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz swoje imię."
+        ],
+        [
+          "VoiceOver",
+          "Twoje imię gwiazdka. Błąd, wpisz swoje imię, wymagane, nieprawidłowe dane, edycja tekstu."
+        ],
+        [
+          "TalkBack",
+          "Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji. Błąd: wpisz swoje imię."
+        ]
+      ]
+    },
+    {
+      "situation": "Po ponownym wysłaniu (imię uzupełnione, e-mail pusty)",
+      "text": "Fokus przechodzi na pole »E-mail«.",
+      "readers": [
+        [
+          "NVDA",
+          "E-mail gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz adres e-mail."
+        ],
+        [
+          "VoiceOver",
+          "E-mail gwiazdka. Błąd, wpisz adres e-mail, wymagane, nieprawidłowe dane, e-mail."
+        ],
+        [
+          "TalkBack",
+          "Błąd, nieprawidłowy wpis. Wymagany. E-mail gwiazdka, pole edycji. Błąd: wpisz adres e-mail."
+        ]
+      ]
+    }
+  ]);
+  // Reader names in English are marked lang="en" (D-057).
   await page.goto(FIXED);
-  const box = page.locator('[data-demo-readings] > div > ul > li').filter({ hasText: 'Po ponownym wysłaniu' });
-  await expect(box.locator('li p.font-bold')).toHaveText(['NVDA', 'VoiceOver', 'TalkBack']);
-  await expect(box.locator('li p.font-bold [lang="en"]')).toHaveText(['VoiceOver', 'TalkBack']);
+  await expect(page.locator('[data-reader-name] [lang="en"]').first()).toHaveText('VoiceOver');
 });
 
 test('„Co sprawdzić”: tools first, grayscale ways with links, the same list on every stage', async ({ page }) => {

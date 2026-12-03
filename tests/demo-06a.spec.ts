@@ -196,13 +196,16 @@ test.describe('„Co mówi czytnik ekranu” (D-036)', () => {
     await readings.locator('summary').click();
     await expect(readings).toContainText('Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.');
     // D-064: the PO's readings, word for word.
-    await expect(readings).toContainText('NVDA (Windows), po strzałce w dół na liście');
-    // The reload belongs to NVDA, so it is part of the NVDA row (PO, 2026-12-02): two rows in all.
-    await expect(readings.locator('li')).toHaveCount(2);
-    await expect(readings.locator('li').first()).toHaveText(
-      'NVDA (Windows), po strzałce w dół na liścieZmiana opcji na „W góry” i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji „Do Pragi” nie da się dojść strzałkami. Po przeładowaniu: „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu.',
+    await expect(readings).toContainText('NVDA, po strzałce w dół');
+    // The reload belongs to NVDA, so it is part of the NVDA line (PO, 2026-12-02). D-068: one box
+    // „Wybór opcji na liście” with two reader lines.
+    await expect(readings.locator('[data-reading-box]')).toHaveCount(1);
+    await expect(readings.locator('[data-reading-situation]')).toHaveText('Wybór opcji na liście');
+    await expect(readings.locator('[data-reader]')).toHaveCount(2);
+    await expect(readings.locator('[data-reader]').first()).toHaveText(
+      'NVDA, po strzałce w dółZmiana opcji na „W góry” i od razu przeładowanie strony. Fokus czytnika idzie na górę strony. Do opcji „Do Pragi” nie da się dojść strzałkami. Po przeładowaniu: „Dokąd jedziemy?, nagłówek poziom 1” albo odczyt od początku strony. Fokus na początku dokumentu.',
     );
-    await expect(readings).toContainText('VoiceOver (macOS) i TalkBack (Android)');
+    await expect(readings).toContainText('VoiceOver i TalkBack');
     await expect(readings).toContainText('Po wybraniu opcji strona się przeładowuje, fokus czytnika wraca na początek strony (odczyt tytułu strony albo pierwszego elementu).');
     await expect(readings).not.toContainText('nic więcej się nie dzieje');
     await expect(readings).not.toContainText('nie dotyczy');
@@ -223,12 +226,12 @@ test.describe('„Co mówi czytnik ekranu” (D-036)', () => {
     await expect(page.locator('[data-demo-readings]')).not.toContainText('Dobra wersja');
   });
 
-  test('platform rows without „(Twoja platforma)” (D-058), no platform choice', async ({ page }) => {
+  test('reader lines without systems (D-068) and without „(Twoja platforma)” (D-058), no platform choice', async ({ page }) => {
     await page.goto(TEST);
     const readings = page.locator('[data-demo-readings]');
     await readings.locator('summary').click();
-    await expect(readings).toContainText('NVDA (Windows), po strzałce w dół na liście');
-    await expect(readings).toContainText('VoiceOver (macOS) i TalkBack (Android)');
+    await expect(readings).toContainText('NVDA, po strzałce w dół');
+    await expect(readings).toContainText('VoiceOver i TalkBack');
     await expect(readings).not.toContainText('Twoja platforma');
     await expect(page.getByRole('group', { name: 'Na czym testujesz?' })).toHaveCount(0);
   });

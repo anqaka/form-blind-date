@@ -118,7 +118,7 @@ Przycisk „?” o nazwie „Co to jest skaner dostępności?” po słowach „
 - Baner wersji poprawionej: „**Wersja poprawiona.** Tak powinno to działać.”
 - Informacja: „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”
 - Po formularzu: zwinięta sekcja „Co sprawdzić” z krokami testera (ta sama lista na obu wersjach, D-044) i zwinięta sekcja „Co mówi czytnik ekranu” z odczytem tej wersji (D-036).
-- Odczyty: wersja do testu pokazuje tylko kolumnę „Zła wersja”, wersja poprawiona tylko kolumnę „Dobra wersja”, bez tych nazw. Pod nagłówkiem sekcji linia „Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.” (D-061, D-063). Wiersze z „nie dotyczy” pomijamy. Gdy czytniki mówią to samo, jeden wiersz; gdy się różnią, wiersze „NVDA (Windows)”, „VoiceOver (macOS)”, „TalkBack (Android)” (D-063). Wiersz dla jednego czytnika ma w danych platformę, ale bez dopisku „(Twoja platforma)” (D-058).
+- Odczyty: wersja do testu pokazuje tylko kolumnę „Zła wersja”, wersja poprawiona tylko kolumnę „Dobra wersja”, bez tych nazw. Pod nagłówkiem sekcji linia „Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.” (D-061, D-063). Wiersze z „nie dotyczy” pomijamy. Gdy czytniki mówią to samo, sam tekst; gdy się różnią, jedno pole na sytuację z wierszami czytników z samą nazwą („NVDA”, „VoiceOver”, „TalkBack”), bez dopisku „(Twoja platforma)” (D-058, D-068).
 - Tylko na wersji do testu, na dole jako pierwszy link (D-060): „Wróć do randki i oceń kandydata” (bez ikony), prowadzi do grupy „Twój werdykt” tego testu (D-042).
 - Pod nim link do drugiej wersji (D-040): „Zobacz wersję poprawioną” (ikona zaznaczenia w kółku) na wersji do testu, „Zobacz wersję do testu” (ikona lupy) na wersji poprawionej.
 
@@ -182,12 +182,16 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| NVDA (Windows) | „Pole edycji, pusta” dwa razy, potem „Pole edycji wielowierszowe, pusta” | nie dotyczy |
-| VoiceOver (macOS) | „Edycja tekstu, puste”, „email, puste”, „Obszar wprowadzania tekstu, puste” | nie dotyczy |
-| TalkBack (Android) | „Pole edycji” trzy razy | nie dotyczy |
-| Przejście przez pola | nie dotyczy | „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe” |
+| Przejście przez pola | | |
+| NVDA | „Pole edycji, pusta” dwa razy, potem „Pole edycji wielowierszowe, pusta” | „Twoje imię, pole edycji, pusta”, „Twój e-mail, pole edycji, pusta”, „Wiadomość, pole edycji wielowierszowe, pusta” |
+| VoiceOver | „Edycja tekstu, puste”, „email, puste”, „Obszar wprowadzania tekstu, puste” | „Twoje imię, edycja tekstu, puste”, „Twój e-mail, email, puste”, „Wiadomość, obszar wprowadzania tekstu, puste” |
+| TalkBack | „Pole edycji” trzy razy | „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji” |
 
-> 🔧 Notatka dla zespołu: odczyty z testów PO (wersja do testu: 2026-12-02, wersja poprawiona: 2026-12-01), słowo w słowo (D-063).
+🔧 Notatka dla zespołu: odczyty wersji poprawionej 1A dla trzech czytników zaproponowane na podstawie odczytów wersji do testu i zaakceptowane przez PO (2026-12-03); wcześniej jeden wiersz dla wszystkich: „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe”.
+
+🔧 Notatka dla zespołu: układ jak na stronie (D-068): wiersz sytuacji, pod nim czytniki tylko z nazwą (NVDA, VoiceOver, TalkBack), na końcu komentarz dla wszystkich czytników w tym samym polu.
+
+> 🔧 Notatka dla zespołu: odczyty wersji do testu z testów PO (2026-12-02), słowo w słowo (D-063); wersja poprawiona: patrz notatka wyżej.
 
 > 🔧 Notatka dla zespołu: oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa” w drzewie dostępności jest pusta, skaner zgłasza błąd „Elementy formularza muszą mieć etykiety”. Wersja poprawiona: „Nazwa” każdego pola to tekst etykiety, skaner nie zgłasza błędu.
 
@@ -245,11 +249,15 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| NVDA (Windows) i VoiceOver (macOS) | „Twoje imię, pole edycji, puste” | nie dotyczy |
-| TalkBack (Android) | „Twoje imię, pole edycji, wykryto tekst Twoje imię” | nie dotyczy |
-| Puste pole | nie dotyczy | „Twoje imię, pole edycji” |
+| Puste pole | | |
+| NVDA | „Twoje imię, pole edycji, pusta” | nie dotyczy |
+| NVDA i TalkBack | nie dotyczy | „Twoje imię, pole edycji” |
+| VoiceOver | „Twoje imię, edycja tekstu, puste” | „Twoje imię, edycja tekstu” |
+| TalkBack | „Twoje imię, pole edycji, wykryto tekst Twoje imię” | nie dotyczy |
 
-> 🔧 Notatka dla zespołu: odczyty wersji do testu z testów PO (2026-12-01), ujednolicone (D-061). NVDA i VoiceOver czytają placeholder jako nazwę pola. Wiersz „Wypełnione pole” usunięty, bo opisywał ekran, a nie czytnik. Nagłówki wierszy według D-063 („TalkBack (Android)”).
+🔧 Notatka dla zespołu: odczyty 1B z testów PO (2026-12-03), słowo w słowo (D-063). Czytniki grupują się inaczej w obu wersjach, stąd „nie dotyczy”.
+
+> 🔧 Notatka dla zespołu: wszystkie trzy czytniki czytają placeholder jako nazwę pola. Wiersz „Wypełnione pole” usunięty (2026-12-01, D-061), bo opisywał ekran, a nie czytnik. Nagłówki czytników według D-068.
 
 🔧 Notatka dla zespołu: przeglądarki Chromium zwykle używają placeholdera jako nazwy zastępczej, więc czytnik może „brzmieć dobrze”. Lekcja dla testera: **ten błąd łatwo przeoczyć, testując tylko czytnikiem**. Trzeba też patrzeć. Stąd ramka przy werdykcie (5.6).
 
@@ -303,10 +311,11 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| NVDA (Windows) | „Jak wolisz się kontaktować?, grupa, przycisk opcji, nieoznaczony, 1 z 3, przycisk opcji, oznaczony, 2 z 3…” | „Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…” |
-| VoiceOver (macOS) | „Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…” | „Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…” |
+| NVDA | „Jak wolisz się kontaktować?, grupa, przycisk opcji, nieoznaczony, 1 z 3, przycisk opcji, oznaczony, 2 z 3…” | „Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…” |
+| VoiceOver | „Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…” | „Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…” |
+| TalkBack | Niezaznaczono. W grupie opcji 1 z 3. Przycisk opcji. Jak wolisz się kontaktować? | Niezaznaczono. W grupie opcji 1 z 3. Telefon. Przycisk opcji. Jak wolisz się kontaktować? |
 
-> 🔧 Notatka dla zespołu: prawdziwe odczyty z testów PO (2026-12-01), słowa bez zmian („nieoznaczony”, „oznaczony”, „zaznaczone”). Pierwsza opcja nie jest wybrana, druga zostaje wybrana po przejściu strzałką. Brak wiersza TalkBack (do uzupełnienia, sekcja 9).
+> 🔧 Notatka dla zespołu: prawdziwe odczyty z testów PO (2026-12-01; TalkBack 2026-12-03), słowa bez zmian („nieoznaczony”, „oznaczony”, „zaznaczone”). Pierwsza opcja nie jest wybrana, druga zostaje wybrana po przejściu strzałką. Brak wiersza TalkBack (do uzupełnienia, sekcja 9).
 
 ### 6.6 Werdykt
 - 🚩 **Czerwona flaga:** opcja do wyboru nie ma etykiety.
