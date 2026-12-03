@@ -1,7 +1,7 @@
 # Scenariusz: Randka 3, „Mówi ogólnikami”
 
-Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-068 i zaakceptowany przez PO do budowy (2026-12-03)**, krytyczność 3B do decyzji po budowie · Odczyty: **niezweryfikowane** (bez „≈”, D-061; do zastąpienia odczytami z testów PO, D-063)
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-063, D-066, D-067, D-068, D-069 · Poprawki wytycznych: krytyczność 3B do decyzji PO po budowie (5.6)
+Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-068 i zaakceptowany przez PO do budowy (2026-12-03)**, krytyczność 3B do decyzji po budowie · Odczyty 3A–3E: **z testów PO (2026-12-03)**, 3F: niezweryfikowany (bez „≈”, D-061, D-063)
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-063, D-066, D-067, D-068, D-069, D-070, D-071 · Poprawki wytycznych: P-15 (skala, D-070); krytyczność 3B do decyzji PO po budowie (5.6)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -9,7 +9,9 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 >
 > **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 >
-> **Odpowiedzi PO (2026-12-03):** krok ze skanerem w 3A: tak; „Powiązane”: 2.5.3 i 1.1.1; pusty formularz i brak wyboru: jak w randce 1; teksty 3F bez zmian na razie; krytyczność 3B: decyzja po budowie (5.6). Miejsca oznaczone „(propozycja)” czekają jeszcze na decyzję PO (sekcja 10).
+> **Odpowiedzi PO (2026-12-03):** krok ze skanerem w 3A: tak; „Powiązane”: 2.5.3 i 1.1.1; pusty formularz i brak wyboru: jak w randce 1; teksty 3F bez zmian na razie; krytyczność 3B: decyzja po budowie (5.6).
+>
+> **Zmiany PO po testach (2026-12-03):** nowa skala „Jak ocenić?” (D-070, P-15); 3A: trzecia etykieta „Czego Ci brakowało?” i 🚩; 3C: etykieta „Oceń kolację”; kroki {en:VoiceOver} w 3B i 3E (lista elementów na macOS, pokrętło na iPhonie, D-071); odczyty 3A–3E z testów PO. Miejsca oznaczone „(propozycja)” czekają jeszcze na decyzję PO (sekcja 10).
 
 ---
 
@@ -89,11 +91,11 @@ Nagłówek karty: „Test 3A: Pole 1, Pole 2” (tak samo 3B–3F). Pytanie: „
 
 ### 2.6 Werdykt Ally (ogólny)
 
-- 🚩 **Czerwona flaga:** etykiety lub instrukcje są błędne albo bardzo trudne do zrozumienia. Zawierają informacje wprowadzające w błąd.
-- 🟡 **Żółta flaga:** etykiety lub instrukcje są niezrozumiałe albo zbyt ogólne i nie dają wystarczających informacji.
+- 🚩 **Czerwona flaga (Krytyczny):** etykiety lub instrukcje są błędne, bardzo trudne do zrozumienia, nie informują, czego dotyczy pole, albo zawierają informacje wprowadzające w błąd.
+- 🟡 **Żółta flaga (Znaczący):** etykiety lub instrukcje są częściowo niezrozumiałe albo zbyt ogólne i nie dają wystarczających informacji.
 - 💬 **Do przegadania:** etykiety lub instrukcje są, ale można je ulepszyć (są niejasne, zbyt ogólne).
 
-🔧 Notatka dla zespołu: na stronie sekcja nazywa się „Jak ocenić?”, jak w randkach 1, 2 i 8 (skala z wytycznych, oryginalne brzmienie, O-003).
+🔧 Notatka dla zespołu: na stronie sekcja nazywa się „Jak ocenić?”, jak w randkach 1, 2 i 8. Czerwona i żółta flaga w nowym brzmieniu PO (D-070, poprawka P-15, przyjęta), „Do przegadania” bez zmian (oryginalne brzmienie, O-003). Nazwy krytyczności w nawiasach strona dodaje sama, jak w innych randkach.
 
 ### 2.7 Ściąga
 
@@ -133,7 +135,9 @@ Nagłówek karty: „Test 3A: Pole 1, Pole 2” (tak samo 3B–3F). Pytanie: „
 |---|---|---|---|
 | podobało | Pole 1 | Co najbardziej Ci się podobało? | textarea, 3 wiersze |
 | poprawić | Pole 2 | Co mogę poprawić następnym razem? | textarea, 3 wiersze |
-| inne | Wpisz tutaj | Coś jeszcze? (opcjonalnie) | text |
+| brakowało | Wpisz tutaj | Czego Ci brakowało? | text |
+
+🔧 Notatka dla zespołu: wcześniej trzecia etykieta „Coś jeszcze? (opcjonalnie)”. PO usunęła „(opcjonalnie)”, bo żadne pole nie jest oznaczone jako obowiązkowe, więc dopisek wprowadzał w błąd (2026-12-03).
 
 Przycisk: **„Wyślij ankietę”** (w obu wersjach). Po wysłaniu (przechwyconym w JS) region statusu (obecny od załadowania strony, pod przyciskiem): **„Ankieta wysłana. Pan Ankieta dziękuje i już szykuje kolejną.”** Fokus zostaje na przycisku. W całej randce ten sam wzór komunikatu po wysłaniu.
 
@@ -186,14 +190,19 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Przejście przez pola | „Pole 1, pole edycji, wiele wierszy”, „Pole 2, pole edycji, wiele wierszy”, „Wpisz tutaj, pole edycji” | „Co najbardziej Ci się podobało?, pole edycji, wiele wierszy”, „Co mogę poprawić następnym razem?, …”, „Coś jeszcze? (opcjonalnie), pole edycji” |
+| Przejście przez pola | | |
+| NVDA | „Pole 1, pole edycji, wielowierszowe”, „Pole 2, pole edycji, wielowierszowe”, „Wpisz tutaj, pole edycji” | „Co najbardziej Ci się podobało?, pole edycji, wielowierszowe”, „Co mogę poprawić następnym razem?, pole edycji, wielowierszowe”, „Czego Ci brakowało?, pole edycji” |
+| VoiceOver | „Pole 1, obszar wprowadzania tekstu”, „Pole 2, obszar wprowadzania tekstu”, „Wpisz tutaj, edycja tekstu” | „Co najbardziej Ci się podobało?, obszar wprowadzania tekstu”, „Co mogę poprawić następnym razem?, obszar wprowadzania tekstu”, „Czego Ci brakowało?, edycja tekstu” |
+| TalkBack | „Pole 1, pole edycji”, „Pole 2, pole edycji”, „Wpisz tutaj, pole edycji” | „Co najbardziej Ci się podobało?, pole edycji”, „Co mogę poprawić następnym razem?, pole edycji”, „Czego Ci brakowało?, pole edycji” |
 
-🔧 Notatka dla zespołu: odczyt niezweryfikowany, jeden tekst dla wszystkich czytników, dopóki PO nie przyniesie odczytów z testów (D-063). Wtedy wiersze czytników według D-068.
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), dosłownie, układ według D-068.
 
 🔧 Notatka dla zespołu: lekcja dla testera: skaner dostępności **nie zgłosi tu błędu**, bo etykiety istnieją. Ten problem wyłapuje tylko człowiek. Stąd ramka przy werdykcie. Oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): obie wersje: „Nazwa” każdego pola to tekst etykiety, skaner nie zgłasza błędu.
 
 ### 4.6 Werdykt
-- 🟡 **Żółta flaga:** etykiety są zbyt ogólne i nie mówią, czego dotyczy pole.
+- 🚩 **Czerwona flaga (Krytyczny):** etykiety są zupełnie niezrozumiałe i nie mówią, czego dotyczy pole, więc nie da się świadomie wypełnić formularza.
+
+🔧 Notatka dla zespołu: wcześniej 🟡 żółta flaga. Zmiana po testach PO, według nowej skali (D-070, P-15). „(Krytyczny)” strona dodaje sama, jak w innych werdyktach.
 - Ramka „Z życia audytora” przy werdykcie (jak 1B): **„Skaner dostępności nie zgłosi tu błędu, bo etykiety istnieją i są powiązane z polami. To, czy etykieta coś znaczy, ocenia już człowiek.”**
 
 🔧 Notatka dla zespołu: w ramce po słowach „Skaner dostępności” przycisk „?” z podpowiedzią (D-055).
@@ -231,25 +240,26 @@ Ta sama lista na obu stronach.
    1. Przejdź Tabem przez oba pola i zanotuj, czy da się je odróżnić.
 3. **Czytnik ekranu:**
    1. **NVDA:** otwórz listę pól formularza (NVDA + F7, „Pola formularza”). Zanotuj, czy pola da się odróżnić na liście.
-   2. **VoiceOver:** otwórz pokrętło (VO + U) i przejdź do „Pól formularza”. Zanotuj, czy pola da się odróżnić.
-   3. **TalkBack:** przesuwaj palcem przez pola. Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.
+   2. **VoiceOver (macOS):** przejdź Tabem przez pola formularza i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać pól formularza.
+   3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Pola formularza«, a potem przesuwaj palcem w górę lub w dół.
+   4. **TalkBack:** przesuwaj palcem przez pola. Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.
 
 ### 5.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
 | Pola formularza | | |
-| NVDA i VoiceOver, na liście pól formularza | „Imię, pole edycji”, „Imię, pole edycji” | „Twoje imię, pole edycji”, „Imię osoby, która Was umówiła, pole edycji” |
-| TalkBack | „Imię, pole edycji” dwa razy | „Twoje imię, pole edycji”, potem „Imię osoby, która Was umówiła, pole edycji” |
+| NVDA i TalkBack | „Imię, pole edycji”, dwa razy | „Twoje imię, pole edycji”, „Imię osoby, która Was umówiła, pole edycji” |
+| VoiceOver | „Imię, edycja tekstu”, dwa razy | „Twoje imię, edycja tekstu”, „Imię osoby, która Was umówiła, edycja tekstu” |
 
-🔧 Notatka dla zespołu: układ według D-068: jedno pole „Pola formularza” (propozycja nazwy sytuacji; wcześniej dwa wiersze „Lista pól formularza (NVDA, VoiceOver)” i „TalkBack”), czytniki z samą nazwą, NVDA i VoiceOver razem z dopiskiem po przecinku (D-068, punkt 4). Treść odczytów bez zmian, niezweryfikowana.
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), dosłownie, układ według D-068.
 
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** etykieta nie jest unikalna, więc pól nie da się odróżnić i łatwo wpisać dane w złe miejsce.
 
 🔧 Notatka dla zespołu: wytyczne wymieniają „etykieta nie jest unikalna” jako Krytyczny w sekcji „Etykieta i instrukcje są zdefiniowane programistycznie”. W tej sekcji (zrozumiałość) nie ma osobnej pozycji, więc stosujemy tę samą krytyczność. Wcześniej oznaczone jako „P-13”, ale tej poprawki nie ma w `guidelines/proposed-corrections.md`.
 
-🔧 Notatka dla zespołu: **reguła PO (2026-12-03), decyzja po budowie:** jeśli pola da się odróżnić z kontekstu, 🟡 żółta flaga; jeśli nie, 🚩 czerwona flaga. **Propozycja Claude Code: 🚩 czerwona flaga.** Kontekst „Pan Ankieta chce wiedzieć, kto był na randce i kto Was umówił.” wymienia obie osoby w tej samej kolejności co pola, ale nie mówi, które pole jest które: kolejność to tylko domysł. Na liście pól formularza (NVDA + F7, pokrętło {en:VoiceOver}) kontekstu w ogóle nie słychać. Gdyby test miał dawać 🟡, kontekst musiałby jednoznacznie przypisywać pola (np. „Najpierw Twoje imię, potem imię osoby, która Was umówiła.”). Do czasu decyzji strona pokazuje 🚩.
+🔧 Notatka dla zespołu: **reguła PO (2026-12-03), decyzja po budowie:** jeśli pola da się odróżnić z kontekstu, 🟡 żółta flaga; jeśli nie, 🚩 czerwona flaga. **Propozycja Claude Code: 🚩 czerwona flaga.** Kontekst „Pan Ankieta chce wiedzieć, kto był na randce i kto Was umówił.” wymienia obie osoby w tej samej kolejności co pola, ale nie mówi, które pole jest które: kolejność to tylko domysł. Na liście pól formularza (NVDA + F7, lista elementów {en:VoiceOver}) kontekstu w ogóle nie słychać. Gdyby test miał dawać 🟡, kontekst musiałby jednoznacznie przypisywać pola (np. „Najpierw Twoje imię, potem imię osoby, która Was umówiła.”). Do czasu decyzji strona pokazuje 🚩.
 
 **Komentarz Ally:** „Dwa razy »Imię« i ani słowa, czyje. Tak łatwo pomylić siebie ze swatką, a to nie jest dobry początek znajomości.”
 
@@ -271,7 +281,7 @@ Ta sama lista na obu stronach.
 - **Błąd:** widoczna etykieta listy to **„Wybierz…”** (powiązana przez `<label for>`).
 
 ### 6.3 Dobra wersja (`/demo/03/3c-fixed`)
-- Etykieta listy: **„Ocena kolacji”**.
+- Etykieta listy: **„Oceń kolację”** (wcześniej „Ocena kolacji”, zmiana PO po testach, 2026-12-03).
 
 ### 6.4 Kroki testera
 
@@ -292,7 +302,12 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście na listę | „Wybierz…, lista rozwijana, Wybierz…” | „Ocena kolacji, lista rozwijana, Wybierz…” |
+| Wejście na listę | | |
+| NVDA | „Wybierz…, lista rozwijana” | „Wybierz…, Oceń kolację, lista rozwijana” |
+| VoiceOver | „Wybierz…, menu wyskakujące zwinięte, przycisk” | „Wybierz…, Oceń kolację, menu wyskakujące zwinięte, przycisk” |
+| TalkBack | „Widok zwinięty. Wybierz…, Wybierz…, wyskakujący przycisk otwierający menu.” | „Widok zwinięty. Wybierz…, Oceń kolację, wyskakujący przycisk otwierający menu.” |
+
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), dosłownie, układ według D-068.
 
 ### 6.6 Werdykt
 - 🟡 **Żółta flaga:** etykieta listy opisuje pierwszą opcję zamiast kategorii, więc nie wiadomo, czego dotyczy wybór.
@@ -342,11 +357,16 @@ Ta sama lista na obu stronach.
 
 ### 7.5 Oczekiwany wynik
 
-| | Zła wersja | Dobra wersja |
-|---|---|---|
-| Odczyt opcji | „Tak, chętnie spotkam się ponownie, przycisk opcji, 1 z 3”, „Tak, chętnie spotkam się ponownie, ale jako znajomi, przycisk opcji, 2 z 3”. Czytnik czyta pełny tekst. | „Tak, chętnie spotkam się ponownie, przycisk opcji, 1 z 3”, „Tak, chętnie spotkam się ponownie, ale jako znajomi, przycisk opcji, 2 z 3”. |
+Ten sam odczyt w obu wersjach (każda strona pokazuje go w całości):
 
-🔧 Notatka dla zespołu: wcześniej w dobrej wersji „tak samo”. Wpisany pełny tekst, bo każda strona pokazuje tylko swój odczyt (D-044). Komentarz „Czytnik czyta pełny tekst.” na końcu pola (D-068) zostaje tylko w wersji do testu (propozycja). Wiersz „Na ekranie” usunięty z odczytów, bo opisuje ekran, a nie czytnik (jak w 1B, D-061); jego treść jest w 7.2, 7.3 i w ramce przy werdykcie.
+| Odczyt opcji | |
+|---|---|
+| NVDA | „Czy spotkamy się znowu?, grupa, Tak, chętnie spotkam się ponownie, przycisk opcji, niezaznaczony, 1 z 3”, „Tak, chętnie spotkam się ponownie, ale jako znajomi, przycisk opcji, zaznaczony, 2 z 3” |
+| VoiceOver | „Tak, chętnie spotkam się ponownie, przycisk opcji, 1 z 3”, „Czy spotkamy się znowu?, grupa”, „Tak, chętnie spotkam się ponownie, ale jako znajomi, zaznaczone, przycisk opcji, 2 z 3” |
+| TalkBack | „Niezaznaczono. W grupie opcji 1 z 3. Tak, chętnie spotkam się ponownie. Przycisk opcji. Czy spotkamy się znowu?”, „Zaznaczono. W grupie opcji 2 z 3. Tak, chętnie spotkam się ponownie, ale jako znajomi. Przycisk opcji.” |
+| (wszystkie czytniki, na końcu pola) | Czytnik czyta pełny tekst opcji. |
+
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), dosłownie, układ według D-068. Komentarz „Czytnik czyta pełny tekst opcji.” w obu wersjach (decyzja PO). Wiersz „Na ekranie” usunięty z odczytów, bo opisuje ekran, a nie czytnik (jak w 1B, D-061); jego treść jest w 7.2, 7.3 i w ramce przy werdykcie.
 
 ### 7.6 Werdykt
 - 🚩 **Czerwona flaga:** ucięte etykiety sprawiają, że dwie różne odpowiedzi wyglądają tak samo, więc łatwo wybrać nie tę, o którą chodziło.
@@ -389,18 +409,17 @@ Ta sama lista na obu stronach.
    1. Przejdź Tabem przez stronę. Zanotuj, czy przy każdym przycisku wiadomo, co zrobi.
 3. **Czytnik ekranu:**
    1. **NVDA:** otwórz listę przycisków (NVDA + F7, „Przyciski”). Zanotuj, czy da się je odróżnić.
-   2. **VoiceOver:** otwórz pokrętło (VO + U) i przejdź do „Przycisków” albo „Pól formularza”. Zanotuj, czy da się je odróżnić.
-   3. **TalkBack:** przesuwaj palcem przez stronę. Zanotuj, co TalkBack ogłasza przy każdym przycisku.
+   2. **VoiceOver (macOS):** przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać przycisków.
+   3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Przyciski«, a potem przesuwaj palcem w górę lub w dół.
+   4. **TalkBack:** przesuwaj palcem przez stronę. Zanotuj, co TalkBack ogłasza przy każdym przycisku.
 
 ### 8.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Przyciski | | |
-| NVDA i VoiceOver, na liście przycisków | „Wyślij, przycisk”, „Wyślij, przycisk” | „Wyślij ankietę, przycisk”, „Zapisz się do newslettera, przycisk” |
-| TalkBack | „Wyślij, przycisk” dwa razy | „Wyślij ankietę, przycisk”, potem „Zapisz się do newslettera, przycisk” |
+| Przyciski | »Wyślij, przycisk«, dwa razy | »Wyślij ankietę, przycisk«, »Zapisz się do newslettera, przycisk« |
 
-🔧 Notatka dla zespołu: układ według D-068, jak w 5.5 (propozycja nazwy sytuacji „Przyciski”). Treść odczytów bez zmian, niezweryfikowana.
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), dosłownie: jeden tekst dla wszystkich czytników (D-068).
 
 ### 8.6 Werdykt
 - 🟡 **Żółta flaga:** przyciski mają zbyt ogólną nazwę, więc poza kontekstem nie wiadomo, co robią.
@@ -476,10 +495,11 @@ Ta sama lista na obu stronach.
 **Do decyzji PO po budowie:**
 - [ ] **Krytyczność 3B** według reguły PO (5.6): 🚩, jeśli pól nie da się odróżnić z kontekstu, 🟡, jeśli się da. Propozycja: 🚩. Po decyzji dopisać poprawkę wytycznych (P-13) do `guidelines/proposed-corrections.md`.
 - [ ] **3F:** przycisk „Wyślij ankietę” i komunikat „Ankieta wysłana…” w demie o zaproszeniu.
-- [ ] **3D:** komentarz „Czytnik czyta pełny tekst.” tylko w wersji do testu (7.5).
-- [ ] Nazwy sytuacji w odczytach 3B i 3E („Pola formularza”, „Przyciski”).
+- [x] **3D:** komentarz „Czytnik czyta pełny tekst opcji.” w obu wersjach (PO, 2026-12-03).
+- [x] Nazwa sytuacji w 3E: „Przyciski” (PO, 2026-12-03). W 3B zostaje „Pola formularza”.
 
 **Po budowie (testy PO):**
-- [ ] odczyty z testów PO na 3 zestawach (D-063), układ według D-068,
-- [ ] jak {en:TalkBack} odczytuje listy pól i przycisków (czy jest odpowiednik listy pól, np. w menu {en:TalkBack}) i czy kroki w 5.4 i 8.4 trzeba uzupełnić,
+- [x] odczyty z testów PO na 3 zestawach dla 3A–3E (2026-12-03, D-063), układ według D-068,
+- [ ] odczyt 3F z testów PO,
+- [ ] jak {en:TalkBack} odczytuje listy pól i przycisków (czy jest odpowiednik listy pól, np. w menu {en:TalkBack}) i czy kroki w 5.4 i 8.4 trzeba uzupełnić (kroki {en:VoiceOver} uzupełnione według D-071),
 - [ ] czy ucięcie w 3D wygląda identycznie na wszystkich zestawach.

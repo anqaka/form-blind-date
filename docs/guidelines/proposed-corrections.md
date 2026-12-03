@@ -3,7 +3,7 @@
 Status: **PROPONOWANE**, czekają na akceptację PO (decyzja O-003).
 Oryginał wytycznych: `forms-audit.md` (bez zmian).
 
-Do czasu akceptacji strona korzysta z oryginalnych opisów. Wyjątki: poprawka P-01, którą obejmuje decyzja D-013, i przyjęte poprawki P-10 (D-053), P-11 i P-12 (D-065) i P-14 (D-062).
+Do czasu akceptacji strona korzysta z oryginalnych opisów. Wyjątki: poprawka P-01, którą obejmuje decyzja D-013, i przyjęte poprawki P-10 (D-053), P-11 i P-12 (D-065), P-14 (D-062) i P-15 (D-070).
 
 | ID | Sekcja | Problem | Proponowana poprawka | Dotyczy randki |
 |---|---|---|---|---|
@@ -20,3 +20,4 @@ Do czasu akceptacji strona korzysta z oryginalnych opisów. Wyjątki: poprawka P
 | P-11 | Identyfikacja błędów | `aria-invalid` ustawione domyślnie, zanim użytkownik cokolwiek zrobił (punkt 5.1 „Jak testować?”), nie ma przypisanej krytyczności. | Dopisać w Znaczącym: „Pole jest oznaczone jako nieprawidłowe (`aria-invalid`), zanim zaczęliśmy je wypełniać. Nietknięte pole nie może przecież zawierać błędu.” **Przyjęta: D-065** (randka 8, test 8D: 🟡 żółta flaga). | 8 |
 | P-12 | Identyfikacja błędów | Komunikat o błędzie znikający przed poprawieniem danych (trwałość, punkt 7 „Jak testować?”) nie ma przypisanej krytyczności. | Dopisać w Znaczącym: „Komunikat o błędzie znika, zanim dane zostaną poprawione.” **Przyjęta: D-065** (randka 8, test 8B: 🟡 żółta flaga). | 8 |
 | P-14 | Etykieta obecna | Brak etykiety grupy przycisków opcji lub pól wyboru (gdy same opcje są podpisane) nie ma przypisanej krytyczności w tym obszarze. | Dopisać w Znaczącym: „Grupa przycisków opcji lub pól wyboru nie ma etykiety grupy (opcje są podpisane).” **Przyjęta: D-062** (randka 1, test 1D: 🟡 żółta flaga). | 1 |
+| P-15 | Etykiety i instrukcje są zrozumiałe | Krytyczny nie obejmuje etykiet, które nie mówią, czego dotyczy pole (np. „Pole 1”, „Wpisz tutaj”), a Znaczący („niezrozumiałe lub zbyt ogólne”) obejmuje je w całości, więc etykieta bez żadnej informacji dostaje tę samą krytyczność co etykieta częściowo niejasna. | Krytyczny: „Etykiety lub instrukcje są błędne, bardzo trudne do zrozumienia, nie informują, czego dotyczy pole, albo zawierają informacje wprowadzające w błąd.” Znaczący: „Etykiety lub instrukcje są częściowo niezrozumiałe albo zbyt ogólne i nie dają wystarczających informacji.” Marginalny bez zmian. **Przyjęta: D-070** (randka 3, test 3A: 🚩 czerwona flaga). | 3 |

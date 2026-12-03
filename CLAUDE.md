@@ -135,6 +135,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Narratorka: **Ally**, swatka (gra słów: a11y).
 - W tekstach dla użytkownika ćwiczenie to „test” („Test 6A”). Słowo „scena” tylko w sekcji „Scena”, czyli w opowieści (D-037).
 - Polskie nazwy kryteriów WCAG z tłumaczenia na https://wcag.irdpl.pl/guidelines/22/ (np. 3.2.2 „Podczas wprowadzania danych”), także gdy scenariusz podaje inne brzmienie (D-045).
+- **VoiceOver na macOS:** skrót VO + U to „lista elementów (VO + U)”, nigdy „pokrętło”. „Pokrętło” tylko dla VoiceOver na iPhonie (D-071).
 - Numery wewnętrzne (D-…, P-…, O-…) i fragmenty oznaczone „🔧 Notatka dla zespołu” nigdy nie trafiają na stronę (D-027).
 
 ## Git
