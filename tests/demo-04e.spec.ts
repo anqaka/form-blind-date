@@ -81,9 +81,45 @@ test('axe: nothing in either version, also with the error messages', async ({ pa
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings (not verified yet): one text for every screen reader', async ({ page }) => {
-  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Pole „E-mail”', text: '„E-mail gwiazdka, pole edycji”' }]);
-  expect(await readingBoxes(page, FIXED)).toEqual([{ situation: 'Pole „E-mail”', text: '„E-mail gwiazdka, pole edycji, wymagane”' }]);
+test('readings (PO tests, 2026-12-03, D-068): one line per screen reader', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Pole „E-mail”",
+      "readers": [
+        [
+          "NVDA",
+          "„E-mail gwiazdka, pole edycji”"
+        ],
+        [
+          "VoiceOver",
+          "„E-mail gwiazdka, e-mail”"
+        ],
+        [
+          "TalkBack",
+          "„E-mail gwiazdka, pole edycji”"
+        ]
+      ]
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Pole „E-mail”",
+      "readers": [
+        [
+          "NVDA",
+          "„E-mail gwiazdka, pole edycji, wymagane”"
+        ],
+        [
+          "VoiceOver",
+          "„E-mail gwiazdka, wymagane, e-mail”"
+        ],
+        [
+          "TalkBack",
+          "„Wymagany, E-mail gwiazdka, pole edycji”"
+        ]
+      ]
+    }
+  ]);
 });
 
 test('„Co sprawdzić”: tools first, then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
