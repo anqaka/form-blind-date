@@ -4,7 +4,7 @@
  * one component for both versions, so they cannot drift apart. Plain DOM, no framework.
  *
  * A fieldset with the visible legend, three radio buttons with <label>, „Wyślij ankietę”.
- * The options sit in a narrow box (12rem, the same in both versions), so the first two options
+ * The options sit in a narrow box (15rem, the same in both versions), so the first two options
  * never fit on one line, at 320 px or on a desktop screen.
  * - `truncate` (test version, 7.2): each option text stays on one line and is cut with an ellipsis
  *   (white-space: nowrap, overflow: hidden, text-overflow: ellipsis). The full text stays in the
@@ -30,7 +30,7 @@ const { legend, options, truncate } = Astro.props;
   <form data-form novalidate class="flex flex-col gap-4">
     <fieldset class="flex flex-col gap-2">
       <legend class="font-semibold">{legend}</legend>
-      <div class="flex w-full max-w-48 flex-col gap-2">
+      <div class="flex w-full max-w-60 flex-col gap-2">
         {
           options.map((o) => (
             <label class="flex min-h-6 items-center gap-2">
