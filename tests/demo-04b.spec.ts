@@ -53,9 +53,37 @@ test('axe: the scanner finds nothing in either version (why „Co sprawdzić” 
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings (not verified yet): one text for every screen reader', async ({ page }) => {
-  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Pole „E-mail”', text: '„input_23, pole edycji”' }]);
-  expect(await readingBoxes(page, FIXED)).toEqual([{ situation: 'Pole „E-mail”', text: '„E-mail, pole edycji”' }]);
+test('readings (PO tests, 2026-12-03, D-068): NVDA and TalkBack together, VoiceOver apart', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Pole „E-mail”",
+      "readers": [
+        [
+          "NVDA i TalkBack",
+          "„input_23, pole edycji”"
+        ],
+        [
+          "VoiceOver",
+          "„input_23, e-mail”"
+        ]
+      ]
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Pole „E-mail”",
+      "readers": [
+        [
+          "NVDA i TalkBack",
+          "„E-mail, pole edycji”"
+        ],
+        [
+          "VoiceOver",
+          "„E-mail, e-mail”"
+        ]
+      ]
+    }
+  ]);
 });
 
 test('„Co sprawdzić”: tools first (DevTools, voice control), no scanner step; the same on both pages', async ({ page }) => {
