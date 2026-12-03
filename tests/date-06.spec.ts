@@ -6,8 +6,8 @@
 import { test, expect } from '@playwright/test';
 
 for (const [flag, message] of [
-  ['Czerwona flaga', 'Zgadza się z werdyktem Ally dla: Windows (NVDA + Chrome). Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
-  ['Żółta flaga', 'Zgadza się z werdyktem Ally dla: macOS (VoiceOver + Chrome), Android (TalkBack + Chrome). Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
+  ['Czerwona flaga', 'Zgadza się z werdyktem Ally dla: Windows (NVDA + Chrome). Na macOS z VoiceOver i na Androidzie z TalkBack Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
+  ['Żółta flaga', 'Zgadza się z werdyktem Ally dla: macOS (VoiceOver + Chrome), Android (TalkBack + Chrome). Na Windowsie z NVDA Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
   ['Zielona flaga', 'Ally widzi to inaczej. Zobacz werdykty dla poszczególnych platform poniżej.'],
 ] as const) {
   test(`6A: ${flag} compared with Ally's per-platform verdicts (D-058)`, async ({ page }) => {
@@ -39,9 +39,9 @@ test('6A verdicts (D-064): Windows red, one yellow for macOS and Android, nothin
   await page.locator('#ally-6a summary').click();
   const items = page.locator('#ally-6a li');
   await expect(items).toHaveCount(2);
-  await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): Windows (NVDA + Chrome)');
+  await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): NVDA + Chrome (Windows)');
   await expect(items.nth(1)).toContainText(
-    'Żółta flaga (Znaczący): macOS (VoiceOver + Chrome) i Android (TalkBack + Chrome)Wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje, a fokus czytnika wraca na początek strony.',
+    'Żółta flaga (Znaczący): VoiceOver + Chrome (macOS) i TalkBack + Chrome (Android)Wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje, a fokus czytnika wraca na początek strony.',
   );
   await expect(page.locator('#ally-6a')).not.toContainText('przewidywana');
 });

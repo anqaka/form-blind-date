@@ -1,6 +1,6 @@
 # Scenariusz: Randka 3, „Mówi ogólnikami”
 
-Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-068 i zaakceptowany przez PO do budowy (2026-12-03)**, krytyczność 3B: 🚩 (D-072) · Odczyty: **z testów PO (2026-12-03)** (bez „≈”, D-061, D-063)
+Status: **PACZKA B, zbudowana i scalona z `main`** (pull request #4, 2026-12-03), krytyczność 3B: 🚩 (D-072) · Odczyty: **z testów PO (2026-12-03)** (bez „≈”, D-061, D-063)
 Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-063, D-066, D-067, D-068, D-069, D-070, D-071, D-072 · Poprawki wytycznych: P-13 (3B, D-072), P-15 (skala, D-070)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.

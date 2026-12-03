@@ -129,3 +129,51 @@ export const expectDemoLinks = async (page: Page, date: number, id: string, cand
   await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', test);
   await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
 };
+
+/**
+ * Pixels that differ between two PNG screenshots, compared in the browser (canvas). A pixel counts
+ * when a colour channel differs by more than `tolerance` (0–255): anti-aliasing noise between two
+ * renders stays under it, a moved line, another colour or a missing element does not.
+ */
+const differingPixels = (page: Page, a: Buffer, b: Buffer, tolerance = 48) =>
+  page.evaluate(
+    async ([a64, b64, tol]) => {
+      const load = async (b64: string) => createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+      const [ia, ib] = await Promise.all([load(a64), load(b64)]);
+      if (ia.width !== ib.width || ia.height !== ib.height) return Number.POSITIVE_INFINITY;
+      const pixels = (img: ImageBitmap) => {
+        const canvas = new OffscreenCanvas(img.width, img.height);
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        return ctx.getImageData(0, 0, img.width, img.height).data;
+      };
+      const [pa, pb] = [pixels(ia), pixels(ib)];
+      let count = 0;
+      for (let i = 0; i < pa.length; i += 4) {
+        if (Math.abs(pa[i] - pb[i]) > tol || Math.abs(pa[i + 1] - pb[i + 1]) > tol || Math.abs(pa[i + 2] - pb[i + 2]) > tol) count++;
+      }
+      return count;
+    },
+    [a.toString('base64'), b.toString('base64'), tolerance] as const,
+  );
+
+/**
+ * Date 4 (scenario 3.2): both versions of a test look the same on screen. Compares screenshots of
+ * the demo itself ([data-demo-04]: the form and its status region; the frame around it differs by
+ * design), in light and dark mode. `act` runs on both pages before the screenshot (e.g. a failed
+ * save in 4E), so messages must look the same too. Focus and the mouse are moved away first.
+ */
+export const expectSameLook = async (page: Page, test: string, fixed: string, act?: (page: Page) => Promise<void>) => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    const shots: Buffer[] = [];
+    for (const path of [test, fixed]) {
+      await page.goto(path);
+      if (act) await act(page);
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.mouse.move(0, 0);
+      shots.push(await page.locator('[data-demo-04]').screenshot({ animations: 'disabled', caret: 'hide' }));
+    }
+    expect(await differingPixels(page, shots[0], shots[1]), `${test} and ${fixed} look different (${colorScheme})`).toBe(0);
+  }
+};

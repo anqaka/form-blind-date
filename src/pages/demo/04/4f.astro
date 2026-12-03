@@ -1,0 +1,26 @@
+---
+/** Test 4F „Grafik bez podpisów”, wersja do testu (docs/scenarios/date-04.md, section 9). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import ScheduleForm from '../../../components/demos/04/ScheduleForm.astro';
+import { texts, steps } from '../../../data/demos/04f';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('04', '4F', 'test');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="4F"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="test"
+  steps={steps}
+  otherHref={page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 4F „Grafik bez podpisów”: wersja do testu."
+>
+  <ScheduleForm headers={false} />
+</DemoLayout>

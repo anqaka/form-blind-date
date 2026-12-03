@@ -1,0 +1,63 @@
+---
+/**
+ * Date 4, test 4C „Podpowiedź z widzenia” (docs/scenarios/date-04.md, section 6): the field
+ * „O mnie” with an instruction under it. One component for both versions; they look the same.
+ *
+ * - `describedBy` (corrected version): the field has aria-describedby pointing to the instruction.
+ *   Without it (test version) the instruction is a plain paragraph under the field.
+ *
+ * The instruction is not enforced: no length check (PO, 2026-12-03). Saving is intercepted:
+ * „Pusto? Napisz choć kilka słów.” for an empty field (after trimming spaces), otherwise
+ * „Profil zapisany…”, in the status region under the button; focus stays on the button.
+ */
+import { profileTexts as t } from '../../../data/demos/04-profile';
+import { aboutTexts } from '../../../data/demos/04c';
+
+interface Props {
+  describedBy: boolean;
+}
+
+const { describedBy } = Astro.props;
+---
+
+<div data-demo-04 data-demo-04-about class="flex flex-col gap-6">
+  <form data-form novalidate class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <label for="o-mnie" class="min-h-6 self-start">{aboutTexts.label}</label>
+      <textarea
+        id="o-mnie"
+        name="o-mnie"
+        rows="5"
+        aria-describedby={describedBy ? 'o-mnie-hint' : undefined}
+        class="w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 py-2 text-text"></textarea>
+      <p id="o-mnie-hint" class="text-muted">{aboutTexts.hint}</p>
+    </div>
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {t.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { profileTexts } from '../../../data/demos/04-profile';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-04-about]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const field = form.querySelector<HTMLTextAreaElement>('textarea')!;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      announce(status, [field.value.trim() === '' ? profileTexts.empty : profileTexts.saved]);
+    });
+  }
+</script>

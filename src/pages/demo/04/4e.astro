@@ -1,0 +1,26 @@
+---
+/** Test 4E „Gwiazdki dla ozdoby”, wersja do testu (docs/scenarios/date-04.md, section 8). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import ProfileForm from '../../../components/demos/04/ProfileForm.astro';
+import { texts, steps } from '../../../data/demos/04e';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('04', '4E', 'test');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="4E"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="test"
+  steps={steps}
+  otherHref={page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 4E „Gwiazdki dla ozdoby”: wersja do testu."
+>
+  <ProfileForm obligatory="visual" />
+</DemoLayout>
