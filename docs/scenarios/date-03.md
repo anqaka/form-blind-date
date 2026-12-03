@@ -243,6 +243,9 @@ Ta sama lista na obu stronach.
    2. **VoiceOver (macOS):** przejdź Tabem przez pola formularza i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać pól formularza.
    3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Pola formularza«, a potem przesuwaj palcem w górę lub w dół.
    4. **TalkBack:** przesuwaj palcem przez pola. Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.
+   5. **TalkBack:** zmień elementy sterowania czytaniem na »Elementy sterujące« (przesuń 3 palcami w górę lub w dół albo 1 palcem w górę, a potem w dół), a potem przesuwaj palcem w dół lub w górę. Zanotuj, czy pola formularza da się odróżnić.
+
+🔧 Notatka dla zespołu: drugi krok {en:TalkBack} na prośbę PO (2026-12-03). Nazwy „elementy sterowania czytaniem” i „Elementy sterujące” oraz gesty z pomocy Google: https://support.google.com/accessibility/android/answer/6007066?hl=pl (strona po polsku zawiera tłumaczenie maszynowe; nazwy mogą się różnić w zależności od wersji Androida). Kierunek „w dół” = następny element, jak przy innych elementach sterowania czytaniem na tej stronie.
 
 ### 5.5 Oczekiwany wynik
 
@@ -412,6 +415,9 @@ Ta sama lista na obu stronach.
    2. **VoiceOver (macOS):** przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać przycisków.
    3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Przyciski«, a potem przesuwaj palcem w górę lub w dół.
    4. **TalkBack:** przesuwaj palcem przez stronę. Zanotuj, co TalkBack ogłasza przy każdym przycisku.
+   5. **TalkBack:** zmień elementy sterowania czytaniem na »Elementy sterujące« (przesuń 3 palcami w górę lub w dół albo 1 palcem w górę, a potem w dół), a potem przesuwaj palcem w dół lub w górę. Zanotuj, czy przyciski da się odróżnić.
+
+🔧 Notatka dla zespołu: drugi krok {en:TalkBack} jak w 5.4.
 
 ### 8.5 Oczekiwany wynik
 
@@ -505,5 +511,5 @@ Ta sama lista na obu stronach.
 **Po budowie (testy PO):**
 - [x] odczyty z testów PO na 3 zestawach dla 3A–3E (2026-12-03, D-063), układ według D-068,
 - [x] odczyt 3F z testów PO (2026-12-03),
-- [ ] jak {en:TalkBack} odczytuje listy pól i przycisków (czy jest odpowiednik listy pól, np. w menu {en:TalkBack}) i czy kroki w 5.4 i 8.4 trzeba uzupełnić (kroki {en:VoiceOver} uzupełnione według D-071),
+- [x] odpowiednik listy pól i przycisków w {en:TalkBack}: elementy sterowania czytaniem, »Elementy sterujące«; krok dodany w 5.4 i 8.4 (PO, 2026-12-03),
 - [ ] czy ucięcie w 3D wygląda identycznie na wszystkich zestawach.
