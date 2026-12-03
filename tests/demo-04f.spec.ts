@@ -101,7 +101,7 @@ test('readings (PO tests, 2026-12-03, D-068): two boxes, one line per screen rea
         ],
         [
           "VoiceOver",
-          "„Niezaznaczone, pole wyboru”, pięć razy"
+          "„Niezaznaczone, pole wyboru”"
         ],
         [
           "TalkBack",
