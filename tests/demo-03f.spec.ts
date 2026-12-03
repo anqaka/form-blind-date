@@ -72,9 +72,19 @@ test('axe: the field has a name („ikona”), so the scanner finds nothing; the
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: only what the screen reader says (the DevTools result stays in the scenario, D-055)', async ({ page }) => {
-  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Wejście w pole', text: '„ikona, pole edycji”' }]);
-  expect(await readingBoxes(page, FIXED)).toEqual([{ situation: 'Wejście w pole', text: '„E-mail na kolejne zaproszenie, pole edycji”' }]);
+test('readings from the PO tests (2026-12-03): NVDA and TalkBack together, then VoiceOver (the DevTools result stays in the scenario, D-055)', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    { situation: 'Wejście w pole', readers: [['NVDA i TalkBack', '„Ikona, pole edycji”'], ['VoiceOver', '„ikona, e-mail”']] },
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      situation: 'Wejście w pole',
+      readers: [
+        ['NVDA i TalkBack', '„E-mail na kolejne zaproszenie, pole edycji”'],
+        ['VoiceOver', '„E-mail na kolejne zaproszenie, e-mail”'],
+      ],
+    },
+  ]);
 });
 
 test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
