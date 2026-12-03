@@ -78,12 +78,11 @@ test('cheat sheet: 3.3.2, four techniques, the W3C tutorial as an external link'
   await expect(link).toHaveAttribute('target', '_blank');
 });
 
-test('navigation: previous date 1 and next date 3 „Wkrótce”; date 2 is a link on / and /dates', async ({ page }) => {
+test('navigation: previous date 1 and next date 3 (built in package B, D-069); date 2 is a link on / and /dates', async ({ page }) => {
   await page.goto('/dates/02');
   const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
   await expect(nav.getByRole('link', { name: /Poprzednia randka/ })).toHaveAttribute('href', '/dates/01');
-  await expect(nav).toContainText('Wkrótce');
-  await expect(nav.locator('a[href="/dates/03"]')).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: /Następna randka/ })).toHaveAttribute('href', '/dates/03');
   for (const path of ['/', '/dates']) {
     await page.goto(path);
     await expect(page.locator('main a[href="/dates/02"]').first()).toBeVisible();

@@ -15,7 +15,7 @@ export interface GlossaryTerm {
 
 export const glossary: GlossaryTerm[] = [
   {
-    phrases: ['skaner dostępności', 'skanery dostępności'],
+    phrases: ['skaner dostępności', 'Skaner dostępności', 'skanery dostępności'],
     buttonName: 'Co to jest skaner dostępności?',
     text: 'Narzędzia automatyczne sprawdzające dostępność. Nie podajemy tutaj konkretnego narzędzia, ponieważ wszystkie działają podobnie. Użyj tego, które lubisz najbardziej, może być w formie wtyczki do przeglądarki, np. {en:axe DevTools}, {en:ARC Toolkit}, {en:WAVE} itd. Jeśli nie wiesz, czego użyć, sprawdź link „Narzędzia” w stopce.',
   },

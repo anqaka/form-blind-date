@@ -1,0 +1,27 @@
+---
+/** Test 3A „Pole 1, Pole 2”, wersja poprawiona (docs/scenarios/date-03.md, section 4). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import SurveyForm from '../../../components/demos/03/SurveyForm.astro';
+import { feedbackFields, surveyTexts } from '../../../data/demos/03-survey';
+import { texts, steps } from '../../../data/demos/03a';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('03', '3A', 'fixed');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="3A"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="fixed"
+  steps={steps}
+  otherHref={page.testHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 3A „Pole 1, Pole 2”: wersja poprawiona."
+>
+  <SurveyForm fields={feedbackFields('fixed')} button={surveyTexts.button} />
+</DemoLayout>

@@ -9,7 +9,7 @@ Statyczna strona edukacyjna zbudowana w Astro. Uczy ręcznego testowania dostęp
 - Scenariusze randek (specyfikacja do budowy): `docs/scenarios/`
 - Wytyczne źródłowe: `docs/guidelines/forms-audit.md` + `docs/guidelines/proposed-corrections.md`
 
-**Obecny etap: PACZKA A, randki 1, 2 i 8** (pilot z randką 6 zakończony: GO, D-052).
+**Obecny etap: PACZKA B, randki 3, 4 i 9** (D-069). Paczka A (randki 1, 2, 8) zakończona i scalona z `main`; pilot z randką 6 zakończony: GO (D-052).
 Buduj tylko randki z bieżącej paczki i tylko tę, o którą prosi PO. Kolejną paczkę zaczynamy, gdy `docs/decisions.md` zmieni etap. Strona startowa i lista randek mogą pokazywać pozostałe randki jako nieklikalne „wkrótce”.
 
 ## Zawsze, przy każdym zadaniu
@@ -135,6 +135,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Narratorka: **Ally**, swatka (gra słów: a11y).
 - W tekstach dla użytkownika ćwiczenie to „test” („Test 6A”). Słowo „scena” tylko w sekcji „Scena”, czyli w opowieści (D-037).
 - Polskie nazwy kryteriów WCAG z tłumaczenia na https://wcag.irdpl.pl/guidelines/22/ (np. 3.2.2 „Podczas wprowadzania danych”), także gdy scenariusz podaje inne brzmienie (D-045).
+- **VoiceOver na macOS:** skrót VO + U to „lista elementów (VO + U)”, nigdy „pokrętło”. „Pokrętło” tylko dla VoiceOver na iPhonie (D-071).
 - Numery wewnętrzne (D-…, P-…, O-…) i fragmenty oznaczone „🔧 Notatka dla zespołu” nigdy nie trafiają na stronę (D-027).
 
 ## Git

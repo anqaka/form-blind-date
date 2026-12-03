@@ -11,6 +11,9 @@
  * aria-hidden mark: phone, mail, message-circle (date 1, test 1C: Telefon, E-mail, SMS).
  * Error messages in demo forms (date 8, D-065), never on a link: circle-alert, always next to the
  * error text and aria-hidden like every icon.
+ * One exception, the deliberate bug of a demo: `imgLabel` turns the icon into an image with that
+ * name (role="img", aria-label, not hidden). Only date 3, test 3F, test version: the envelope is the
+ * whole label of a field and its name is the useless „ikona”. Never anywhere else.
  * Size (1.25em) and alignment come from .icon-link in global.css.
  *
  * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left, external-link, phone, mail, message-circle, circle-alert),
@@ -37,9 +40,11 @@ export type IconName = 'search' | 'circle-check' | 'arrow-left' | 'external-link
 
 interface Props {
   name: IconName;
+  /** Demo bug only (3F test version): an image named with this text instead of a hidden icon. */
+  imgLabel?: string;
 }
 
-const { name } = Astro.props;
+const { name, imgLabel } = Astro.props;
 ---
 
 <svg
@@ -50,7 +55,9 @@ const { name } = Astro.props;
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
-  aria-hidden="true"
+  aria-hidden={imgLabel ? undefined : 'true'}
+  role={imgLabel ? 'img' : undefined}
+  aria-label={imgLabel}
   focusable="false"
   class="icon"
 >

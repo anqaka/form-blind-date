@@ -38,10 +38,12 @@ const criterion = (
 });
 
 export const wcag = {
+  '1.1.1': criterion('1.1.1', 'Treść nietekstowa', 'A', 'non-text-content', 'tresc-nietekstowa'),
   '1.3.1': criterion('1.3.1', 'Informacje i relacje', 'A', 'info-and-relationships', 'informacje-i-relacje'),
   '1.4.1': criterion('1.4.1', 'Użycie koloru', 'A', 'use-of-color', 'uzycie-koloru'),
   '1.3.5': criterion('1.3.5', 'Określenie pożądanej wartości', 'AA', 'identify-input-purpose', 'okreslenie-pozadanej-wartosci'),
   '2.4.6': criterion('2.4.6', 'Nagłówki i etykiety', 'AA', 'headings-and-labels', 'naglowki-i-etykiety'),
+  '2.5.3': criterion('2.5.3', 'Etykieta w nazwie', 'A', 'label-in-name', 'etykieta-w-nazwie'),
   '3.2.2': criterion('3.2.2', 'Podczas wprowadzania danych', 'A', 'on-input', 'podczas-wprowadzania-danych'),
   '3.3.1': criterion('3.3.1', 'Identyfikacja błędu', 'A', 'error-identification', 'identyfikacja-bledu'),
   '3.3.2': criterion('3.3.2', 'Etykiety lub instrukcje', 'A', 'labels-or-instructions', 'etykiety-lub-instrukcje'),

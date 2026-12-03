@@ -1,0 +1,26 @@
+---
+/** Test 3D „Tak, chętnie spotkam się…”, wersja do testu (docs/scenarios/date-03.md). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import AnswerForm from '../../../components/demos/03/AnswerForm.astro';
+import { texts, steps, options } from '../../../data/demos/03d';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('03', '3D', 'test');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="3D"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="test"
+  steps={steps}
+  otherHref={page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 3D „Tak, chętnie spotkam się…”: wersja do testu."
+>
+  <AnswerForm legend={texts.legend} options={options} truncate={'test' === 'test'} />
+</DemoLayout>
