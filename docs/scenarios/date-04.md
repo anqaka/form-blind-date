@@ -9,7 +9,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 >
 > **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 >
-> **Odpowiedzi PO (2026-12-03):** „Powiązane: 2.5.3” w karcie: tak; pusty formularz i brak wyboru: jak w randkach 1 i 3; kontekst „profil w aplikacji randkowej”: tak; „input_23” bez `lang="en"`; 4C: sprawdzanie długości opisu: tak (szczegóły w 6.1, propozycja); skala „Jak ocenić?”: oryginalne brzmienie, z notatką o P-13.
+> **Odpowiedzi PO (2026-12-03):** „Powiązane: 2.5.3” w karcie: tak; pusty formularz i brak wyboru: jak w randkach 1 i 3; kontekst „profil w aplikacji randkowej”: tak; „input_23” bez `lang="en"`; 4C: bez sprawdzania długości opisu (decyzja PO, po zmianie zdania); skala „Jak ocenić?”: oryginalne brzmienie, z notatką o P-13.
 >
 > **Propozycje do akceptacji:** miejsca oznaczone **„(propozycja)”** dopisał Claude Code przy aktualizacji do obowiązujących decyzji. Wchodzą do budowy dopiero po akceptacji PO (lista w sekcji 11).
 
@@ -147,7 +147,7 @@ Nagłówek karty: „Test 4A: Podpis tylko na zdjęciu” (tak samo 4B–4G). Py
 ### 3.2 Zasada wspólna dla całej randki
 **Obie wersje każdego testu wyglądają na ekranie identycznie.** Różnią się wyłącznie kodem. Automatyczne porównanie obu wersji sprawdza też, że zrzuty ekranu są takie same.
 
-🔧 Notatka dla zespołu: zrzuty ekranu porównujemy **dla samego dema** (od `h1` do regionu statusu pod przyciskiem), bo baner, tytuł strony i linki na dole celowo się różnią. Porównanie w stanie początkowym, przy tej samej szerokości okna, w trybie jasnym i ciemnym. W 4C i 4E dodatkowo po „Zapisz profil” z błędem (komunikaty o błędzie też muszą wyglądać tak samo). Wyjątek: kursor myszy nad tekstem etykiety w 4A (zrzut go nie obejmuje).
+🔧 Notatka dla zespołu: zrzuty ekranu porównujemy **dla samego dema** (od `h1` do regionu statusu pod przyciskiem), bo baner, tytuł strony i linki na dole celowo się różnią. Porównanie w stanie początkowym, przy tej samej szerokości okna, w trybie jasnym i ciemnym. W 4E dodatkowo po „Zapisz profil” z błędem (komunikaty o błędzie też muszą wyglądać tak samo). Wyjątek: kursor myszy nad tekstem etykiety w 4A (zrzut go nie obejmuje).
 
 ### 3.3 Formularz „Twój profil” (4A, 4B, 4E, 4G)
 
@@ -159,9 +159,9 @@ Nagłówek karty: „Test 4A: Podpis tylko na zdjęciu” (tak samo 4B–4G). Py
 
 Przycisk: **„Zapisz profil”**. Po zapisaniu (przechwyconym w JS) region statusu (obecny od załadowania strony, pod przyciskiem): **„Profil zapisany. Wygląda świetnie, przynajmniej na zdjęciu.”** Fokus zostaje na przycisku. W całej randce ten sam wzór komunikatu.
 
-**Pusty formularz** (wszystkie pola puste po przycięciu spacji; 4A, 4B, 4G), w obu wersjach identycznie, jak w randkach 1 i 3: region statusu pokazuje **„Pusto? Napisz choć kilka słów.”** zamiast komunikatu o zapisaniu. **Brak wyboru** (4D): **„Najpierw wybierz opcję.”** Fokus zostaje na przycisku (odpowiedź PO, 2026-12-03).
+**Pusty formularz** (wszystkie pola puste po przycięciu spacji; 4A, 4B, 4C, 4G), w obu wersjach identycznie, jak w randkach 1 i 3: region statusu pokazuje **„Pusto? Napisz choć kilka słów.”** zamiast komunikatu o zapisaniu. **Brak wyboru** (4D): **„Najpierw wybierz opcję.”** Fokus zostaje na przycisku (odpowiedź PO, 2026-12-03).
 
-🔧 Notatka dla zespołu: formularze mają `novalidate`, żeby przeglądarka nie pokazywała własnych dymków (np. przy `type="email"`). 4A, 4B, 4D, 4F i 4G nie sprawdzają pól (bez `aria-invalid`), więc komunikaty dotyczą całego formularza i stoją w regionie statusu pod przyciskiem (D-066, „Zakres”). 4C ma jedno sprawdzane pole (wzorzec D-066, 6.1), a 4E kilka (wzorzec randki 8, 8.1). 4F ma własny komunikat dla braku wyboru („Zapisano: brak wolnych terminów.”), więc nie dostaje „Najpierw wybierz opcję.”.
+🔧 Notatka dla zespołu: formularze mają `novalidate`, żeby przeglądarka nie pokazywała własnych dymków (np. przy `type="email"`). 4A, 4B, 4C, 4D, 4F i 4G nie sprawdzają pól (bez `aria-invalid`), więc komunikaty dotyczą całego formularza i stoją w regionie statusu pod przyciskiem (D-066, „Zakres”). Tylko 4E sprawdza pola (wzorzec randki 8, 8.1). 4F ma własny komunikat dla braku wyboru („Zapisano: brak wolnych terminów.”), więc nie dostaje „Najpierw wybierz opcję.”.
 
 ---
 
@@ -283,22 +283,15 @@ Ta sama lista na obu stronach.
 - Kontekst (obie wersje): „Pan Profil pisze kilka zdań o sobie.”
 - Pole `textarea` z etykietą **„O mnie”** (`<label for>`), 5 wierszy, a pod nim instrukcja: **„Napisz co najmniej 50 znaków. Nie podawaj numeru telefonu ani adresu.”**
 - Przycisk „Zapisz profil”, komunikat po zapisaniu jak w 3.3.
-- **Sprawdzanie długości (odpowiedź PO, 2026-12-03; szczegóły: propozycja).** Jedno sprawdzane pole, więc wzorzec z randki 2 (D-066), w obu wersjach identycznie:
-  - Tekst krótszy niż 50 znaków (liczonych po przycięciu spacji z początku i końca; puste pole też) to błąd: **„Za krótko. Napisz co najmniej 50 znaków.”** (propozycja).
-  - Komunikat o błędzie tylko pod polem (pod instrukcją), w kontenerze, który jest regionem statusu (`role="status"`), obecnym od załadowania strony i pustym. Pole wskazuje go przez `aria-describedby`.
-  - Po „Zapisz profil” z błędem: komunikat pod polem, ogłoszony przez ten region, pole dostaje `aria-invalid="true"`, fokus zostaje na przycisku. Stary komunikat o zapisaniu znika.
-  - Po wyjściu z pola z wpisanym, za krótkim tekstem: ten sam błąd. Puste pole po wyjściu nie dostaje błędu (błąd pustego pola dopiero po przycisku).
-  - Gdy tekst osiąga 50 znaków (już w trakcie pisania): bez `aria-invalid`, komunikat znika.
-  - Wygląd błędu jak w randce 8 (D-065): ikona ostrzeżenia (Lucide `circle-alert`, `aria-hidden`), kolor `--color-error` (tekst i ramka pola), na początku tekstu „Błąd:” w `sr-only` (propozycja).
-  - Pierwsza część instrukcji („Nie podawaj numeru telefonu ani adresu.”) nie jest sprawdzana.
+- Bez sprawdzania długości: instrukcja nie jest egzekwowana (decyzja PO, 2026-12-03). Pusty formularz: „Pusto? Napisz choć kilka słów.” (3.3).
 
-🔧 Notatka dla zespołu: jedyna różnica między wersjami zostaje ta sama: w wersji do testu `aria-describedby` wskazuje **tylko komunikat o błędzie**, w wersji poprawionej **instrukcję i komunikat o błędzie** (w tej kolejności, jak w D-066). Komunikat o błędzie jest poprawny w obu wersjach, bo to nie badana cecha. Efekt w wersji do testu: osoba korzystająca z czytnika poznaje regułę 50 znaków dopiero po błędzie. Czy dopisać to do werdyktu, do decyzji PO (sekcja 11).
+🔧 Notatka dla zespołu: PO najpierw poprosił o sprawdzanie 50 znaków, potem tę decyzję cofnął (2026-12-03), żeby w demach nie przybywało błędów i komunikatów o błędach. 4C bada tylko powiązanie instrukcji z polem. Formularz zapisuje się przy każdej niepustej treści.
 
 ### 6.2 Zła wersja (`/demo/04/4c`)
-- **Błąd:** instrukcja jest zwykłym akapitem pod polem, bez powiązania przez `aria-describedby` (pole wskazuje tylko kontener komunikatu o błędzie).
+- **Błąd:** instrukcja jest zwykłym akapitem pod polem, bez `aria-describedby`.
 
 ### 6.3 Dobra wersja (`/demo/04/4c-fixed`)
-- Pole ma `aria-describedby` wskazujące instrukcję (i kontener komunikatu o błędzie, jak w wersji do testu).
+- Pole ma `aria-describedby` wskazujące instrukcję.
 
 ### 6.4 Kroki testera
 
@@ -315,15 +308,13 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** przejdź do pola i zanotuj, czy instrukcja jest odczytywana (może pojawić się po krótkiej pauzie).
    3. **TalkBack:** przesuń palcem do pola. Zanotuj, czy instrukcja jest odczytywana razem z polem.
 
-🔧 Notatka dla zespołu: kroki bez zmian w treści (sprawdzanie długości to nie badana cecha). Ewentualny dodatkowy krok „Wpisz krótki tekst i zapisz profil. Zanotuj, kiedy dowiadujesz się o regule 50 znaków.”: do decyzji PO razem z werdyktem (sekcja 11).
-
 ### 6.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
 | Wejście w pole | „O mnie, pole edycji, wiele wierszy” | „O mnie, pole edycji, wiele wierszy. Napisz co najmniej 50 znaków. Nie podawaj numeru telefonu ani adresu.” |
 
-🔧 Notatka dla zespołu: odczyty niezweryfikowane, jeden tekst dla wszystkich czytników, do zastąpienia odczytami z testów PO. Odczyt po „Zapisz profil” ze zbyt krótkim tekstem dopiszemy z testów PO (nie wymyślamy odczytów). Oczekiwany wynik narzędzi (D-055): wersja do testu: „Opis” pusty (przed błędem); wersja poprawiona: „Opis”: tekst instrukcji.
+🔧 Notatka dla zespołu: odczyty niezweryfikowane, jeden tekst dla wszystkich czytników, do zastąpienia odczytami z testów PO. Oczekiwany wynik narzędzi (D-055): wersja do testu: „Opis” pusty; wersja poprawiona: „Opis”: tekst instrukcji.
 
 ### 6.6 Werdykt
 - 🟡 **Żółta flaga:** instrukcja nie jest powiązana z polem, więc użytkownik czytnika usłyszy ją tylko, jeśli trafi na nią przypadkiem.
@@ -331,8 +322,7 @@ Ta sama lista na obu stronach.
 **Komentarz Ally:** „Podpowiedź stoi tuż obok, ale nikt jej nie przedstawił polu. Znają się tylko z widzenia.”
 
 ### 6.7 Kryteria akceptacji testu
-- [ ] Zła wersja: jedyną różnicą jest brak instrukcji w `aria-describedby`.
-- [ ] Sprawdzanie długości i komunikaty identyczne w obu wersjach.
+- [ ] Zła wersja: jedyną różnicą jest brak `aria-describedby`.
 
 ---
 
@@ -556,8 +546,6 @@ Ta sama lista na obu stronach.
 ## 11. Do uzupełnienia
 
 **Decyzje PO przed budową:**
-- [ ] **4C, sprawdzanie długości** (6.1): tekst błędu „Za krótko. Napisz co najmniej 50 znaków.”, wzorzec z randki 2 (komunikat pod polem w regionie statusu, fokus na przycisku), ikona, kolor i „Błąd:” jak w randce 8.
-- [ ] **4C, werdykt i kroki:** dopisać, że w wersji do testu o regule 50 znaków da się dowiedzieć dopiero po błędzie (werdykt i ewentualny krok w „Co sprawdzić”, 6.4)? Domyślnie bez zmian.
 - [ ] **4B, werdykt:** wymienić KS 2.5.3 Etykieta w nazwie (jak 3F wymienia KS 1.1.1)? Domyślnie bez zmian.
 - [ ] **4B, krok ze skanerem:** pominięty, bo skaner zwykle nie zgłasza niezgodności etykiety z nazwą (5.4).
 - [ ] **4E, wygląd i zachowanie błędów** według randki 8 (ikona, kolor, „Błąd:”, znikanie po poprawieniu, 8.1).
@@ -570,7 +558,7 @@ Ta sama lista na obu stronach.
 - [ ] automatyczne porównanie zrzutów obu wersji (3.2).
 
 **Po budowie (testy PO):**
-- [ ] odczyty z testów PO na 3 zestawach (D-063), układ według D-068, także odczyt błędu w 4C i 4E,
+- [ ] odczyty z testów PO na 3 zestawach (D-063), układ według D-068, także odczyt błędu w 4E,
 - [ ] czy {en:VoiceOver} i {en:TalkBack} odczytują opis z `aria-describedby` (4C, 4G) od razu, po pauzie czy wcale,
 - [ ] dokładna forma odczytu nagłówków tabeli w 4F na każdym zestawie,
 - [ ] potwierdzenie sterowania głosem w 4B (jeśli PO ma dostęp) i polskiego brzmienia polecenia.
