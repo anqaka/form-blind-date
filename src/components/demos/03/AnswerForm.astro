@@ -1,0 +1,75 @@
+---
+/**
+ * Date 3, test 3D „Czy spotkamy się znowu?” (docs/scenarios/date-03.md, sections 3.4 and 7),
+ * one component for both versions, so they cannot drift apart. Plain DOM, no framework.
+ *
+ * A fieldset with the visible legend, three radio buttons with <label>, „Wyślij ankietę”.
+ * The options sit in a narrow box (12rem, the same in both versions), so the first two options
+ * never fit on one line, at 320 px or on a desktop screen.
+ * - `truncate` (test version, 7.2): each option text stays on one line and is cut with an ellipsis
+ *   (white-space: nowrap, overflow: hidden, text-overflow: ellipsis). The full text stays in the
+ *   code, so screen readers read all of it. The first two options look the same.
+ * - otherwise (corrected version, 7.3): the text wraps and is visible in full.
+ * The cut never makes the page scroll sideways, and the label is still at least 24 × 24 px.
+ *
+ * Sending is intercepted, focus stays on the button. The status region under the button
+ * (present from page load): „Zapisano: [full option text]”, or „Najpierw wybierz opcję.”.
+ */
+import { surveyTexts } from '../../../data/demos/03-survey';
+
+interface Props {
+  legend: string;
+  options: { value: string; label: string }[];
+  truncate: boolean;
+}
+
+const { legend, options, truncate } = Astro.props;
+---
+
+<div data-demo-03-answer class="flex flex-col gap-6">
+  <form data-form novalidate class="flex flex-col gap-4">
+    <fieldset class="flex flex-col gap-2">
+      <legend class="font-semibold">{legend}</legend>
+      <div class="flex w-full max-w-48 flex-col gap-2">
+        {
+          options.map((o) => (
+            <label class="flex min-h-6 items-center gap-2">
+              <input type="radio" name="znowu" value={o.value} class="size-6 shrink-0" />
+              <span data-option-text class={truncate ? 'truncate' : 'whitespace-normal'}>
+                {o.label}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {surveyTexts.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { surveyTexts } from '../../../data/demos/03-survey';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-03-answer]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const chosen = form.querySelector<HTMLInputElement>('input[type="radio"]:checked');
+      if (!chosen) return announce(status, [surveyTexts.noChoice]);
+      announce(status, [`Zapisano: ${chosen.closest('label')!.querySelector('[data-option-text]')!.textContent!.trim()}`]);
+    });
+  }
+</script>
