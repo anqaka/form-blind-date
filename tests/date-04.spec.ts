@@ -30,6 +30,13 @@ test('h1 with „Catfishing” in English, candidate card with three criteria an
   ]);
 });
 
+test('a sentence under the h1 explains „catfishing”, before „Kandydat w skrócie”', async ({ page }) => {
+  await page.goto('/dates/04');
+  const lead = page.locator('h1 + p');
+  await expect(lead).toHaveText('Catfishing to udawanie w sieci kogoś innego, np. profil randkowy ze zdjęciami, które nie pasują do osoby po drugiej stronie.');
+  await expect(lead.locator('[lang="en"]')).toHaveText('Catfishing');
+});
+
 test('„Narzędzia” starts with „skanery dostępności” and its „?” button (D-055); point 1 has one too', async ({ page }) => {
   await page.goto('/dates/04');
   await expect(page.locator('main')).toContainText(/Narzędzia:\s*skanery dostępności/);

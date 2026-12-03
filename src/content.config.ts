@@ -170,6 +170,8 @@ const transcriptRow = z
 const dateSchema = z
   .object({
     number: z.number().int().min(1).max(12),
+    /** An optional sentence right under the h1, before the candidate card (date 4: what „catfishing” is). */
+    lead: text.optional(),
     criteria: z.array(criterionId).min(1),
     /**
      * Related criteria (D-067): an extra bullet „Powiązane: …” in the card's criteria list. They do not
