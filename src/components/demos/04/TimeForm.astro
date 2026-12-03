@@ -1,0 +1,72 @@
+---
+/**
+ * Date 4, test 4D „Każdy sobie” (docs/scenarios/date-04.md, section 7): the question „Kiedy
+ * najchętniej się umawiasz?” and three radio buttons with <label for>. One component for both
+ * versions; they look the same (the legend is styled like the paragraph).
+ *
+ * - `grouped` (corrected version): <fieldset> with the question as <legend>.
+ *   Without it (test version): a <div> with the question as a plain <p>; no group role, no group
+ *   name. The radio buttons share one `name`, so the arrow keys work in both versions.
+ *
+ * „Zapisz profil” (intercepted, focus stays on the button) puts into the status region under the
+ * button: „Zapisano: Rano”, or „Najpierw wybierz opcję.” when nothing is chosen (3.3).
+ */
+import { profileTexts as t, timeOptions } from '../../../data/demos/04-profile';
+import { timeQuestion } from '../../../data/demos/04d';
+
+interface Props {
+  grouped: boolean;
+}
+
+const { grouped } = Astro.props;
+const Group = grouped ? 'fieldset' : 'div';
+const Question = grouped ? 'legend' : 'p';
+---
+
+<div data-demo-04 data-demo-04-time class="flex flex-col gap-6">
+  <form data-form novalidate class="flex flex-col gap-4">
+    <Group class="m-0 min-w-0 border-0 p-0">
+      <Question class="p-0 font-semibold">{timeQuestion}</Question>
+      <div class="mt-2 flex flex-col gap-2">
+        {
+          timeOptions.map((o) => (
+            <div class="flex">
+              <input type="radio" id={`pora-${o.value}`} name="pora" value={o.value} class="size-6 shrink-0" />
+              <label for={`pora-${o.value}`} class="inline-flex min-h-6 items-center pl-2">
+                {o.label}
+              </label>
+            </div>
+          ))
+        }
+      </div>
+    </Group>
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {t.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { profileTexts } from '../../../data/demos/04-profile';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-04-time]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const chosen = form.querySelector<HTMLInputElement>('input[name="pora"]:checked');
+      const label = chosen ? form.querySelector(`label[for="${chosen.id}"]`)?.textContent?.trim() : undefined;
+      announce(status, [label ? `Zapisano: ${label}` : profileTexts.noChoice]);
+    });
+  }
+</script>

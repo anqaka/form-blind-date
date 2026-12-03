@@ -1,0 +1,26 @@
+---
+/** Test 4D „Każdy sobie”, wersja poprawiona (docs/scenarios/date-04.md, section 7). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import TimeForm from '../../../components/demos/04/TimeForm.astro';
+import { texts, steps } from '../../../data/demos/04d';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('04', '4D', 'fixed');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="4D"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="fixed"
+  steps={steps}
+  otherHref={page.testHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 4D „Każdy sobie”: wersja poprawiona."
+>
+  <TimeForm grouped />
+</DemoLayout>
