@@ -183,14 +183,15 @@ Ta sama lista na obu stronach.
 | | Zła wersja | Dobra wersja |
 |---|---|---|
 | Przejście przez pola | | |
-| NVDA | „Pole edycji, pusta” dwa razy, potem „Pole edycji wielowierszowe, pusta” | nie dotyczy |
-| VoiceOver | „Edycja tekstu, puste”, „email, puste”, „Obszar wprowadzania tekstu, puste” | nie dotyczy |
-| TalkBack | „Pole edycji” trzy razy | nie dotyczy |
-| (w polu sytuacji, dla wszystkich czytników) | nie dotyczy | „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe” |
+| NVDA | „Pole edycji, pusta” dwa razy, potem „Pole edycji wielowierszowe, pusta” | „Twoje imię, pole edycji, pusta”, „Twój e-mail, pole edycji, pusta”, „Wiadomość, pole edycji wielowierszowe, pusta” |
+| VoiceOver | „Edycja tekstu, puste”, „email, puste”, „Obszar wprowadzania tekstu, puste” | „Twoje imię, edycja tekstu, puste”, „Twój e-mail, email, puste”, „Wiadomość, obszar wprowadzania tekstu, puste” |
+| TalkBack | „Pole edycji” trzy razy | „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji” |
+
+🔧 Notatka dla zespołu: odczyty wersji poprawionej 1A dla trzech czytników zaproponowane na podstawie odczytów wersji do testu i zaakceptowane przez PO (2026-12-03); wcześniej jeden wiersz dla wszystkich: „Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe”.
 
 🔧 Notatka dla zespołu: układ jak na stronie (D-068): wiersz sytuacji, pod nim czytniki tylko z nazwą (NVDA, VoiceOver, TalkBack), na końcu komentarz dla wszystkich czytników w tym samym polu.
 
-> 🔧 Notatka dla zespołu: odczyty z testów PO (wersja do testu: 2026-12-02, wersja poprawiona: 2026-12-01), słowo w słowo (D-063).
+> 🔧 Notatka dla zespołu: odczyty wersji do testu z testów PO (2026-12-02), słowo w słowo (D-063); wersja poprawiona: patrz notatka wyżej.
 
 > 🔧 Notatka dla zespołu: oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa” w drzewie dostępności jest pusta, skaner zgłasza błąd „Elementy formularza muszą mieć etykiety”. Wersja poprawiona: „Nazwa” każdego pola to tekst etykiety, skaner nie zgłasza błędu.
 
