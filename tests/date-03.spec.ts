@@ -13,7 +13,7 @@ const TESTS = [
   ['3F', 'Koperta zamiast słów'],
 ] as const;
 
-test('h1, candidate card with two criteria and „Powiązane: 2.5.3, 1.1.1” as an extra bullet (D-067)', async ({ page }) => {
+test('h1, candidate card with two criteria and „Powiązane: 1.1.1” as an extra bullet (D-067)', async ({ page }) => {
   await page.goto('/dates/03');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Randka 3: „Mówi ogólnikami”');
   const card = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Kandydat w skrócie' }) });
@@ -22,7 +22,7 @@ test('h1, candidate card with two criteria and „Powiązane: 2.5.3, 1.1.1” as
   await expect(card.locator('li')).toHaveText([
     '3.3.2 Etykiety lub instrukcje (A)',
     '2.4.6 Nagłówki i etykiety (AA)',
-    'Powiązane: 2.5.3 Etykieta w nazwie (A), 1.1.1 Treść nietekstowa (A)',
+    'Powiązane: 1.1.1 Treść nietekstowa (A)',
   ]);
 });
 
@@ -53,7 +53,7 @@ test('six test cards, each with its test link, verdict group and corrected link'
   }
 });
 
-for (const [id, flag] of [['3A', 'Czerwona flaga'], ['3B', 'Czerwona flaga'], ['3C', 'Żółta flaga'], ['3D', 'Czerwona flaga'], ['3E', 'Żółta flaga'], ['3F', 'Żółta flaga']] as const) {
+for (const [id, flag] of [['3A', 'Czerwona flaga'], ['3B', 'Czerwona flaga'], ['3C', 'Żółta flaga'], ['3D', 'Czerwona flaga'], ['3E', 'Żółta flaga'], ['3F', 'Czerwona flaga']] as const) {
   test(`${id}: Ally’s answer is „${flag}”`, async ({ page }) => {
     await page.goto('/dates/03');
     const card = page.locator(`#test-${id.toLowerCase()}`);
