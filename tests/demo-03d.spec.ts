@@ -63,10 +63,18 @@ test('axe: no rule catches cut option texts; both versions pass', async ({ page 
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: one box; the comment „Czytnik czyta pełny tekst.” only on the test version', async ({ page }) => {
-  const options = '„Tak, chętnie spotkam się ponownie, przycisk opcji, 1 z 3”, „Tak, chętnie spotkam się ponownie, ale jako znajomi, przycisk opcji, 2 z 3”.';
-  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Odczyt opcji', text: `${options} Czytnik czyta pełny tekst.` }]);
-  expect(await readingBoxes(page, FIXED)).toEqual([{ situation: 'Odczyt opcji', text: options }]);
+test('readings from the PO tests (2026-12-03): one box, a line per screen reader, the closing comment; the same on both pages', async ({ page }) => {
+  const box = {
+    situation: 'Odczyt opcji',
+    readers: [
+      ['NVDA', '„Czy spotkamy się znowu?, grupa, Tak, chętnie spotkam się ponownie, przycisk opcji, niezaznaczony, 1 z 3”, „Tak, chętnie spotkam się ponownie, ale jako znajomi, przycisk opcji, zaznaczony, 2 z 3”'],
+      ['VoiceOver', '„Tak, chętnie spotkam się ponownie, przycisk opcji, 1 z 3”, „Czy spotkamy się znowu?, grupa”, „Tak, chętnie spotkam się ponownie, ale jako znajomi, zaznaczone, przycisk opcji, 2 z 3”'],
+      ['TalkBack', '„Niezaznaczono. W grupie opcji 1 z 3. Tak, chętnie spotkam się ponownie. Przycisk opcji. Czy spotkamy się znowu?”, „Zaznaczono. W grupie opcji 2 z 3. Tak, chętnie spotkam się ponownie, ale jako znajomi. Przycisk opcji.”'],
+    ],
+    after: 'Czytnik czyta pełny tekst opcji.',
+  };
+  expect(await readingBoxes(page, TEST)).toEqual([box]);
+  expect(await readingBoxes(page, FIXED)).toEqual([box]);
 });
 
 test('„Co sprawdzić”: mouse (with 200% zoom), keyboard, screen reader and a look at the screen; the same on both pages', async ({ page }) => {
