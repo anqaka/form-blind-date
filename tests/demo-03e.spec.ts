@@ -61,9 +61,9 @@ test('axe: no rule catches two buttons with the same name; both versions pass', 
 });
 
 test('readings from the PO tests (2026-12-03): one box, the same text for every screen reader', async ({ page }) => {
-  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Przyciski', text: '»Wyślij, przycisk«, dwa razy' }]);
+  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Przyciski', text: '„Wyślij, przycisk”, dwa razy' }]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Przyciski', text: '»Wyślij ankietę, przycisk«, »Zapisz się do newslettera, przycisk«' },
+    { situation: 'Przyciski', text: '„Wyślij ankietę, przycisk”, „Zapisz się do newslettera, przycisk”' },
   ]);
 });
 

@@ -417,9 +417,9 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Przyciski | »Wyślij, przycisk«, dwa razy | »Wyślij ankietę, przycisk«, »Zapisz się do newslettera, przycisk« |
+| Przyciski | „Wyślij, przycisk”, dwa razy | „Wyślij ankietę, przycisk”, „Zapisz się do newslettera, przycisk” |
 
-🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), dosłownie: jeden tekst dla wszystkich czytników (D-068).
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), dosłownie: jeden tekst dla wszystkich czytników (D-068). Cudzysłów „…” jak w innych odczytach (PO, 2026-12-03).
 
 ### 8.6 Werdykt
 - 🟡 **Żółta flaga:** przyciski mają zbyt ogólną nazwę, więc poza kontekstem nie wiadomo, co robią.
