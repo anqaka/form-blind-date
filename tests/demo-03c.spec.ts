@@ -32,9 +32,9 @@ test('test version: the bug (6.2): the list is labelled „Wybierz…”', async
   await expect(page.locator('label[for="kolacja"]')).toHaveText('Wybierz…');
 });
 
-test('corrected version (6.3): the list is labelled „Ocena kolacji”', async ({ page }) => {
+test('corrected version (6.3): the list is labelled „Oceń kolację”', async ({ page }) => {
   await page.goto(FIXED);
-  await expect(page.getByRole('combobox', { name: 'Ocena kolacji' })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Oceń kolację' })).toBeVisible();
 });
 
 test('only one bug: with the test label, the corrected page is the test page („Zasady dem” 1 and 2)', async ({ page }) => {
@@ -48,9 +48,27 @@ test('axe: the scanner does not judge what a label says; both versions pass', as
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: one box, the same text for every screen reader', async ({ page }) => {
-  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Wejście na listę', text: '„Wybierz…, lista rozwijana, Wybierz…”' }]);
-  expect(await readingBoxes(page, FIXED)).toEqual([{ situation: 'Wejście na listę', text: '„Ocena kolacji, lista rozwijana, Wybierz…”' }]);
+test('readings from the PO tests (2026-12-03): one box, a line per screen reader', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      situation: 'Wejście na listę',
+      readers: [
+        ['NVDA', '„Wybierz…, lista rozwijana”'],
+        ['VoiceOver', '„Wybierz…, menu wyskakujące zwinięte, przycisk”'],
+        ['TalkBack', '„Widok zwinięty. Wybierz…, Wybierz…, wyskakujący przycisk otwierający menu.”'],
+      ],
+    },
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      situation: 'Wejście na listę',
+      readers: [
+        ['NVDA', '„Wybierz…, Oceń kolację, lista rozwijana”'],
+        ['VoiceOver', '„Wybierz…, Oceń kolację, menu wyskakujące zwinięte, przycisk”'],
+        ['TalkBack', '„Widok zwinięty. Wybierz…, Oceń kolację, wyskakujący przycisk otwierający menu.”'],
+      ],
+    },
+  ]);
 });
 
 test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {

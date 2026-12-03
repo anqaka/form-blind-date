@@ -15,7 +15,8 @@ export const texts = {
 export const fields = (version: 'test' | 'fixed'): SurveyField[] => [
   {
     name: 'kolacja',
-    label: version === 'test' ? 'Wybierz…' : 'Ocena kolacji',
+    // PO, 2026-12-03: „Oceń kolację” (earlier „Ocena kolacji”).
+    label: version === 'test' ? 'Wybierz…' : 'Oceń kolację',
     type: 'select',
     options: [
       { value: '', label: 'Wybierz…' },
