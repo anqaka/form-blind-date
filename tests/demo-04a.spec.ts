@@ -80,18 +80,37 @@ test('axe: the scanner finds the missing labels only in the test version', async
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings (not verified yet): reader lines on the test version, one text on the corrected one (D-068)', async ({ page }) => {
+test('readings (PO tests, 2026-12-03, D-068): reader lines differ per screen reader, a closing comment on the test version only', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Przejście przez pola',
-      readers: [
-        ['NVDA i VoiceOver', '„Pole edycji”, bez nazwy'],
-        ['TalkBack', 'Etykieta jako osobny tekst: „Miasto”, a dopiero potem „Pole edycji”'],
+      "situation": "Przejście przez pola",
+      "readers": [
+        [
+          "NVDA i TalkBack",
+          "„Pole edycji”"
+        ],
+        [
+          "VoiceOver",
+          "„Edycja tekstu, e-mail”"
+        ]
       ],
-    },
+      "after": "Gdy czytamy stronę element po elemencie, czytnik przeczyta etykietę jako osobny tekst. Nie przeczyta jej jednak, gdy jesteśmy na polu (nawigacja Tabem, po polach formularza, w trybie formularza)."
+    }
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Przejście przez pola', text: '„Imię wyświetlane w profilu, pole edycji”, „Miasto, pole edycji”, „E-mail, pole edycji”' },
+    {
+      "situation": "Przejście przez pola",
+      "readers": [
+        [
+          "NVDA i TalkBack",
+          "„Imię wyświetlane w profilu, pole edycji”, „Miasto, pole edycji”, „E-mail, pole edycji”"
+        ],
+        [
+          "VoiceOver",
+          "„Imię wyświetlane w profilu, edycja tekstu”, „Miasto, edycja tekstu”, „E-mail, e-mail”"
+        ]
+      ]
+    }
   ]);
 });
 
