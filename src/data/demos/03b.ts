@@ -40,8 +40,6 @@ export const steps: TestStep[] = [
       '**{en:VoiceOver} (macOS):** przejdź Tabem przez pola formularza i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać pól formularza.',
       '**{en:VoiceOver} (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Pola formularza«, a potem przesuwaj palcem w górę lub w dół.',
       '**{en:TalkBack}:** przesuwaj palcem przez pola. Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.',
-      // PO, 2026-12-03: reading controls, names from Google's TalkBack help (pl).
-      '**{en:TalkBack}:** zmień elementy sterowania czytaniem na »Elementy sterujące« (przesuń 3 palcami w górę lub w dół albo 1 palcem w górę, a potem w dół), a potem przesuwaj palcem w dół lub w górę. Zanotuj, czy pola formularza da się odróżnić.',
     ],
   },
 ];

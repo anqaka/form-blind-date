@@ -71,7 +71,7 @@ test('readings from the PO tests (2026-12-03): one box, NVDA and TalkBack togeth
 test('„Co sprawdzić”: mouse, keyboard, screen reader (no tools; VoiceOver on macOS and iPhone, D-071); the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
   expect(steps).not.toContain('Narzędzia:');
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA + F7', 'listę elementów (VO + U)', 'pokrętło i wybierz pozycję »Pola formularza«', 'elementy sterowania czytaniem na »Elementy sterujące«']) {
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA + F7', 'listę elementów (VO + U)', 'pokrętło i wybierz pozycję »Pola formularza«']) {
     expect(steps).toContain(text);
   }
   // D-071: on macOS VO + U is the list of elements, never „pokrętło”.
