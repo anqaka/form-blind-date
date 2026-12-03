@@ -313,8 +313,9 @@ Ta sama lista na obu stronach.
 |---|---|---|
 | NVDA | „Jak wolisz się kontaktować?, grupa, przycisk opcji, nieoznaczony, 1 z 3, przycisk opcji, oznaczony, 2 z 3…” | „Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…” |
 | VoiceOver | „Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…” | „Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…” |
+| TalkBack | Niezaznaczono. W grupie opcji 1 z 3. Przycisk opcji. Jak wolisz się kontaktować? | Niezaznaczono. W grupie opcji 1 z 3. Telefon. Przycisk opcji. Jak wolisz się kontaktować? |
 
-> 🔧 Notatka dla zespołu: prawdziwe odczyty z testów PO (2026-12-01), słowa bez zmian („nieoznaczony”, „oznaczony”, „zaznaczone”). Pierwsza opcja nie jest wybrana, druga zostaje wybrana po przejściu strzałką. Brak wiersza TalkBack (do uzupełnienia, sekcja 9).
+> 🔧 Notatka dla zespołu: prawdziwe odczyty z testów PO (2026-12-01; TalkBack 2026-12-03), słowa bez zmian („nieoznaczony”, „oznaczony”, „zaznaczone”). Pierwsza opcja nie jest wybrana, druga zostaje wybrana po przejściu strzałką. Brak wiersza TalkBack (do uzupełnienia, sekcja 9).
 
 ### 6.6 Werdykt
 - 🚩 **Czerwona flaga:** opcja do wyboru nie ma etykiety.
