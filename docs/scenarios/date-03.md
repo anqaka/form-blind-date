@@ -9,7 +9,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 >
 > **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 >
-> **Odpowiedzi PO (2026-12-03):** krok ze skanerem w 3A: tak; „Powiązane”: 2.5.3 i 1.1.1; pusty formularz i brak wyboru: jak w randce 1; teksty 3F bez zmian na razie; krytyczność 3B: decyzja po budowie (5.6).
+> **Odpowiedzi PO (2026-12-03):** krok ze skanerem w 3A: tak; „Powiązane”: 2.5.3 i 1.1.1 (później 2.5.3 usunięty, sekcja 2.1); pusty formularz i brak wyboru: jak w randce 1; teksty 3F bez zmian na razie; krytyczność 3B: decyzja po budowie (5.6).
 >
 > **Zmiany PO po testach (2026-12-03):** nowa skala „Jak ocenić?” (D-070, P-15); 3A: trzecia etykieta „Czego Ci brakowało?” i 🚩; 3C: etykieta „Oceń kolację”; kroki {en:VoiceOver} w 3B i 3E (lista elementów na macOS, pokrętło na iPhonie, D-071); odczyty 3A–3E z testów PO. Miejsca oznaczone „(propozycja)” czekają jeszcze na decyzję PO (sekcja 10).
 
@@ -25,7 +25,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 | Kandydat | Pan Ankieta |
 | Kontekst | Pan Ankieta po randce przysyła ankietę „Jak było?” |
 | Obszar wytycznych | Etykiety i instrukcje są zrozumiałe i jasno informują o danych, które użytkownik ma wprowadzić |
-| KS | 3.3.2 Etykiety lub instrukcje (A), 2.4.6 Nagłówki i etykiety (AA). Powiązane: 2.5.3 Etykieta w nazwie (A), 1.1.1 Treść nietekstowa (A) |
+| KS | 3.3.2 Etykiety lub instrukcje (A), 2.4.6 Nagłówki i etykiety (AA). Powiązane: 1.1.1 Treść nietekstowa (A) |
 | Narzędzia | skanery dostępności, drzewo dostępności w {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome (D-021, D-047) |
 | Liczba mikro-scen | 6 testów (3A–3F), każdy jako para: wersja do testu i wersja poprawiona (12 stron demo) |
 
@@ -42,9 +42,9 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 - **Kontekst:** ankieta po randce („Jak było?”)
 - **Obszar:** Etykiety i instrukcje są zrozumiałe
 - **Kryteria sukcesu:** 3.3.2 Etykiety lub instrukcje (A), 2.4.6 Nagłówki i etykiety (AA)
-  - Powiązane: 2.5.3 Etykieta w nazwie (A), 1.1.1 Treść nietekstowa (A)
+  - Powiązane: 1.1.1 Treść nietekstowa (A)
 
-🔧 Notatka dla zespołu: „Powiązane” to dodatkowy punkt na liście KS karty, nie osobna linia (D-067). KS pomocnicze z metadanych: 2.5.3 dotyczy 3F (nazwa dostępna zgodna z widocznym tekstem), 1.1.1 dotyczy 3F (tekst alternatywny ikony). Nazwy z tłumaczenia irdpl (D-045), sprawdzone 2026-12-03 (kotwice `tresc-nietekstowa`, `etykieta-w-nazwie`).
+🔧 Notatka dla zespołu: „Powiązane” to dodatkowy punkt na liście KS karty, nie osobna linia (D-067). KS pomocniczy: 1.1.1 dotyczy 3F (tekst alternatywny ikony) i jest wymieniony w werdykcie 3F. **KS 2.5.3 Etykieta w nazwie usunięty (PO, 2026-12-03)** razem z technikami G208 i G211: żaden test go nie narusza (w 3F zła wersja ma etykietę-obrazek, a nie tekst, więc 2.5.3 jej nie dotyczy; w 3D i 3E nazwa zawiera widoczny tekst). Nazwa z tłumaczenia irdpl (D-045), sprawdzona 2026-12-03 (kotwica `tresc-nietekstowa`).
 
 ### 2.2 Scena
 
@@ -103,12 +103,10 @@ Nagłówek karty: „Test 3A: Pole 1, Pole 2” (tak samo 3B–3F). Pytanie: „
 
 - **KS 3.3.2 Etykiety lub instrukcje (A):** https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
 - **KS 2.4.6 Nagłówki i etykiety (AA):** https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html
-- **Powiązane:** KS 2.5.3 Etykieta w nazwie (A): https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html, KS 1.1.1 Treść nietekstowa (A): https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
+- **Powiązane:** KS 1.1.1 Treść nietekstowa (A): https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
 - **Techniki:**
   - G131: opisowe etykiety
   - H44: element `label` powiązany z kontrolką formularza
-  - G208: tekst widocznej etykiety jako część nazwy dostępnej
-  - G211: nazwa dostępna zgodna z widoczną etykietą
 - **Zestawy testowe:** NVDA + Chrome (Windows), {en:VoiceOver} + Chrome (macOS), {en:TalkBack} + Chrome (Android)
 
 ---
@@ -480,9 +478,9 @@ Ta sama lista na obu stronach.
 🔧 Notatka dla zespołu: oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa” pola w drzewie dostępności: „ikona”. Wersja poprawiona: „Nazwa” pola: „E-mail na kolejne zaproszenie”, ikona ukryta. Wcześniej był to wiersz „DevTools” w tabeli odczytów.
 
 ### 9.6 Werdykt
-- 🟡 **Żółta flaga:** pole ma nazwę, ale nic ona nie mówi. Sama ikona też nie wystarcza, żeby wiedzieć, co wpisać.
+- 🚩 **Czerwona flaga:** pole ma nazwę „ikona”, która nie mówi, czego dotyczy pole ani jakie dane wpisać. Sama koperta też tego nie wyjaśnia. Narusza też KS 1.1.1 Treść nietekstowa: tekst alternatywny ikony nie opisuje, do czego służy.
 
-🔧 Notatka dla zespołu: przypadek, gdy ikona nie ma żadnego tekstu alternatywnego, to brak etykiety, czyli randka 1 (🚩 czerwona flaga). Tu nazwa jest, tylko bezużyteczna, stąd 🟡 żółta flaga.
+🔧 Notatka dla zespołu: wcześniej 🟡 żółta flaga („nazwa jest, tylko bezużyteczna”). Zmiana PO po testach (2026-12-03): z nazwy „ikona” nie da się zrozumieć, czego dotyczy pole ani jakie dane podać, więc według nowej skali (D-070, P-15) to 🚩. KS 1.1.1 w werdykcie jak KS 1.4.1 w 8A (D-067).
 
 **Komentarz Ally:** „Koperta może znaczyć e-mail, list miłosny albo rachunek za prąd. Lepiej powiedzieć wprost, o co chodzi.”
 
@@ -494,7 +492,7 @@ Ta sama lista na obu stronach.
 
 ## 10. Do uzupełnienia
 
-**Odpowiedzi PO (2026-12-03):** krok ze skanerem w 3A: tak; „Powiązane”: 2.5.3 i 1.1.1 (także w „Ściądze”); pusty formularz i brak wyboru: jak w randce 1; teksty 3F: na razie bez zmian.
+**Odpowiedzi PO (2026-12-03):** krok ze skanerem w 3A: tak; „Powiązane”: 1.1.1 (także w „Ściądze”; 2.5.3 usunięty po testach); pusty formularz i brak wyboru: jak w randce 1; teksty 3F: na razie bez zmian.
 
 **Do decyzji PO po budowie:**
 - [x] **Krytyczność 3B:** 🚩 czerwona flaga (PO, 2026-12-03; D-072, poprawka P-13).
