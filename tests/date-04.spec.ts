@@ -77,6 +77,14 @@ for (const [id, , flag] of TESTS) {
   });
 }
 
+test('4B verdict names KS 2.5.3 (PO, after the tests)', async ({ page }) => {
+  await page.goto('/dates/04');
+  await page.locator('#ally-4b summary').click();
+  await expect(page.locator('#ally-4b li')).toContainText(
+    'osoba sterująca głosem nie może wywołać pola po nazwie. Narusza też KS 2.5.3 Etykieta w nazwie: nazwa w kodzie nie zawiera widocznej etykiety »E-mail«.',
+  );
+});
+
 test('4D verdict: the question is not linked to the group (PO, after the tests)', async ({ page }) => {
   await page.goto('/dates/04');
   await page.locator('#ally-4d summary').click();
