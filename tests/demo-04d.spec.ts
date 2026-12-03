@@ -71,10 +71,27 @@ test('axe: nothing in the corrected version', async ({ page }) => {
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings (not verified yet): one text for every screen reader, „Bez pytania.” only on the test version', async ({ page }) => {
-  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Przejście do pierwszej opcji', text: '„Rano, przycisk opcji, niezaznaczony, 1 z 3”. Bez pytania.' }]);
+test('readings (PO tests, 2026-12-03, D-068): one text on the test version, reader lines on the corrected one', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Przejście do pierwszej opcji",
+      "text": "„Rano, przycisk opcji, niezaznaczony, 1 z 3”. Bez pytania."
+    }
+  ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Przejście do pierwszej opcji', text: '„Kiedy najchętniej się umawiasz?, grupa. Rano, przycisk opcji, niezaznaczony, 1 z 3”' },
+    {
+      "situation": "Przejście do pierwszej opcji",
+      "readers": [
+        [
+          "NVDA",
+          "„Kiedy najchętniej się umawiasz?, grupa. Rano, przycisk opcji, niezaznaczony, 1 z 3”"
+        ],
+        [
+          "VoiceOver i TalkBack",
+          "„Rano, przycisk opcji, niezaznaczony, 1 z 3, Kiedy najchętniej się umawiasz?, grupa”"
+        ]
+      ]
+    }
   ]);
 });
 

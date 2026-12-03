@@ -76,6 +76,14 @@ for (const [id, , flag] of TESTS) {
   });
 }
 
+test('4D verdict: the question is not linked to the group (PO, after the tests)', async ({ page }) => {
+  await page.goto('/dates/04');
+  await page.locator('#ally-4d summary').click();
+  await expect(page.locator('#ally-4d li')).toHaveText(
+    /Żółta flaga \(Znaczący\):\s*przyciski opcji nie są poprawnie zgrupowane, bo pytanie nie jest powiązane z grupą w kodzie\. Opcje działają, ale użytkownik czytnika nie słyszy pytania, na które odpowiada\. Może je znaleźć, czytając tekst nad opcjami, albo zgadywać, że chodzi właśnie o to pytanie\./,
+  );
+});
+
 test('cheat sheet: WebAIM link in English, related 2.5.3', async ({ page }) => {
   await page.goto('/dates/04');
   const link = page.getByRole('link', { name: /WebAIM, „Accessible Form Controls”/ });
