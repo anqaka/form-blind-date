@@ -19,7 +19,7 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
 
   test(`${path}: sending with something typed says „Ankieta wysłana…”, focus stays on the button`, async ({ page }) => {
     await page.goto(path);
-    await page.locator('#inne').fill('Do zobaczenia!');
+    await page.locator('#brakowalo').fill('Do zobaczenia!');
     const button = page.getByRole('button', { name: 'Wyślij ankietę' });
     await button.click();
     await expect(page.getByRole('status')).toHaveText(SENT);
@@ -42,21 +42,21 @@ test('test version: the bug (4.2): labels „Pole 1”, „Pole 2”, „Wpisz t
   await page.goto(TEST);
   await expect(page.locator('#podobalo')).toHaveAccessibleName('Pole 1');
   await expect(page.locator('#poprawic')).toHaveAccessibleName('Pole 2');
-  await expect(page.locator('#inne')).toHaveAccessibleName('Wpisz tutaj');
-  for (const id of ['podobalo', 'poprawic', 'inne']) await expect(page.locator(`label[for="${id}"]`)).toBeVisible();
+  await expect(page.locator('#brakowalo')).toHaveAccessibleName('Wpisz tutaj');
+  for (const id of ['podobalo', 'poprawic', 'brakowalo']) await expect(page.locator(`label[for="${id}"]`)).toBeVisible();
 });
 
 test('corrected version (4.3): descriptive labels', async ({ page }) => {
   await page.goto(FIXED);
   await expect(page.locator('#podobalo')).toHaveAccessibleName('Co najbardziej Ci się podobało?');
   await expect(page.locator('#poprawic')).toHaveAccessibleName('Co mogę poprawić następnym razem?');
-  await expect(page.locator('#inne')).toHaveAccessibleName('Coś jeszcze? (opcjonalnie)');
+  await expect(page.locator('#brakowalo')).toHaveAccessibleName('Czego Ci brakowało?');
 });
 
 test('only one bug: with the test labels, the corrected page is the test page („Zasady dem” 1 and 2)', async ({ page }) => {
   const test_ = await mainHtml(page, TEST);
   const fixed = await mainHtml(page, FIXED, (main) => {
-    const labels: Record<string, string> = { podobalo: 'Pole 1', poprawic: 'Pole 2', inne: 'Wpisz tutaj' };
+    const labels: Record<string, string> = { podobalo: 'Pole 1', poprawic: 'Pole 2', brakowalo: 'Wpisz tutaj' };
     for (const [id, text] of Object.entries(labels)) main.querySelector(`label[for="${id}"] span`)!.textContent = text;
   });
   expect(fixed).toBe(test_);
@@ -67,14 +67,25 @@ test('axe: the scanner finds nothing in either version (the lesson of 3A)', asyn
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings: one box, the same text for every screen reader (not verified yet)', async ({ page }) => {
+test('readings from the PO tests (2026-12-03): one box, a line per screen reader', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Przejście przez pola', text: '„Pole 1, pole edycji, wiele wierszy”, „Pole 2, pole edycji, wiele wierszy”, „Wpisz tutaj, pole edycji”' },
+    {
+      situation: 'Przejście przez pola',
+      readers: [
+        ['NVDA', '„Pole 1, pole edycji, wielowierszowe”, „Pole 2, pole edycji, wielowierszowe”, „Wpisz tutaj, pole edycji”'],
+        ['VoiceOver', '„Pole 1, obszar wprowadzania tekstu”, „Pole 2, obszar wprowadzania tekstu”, „Wpisz tutaj, edycja tekstu”'],
+        ['TalkBack', '„Pole 1, pole edycji”, „Pole 2, pole edycji”, „Wpisz tutaj, pole edycji”'],
+      ],
+    },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
       situation: 'Przejście przez pola',
-      text: '„Co najbardziej Ci się podobało?, pole edycji, wiele wierszy”, „Co mogę poprawić następnym razem?, …”, „Coś jeszcze? (opcjonalnie), pole edycji”',
+      readers: [
+        ['NVDA', '„Co najbardziej Ci się podobało?, pole edycji, wielowierszowe”, „Co mogę poprawić następnym razem?, pole edycji, wielowierszowe”, „Czego Ci brakowało?, pole edycji”'],
+        ['VoiceOver', '„Co najbardziej Ci się podobało?, obszar wprowadzania tekstu”, „Co mogę poprawić następnym razem?, obszar wprowadzania tekstu”, „Czego Ci brakowało?, edycja tekstu”'],
+        ['TalkBack', '„Co najbardziej Ci się podobało?, pole edycji”, „Co mogę poprawić następnym razem?, pole edycji”, „Czego Ci brakowało?, pole edycji”'],
+      ],
     },
   ]);
 });

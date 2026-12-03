@@ -40,5 +40,6 @@ export const surveyTexts = {
 export const feedbackFields = (version: 'test' | 'fixed'): SurveyField[] => [
   { name: 'podobalo', label: version === 'test' ? 'Pole 1' : 'Co najbardziej Ci się podobało?', type: 'textarea', rows: 3 },
   { name: 'poprawic', label: version === 'test' ? 'Pole 2' : 'Co mogę poprawić następnym razem?', type: 'textarea', rows: 3 },
-  { name: 'inne', label: version === 'test' ? 'Wpisz tutaj' : 'Coś jeszcze? (opcjonalnie)', type: 'text' },
+  // PO, 2026-12-03: no „(opcjonalnie)”, because no field is marked as required.
+  { name: 'brakowalo', label: version === 'test' ? 'Wpisz tutaj' : 'Czego Ci brakowało?', type: 'text' },
 ];

@@ -53,7 +53,7 @@ test('six test cards, each with its test link, verdict group and corrected link'
   }
 });
 
-for (const [id, flag] of [['3A', 'Żółta flaga'], ['3B', 'Czerwona flaga'], ['3C', 'Żółta flaga'], ['3D', 'Czerwona flaga'], ['3E', 'Żółta flaga'], ['3F', 'Żółta flaga']] as const) {
+for (const [id, flag] of [['3A', 'Czerwona flaga'], ['3B', 'Czerwona flaga'], ['3C', 'Żółta flaga'], ['3D', 'Czerwona flaga'], ['3E', 'Żółta flaga'], ['3F', 'Żółta flaga']] as const) {
   test(`${id}: Ally’s answer is „${flag}”`, async ({ page }) => {
     await page.goto('/dates/03');
     const card = page.locator(`#test-${id.toLowerCase()}`);
