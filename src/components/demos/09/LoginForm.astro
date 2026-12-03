@@ -1,0 +1,159 @@
+---
+/**
+ * Date 9, test 9F „Nie zdradza sekretów” (docs/scenarios/date-09.md, section 9): a login form that
+ * deliberately does not say how to fix the password (the 3.3.3 exception). One version only.
+ *
+ * 1. „Zaloguj się” with an empty field (D-075): under each empty field „Podaj swój adres e-mail.” /
+ *    „Podaj hasło.” (icon, „Błąd:”, aria-invalid, aria-describedby, as in 3.2), focus on the first
+ *    empty field. The general message is not shown then.
+ * 2. Both fields filled, wrong data: „Nieprawidłowy e-mail lub hasło.” above the form, linked with both
+ *    fields (aria-describedby), both fields aria-invalid="true", focus on „E-mail”. The same message
+ *    for a wrong e-mail and a wrong password. It stays until the next „Zaloguj się”.
+ * 3. Correct data (from „Twoja notatka”): the status region says „Zalogowano. …”, focus stays on the button.
+ * 4. Typing into a field with „Podaj …” removes that error once the field is not empty.
+ * 5. „Nie pamiętasz hasła?” is a disclosure button styled as a link (it neither opens nor moves
+ *    anything): aria-expanded, shows a sentence right under it, focus stays on it.
+ * Nothing leaves the browser.
+ */
+import Icon from '../../Icon.astro';
+import { buttonClass } from '../../buttonStyle';
+import { login as t, passwordToggle } from '../../../data/demos/09-account';
+
+const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+---
+
+<div data-demo-09-login class="flex flex-col gap-6">
+  <!-- The general error is inserted here, above the form. -->
+  <div data-login-error-slot class="empty:hidden"></div>
+
+  <form data-form novalidate class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1" data-field="email">
+      <label for="email">{t.emailLabel}</label>
+      <div class="flex flex-wrap items-center gap-2" data-input-row>
+        <input id="email" name="email" type="email" autocomplete="username" spellcheck="false" class={inputClass} />
+      </div>
+    </div>
+    <div class="flex flex-col gap-1" data-field="haslo">
+      <label for="haslo">{t.passwordLabel}</label>
+      <div class="flex flex-wrap items-center gap-2" data-input-row>
+        <input id="haslo" name="haslo" type="password" autocomplete="current-password" class={inputClass} />
+        <button type="button" data-password-toggle="haslo" class={buttonClass}>{passwordToggle.show}</button>
+      </div>
+    </div>
+    <p>
+      <button type="submit" class={buttonClass}>{t.button}</button>
+    </p>
+    <div>
+      <button
+        type="button"
+        data-forgot
+        aria-expanded="false"
+        aria-controls="forgot-text"
+        class="inline-flex min-h-11 cursor-pointer items-center text-link underline decoration-1 underline-offset-[0.2em] hover:text-link-hover hover:decoration-2"
+      >
+        {t.forgot}
+      </button>
+      <p id="forgot-text" data-forgot-text hidden>{t.forgotText}</p>
+    </div>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+
+  <template data-error-icon><Icon name="circle-alert" /></template>
+</div>
+
+<script>
+  import { login, loginCorrect } from '../../../data/demos/09-account';
+  import { announce, clearRegion } from '../../../scripts/announce';
+  import { initPasswordToggles } from '../../../scripts/passwordToggle';
+  import { createErrorElement, setErrorText, setDescribedBy } from '../../../scripts/errorText';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-09-login]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const errorIcon = root.querySelector<HTMLTemplateElement>('[data-error-icon]')!;
+    const generalSlot = root.querySelector<HTMLElement>('[data-login-error-slot]')!;
+    const fields = [
+      { input: form.querySelector<HTMLInputElement>('#email')!, empty: login.emailEmpty },
+      { input: form.querySelector<HTMLInputElement>('#haslo')!, empty: login.passwordEmpty },
+    ];
+    const GENERAL_ID = 'login-error';
+
+    initPasswordToggles(root);
+
+    const fieldErrorId = (input: HTMLInputElement) => `${input.id}-error`;
+    const isEmpty = (input: HTMLInputElement) => input.value.trim() === '';
+
+    const markInvalid = (input: HTMLInputElement, describedBy: string) => {
+      input.classList.replace('border-border', 'border-error');
+      input.setAttribute('aria-invalid', 'true');
+      setDescribedBy(input, [describedBy]);
+    };
+
+    const markValid = (input: HTMLInputElement) => {
+      input.classList.replace('border-error', 'border-border');
+      input.removeAttribute('aria-invalid');
+      setDescribedBy(input, []);
+    };
+
+    const showFieldError = (input: HTMLInputElement, message: string) => {
+      const id = fieldErrorId(input);
+      let error = root.querySelector<HTMLElement>(`#${id}`);
+      if (!error) {
+        error = createErrorElement(id, errorIcon);
+        input.closest('[data-input-row]')!.after(error);
+      }
+      setErrorText(error, message);
+      markInvalid(input, id);
+    };
+
+    const clearFieldError = (input: HTMLInputElement) => {
+      root.querySelector(`#${fieldErrorId(input)}`)?.remove();
+      markValid(input);
+    };
+
+    const clearGeneral = () => generalSlot.replaceChildren();
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearGeneral();
+      const empty = fields.filter((f) => isEmpty(f.input));
+      if (empty.length > 0) {
+        clearRegion(status);
+        for (const f of fields) {
+          if (isEmpty(f.input)) showFieldError(f.input, f.empty);
+          else clearFieldError(f.input);
+        }
+        empty[0].input.focus();
+        return;
+      }
+      fields.forEach((f) => clearFieldError(f.input));
+      if (loginCorrect(fields[0].input.value, fields[1].input.value)) {
+        announce(status, [login.success]);
+        return;
+      }
+      clearRegion(status);
+      const general = createErrorElement(GENERAL_ID, errorIcon);
+      setErrorText(general, login.wrong);
+      generalSlot.append(general);
+      fields.forEach((f) => markInvalid(f.input, GENERAL_ID));
+      fields[0].input.focus();
+    });
+
+    for (const f of fields) {
+      f.input.addEventListener('input', () => {
+        if (root.querySelector(`#${fieldErrorId(f.input)}`) && !isEmpty(f.input)) clearFieldError(f.input);
+      });
+    }
+
+    const forgot = root.querySelector<HTMLButtonElement>('[data-forgot]')!;
+    const forgotText = root.querySelector<HTMLElement>('[data-forgot-text]')!;
+    forgot.addEventListener('click', () => {
+      const open = forgot.getAttribute('aria-expanded') !== 'true';
+      forgot.setAttribute('aria-expanded', String(open));
+      forgotText.hidden = !open;
+    });
+  }
+</script>
