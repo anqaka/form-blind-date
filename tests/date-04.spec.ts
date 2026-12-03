@@ -11,7 +11,7 @@ const TESTS = [
   ['4D', 'Każdy sobie', 'Żółta flaga'],
   ['4E', 'Gwiazdki dla ozdoby', 'Żółta flaga'],
   ['4F', 'Grafik bez podpisów', 'Czerwona flaga'],
-  ['4G', 'Echo', 'Do przegadania'],
+  ['4G', 'Echo', null],
 ] as const;
 
 test('h1 with „Catfishing” in English, candidate card with three criteria and „Powiązane: 2.5.3” (D-067)', async ({ page }) => {
@@ -67,6 +67,7 @@ test('seven test cards, each with its test link, verdict group and corrected lin
 });
 
 for (const [id, , flag] of TESTS) {
+  if (!flag) continue;
   test(`${id}: Ally’s answer is „${flag}”`, async ({ page }) => {
     await page.goto('/dates/04');
     const card = page.locator(`#test-${id.toLowerCase()}`);
@@ -83,6 +84,33 @@ test('4D verdict: the question is not linked to the group (PO, after the tests)'
     /Żółta flaga \(Znaczący\):\s*przyciski opcji nie są poprawnie zgrupowane, bo pytanie nie jest powiązane z grupą w kodzie\. Opcje działają, ale użytkownik czytnika nie słyszy pytania, na które odpowiada\. Może je znaleźć, czytając tekst nad opcjami, albo zgadywać, że chodzi właśnie o to pytanie\./,
   );
 });
+
+test('4G verdicts per platform: Windows green, one „Do przegadania” for macOS and Android, a box on why', async ({ page }) => {
+  await page.goto('/dates/04');
+  await page.locator('#ally-4g summary').click();
+  const items = page.locator('#ally-4g li');
+  await expect(items).toHaveCount(2);
+  await expect(items.nth(0)).toContainText('Zielona flaga: Windows (NVDA + Chrome)NVDA nie powtarza opisu, który brzmi tak samo jak nazwa pola, więc etykieta jest odczytywana tylko raz.');
+  await expect(items.nth(1)).toContainText(
+    'Do przegadania (Marginalny): macOS (VoiceOver + Chrome) i Android (TalkBack + Chrome)Etykieta jest odczytywana kilka razy: VoiceOver mówi »e-mail« trzy razy, TalkBack dwa.',
+  );
+  await expect(page.locator('#ally-4g')).toContainText(
+    'Zielona flaga dla NVDA nie znaczy, że kod jest w porządku. Pole nadal ma zbędne powiązanie opisu z etykietą, tylko NVDA je pomija. Dlatego nie oceniamy kodu po jednym czytniku.',
+  );
+});
+
+for (const [flag, message] of [
+  ['Zielona flaga', 'Zgadza się z werdyktem Ally dla: Windows (NVDA + Chrome). Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
+  ['Do przegadania', 'Zgadza się z werdyktem Ally dla: macOS (VoiceOver + Chrome), Android (TalkBack + Chrome). Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
+  ['Czerwona flaga', 'Ally widzi to inaczej. Zobacz werdykty dla poszczególnych platform poniżej.'],
+] as const) {
+  test(`4G: ${flag} compared with Ally's per-platform verdicts (D-058)`, async ({ page }) => {
+    await page.goto('/dates/04');
+    await page.getByRole('group', { name: 'Twój werdykt: test 4G' }).getByRole('radio', { name: flag }).check();
+    await page.locator('#test-4g [data-compare]').click();
+    await expect(page.locator('#test-4g [data-compare-status]')).toHaveText(message);
+  });
+}
 
 test('cheat sheet: WebAIM link in English, related 2.5.3', async ({ page }) => {
   await page.goto('/dates/04');

@@ -49,9 +49,45 @@ test('axe: nothing in either version', async ({ page }) => {
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings (not verified yet): one text for every screen reader', async ({ page }) => {
-  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Pole „E-mail”', text: '„E-mail, pole edycji, E-mail”' }]);
-  expect(await readingBoxes(page, FIXED)).toEqual([{ situation: 'Pole „E-mail”', text: '„E-mail, pole edycji”' }]);
+test('readings (PO tests, 2026-12-03, D-068): one line per screen reader; NVDA reads the label once in both versions', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Pole „E-mail”",
+      "readers": [
+        [
+          "NVDA",
+          "„E-mail, pole edycji”"
+        ],
+        [
+          "VoiceOver",
+          "„E-mail, e-mail, e-mail”"
+        ],
+        [
+          "TalkBack",
+          "„E-mail, pole edycji, e-mail”"
+        ]
+      ]
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Pole „E-mail”",
+      "readers": [
+        [
+          "NVDA",
+          "„E-mail, pole edycji”"
+        ],
+        [
+          "VoiceOver",
+          "„E-mail, e-mail”"
+        ],
+        [
+          "TalkBack",
+          "„E-mail, pole edycji”"
+        ]
+      ]
+    }
+  ]);
 });
 
 test('„Co sprawdzić”: tools first, then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
