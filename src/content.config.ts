@@ -42,7 +42,7 @@ const step = z.union([text, z.object({ text, substeps: z.array(text).min(1) })])
  * - why-different: „Dlaczego różne werdykty?” (D-016)
  * - auditor: „Z życia audytora” (date 7)
  * - ally: „**Ally:** „…”” (text includes the quotation marks)
- * - note: a box with its own title (date 12, 12D)
+ * - note: a box with its own title (date 12, 12D), or without a title (date 9, 9F: the box at the verdict)
  * `link` attaches it to one demo link of the scene (date 7: next to stage 2 of 7A).
  */
 const callout = z
@@ -52,7 +52,6 @@ const callout = z
     text,
     link: z.string().optional(),
   })
-  .refine((c) => c.kind !== 'note' || c.title, { message: 'a "note" callout needs a title' })
   .refine((c) => c.kind !== 'ally' || !c.title, { message: 'an "ally" callout has no title' });
 
 const callouts = z.array(callout).default([]);

@@ -3,7 +3,7 @@
  * A box next to a scene, a verdict or "Jak sprawdzić?", or Ally's line.
  * - why-different: „Dlaczego różne werdykty?” (D-016)
  * - auditor: „Z życia audytora”
- * - note: a box with its own title
+ * - note: a box with its own title, or a plain box without one (date 9, 9F)
  * - ally: "Ally: „…”" as a paragraph, no box (text includes the quotation marks)
  */
 import InlineText from './InlineText.astro';
@@ -29,7 +29,7 @@ const DEFAULT_TITLES: Partial<Record<CalloutData['kind'], string>> = {
 const { callout, headingLevel } = Astro.props;
 const Heading = `h${headingLevel}` as 'h3' | 'h4' | 'h5';
 const title = callout.title ?? DEFAULT_TITLES[callout.kind];
-if (callout.kind !== 'ally' && !title) {
+if (callout.kind !== 'ally' && callout.kind !== 'note' && !title) {
   throw new Error(`Callout "${callout.kind}" needs a title: ${callout.text}`);
 }
 ---
@@ -41,7 +41,7 @@ if (callout.kind !== 'ally' && !title) {
     </p>
   ) : (
     <div class="rounded-lg border border-border p-4">
-      <Heading class="mb-1 text-lg">{title}</Heading>
+      {title && <Heading class="mb-1 text-lg">{title}</Heading>}
       <p>
         <InlineText text={callout.text} />
       </p>

@@ -1,0 +1,32 @@
+---
+/**
+ * „Twoja notatka” (D-015): fictional data for a demo, clearly marked as such, easy to select and copy.
+ * Used by date 9 (9F) and later date 12. Texts come from the scenario (date-09.md 3.3, date-12.md 3.2).
+ * The heading is an h2: the box stands in a demo page, right under the h1's content.
+ */
+interface Props {
+  items: { label: string; value: string }[];
+  /** An extra sentence under the data (date 12, 12D). */
+  extra?: string;
+}
+
+const { items, extra } = Astro.props;
+---
+
+<section aria-labelledby="note-box-heading" data-note-box class="rounded-lg border-2 border-dashed border-border bg-surface p-4">
+  <h2 id="note-box-heading" class="mb-2 text-xl">Twoja notatka</h2>
+  <p>Dane do demo, fikcyjne. Możesz je zaznaczyć i skopiować.</p>
+  <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+    {
+      items.map((item) => (
+        <>
+          <dt class="font-semibold">{item.label}:</dt>
+          <dd>
+            <code class="break-all select-all">{item.value}</code>
+          </dd>
+        </>
+      ))
+    }
+  </dl>
+  {extra && <p class="mt-2">{extra}</p>}
+</section>
