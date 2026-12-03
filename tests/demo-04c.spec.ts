@@ -57,9 +57,45 @@ test('axe: nothing in either version', async ({ page }) => {
   expect(await axeRuleIds(page, FIXED)).toEqual([]);
 });
 
-test('readings (not verified yet): one text for every screen reader', async ({ page }) => {
-  expect(await readingBoxes(page, TEST)).toEqual([{ situation: 'Wejście w pole', text: '„O mnie, pole edycji, wiele wierszy”' }]);
-  expect(await readingBoxes(page, FIXED)).toEqual([{ situation: 'Wejście w pole', text: `„O mnie, pole edycji, wiele wierszy. ${HINT}”` }]);
+test('readings (PO tests, 2026-12-03, D-068): one line per screen reader', async ({ page }) => {
+  expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      "situation": "Wejście w pole",
+      "readers": [
+        [
+          "NVDA",
+          "„O mnie, pole edycji, wielowierszowe”"
+        ],
+        [
+          "VoiceOver",
+          "„O mnie, obszar wprowadzania tekstu”"
+        ],
+        [
+          "TalkBack",
+          "„O mnie, pole edycji”"
+        ]
+      ]
+    }
+  ]);
+  expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      "situation": "Wejście w pole",
+      "readers": [
+        [
+          "NVDA",
+          "„O mnie, pole edycji, wielowierszowe. Napisz co najmniej 50 znaków. Nie podawaj numeru telefonu ani adresu.”"
+        ],
+        [
+          "VoiceOver",
+          "„O mnie, Napisz co najmniej 50 znaków. Nie podawaj numeru telefonu ani adresu. Obszar wprowadzania tekstu”"
+        ],
+        [
+          "TalkBack",
+          "„O mnie, pole edycji. Napisz co najmniej 50 znaków. Nie podawaj numeru telefonu ani adresu.”"
+        ]
+      ]
+    }
+  ]);
 });
 
 test('„Co sprawdzić”: tools first, then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
