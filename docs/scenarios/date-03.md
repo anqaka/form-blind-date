@@ -245,7 +245,7 @@ Ta sama lista na obu stronach.
    4. **TalkBack:** przesuwaj palcem przez pola. Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.
    5. **TalkBack:** zmień elementy sterowania czytaniem na »Elementy sterujące« (przesuń 3 palcami w górę lub w dół albo 1 palcem w górę, a potem w dół), a potem przesuwaj palcem w dół lub w górę. Zanotuj, czy pola formularza da się odróżnić.
 
-🔧 Notatka dla zespołu: drugi krok {en:TalkBack} na prośbę PO (2026-12-03). Nazwy „elementy sterowania czytaniem” i „Elementy sterujące” oraz gesty z pomocy Google: https://support.google.com/accessibility/android/answer/6007066?hl=pl (strona po polsku zawiera tłumaczenie maszynowe; nazwy mogą się różnić w zależności od wersji Androida). Kierunek „w dół” = następny element, jak przy innych elementach sterowania czytaniem na tej stronie. PO potwierdziła na telefonie, że pozycja »Elementy sterujące« jest dostępna (2026-12-03).
+🔧 Notatka dla zespołu: drugi krok {en:TalkBack} na prośbę PO (2026-12-03). Nazwy „elementy sterowania czytaniem” i „Elementy sterujące” oraz gesty z pomocy Google: https://support.google.com/accessibility/android/answer/6007066?hl=pl (strona po polsku zawiera tłumaczenie maszynowe; nazwy mogą się różnić w zależności od wersji Androida). Kierunek „w dół” = następny element, jak przy innych elementach sterowania czytaniem na tej stronie. Potwierdzone przez PO na telefonie: pozycja »Elementy sterujące« jest dostępna (2026-12-03).
 
 ### 5.5 Oczekiwany wynik
 
