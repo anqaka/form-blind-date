@@ -1,7 +1,7 @@
 # Scenariusz: Randka 9, „Mówi, co możesz poprawić”
 
-Status: **PACZKA B, do akceptacji PO** · Transkrypcje: **niezweryfikowane (≈)**
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050 · Poprawka wytycznych: P-03 (w przeglądzie PO)
+Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-075 i zaakceptowany przez PO do budowy (2026-12-04)** · Odczyty: **niezweryfikowane** (tekst scenariusza, bez „≈”, D-061; do zastąpienia po testach PO, D-063)
+Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075 · Poprawka wytycznych: P-03 (przyjęta, D-075)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -19,13 +19,13 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 | Kandydatka | Pani Hasło |
 | Kontekst | Pani Hasło zakłada Wam wspólne konto w aplikacji „Kalendarz randek” |
 | Obszar wytycznych | Sugestie korekty błędów |
-| KS | 3.3.3 Sugestie korekty błędów (AA). Pomocniczo: 3.3.1 Identyfikacja błędu (A), 1.4.13 Treść spod kursora lub fokusu (AA) |
+| KS | 3.3.3 Sugestie korekty błędów (AA). Powiązane (D-067): 3.3.1 Identyfikacja błędu (A), 1.4.13 Treść spod kursora lub fokusu (AA) |
 | Narzędzia | drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome |
 | Liczba mikro-scen | 6 testów: 9A–9E jako pary (wersja do testu i wersja poprawiona), 9F jako pojedynczy test (tylko wersja do testu) |
 
 🔧 Notatka dla zespołu: granica z randką 8. Tam sprawdzamy, **czy błąd jest wskazany i opisany** (które pole, co jest nie tak). Tutaj błąd jest zawsze wskazany i opisany, a sprawdzamy, **czy komunikat mówi, jak go poprawić**. Dlatego we wszystkich wersjach (także złych) pole z błędem jest oznaczone (`aria-invalid`), a komunikat stoi przy polu. Wyjątkiem jest 9D, gdzie celowym błędem jest właśnie brak powiązania sugestii z polem.
 
-🔧 Notatka dla zespołu: zmiana kontekstu względem opisu z czatu. „Ustawianie hasła” stało się zakładaniem wspólnego konta, żeby w jednej randce zmieściły się hasło, data, kod, telefon, liczba gości i logowanie.
+🔧 Notatka dla zespołu: zmiana kontekstu względem opisu z czatu. „Ustawianie hasła” stało się zakładaniem wspólnego konta, żeby w jednej randce zmieściły się hasło, data, kod, telefon, liczba gości i logowanie. PO potwierdził nowy kontekst (2026-12-04); lista randek i `product.md` też go używają.
 
 ---
 
@@ -36,6 +36,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 - **Kontekst:** wspólne konto w aplikacji „Kalendarz randek”
 - **Obszar:** Sugestie korekty błędów
 - **Kryterium sukcesu:** 3.3.3 Sugestie korekty błędów (AA)
+- **Powiązane:** 3.3.1 Identyfikacja błędu (A), 1.4.13 Treść spod kursora lub fokusu (AA)
 
 ### 2.2 Scena
 
@@ -84,11 +85,11 @@ Nagłówek karty: „Test 9A: Za słabe” (tak samo 9B–9F). Pytanie: „Twój
 
 ### 2.6 Jak ocenić? (skala dla obszaru)
 
-- 🚩 **Czerwona flaga:** sugestia jest błędna albo wprowadza w błąd. Brakuje informacji, jak poprawić dane (ocena subiektywna).
-- 🟡 **Żółta flaga:** brakuje informacji, jak poprawić dane (ocena subiektywna), pojawia się tylko ogólny komunikat. Sugestia nie jest powiązana z polem przez `aria-describedby`.
+- 🚩 **Czerwona flaga:** sugestia jest błędna lub wprowadza w błąd.
+- 🟡 **Żółta flaga:** brakuje informacji, jak poprawić dane, pojawia się tylko ogólny komunikat. Sugestia nie jest powiązana z polem.
 - 💬 **Do przegadania:** sugestie są, ale można je ulepszyć.
 
-🔧 Notatka dla zespołu: oryginalne brzmienie wytycznych. Według poprawki P-03 (w przeglądzie PO) zdanie „Brakuje informacji, jak poprawić dane” zostaje tylko w żółtej fladze. Werdykty testów w tej randce są już zgodne z P-03: sam ogólny komunikat (9A) to 🟡 żółta flaga, a 🚩 czerwona flaga tylko dla sugestii błędnej (9B).
+🔧 Notatka dla zespołu: skala według przyjętej poprawki P-03 (D-075). Zdanie „Brakuje informacji, jak poprawić dane” jest tylko w żółtej fladze. Sam ogólny komunikat (9A) to 🟡 żółta flaga, a 🚩 czerwona flaga tylko dla sugestii błędnej (9B).
 
 ### 2.7 Ściąga
 
@@ -129,6 +130,20 @@ Jak w randce 1 (`date-01.md`, 3.1), z numerem randki 9:
 
 Treść komunikatu błędu to jedyna różnica między wersjami (w 9D: powiązanie, w 9C: miejsce sugestii).
 
+5. **Puste pole** to nie wartość „nieprawidłowa”, tylko brak wymaganych danych (decyzja PO, 2026-12-04, D-075). Dostaje własny komunikat z 3.4, **identyczny w obu wersjach**, bo to nie badana cecha. Zachowanie jak w punkcie 2 (ikona, „Błąd:”, `aria-invalid`, fokus na polu; w złej wersji 9D też bez `aria-describedby`). Pole z samymi spacjami traktujemy jak puste. Gdy po pierwszym wysłaniu ktoś opróżni pole, komunikat zmienia się na komunikat pustego pola.
+6. Ikona błędu: Lucide `circle-alert`, kolor tekstu błędu i ramki z tokenu `--color-error`, jak w randce 8 (D-065).
+
+### 3.4 Komunikaty dla pustego pola (obie wersje)
+
+| Test | Komunikat |
+|---|---|
+| 9A | „Podaj hasło.” |
+| 9B | „Podaj datę rocznicy.” |
+| 9C | „Podaj kod zaproszenia.” |
+| 9D | „Podaj numer telefonu.” |
+| 9E | „Podaj liczbę gości.” |
+| 9F | pod każdym pustym polem: „Podaj swój adres e-mail.” / „Podaj hasło.” (szczegóły w 9.1) |
+
 ### 3.3 Ramka „Twoja notatka” (9F)
 Komponent `NoteBox` jak w randce 12: „Dane do demo, fikcyjne. Możesz je zaznaczyć i skopiować.” E-mail: `ola.test@example.com`, hasło: `Rower-Plaza-42`.
 
@@ -142,7 +157,7 @@ Komponent `NoteBox` jak w randce 12: „Dane do demo, fikcyjne. Możesz je zazna
 - `h1`: „Załóż wspólne konto”
 - Kontekst (obie wersje): „Pani Hasło prosi o hasło do Waszego wspólnego kalendarza.”
 - Pole `type="password"` z etykietą **„Hasło do kalendarza”** i `autocomplete="new-password"`, pod etykietą instrukcja (powiązana przez `aria-describedby`, w obu wersjach): **„Co najmniej 8 znaków, w tym cyfra i wielka litera.”**
-- Przycisk przełączający **„Pokaż hasło”** (`aria-pressed`, tekst zmienia się na „Ukryj hasło”).
+- Przycisk **„Pokaż hasło”** (`type="button"`, bez `aria-pressed`): po naciśnięciu pole pokazuje hasło, a tekst przycisku zmienia się na „Ukryj hasło” (i z powrotem). Fokus zostaje na przycisku (decyzja PO, 2026-12-04).
 - Przycisk **„Załóż konto”**. Sukces: „Konto założone. Pani Hasło jest pod wrażeniem.”
 - Reguła: co najmniej 8 znaków, co najmniej jedna cyfra, co najmniej jedna wielka litera.
 
@@ -166,11 +181,11 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać.
    3. **TalkBack:** wpisz „rower1” na klawiaturze ekranowej, stuknij dwukrotnie „Załóż konto” i zanotuj, co TalkBack ogłasza.
 
-### 4.5 Oczekiwany wynik (≈)
+### 4.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po wysłaniu „rower1” | ≈ „Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe.” | ≈ „Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.” |
+| Po wysłaniu „rower1” | „Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe.” | „Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.” |
 
 ### 4.6 Werdykt
 - 🟡 **Żółta flaga:** pojawia się tylko ogólny komunikat, który nie mówi, co poprawić.
@@ -192,7 +207,7 @@ Ta sama lista na obu stronach.
 ### 5.1 Wspólne elementy
 - `h1`: „Wasza rocznica”
 - Kontekst (obie wersje): „Pani Hasło zapisuje datę Waszej rocznicy.”
-- Pole tekstowe z etykietą **„Data rocznicy”**, `inputmode="numeric"`, pod etykietą instrukcja (powiązana, w obu wersjach): **„Format: DD.MM.RRRR”**.
+- Pole tekstowe z etykietą **„Data rocznicy”**, **bez `inputmode`** (klawiatura numeryczna na telefonie nie zawsze ma kropkę; decyzja PO, 2026-12-04), pod etykietą instrukcja (powiązana, w obu wersjach): **„Format: DD.MM.RRRR”**.
 - Przycisk **„Zapisz datę”**. Sukces: „Zapisano: [data]. Pani Hasło już kupuje kwiaty.”
 - Reguła: dokładnie DD.MM.RRRR (dwie cyfry, kropka, dwie cyfry, kropka, cztery cyfry), bez sprawdzania, czy data istnieje.
 
@@ -216,12 +231,12 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** to samo. Zanotuj, czy instrukcja i komunikat mówią to samo.
    3. **TalkBack:** to samo na klawiaturze ekranowej.
 
-### 5.5 Oczekiwany wynik (≈)
+### 5.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po „14 lutego” | ≈ „Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie MM/DD/RRRR, np. 02/14/2027.” | ≈ „Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie DD.MM.RRRR, np. 14.02.2027.” |
-| Po wpisaniu daty według komunikatu | ≈ ten sam błąd jeszcze raz | ≈ „Zapisano: 14.02.2027. Pani Hasło już kupuje kwiaty.” |
+| Po „14 lutego” | „Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie MM/DD/RRRR, np. 02/14/2027.” | „Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie DD.MM.RRRR, np. 14.02.2027.” |
+| Po wpisaniu daty według komunikatu | ten sam błąd jeszcze raz | „Zapisano: 14.02.2027. Pani Hasło już kupuje kwiaty.” |
 
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** sugestia jest błędna i wprowadza w błąd. Kto jej posłucha, nadal nie wypełni formularza.
@@ -265,16 +280,20 @@ Ta sama lista na obu stronach.
 3. **Czytnik ekranu:**
    1. **NVDA:** wpisz „123”, wyślij i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.
    2. **VoiceOver:** to samo. Zanotuj, czy słychać, jaki kod jest poprawny.
-   3. **TalkBack:** to samo. Spróbuj też dotknąć ikony „i” i zanotuj, co się stało.
+   3. **TalkBack:** to samo. Jeśli przy komunikacie jest coś jeszcze, spróbuj tego dotknąć i zanotuj, co się stało.
 
-### 6.5 Oczekiwany wynik (≈)
+🔧 Notatka dla zespołu: krok TalkBack nie nazywa ikony „i”, bo lista jest ta sama na obu wersjach, a wersja poprawiona nie ma ikony (D-044; brzmienie zatwierdzone przez PO, 2026-12-04).
+
+### 6.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po „123” | ≈ „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod.” Wskazówka pojawia się tylko po najechaniu myszą na ikonę | ≈ „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.” |
+| Po „123” | „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod.” Wskazówka pojawia się tylko po najechaniu myszą na ikonę | „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.” |
 | Ikona „i” | klawiaturą nie da się do niej dotrzeć. Na telefonie dotknięcie zwykle nie pokazuje dymku | brak ikony |
 
-🔧 Notatka dla zespołu: platformy wierszy: „Ikona »i«” bez jednej platformy. Do sprawdzenia w pilocie, jak czytniki odczytują `title` obrazka (część może go odczytać jako opis).
+🔧 Notatka dla zespołu: na stronie dema wiersz „Ikona »i«” tylko w wersji do testu (w wersji poprawionej ikony nie ma). Do sprawdzenia w testach PO, jak czytniki odczytują `title` obrazka (część może go odczytać jako opis) i czy do opisu pola dochodzi „Więcej informacji” (ikona jest w komunikacie wskazywanym przez `aria-describedby`).
+
+🔧 Notatka dla zespołu (budowa): ikona to `<span role="img" aria-label="Więcej informacji" title="…">` z ikoną Lucide `info` w środku (ukrytą przed czytnikiem), bez `tabindex`. Dzięki temu kolor ikony idzie za tokenami i trybem ciemnym.
 
 ### 6.6 Werdykt
 - 🟡 **Żółta flaga:** wskazówka istnieje, ale jest schowana w dymku, do którego nie dotrze klawiatura ani telefon, więc dla wielu osób brakuje informacji, jak poprawić kod.
@@ -308,23 +327,26 @@ Ta sama lista na obu stronach.
 
 Ta sama lista na obu stronach.
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. W DevTools (panel Accessibility) sprawdź „Opis” pola z błędem.
+2. **Mysz:**
    1. Wpisz „600 100” i kliknij „Zapisz numer”. Czy wizualnie widać różnicę między wersjami?
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** wpisz „600 100” i wyślij. Zanotuj, co słychać, gdy fokus wraca na pole. Potem przejdź Tabem dalej i z powrotem (Shift + Tab).
    2. **VoiceOver:** to samo. Zanotuj, co słychać.
    3. **TalkBack:** to samo. Zanotuj, co TalkBack ogłasza.
-4. **Narzędzia:**
-   1. W DevTools sprawdź „Opis” pola z błędem.
 
-### 7.5 Oczekiwany wynik (≈)
+🔧 Notatka dla zespołu: grupa „Narzędzia” na początku (D-055), krok z nazwą panelu jak w randce 1 (D-059).
+
+### 7.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Fokus na polu po błędzie | ≈ „Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100”. Bez sugestii | ≈ „Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100. Błąd: Numer musi mieć 9 cyfr, np. 600100200.” |
-| DevTools | „Opis” pusty | „Opis”: treść komunikatu |
+| Fokus na polu po błędzie | „Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100”. Bez sugestii | „Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100. Błąd: Numer musi mieć 9 cyfr, np. 600100200.” |
+
+🔧 Notatka dla zespołu: wynik w DevTools (nie trafia do „Co mówi czytnik ekranu”, D-055): zła wersja: „Opis” pusty; dobra wersja: „Opis”: treść komunikatu.
 
 ### 7.6 Werdykt
 - 🟡 **Żółta flaga:** sugerowana poprawka nie jest powiązana z polem, więc użytkownik czytnika słyszy, że pole jest nieprawidłowe, ale nie słyszy, jak to naprawić.
@@ -344,7 +366,7 @@ Ta sama lista na obu stronach.
 - `h1`: „Przyjęcie rocznicowe”
 - Kontekst (obie wersje): „Pani Hasło rezerwuje salę na przyjęcie z okazji rocznicy.”
 - Pole tekstowe z etykietą **„Liczba gości”**, `inputmode="numeric"`.
-- Przycisk **„Zarezerwuj salę”**. Sukces: „Sala zarezerwowana dla [liczba] gości.”
+- Przycisk **„Zarezerwuj salę”**. Sukces: „Sala zarezerwowana dla [liczba] gości.”, a dla 1: „Sala zarezerwowana dla 1 gościa.” (decyzja PO, 2026-12-04).
 - Reguła: liczba całkowita od 1 do 12.
 
 ### 8.2 Zła wersja (`/demo/09/9e`)
@@ -366,11 +388,11 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** to samo. Zanotuj, jak VoiceOver odczytuje „[1;12]”.
    3. **TalkBack:** to samo.
 
-### 8.5 Oczekiwany wynik (≈)
+### 8.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po „20” | ≈ „Liczba gości, pole edycji, nieprawidłowe. Błąd: Błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.” (zależnie od ustawień interpunkcji czytnika) | ≈ „Liczba gości, pole edycji, nieprawidłowe. Błąd: Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.” |
+| Po „20” | „Liczba gości, pole edycji, nieprawidłowe. Błąd: Błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.” (zależnie od ustawień interpunkcji czytnika) | „Liczba gości, pole edycji, nieprawidłowe. Błąd: Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.” |
 
 ### 8.6 Werdykt
 - 💬 **Do przegadania:** sugestia jest poprawna i powiązana z polem, ale napisana żargonem, więc nie każdy ją zrozumie.
@@ -393,7 +415,8 @@ Ta sama lista na obu stronach.
 - Kontekst: „Pani Hasło pilnuje Waszego kalendarza. Spróbuj się zalogować.”
 - Ramka „Twoja notatka” (3.3).
 - Pola: **„E-mail”** (`type="email"`, `autocomplete="username"`), **„Hasło”** (`type="password"`, `autocomplete="current-password"`), przycisk „Pokaż hasło” (jak w 9A), przycisk **„Zaloguj się”**, link **„Nie pamiętasz hasła?”** (pokazuje krótki tekst na tej samej stronie: „W prawdziwym serwisie na Twój e-mail przyszedłby teraz link do ustawienia nowego hasła.”).
-- Błędne dane: komunikat nad formularzem, powiązany z oboma polami (`aria-describedby`), oba pola z `aria-invalid="true"`, fokus na polu „E-mail”: **„Nieprawidłowy e-mail lub hasło.”** Komunikat celowo nie mówi, które pole jest złe ani jakie jest hasło.
+- Puste pola (decyzja PO, 2026-12-04): pod każdym pustym polem komunikat jak w 3.2 (ikona, „Błąd:”, `aria-invalid`, `aria-describedby`): **„Podaj swój adres e-mail.”** / **„Podaj hasło.”**, fokus na pierwszym pustym polu. Ogólny komunikat poniżej pojawia się dopiero wtedy, gdy oba pola są wypełnione. Informacja, że pole jest puste, nie zdradza niczego, co pomogłoby się włamać.
+- Błędne dane (oba pola wypełnione): komunikat nad formularzem, powiązany z oboma polami (`aria-describedby`), oba pola z `aria-invalid="true"`, fokus na polu „E-mail”: **„Nieprawidłowy e-mail lub hasło.”** Komunikat celowo nie mówi, które pole jest złe ani jakie jest hasło. Ikona i „Błąd:” jak w 3.2.
 - Poprawne dane: region statusu „Zalogowano. Witaj w Waszym kalendarzu!”, fokus zostaje na przycisku.
 
 🔧 Notatka dla zespołu: „Nie pamiętasz hasła?” to przycisk rozwijający (`aria-expanded`), wystylowany jak link, bo niczego nie otwiera ani nie przenosi.
@@ -410,8 +433,10 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** to samo.
    3. **TalkBack:** to samo.
 
-### 9.3 Oczekiwany wynik (≈)
-- ≈ „E-mail, pole edycji, nieprawidłowe, ola.test@example.com. Nieprawidłowy e-mail lub hasło.”
+### 9.3 Oczekiwany wynik
+- „E-mail, pole edycji, nieprawidłowe, ola.test@example.com. Błąd: Nieprawidłowy e-mail lub hasło.”
+
+🔧 Notatka dla zespołu: „Błąd:” dopisane do odczytu, bo komunikat ma ten sam początek w `sr-only` co w 3.2 (2026-12-04). Do weryfikacji w testach PO.
 - Komunikat nie mówi, czy błąd jest w e-mailu, czy w haśle, ani jakie jest hasło.
 
 ### 9.4 Werdykt
@@ -434,4 +459,5 @@ Ta sama lista na obu stronach.
 - [ ] jak czytniki odczytują `title` ikony w 9C (czy w ogóle),
 - [ ] jak czytniki odczytują nawiasy i średnik w 9E przy domyślnych ustawieniach interpunkcji,
 - [ ] czy dopisek „Błąd:” w `sr-only` nie dubluje się z „nieprawidłowe” w odczycie (wspólne z randką 8),
-- [ ] decyzja PO o P-03.
+- [x] decyzja PO o P-03 (przyjęta, D-075),
+- [ ] czy w 9C do opisu pola dochodzi „Więcej informacji” z ikony.

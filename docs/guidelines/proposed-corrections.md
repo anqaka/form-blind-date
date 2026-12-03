@@ -3,13 +3,13 @@
 Status: **PROPONOWANE**, czekają na akceptację PO (decyzja O-003).
 Oryginał wytycznych: `forms-audit.md` (bez zmian).
 
-Do czasu akceptacji strona korzysta z oryginalnych opisów. Wyjątki: poprawka P-01, którą obejmuje decyzja D-013, i przyjęte poprawki P-10 (D-053), P-11 i P-12 (D-065), P-13 (D-072), P-14 (D-062), P-15 (D-070) i P-16 (D-073).
+Do czasu akceptacji strona korzysta z oryginalnych opisów. Wyjątki: poprawka P-01, którą obejmuje decyzja D-013, i przyjęte poprawki P-10 (D-053), P-11 i P-12 (D-065), P-13 (D-072), P-14 (D-062), P-15 (D-070), P-16 (D-073) i P-03 (D-075).
 
 | ID | Sekcja | Problem | Proponowana poprawka | Dotyczy randki |
 |---|---|---|---|---|
 | P-01 | Walidacja dynamiczna i powiadomienie o zmianach | Przypisane tylko KS 4.1.2. Większość opisanych sytuacji (liczba wyników, komunikat sukcesu, komunikat walidacji bez przenoszenia fokusa) to KS 4.1.3 Komunikaty o stanie (AA). | Dopisać **4.1.3 (AA)** i regułę: „Informacja o zmianie bez przenoszenia fokusa → 4.1.3. Zmiana stanu kontrolki (np. nieprawidłowe, rozwinięte) → 4.1.2. Przeniesienie fokusa → zarządzanie fokusem.” (D-013) | 7 |
 | P-02 | Określenie pożądanej wartości | Krytyczność „Marginalny: – (??)”. | „Marginalny: tokeny autocomplete są poprawne, ale niekompletne (np. brak tokenu na polu mniej istotnym dla użytkownika).” Ewentualnie „nie dotyczy”. | 5 |
-| P-03 | Sugestie korekty błędów | Krytyczny i Znaczący mają ten sam opis („Brakuje informacji, jak poprawić dane”). | Krytyczny: „Sugestia jest błędna lub wprowadza w błąd.” Znaczący: „Brakuje informacji, jak poprawić dane, pojawia się tylko ogólny komunikat. Sugestia nie jest powiązana z polem.” | 9 |
+| P-03 | Sugestie korekty błędów | Krytyczny i Znaczący mają ten sam opis („Brakuje informacji, jak poprawić dane”). | Krytyczny: „Sugestia jest błędna lub wprowadza w błąd.” Znaczący: „Brakuje informacji, jak poprawić dane, pojawia się tylko ogólny komunikat. Sugestia nie jest powiązana z polem.” **Przyjęta: D-075** (randka 9, skala „Jak ocenić?”). | 9 |
 | P-04 | Sugestie korekty błędów, techniki WCAG | „Wykorzystanie atrybutu »aria-alertdialog«”. Taki atrybut nie istnieje. | „Wykorzystanie roli `role="alertdialog"` do identyfikacji błędów.” | 9 |
 | P-05 | Zapobieganie błędom prawnym i finansowym | W opisie Znaczącego zbędne „Podsumowując:” (ślad tłumaczenia). | Usunąć „Podsumowując:”. | 10 |
 | P-06 | Dostępne uwierzytelnianie | Krytyczny: „W ramach procesu uwierzytelniania przeprowadzany jest test poznawczy.” Tak sformułowane, obejmuje każde logowanie hasłem. | „…przeprowadzany jest test poznawczy **bez żadnej alternatywy ani mechanizmu pomocniczego**.” | 12 |
