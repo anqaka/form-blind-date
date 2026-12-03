@@ -76,12 +76,11 @@ test('3A and 3D: „Z życia audytora” boxes; 3A has the scanner „?” butto
   await expect(d).toContainText('Błąd widać dopiero na ekranie. Patrz też na ekran.');
 });
 
-test('navigation: previous date 2, next date 4 „Wkrótce”; date 3 card has „Przejdź do randki 3” on / and /dates (D-056)', async ({ page }) => {
+test('navigation: previous date 2, next date 4; date 3 card has „Przejdź do randki 3” on / and /dates (D-056)', async ({ page }) => {
   await page.goto('/dates/03');
   const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
   await expect(nav.getByRole('link', { name: /Poprzednia randka/ })).toHaveAttribute('href', '/dates/02');
-  await expect(nav).toContainText('Wkrótce');
-  await expect(nav.locator('a[href="/dates/04"]')).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: /Następna randka/ })).toHaveAttribute('href', '/dates/04');
   for (const path of ['/', '/dates']) {
     await page.goto(path);
     await expect(page.getByRole('link', { name: 'Przejdź do randki 3', exact: true })).toHaveAttribute('href', '/dates/03');

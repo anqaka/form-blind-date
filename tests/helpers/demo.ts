@@ -129,3 +129,24 @@ export const expectDemoLinks = async (page: Page, date: number, id: string, cand
   await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', test);
   await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
 };
+
+/**
+ * Date 4 (scenario 3.2): both versions of a test look the same on screen. Compares screenshots of
+ * the demo itself ([data-demo-04]: the form and its status region; the frame around it differs by
+ * design), in light and dark mode. `act` runs on both pages before the screenshot (e.g. a failed
+ * save in 4E), so messages must look the same too. Focus is moved away first, so no focus ring.
+ */
+export const expectSameLook = async (page: Page, test: string, fixed: string, act?: (page: Page) => Promise<void>) => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    const shots: Buffer[] = [];
+    for (const path of [test, fixed]) {
+      await page.goto(path);
+      if (act) await act(page);
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.mouse.move(0, 0);
+      shots.push(await page.locator('[data-demo-04]').screenshot({ animations: 'disabled' }));
+    }
+    expect(shots[0].equals(shots[1]), `${test} and ${fixed} look different (${colorScheme})`).toBe(true);
+  }
+};

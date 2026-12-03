@@ -1,0 +1,148 @@
+---
+/**
+ * Date 4, form „Twój profil” (docs/scenarios/date-04.md, 3.3), shared by tests 4A, 4B, 4E and 4G,
+ * so the two versions of a test cannot drift apart. Both versions look the same on screen (3.2):
+ * each prop changes code only. Plain DOM, own validation, no framework.
+ *
+ * - `linked` (default true): labels are <label for>. `false` (4A, test version): the same text in
+ *   a <div> above the field, not linked in any way (no for, aria-labelledby or aria-label).
+ * - `emailAriaLabel` (4B, test version): aria-label on „E-mail” that overrides the visible label.
+ * - `emailEcho` (4G, test version): aria-describedby on „E-mail” pointing to its own label.
+ * - `obligatory` (4E): „visual” puts „ *” in the obligatory labels, the note „* oznacza pole
+ *   obowiązkowe” above the form and the checks of 8.1; „aria” (4E, corrected version) adds
+ *   aria-required="true" to the obligatory fields. No `required`: no browser bubbles (8.3).
+ *
+ * Every label has an id (`imie-label`…) in every version, so 4G only adds the aria-describedby.
+ *
+ * Saving is intercepted, nothing leaves the browser. Without `obligatory`: an empty form (every
+ * field empty after trimming spaces) says „Pusto? Napisz choć kilka słów.”, otherwise „Profil
+ * zapisany…”, in the status region under the button; focus stays on the button; no field is
+ * checked on its own (3.3).
+ *
+ * With `obligatory` (8.1, the pattern of date 8): after „Zapisz profil” with an empty obligatory
+ * field, an error text with a warning icon (aria-hidden, a visually hidden „Błąd:” first) appears
+ * under the field, the field gets the error border, aria-invalid="true" and aria-describedby
+ * pointing to the error, and focus moves to the first field with an error. After the first try,
+ * an error goes away as soon as its field is not empty. On page load no field has aria-invalid.
+ */
+import Icon from '../../Icon.astro';
+import { profileFields, profileTexts as t } from '../../../data/demos/04-profile';
+
+interface Props {
+  linked?: boolean;
+  emailAriaLabel?: string;
+  emailEcho?: boolean;
+  obligatory?: 'visual' | 'aria';
+}
+
+const { linked = true, emailAriaLabel, emailEcho = false, obligatory } = Astro.props;
+const Label = linked ? 'label' : 'div';
+const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+---
+
+<div data-demo-04 data-demo-04-profile data-obligatory={obligatory} class="flex flex-col gap-6">
+  <form data-form novalidate class="flex flex-col gap-4">
+    {obligatory && <p>{t.requiredNote}</p>}
+    {
+      profileFields.map((f) => (
+        <div class="flex flex-col gap-1">
+          <Label id={`${f.name}-label`} for={linked ? f.name : undefined} class="self-start">
+            {obligatory && f.obligatory ? `${f.label} *` : f.label}
+          </Label>
+          <input
+            id={f.name}
+            name={f.name}
+            type={f.type}
+            autocomplete={f.autocomplete}
+            aria-label={f.name === 'email' ? emailAriaLabel : undefined}
+            aria-describedby={f.name === 'email' && emailEcho ? 'email-label' : undefined}
+            aria-required={obligatory === 'aria' && f.obligatory ? 'true' : undefined}
+            data-obligatory={obligatory && f.obligatory ? '' : undefined}
+            class={inputClass}
+          />
+        </div>
+      ))
+    }
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {t.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+
+  <!-- The warning icon for error texts (4E), cloned by the script. -->
+  {obligatory && <template data-error-icon><Icon name="circle-alert" /></template>}
+</div>
+
+<script>
+  import { profileTexts } from '../../../data/demos/04-profile';
+  import { announce, clearRegion } from '../../../scripts/announce';
+
+  document.querySelectorAll<HTMLElement>('[data-demo-04-profile]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const inputs = [...form.querySelectorAll<HTMLInputElement>('input')];
+    const empty = (input: HTMLInputElement) => input.value.trim() === '';
+
+    if (!root.dataset.obligatory) {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        announce(status, [inputs.every(empty) ? profileTexts.empty : profileTexts.saved]);
+      });
+      return;
+    }
+
+    // 4E (8.1): the checks of date 8, identical in both versions.
+    const obligatory = inputs.filter((i) => i.dataset.obligatory !== undefined);
+    const iconTemplate = root.querySelector<HTMLTemplateElement>('[data-error-icon]')!;
+    let submitted = false;
+
+    const showError = (input: HTMLInputElement) => {
+      if (document.getElementById(`${input.id}-error`)) return;
+      input.classList.replace('border-border', 'border-error');
+      const error = document.createElement('p');
+      error.id = `${input.id}-error`;
+      error.className = 'flex items-start gap-2 font-semibold text-error';
+      const icon = iconTemplate.content.firstElementChild!.cloneNode(true) as SVGElement;
+      icon.classList.add('size-5', 'mt-0.5', 'shrink-0');
+      const text = document.createElement('span');
+      const prefix = document.createElement('span');
+      prefix.className = 'sr-only';
+      prefix.textContent = profileTexts.errorPrefix;
+      text.append(prefix, ` ${profileTexts.requiredError}`);
+      error.append(icon, text);
+      input.after(error);
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', error.id);
+    };
+
+    const clearError = (input: HTMLInputElement) => {
+      input.classList.replace('border-error', 'border-border');
+      document.getElementById(`${input.id}-error`)?.remove();
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submitted = true;
+      const wrong = obligatory.filter(empty);
+      obligatory.forEach((input) => (wrong.includes(input) ? showError(input) : clearError(input)));
+      if (wrong.length === 0) return announce(status, [profileTexts.saved]);
+      clearRegion(status);
+      wrong[0].focus();
+    });
+
+    for (const input of obligatory) {
+      input.addEventListener('input', () => {
+        if (submitted && !empty(input)) clearError(input);
+      });
+    }
+  });
+</script>
