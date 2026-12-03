@@ -81,31 +81,21 @@ test('axe: the test version fails only on labels, the corrected version passes',
 test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      "readers": [
-        [
-          "NVDA",
-          "„Jak wolisz się kontaktować?, grupa, przycisk opcji, nieoznaczony, 1 z 3, przycisk opcji, oznaczony, 2 z 3…”"
-        ],
-        [
-          "VoiceOver",
-          "„Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…”"
-        ]
-      ]
-    }
+      readers: [
+        ['NVDA', '„Jak wolisz się kontaktować?, grupa, przycisk opcji, nieoznaczony, 1 z 3, przycisk opcji, oznaczony, 2 z 3…”'],
+        ['VoiceOver', '„Przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, zaznaczone, przycisk opcji, 2 z 3…”'],
+        ['TalkBack', 'Niezaznaczono. W grupie opcji 1 z 3. Przycisk opcji. Jak wolisz się kontaktować?'],
+      ],
+    },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      "readers": [
-        [
-          "NVDA",
-          "„Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…”"
-        ],
-        [
-          "VoiceOver",
-          "„Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…”"
-        ]
-      ]
-    }
+      readers: [
+        ['NVDA', '„Jak wolisz się kontaktować?, grupa, Telefon, przycisk opcji, nieoznaczony, 1 z 3, E-mail, przycisk opcji, oznaczony, 2 z 3…”'],
+        ['VoiceOver', '„Telefon, przycisk opcji, 1 z 3, Jak wolisz się kontaktować?, grupa, E-mail, zaznaczone, przycisk opcji, 2 z 3…”'],
+        ['TalkBack', 'Niezaznaczono. W grupie opcji 1 z 3. Telefon. Przycisk opcji. Jak wolisz się kontaktować?'],
+      ],
+    },
   ]);
 });
 
