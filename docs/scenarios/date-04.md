@@ -1,7 +1,7 @@
 # Scenariusz: Randka 4, „Catfishing”
 
-Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-072 (2026-12-03), do akceptacji PO** · Odczyty: **niezweryfikowane** (bez „≈”, D-061; do zastąpienia odczytami z testów PO, D-063)
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-062, D-063, D-065, D-066, D-067, D-068, D-069 · Poprawki wytycznych: brak (skala w oryginalnym brzmieniu, O-003)
+Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-073 i zaakceptowany przez PO do budowy (2026-12-03)** · Odczyty: **niezweryfikowane** (bez „≈”, D-061; do zastąpienia odczytami z testów PO, D-063)
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-062, D-063, D-065, D-066, D-067, D-068, D-069, D-073 · Poprawki wytycznych: P-16 (skala, D-073)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -9,7 +9,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 >
 > **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 >
-> **Odpowiedzi PO (2026-12-03):** „Powiązane: 2.5.3” w karcie: tak; pusty formularz i brak wyboru: jak w randkach 1 i 3; kontekst „profil w aplikacji randkowej”: tak; „input_23” bez `lang="en"`; 4C: bez sprawdzania długości opisu (decyzja PO, po zmianie zdania); skala „Jak ocenić?”: oryginalne brzmienie, z notatką o P-13.
+> **Odpowiedzi PO (2026-12-03):** „Powiązane: 2.5.3” w karcie: tak; pusty formularz i brak wyboru: jak w randkach 1 i 3; kontekst „profil w aplikacji randkowej”: tak; „input_23” bez `lang="en"`; 4C: bez sprawdzania długości opisu (decyzja PO, po zmianie zdania); skala „Jak ocenić?”: nieunikalne etykiety jak w randce 3 (D-073, P-16); pozostałe propozycje z sekcji 11 przyjęte bez zmian; PO poprawił też kilka tekstów („Jak sprawdzić?” 1 i 3, krok sterowania głosem w 4B).
 >
 > **Propozycje do akceptacji:** miejsca oznaczone **„(propozycja)”** dopisał Claude Code przy aktualizacji do obowiązujących decyzji. Wchodzą do budowy dopiero po akceptacji PO (lista w sekcji 11).
 
@@ -80,12 +80,12 @@ Nagłówek karty: „Test 4A: Podpis tylko na zdjęciu” (tak samo 4B–4G). Py
 
 > 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048). Przy „skanery dostępności” (tu i w punkcie 1) przycisk „?” z podpowiedzią (D-055), jak w randkach 1 i 3.
 
-1. **Skaner dostępności:** sprawdź, czy nie zgłasza błędów typu „Elementy formularza muszą mieć etykiety”, „Pola wprowadzania danych muszą mieć nazwy dostępne”, „Elementy select muszą mieć nazwy dostępne”.
+1. **Skaner dostępności:** sprawdź, czy nie zgłasza błędów dotyczących pól formularzy.
 2. **Etykieta wizualna a etykieta w kodzie.** Dla każdego pola sprawdź, czy:
    1. jest widoczna etykieta,
    2. jest powiązana w kodzie przez `<label for>`, `aria-labelledby` albo `aria-label`,
    3. przy `aria-labelledby` wskazany tekst jest zgodny z widoczną etykietą albo ją zawiera.
-3. **Drzewo dostępności w {en:DevTools}:** kliknij każde pole i sprawdź, czy „Nazwa” jest sensowna i niepusta.
+3. **Drzewo dostępności w {en:DevTools}:** kliknij każde pole i sprawdź, czy „Nazwa” nie jest pusta i czy jest sensowna.
 4. **Ukryte etykiety:** jeśli etykiety nie widać, sprawdź, czy jest w kodzie (`aria-label`, `aria-labelledby`) i czy jest zrozumiała.
 5. **Grupy:** grupy przycisków opcji i pól wyboru mają nazwę (`legend` w `fieldset` albo `role="group"` z `aria-labelledby` lub `aria-label`).
 6. **Formularze w tabeli:** komórki z polami są powiązane z nagłówkami kolumn i wierszy (`scope="col"` i `scope="row"` albo `id` i `headers`).
@@ -95,13 +95,11 @@ Nagłówek karty: „Test 4A: Podpis tylko na zdjęciu” (tak samo 4B–4G). Py
 
 ### 2.6 Jak ocenić? (skala dla obszaru)
 
-- 🚩 **Czerwona flaga:** brak etykiety, etykieta podana wyłącznie wizualnie, etykieta w kodzie różni się od widocznej albo etykieta nie jest unikalna.
-- 🟡 **Żółta flaga:** przyciski opcji i pola wyboru nie są poprawnie zgrupowane (choć działają), brakuje informacji o polach obowiązkowych, instrukcje nie są powiązane z polami albo etykieta (nie placeholder) znika przy interakcji.
+- 🚩 **Czerwona flaga:** brak etykiety, etykieta podana wyłącznie wizualnie, etykieta w kodzie różni się od widocznej albo etykieta nie jest unikalna i nie jest możliwa do zrozumienia nawet z kontekstu.
+- 🟡 **Żółta flaga:** przyciski opcji i pola wyboru nie są poprawnie zgrupowane (choć działają), brakuje informacji o polach obowiązkowych, instrukcje nie są powiązane z polami, etykieta nie jest unikalna, ale pola da się odróżnić z kontekstu, albo etykieta (nie placeholder) przestaje być widoczna przy interakcji.
 - 💬 **Do przegadania:** etykieta jest odczytywana dwa razy, nie wszystkie instrukcje są dostępne dla technologii wspomagających albo powiązania są niepełne, ale częściowo zrozumiałe i pomocne.
 
-🔧 Notatka dla zespołu: oryginalne brzmienie wytycznych (O-003), żadna przyjęta poprawka nie dotyczy tego obszaru (decyzja PO, 2026-12-03). Nazwy krytyczności w nawiasach strona dodaje sama, jak w innych randkach. Werdykty 4A–4G zgadzają się ze skalą: 4A „wyłącznie wizualnie”, 4B „różni się od widocznej”, 4F „brak etykiety” (🚩); 4C instrukcje, 4D grupy, 4E pola obowiązkowe (🟡); 4G „odczytywana dwa razy” (💬).
-
-🔧 Notatka dla zespołu: **różnica względem P-13 (D-072).** W tym obszarze wytyczne mówią „etykieta nie jest unikalna” = Krytyczny, bez wyjątków. Dla obszaru randki 3 PO przyjął regułę: 🚩, jeśli pól nie da się odróżnić z kontekstu, 🟡, jeśli się da. W randce 4 żaden test nie ma nieunikalnych etykiet, więc różnica nie zmienia werdyktów. Ewentualne ujednolicenie obu obszarów: osobna poprawka do przeglądu wytycznych przez PO (O-003), nie w tej randce.
+🔧 Notatka dla zespołu: skala według poprawki P-16 (przyjęta, D-073): nieunikalna etykieta jak w randce 3 (P-13, D-072): 🚩, jeśli pól nie da się odróżnić nawet z kontekstu, 🟡, jeśli się da; „znika” zmienione na „przestaje być widoczna” (PO, 2026-12-03). Reszta w oryginalnym brzmieniu wytycznych (O-003). Nazwy krytyczności w nawiasach strona dodaje sama, jak w innych randkach. Werdykty 4A–4G zgadzają się ze skalą: 4A „wyłącznie wizualnie”, 4B „różni się od widocznej”, 4F „brak etykiety” (🚩); 4C instrukcje, 4D grupy, 4E pola obowiązkowe (🟡); 4G „odczytywana dwa razy” (💬).
 
 ### 2.7 Ściąga
 
@@ -242,7 +240,7 @@ Ta sama lista na obu stronach.
 
 1. **Narzędzia:**
    1. W {en:DevTools} sprawdź „Nazwę” pola „E-mail” i skąd pochodzi (panel Accessibility pokazuje źródło nazwy).
-   2. Jeśli masz sterowanie głosem (Sterowanie głosem w macOS, {en:Voice Access} w Androidzie), powiedz „kliknij E-mail” i zanotuj, co się stało.
+   2. Jeśli masz sterowanie głosem (Sterowanie głosem w macOS, {en:Voice Access} w Androidzie), spróbuj aktywować pole głosem: powiedz „kliknij E-mail” i zanotuj, co się stało.
 2. **Mysz:**
    1. Spójrz na formularz. Czy coś zdradza różnicę między wersjami?
 3. **Klawiatura (bez czytnika ekranu):**
@@ -545,12 +543,12 @@ Ta sama lista na obu stronach.
 
 ## 11. Do uzupełnienia
 
-**Decyzje PO przed budową:**
-- [ ] **4B, werdykt:** wymienić KS 2.5.3 Etykieta w nazwie (jak 3F wymienia KS 1.1.1)? Domyślnie bez zmian.
-- [ ] **4B, krok ze skanerem:** pominięty, bo skaner zwykle nie zgłasza niezgodności etykiety z nazwą (5.4).
-- [ ] **4E, wygląd i zachowanie błędów** według randki 8 (ikona, kolor, „Błąd:”, znikanie po poprawieniu, 8.1).
-- [ ] Tekst linku „Więcej” w „Ściądze”: „WebAIM, „Accessible Form Controls”” (2.7).
-- [ ] Nazwy sytuacji w odczytach: „Przejście przez pola” (4A, 4F), „Przejście do pierwszej opcji” (4D), „Poruszanie się po tabeli” (4F).
+**Decyzje PO przed budową (przyjęte 2026-12-03, propozycje bez zmian):**
+- [x] 4B: werdykt bez wymieniania KS 2.5.3; bez kroku ze skanerem (5.4).
+- [x] 4E: wygląd i zachowanie błędów według randki 8 (8.1).
+- [x] Tekst linku „Więcej” w „Ściądze”: „WebAIM, „Accessible Form Controls”” (2.7).
+- [x] Nazwy sytuacji w odczytach: „Przejście przez pola” (4A, 4F), „Przejście do pierwszej opcji” (4D), „Poruszanie się po tabeli” (4F).
+- [x] Skala „Jak ocenić?”: P-16 (D-073).
 
 **Przy budowie:**
 - [ ] kontekst „profil w aplikacji randkowej” w `src/data/dates.ts` (w `product.md` już zmieniony),
