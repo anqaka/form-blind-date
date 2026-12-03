@@ -1,6 +1,6 @@
 # Scenariusz: Randka 4, „Catfishing”
 
-Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-073 i zaakceptowany przez PO do budowy (2026-12-03)** · Odczyty: **niezweryfikowane** (bez „≈”, D-061; do zastąpienia odczytami z testów PO, D-063)
+Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-073 i zaakceptowany przez PO do budowy (2026-12-03)** · Odczyty: **zweryfikowane** (testy PO na 3 zestawach, 2026-12-03, D-063; bez „≈”, D-061)
 Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-062, D-063, D-065, D-066, D-067, D-068, D-069, D-073 · Poprawki wytycznych: P-16 (skala, D-073)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -10,6 +10,8 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 > **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 >
 > **Odpowiedzi PO (2026-12-03):** „Powiązane: 2.5.3” w karcie: tak; pusty formularz i brak wyboru: jak w randkach 1 i 3; kontekst „profil w aplikacji randkowej”: tak; „input_23” bez `lang="en"`; 4C: bez sprawdzania długości opisu (decyzja PO, po zmianie zdania); skala „Jak ocenić?”: nieunikalne etykiety jak w randce 3 (D-073, P-16); pozostałe propozycje z sekcji 11 przyjęte bez zmian; PO poprawił też kilka tekstów („Jak sprawdzić?” 1 i 3, krok sterowania głosem w 4B).
+>
+> **Zmiany po testach PO (2026-12-03):** zdanie o „{en:catfishing}” pod nagłówkiem randki (2.1); nowy werdykt 4D (7.6); werdykty 4G osobno dla platform, z ramką (10.6); odczyty z testów (x.5). W odczytach tylko nazwy czytników, bez systemów (D-068).
 >
 > **Propozycje do akceptacji:** miejsca oznaczone **„(propozycja)”** dopisał Claude Code przy aktualizacji do obowiązujących decyzji. Wchodzą do budowy dopiero po akceptacji PO (lista w sekcji 11).
 
@@ -37,7 +39,15 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 
 ## 2. Treść strony randki (`/dates/04`)
 
-### 2.1 Kandydat w skrócie
+### 2.1 Zdanie pod nagłówkiem i kandydat w skrócie
+
+Pod nagłówkiem randki, przed „Kandydat w skrócie”:
+
+„{en:Catfishing} to udawanie w sieci kogoś innego, np. profil randkowy ze zdjęciami, które nie pasują do osoby po drugiej stronie.”
+
+🔧 Notatka dla zespołu: zdanie dodane po testach PO (2026-12-03), pole `lead` w treści randki (opcjonalne, inne randki go nie mają). „{en:Catfishing}” z `lang="en"`.
+
+**Kandydat w skrócie:**
 - **Kandydat:** Pan Profil
 - **Kontekst:** profil w aplikacji randkowej
 - **Obszar:** Etykieta i instrukcje są zdefiniowane programistycznie
@@ -99,7 +109,7 @@ Nagłówek karty: „Test 4A: Podpis tylko na zdjęciu” (tak samo 4B–4G). Py
 - 🟡 **Żółta flaga:** przyciski opcji i pola wyboru nie są poprawnie zgrupowane (choć działają), brakuje informacji o polach obowiązkowych, instrukcje nie są powiązane z polami, etykieta nie jest unikalna, ale pola da się odróżnić z kontekstu, albo etykieta (nie placeholder) przestaje być widoczna przy interakcji.
 - 💬 **Do przegadania:** etykieta jest odczytywana dwa razy, nie wszystkie instrukcje są dostępne dla technologii wspomagających albo powiązania są niepełne, ale częściowo zrozumiałe i pomocne.
 
-🔧 Notatka dla zespołu: skala według poprawki P-16 (przyjęta, D-073): nieunikalna etykieta jak w randce 3 (P-13, D-072): 🚩, jeśli pól nie da się odróżnić nawet z kontekstu, 🟡, jeśli się da; „znika” zmienione na „przestaje być widoczna” (PO, 2026-12-03). Reszta w oryginalnym brzmieniu wytycznych (O-003). Nazwy krytyczności w nawiasach strona dodaje sama, jak w innych randkach. Werdykty 4A–4G zgadzają się ze skalą: 4A „wyłącznie wizualnie”, 4B „różni się od widocznej”, 4F „brak etykiety” (🚩); 4C instrukcje, 4D grupy, 4E pola obowiązkowe (🟡); 4G „odczytywana dwa razy” (💬).
+🔧 Notatka dla zespołu: skala według poprawki P-16 (przyjęta, D-073): nieunikalna etykieta jak w randce 3 (P-13, D-072): 🚩, jeśli pól nie da się odróżnić nawet z kontekstu, 🟡, jeśli się da; „znika” zmienione na „przestaje być widoczna” (PO, 2026-12-03). Reszta w oryginalnym brzmieniu wytycznych (O-003). Nazwy krytyczności w nawiasach strona dodaje sama, jak w innych randkach. Werdykty 4A–4G zgadzają się ze skalą: 4A „wyłącznie wizualnie”, 4B „różni się od widocznej”, 4F „brak etykiety” (🚩); 4C instrukcje, 4D grupy, 4E pola obowiązkowe (🟡); 4G „odczytywana dwa razy” (💬 na macOS i Androidzie; na Windows ✅, bo NVDA nie powtarza opisu, testy PO).
 
 ### 2.7 Ściąga
 
@@ -200,11 +210,12 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Przejście przez pola | | „Imię wyświetlane w profilu, pole edycji”, „Miasto, pole edycji”, „E-mail, pole edycji” |
-| NVDA i VoiceOver | „Pole edycji”, bez nazwy | |
-| TalkBack | Etykieta jako osobny tekst: „Miasto”, a dopiero potem „Pole edycji” | |
+| **Przejście przez pola** | | |
+| NVDA i {en:TalkBack} | „Pole edycji” | „Imię wyświetlane w profilu, pole edycji”, „Miasto, pole edycji”, „E-mail, pole edycji” |
+| {en:VoiceOver} | „Edycja tekstu, e-mail” | „Imię wyświetlane w profilu, edycja tekstu”, „Miasto, edycja tekstu”, „E-mail, e-mail” |
+| (komentarz na końcu pola) | Gdy czytamy stronę element po elemencie, czytnik przeczyta etykietę jako osobny tekst. Nie przeczyta jej jednak, gdy jesteśmy na polu (nawigacja Tabem, po polach formularza, w trybie formularza). | nie dotyczy |
 
-🔧 Notatka dla zespołu: odczyty niezweryfikowane (wcześniej z „≈”), układ według D-068: w wersji poprawionej jeden tekst dla wszystkich czytników, w wersji do testu wiersze czytników (wcześniej wiersze „Tab przez pola” i „TalkBack” z polem `platform`, usuniętym w D-068). Do zastąpienia odczytami z testów PO. W randce 3 {en:VoiceOver} mówił „edycja tekstu” zamiast „pole edycji”, więc wiersz {en:VoiceOver} może się wydzielić.
+🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Komentarz dotyczy tylko wersji do testu.
 
 🔧 Notatka dla zespołu: oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa” pól pusta, skaner zgłasza brak etykiety. Wersja poprawiona: „Nazwa” to tekst etykiety, skaner bez błędu.
 
@@ -256,9 +267,11 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pole „E-mail” | „input_23, pole edycji” | „E-mail, pole edycji” |
+| **Pole „E-mail”** | | |
+| NVDA i {en:TalkBack} | „input_23, pole edycji” | „E-mail, pole edycji” |
+| {en:VoiceOver} | „input_23, e-mail” | „E-mail, e-mail” |
 
-🔧 Notatka dla zespołu: odczyty niezweryfikowane, jeden tekst dla wszystkich czytników, dopóki PO nie przyniesie odczytów z testów (D-063). Oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa”: „input_23”, źródło: `aria-label`; wersja poprawiona: „Nazwa”: „E-mail”, źródło: `label`. Sterowanie głosem: w wersji do testu „kliknij E-mail” nie znajduje pola, w wersji poprawionej przenosi do pola. Wcześniej były to wiersze „DevTools” i „Sterowanie głosem” w tabeli odczytów.
+🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa”: „input_23”, źródło: `aria-label`; wersja poprawiona: „Nazwa”: „E-mail”, źródło: `label`. Sterowanie głosem: w wersji do testu „kliknij E-mail” nie znajduje pola, w wersji poprawionej przenosi do pola. Wcześniej były to wiersze „DevTools” i „Sterowanie głosem” w tabeli odczytów.
 
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** etykieta w kodzie różni się od widocznej. Użytkownik czytnika słyszy co innego, niż widać, a osoba sterująca głosem nie może wywołać pola po nazwie.
@@ -310,9 +323,12 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole | „O mnie, pole edycji, wiele wierszy” | „O mnie, pole edycji, wiele wierszy. Napisz co najmniej 50 znaków. Nie podawaj numeru telefonu ani adresu.” |
+| **Wejście w pole** | | |
+| NVDA | „O mnie, pole edycji, wielowierszowe” | „O mnie, pole edycji, wielowierszowe. Napisz co najmniej 50 znaków. Nie podawaj numeru telefonu ani adresu.” |
+| {en:VoiceOver} | „O mnie, obszar wprowadzania tekstu” | „O mnie, Napisz co najmniej 50 znaków. Nie podawaj numeru telefonu ani adresu. Obszar wprowadzania tekstu” |
+| {en:TalkBack} | „O mnie, pole edycji” | „O mnie, pole edycji. Napisz co najmniej 50 znaków. Nie podawaj numeru telefonu ani adresu.” |
 
-🔧 Notatka dla zespołu: odczyty niezweryfikowane, jeden tekst dla wszystkich czytników, do zastąpienia odczytami z testów PO. Oczekiwany wynik narzędzi (D-055): wersja do testu: „Opis” pusty; wersja poprawiona: „Opis”: tekst instrukcji.
+🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Wszystkie trzy czytniki odczytują opis od razu, razem z polem. Oczekiwany wynik narzędzi (D-055): wersja do testu: „Opis” pusty; wersja poprawiona: „Opis”: tekst instrukcji.
 
 ### 6.6 Werdykt
 - 🟡 **Żółta flaga:** instrukcja nie jest powiązana z polem, więc użytkownik czytnika usłyszy ją tylko, jeśli trafi na nią przypadkiem.
@@ -358,14 +374,18 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Przejście do pierwszej opcji | „Rano, przycisk opcji, niezaznaczony, 1 z 3”. Bez pytania. | „Kiedy najchętniej się umawiasz?, grupa. Rano, przycisk opcji, niezaznaczony, 1 z 3” |
+| **Przejście do pierwszej opcji** | „Rano, przycisk opcji, niezaznaczony, 1 z 3”. Bez pytania. | |
+| NVDA | | „Kiedy najchętniej się umawiasz?, grupa. Rano, przycisk opcji, niezaznaczony, 1 z 3” |
+| {en:VoiceOver} i {en:TalkBack} | | „Rano, przycisk opcji, niezaznaczony, 1 z 3, Kiedy najchętniej się umawiasz?, grupa” |
 
-🔧 Notatka dla zespołu: odczyty niezweryfikowane, jeden tekst dla wszystkich czytników; „Bez pytania.” to komentarz na końcu pola (D-068). Na {en:TalkBack} przejście to przesunięcie palcem, a nie Tab, stąd nazwa sytuacji „Przejście do pierwszej opcji” (wcześniej „Tab do pierwszej opcji”, propozycja).
+🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Wersja do testu: jeden tekst dla wszystkich czytników (bez zmian po testach). Na {en:TalkBack} przejście to przesunięcie palcem, a nie Tab, stąd nazwa sytuacji „Przejście do pierwszej opcji” (wcześniej „Tab do pierwszej opcji”, propozycja).
 
 🔧 Notatka dla zespołu: różnica względem testu 1D: tam pytanie na ekranie było ogólnikowe („To kiedy?”) i grupa nie miała nazwy w kodzie, więc pytania brakowało wszystkim. Tu pytanie widać, tylko nie jest powiązane w kodzie, więc brakuje go tylko osobom korzystającym z czytnika ekranu. Oba testy dają 🟡 żółtą flagę (1D według przyjętej poprawki P-14, D-062; 4D według wytycznych). Wcześniej ta notatka podawała dla 1D 🚩, co zmieniła D-062.
 
 ### 7.6 Werdykt
-- 🟡 **Żółta flaga:** przyciski opcji nie są poprawnie zgrupowane. Działają, ale użytkownik czytnika nie słyszy pytania, na które odpowiada.
+- 🟡 **Żółta flaga:** przyciski opcji nie są poprawnie zgrupowane, bo pytanie nie jest powiązane z grupą w kodzie. Opcje działają, ale użytkownik czytnika nie słyszy pytania, na które odpowiada. Może je znaleźć, czytając tekst nad opcjami, albo zgadywać, że chodzi właśnie o to pytanie.
+
+🔧 Notatka dla zespołu: tekst werdyktu po testach PO (2026-12-03).
 
 **Komentarz Ally:** „Stoją obok siebie, ale udają, że się nie znają. Trudno zgadnąć, że to odpowiedzi na to samo pytanie.”
 
@@ -420,9 +440,12 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pole „E-mail” | „E-mail gwiazdka, pole edycji” | „E-mail gwiazdka, pole edycji, wymagane” |
+| **Pole „E-mail”** | | |
+| NVDA | „E-mail gwiazdka, pole edycji” | „E-mail gwiazdka, pole edycji, wymagane” |
+| {en:VoiceOver} | „E-mail gwiazdka, e-mail” | „E-mail gwiazdka, wymagane, e-mail” |
+| {en:TalkBack} | „E-mail gwiazdka, pole edycji” | „Wymagany, E-mail gwiazdka, pole edycji” |
 
-🔧 Notatka dla zespołu: odczyty niezweryfikowane, jeden tekst dla wszystkich czytników, do zastąpienia odczytami z testów PO. W wersji do testu po nieudanym zapisaniu czytnik ogłosi „nieprawidłowe” i „To pole jest obowiązkowe.”, więc o wymaganym polu da się dowiedzieć dopiero po błędzie (to zgodne z żółtą flagą: informacji brakuje, zanim zaczniesz wypełniać).
+🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Odczytu komunikatu o błędzie jeszcze nie ma. W wersji do testu po nieudanym zapisaniu czytnik ogłosi „nieprawidłowe” i „To pole jest obowiązkowe.”, więc o wymaganym polu da się dowiedzieć dopiero po błędzie (to zgodne z żółtą flagą: informacji brakuje, zanim zaczniesz wypełniać).
 
 ### 8.6 Werdykt
 - 🟡 **Żółta flaga:** brakuje informacji o polach obowiązkowych w kodzie. Gwiazdka bywa odczytywana, ale czytnik nie mówi, że pole jest wymagane.
@@ -477,10 +500,16 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Przejście przez pola | „pole wyboru, niezaznaczone”, sześć razy | „Piątek Rano, pole wyboru, niezaznaczone”, „Piątek Wieczorem, pole wyboru, niezaznaczone”… |
-| Poruszanie się po tabeli | Czytnik nie ogłasza nagłówków. | „Wieczorem, kolumna 3, Piątek, wiersz 2…”. Dokładna forma zależy od czytnika. |
+| **Wejście w pierwsze pole** | | |
+| NVDA | „Sekcja Kiedy masz czas?, tabela z 4 wierszami i 3 kolumnami, linia 2, kolumna 2, pole wyboru, nieoznaczone” | „Sekcja Kiedy masz czas?, tabela z 4 wierszami i 3 kolumnami, Piątek, linia 2, Rano, kolumna 2, pole wyboru, nieoznaczone” |
+| {en:VoiceOver} | „Niezaznaczone, pole wyboru, Kiedy masz czas?, tabela, 3 kolumny, 4 wiersze” | „Piątek Rano, niezaznaczone, pole wyboru, Kiedy masz czas?, tabela, 3 kolumny, 4 wiersze” |
+| {en:TalkBack} | „Nie zaznaczono, pole wyboru, wiersz 2, kolumna 2. W siatce. 4 wiersze, 3 kolumny” | „Nie zaznaczono, Piątek Rano, pole wyboru, Piątek, Rano. W siatce. 4 wiersze, 3 kolumny” |
+| **Kolejne pola (nawigacja po polach formularza)** | | |
+| NVDA | „Kolumna 3, pole wyboru, nieoznaczone”, „Linia 3, kolumna 2, pole wyboru, nieoznaczone” | „Wieczorem, kolumna 3, Piątek Wieczorem, pole wyboru, nieoznaczone”, „Sobota, linia 3, Rano, kolumna 2, Sobota Rano, pole wyboru, nieoznaczone” |
+| {en:VoiceOver} | „Niezaznaczone, pole wyboru”, pięć razy | „Piątek Wieczorem, niezaznaczone, pole wyboru” |
+| {en:TalkBack} | „Nie zaznaczono, pole wyboru, kolumna 3” | „Nie zaznaczono, Piątek Wieczorem, pole wyboru, Wieczorem” |
 
-🔧 Notatka dla zespołu: odczyty niezweryfikowane, jeden tekst dla wszystkich czytników; „Dokładna forma zależy od czytnika.” to komentarz na końcu pola (D-068). Nazwy sytuacji „Przejście przez pola” i „Poruszanie się po tabeli” (wcześniej „Tab przez pola”, „Nawigacja po tabeli”): propozycja. Oczekiwany wynik narzędzi (D-055): wersja do testu: pola bez nazwy, skaner zgłasza brak etykiet; wersja poprawiona: pola z nazwą, nagłówki z rolami.
+🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Nazwy sytuacji z testów PO: „Wejście w pierwsze pole” i „Kolejne pola (nawigacja po polach formularza)”, jedna nazwa dla obu wersji (odpowiedź PO); wiersze „Przejście przez pola” i „Poruszanie się po tabeli” usunięte. Oczekiwany wynik narzędzi (D-055): wersja do testu: pola bez nazwy, skaner zgłasza brak etykiet; wersja poprawiona: pola z nazwą, nagłówki z rolami.
 
 ### 9.6 Werdykt
 - 🚩 **Czerwona flaga:** pola wyboru nie mają etykiet. Bez nagłówków w kodzie nie da się ustalić, który termin się zaznacza.
@@ -527,12 +556,22 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pole „E-mail” | „E-mail, pole edycji, E-mail” | „E-mail, pole edycji” |
+| **Pole „E-mail”** | | |
+| NVDA | „E-mail, pole edycji” | „E-mail, pole edycji” |
+| {en:VoiceOver} | „E-mail, e-mail, e-mail” | „E-mail, e-mail” |
+| {en:TalkBack} | „E-mail, pole edycji, e-mail” | „E-mail, pole edycji” |
 
-🔧 Notatka dla zespołu: odczyty niezweryfikowane, jeden tekst dla wszystkich czytników, do zastąpienia odczytami z testów PO. Oczekiwany wynik narzędzi (D-055): wersja do testu: „Nazwa” i „Opis”: „E-mail”; wersja poprawiona: „Nazwa”: „E-mail”, „Opis” pusty.
+🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. NVDA pomija opis, który brzmi tak samo jak nazwa, więc obie wersje brzmią tak samo. Oczekiwany wynik narzędzi (D-055): wersja do testu: „Nazwa” i „Opis”: „E-mail”; wersja poprawiona: „Nazwa”: „E-mail”, „Opis” pusty.
 
 ### 10.6 Werdykt
-- 💬 **Do przegadania:** etykieta jest odczytywana dwa razy. Nie przeszkadza w wypełnieniu, ale męczy i wydłuża każdy odczyt.
+Werdykty osobno dla platform (testy PO, 2026-12-03):
+
+- ✅ **Zielona flaga: Windows (NVDA + Chrome).** NVDA nie powtarza opisu, który brzmi tak samo jak nazwa pola, więc etykieta jest odczytywana tylko raz.
+- 💬 **Do przegadania (Marginalny): macOS ({en:VoiceOver} + Chrome) i Android ({en:TalkBack} + Chrome).** Etykieta jest odczytywana kilka razy: {en:VoiceOver} mówi »e-mail« trzy razy, {en:TalkBack} dwa.
+
+**Ramka „Dlaczego różne werdykty?”:** „Zielona flaga dla NVDA nie znaczy, że kod jest w porządku. Pole nadal ma zbędne powiązanie opisu z etykietą, tylko NVDA je pomija. Dlatego nie oceniamy kodu po jednym czytniku.”
+
+🔧 Notatka dla zespołu: jak 6A (D-016, D-064): nazwy platform i krytyczność strona dodaje sama. „Porównaj z Ally” pokazuje wszystkie werdykty platform; odpowiedzi: Windows ✅, macOS i Android 💬. Wcześniej jeden werdykt 💬 dla wszystkich („etykieta jest odczytywana dwa razy…”).
 
 **Komentarz Ally:** „Przedstawił się dwa razy z rzędu. Wolę to niż wcale, ale za trzecim razem zaczęłabym się martwić.”
 
@@ -556,7 +595,8 @@ Ta sama lista na obu stronach.
 - [x] automatyczne porównanie zrzutów obu wersji (3.2) (`expectSameLook` w `tests/helpers/demo.ts`: piksele z małą tolerancją na wygładzanie krawędzi; 4E także z błędami, 4F także z zaznaczonym polem).
 
 **Po budowie (testy PO):**
-- [ ] odczyty z testów PO na 3 zestawach (D-063), układ według D-068, także odczyt błędu w 4E,
-- [ ] czy {en:VoiceOver} i {en:TalkBack} odczytują opis z `aria-describedby` (4C, 4G) od razu, po pauzie czy wcale,
-- [ ] dokładna forma odczytu nagłówków tabeli w 4F na każdym zestawie,
+- [x] odczyty z testów PO na 3 zestawach (D-063), układ według D-068 (2026-12-03),
+- [ ] odczyt komunikatu o błędzie w 4E,
+- [x] czy {en:VoiceOver} i {en:TalkBack} odczytują opis z `aria-describedby` (4C, 4G) od razu, po pauzie czy wcale: od razu (4C); w 4G {en:VoiceOver} i {en:TalkBack} powtarzają „e-mail”, NVDA nie,
+- [x] dokładna forma odczytu nagłówków tabeli w 4F na każdym zestawie,
 - [ ] potwierdzenie sterowania głosem w 4B (jeśli PO ma dostęp) i polskiego brzmienia polecenia.
