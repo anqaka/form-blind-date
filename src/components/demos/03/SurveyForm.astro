@@ -1,0 +1,93 @@
+---
+/**
+ * Date 3, one form of Pan Ankieta's survey (docs/scenarios/date-03.md, 3.2), shared by tests
+ * 3A, 3B, 3C, 3E (twice on one page) and 3F, so the two versions of a test cannot drift apart:
+ * a page passes its fields (labels) and button text, which are the one difference in this date.
+ * Plain DOM, no framework.
+ *
+ * Every label is linked with <label for> in both versions (scenario 1: this date checks what a
+ * label says, not whether it is linked). `heading`: an h2 above the form (3E).
+ *
+ * Sending is intercepted, nothing leaves the browser, focus stays on the button. The status
+ * region under the button (present from page load) says, in every version alike:
+ * - „Najpierw wybierz opcję.” when a list still has its empty first option (3C),
+ * - „Pusto? Napisz choć kilka słów.” when every text field is empty after trimming spaces,
+ * - otherwise `sent` („Ankieta wysłana…”).
+ * No field is checked on its own: no aria-invalid, no messages under fields (D-066 does not apply).
+ * `novalidate`: no browser bubbles for type="email" either.
+ */
+import Icon from '../../Icon.astro';
+import { surveyTexts, type SurveyField } from '../../../data/demos/03-survey';
+
+interface Props {
+  fields: SurveyField[];
+  button: string;
+  sent?: string;
+  heading?: string;
+}
+
+const { fields, button, sent = surveyTexts.sent, heading } = Astro.props;
+const fieldClass = 'w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+---
+
+<div data-demo-03-survey data-sent={sent} class="flex flex-col gap-6">
+  {heading && <h2 class="text-xl font-bold">{heading}</h2>}
+  <form data-form novalidate class="flex flex-col gap-4">
+    {
+      fields.map((f) => (
+        <div class="flex flex-col gap-1">
+          <label for={f.name} class="inline-flex min-h-6 items-center gap-2 self-start">
+            {f.icon && (
+              <span class="inline-flex [&>svg]:size-6">
+                {f.icon === 'named' ? <Icon name="mail" imgLabel={f.label} /> : <Icon name="mail" />}
+              </span>
+            )}
+            {f.icon !== 'named' && <span>{f.label}</span>}
+          </label>
+          {f.type === 'textarea' ? (
+            <textarea id={f.name} name={f.name} rows={f.rows ?? 3} class:list={[fieldClass, 'py-2']} />
+          ) : f.type === 'select' ? (
+            <select id={f.name} name={f.name} class="min-h-11 w-full max-w-xs rounded-lg border-2 border-border bg-bg px-3 text-text">
+              {f.options!.map((o, i) => (
+                <option value={o.value} selected={i === 0}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input id={f.name} name={f.name} type={f.type} autocomplete={f.autocomplete} class:list={[fieldClass, 'min-h-11']} />
+          )}
+        </div>
+      ))
+    }
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { surveyTexts } from '../../../data/demos/03-survey';
+  import { announce } from '../../../scripts/announce';
+
+  document.querySelectorAll<HTMLElement>('[data-demo-03-survey]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const lists = [...form.querySelectorAll<HTMLSelectElement>('select')];
+    const texts = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (lists.some((l) => l.value === '')) return announce(status, [surveyTexts.noChoice]);
+      if (texts.length > 0 && texts.every((f) => f.value.trim() === '')) return announce(status, [surveyTexts.empty]);
+      announce(status, [root.dataset.sent!]);
+    });
+  });
+</script>
