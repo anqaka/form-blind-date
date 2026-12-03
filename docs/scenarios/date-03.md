@@ -1,7 +1,7 @@
 # Scenariusz: Randka 3, „Mówi ogólnikami”
 
-Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-068 i zaakceptowany przez PO do budowy (2026-12-03)**, krytyczność 3B do decyzji po budowie · Odczyty 3A–3E: **z testów PO (2026-12-03)**, 3F: niezweryfikowany (bez „≈”, D-061, D-063)
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-063, D-066, D-067, D-068, D-069, D-070, D-071 · Poprawki wytycznych: P-15 (skala, D-070); krytyczność 3B do decyzji PO po budowie (5.6)
+Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-068 i zaakceptowany przez PO do budowy (2026-12-03)**, krytyczność 3B: 🚩 (D-072) · Odczyty: **z testów PO (2026-12-03)** (bez „≈”, D-061, D-063)
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-063, D-066, D-067, D-068, D-069, D-070, D-071, D-072 · Poprawki wytycznych: P-13 (3B, D-072), P-15 (skala, D-070)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -257,9 +257,9 @@ Ta sama lista na obu stronach.
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** etykieta nie jest unikalna, więc pól nie da się odróżnić i łatwo wpisać dane w złe miejsce.
 
-🔧 Notatka dla zespołu: wytyczne wymieniają „etykieta nie jest unikalna” jako Krytyczny w sekcji „Etykieta i instrukcje są zdefiniowane programistycznie”. W tej sekcji (zrozumiałość) nie ma osobnej pozycji, więc stosujemy tę samą krytyczność. Wcześniej oznaczone jako „P-13”, ale tej poprawki nie ma w `guidelines/proposed-corrections.md`.
+🔧 Notatka dla zespołu: wytyczne wymieniają „etykieta nie jest unikalna” jako Krytyczny w sekcji „Etykieta i instrukcje są zdefiniowane programistycznie”. W tej sekcji (zrozumiałość) nie ma osobnej pozycji, więc stosujemy tę samą krytyczność. Brak w tej sekcji uzupełnia poprawka P-13 (przyjęta, D-072).
 
-🔧 Notatka dla zespołu: **reguła PO (2026-12-03), decyzja po budowie:** jeśli pola da się odróżnić z kontekstu, 🟡 żółta flaga; jeśli nie, 🚩 czerwona flaga. **Propozycja Claude Code: 🚩 czerwona flaga.** Kontekst „Pan Ankieta chce wiedzieć, kto był na randce i kto Was umówił.” wymienia obie osoby w tej samej kolejności co pola, ale nie mówi, które pole jest które: kolejność to tylko domysł. Na liście pól formularza (NVDA + F7, lista elementów {en:VoiceOver}) kontekstu w ogóle nie słychać. Gdyby test miał dawać 🟡, kontekst musiałby jednoznacznie przypisywać pola (np. „Najpierw Twoje imię, potem imię osoby, która Was umówiła.”). Do czasu decyzji strona pokazuje 🚩.
+🔧 Notatka dla zespołu: **reguła PO (2026-12-03):** jeśli pola da się odróżnić z kontekstu, 🟡 żółta flaga; jeśli nie, 🚩 czerwona flaga. **Decyzja PO po testach: 🚩 czerwona flaga (D-072, P-13).** Kontekst „Pan Ankieta chce wiedzieć, kto był na randce i kto Was umówił.” wymienia obie osoby w tej samej kolejności co pola, ale nie mówi, które pole jest które: kolejność to tylko domysł. Na liście pól formularza (NVDA + F7, lista elementów {en:VoiceOver}) kontekstu w ogóle nie słychać. Gdyby test miał dawać 🟡, kontekst musiałby jednoznacznie przypisywać pola (np. „Najpierw Twoje imię, potem imię osoby, która Was umówiła.”).
 
 **Komentarz Ally:** „Dwa razy »Imię« i ani słowa, czyje. Tak łatwo pomylić siebie ze swatką, a to nie jest dobry początek znajomości.”
 
@@ -471,7 +471,11 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole | „ikona, pole edycji” | „E-mail na kolejne zaproszenie, pole edycji” |
+| Wejście w pole | | |
+| NVDA i TalkBack | „Ikona, pole edycji” | „E-mail na kolejne zaproszenie, pole edycji” |
+| VoiceOver | „ikona, e-mail” | „E-mail na kolejne zaproszenie, e-mail” |
+
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), dosłownie (także wielka litera w „Ikona” u NVDA i TalkBack), układ według D-068. Końcowe „e-mail” u {en:VoiceOver} to typ pola (`type="email"`), jak w 8A.
 
 🔧 Notatka dla zespołu: oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa” pola w drzewie dostępności: „ikona”. Wersja poprawiona: „Nazwa” pola: „E-mail na kolejne zaproszenie”, ikona ukryta. Wcześniej był to wiersz „DevTools” w tabeli odczytów.
 
@@ -493,13 +497,13 @@ Ta sama lista na obu stronach.
 **Odpowiedzi PO (2026-12-03):** krok ze skanerem w 3A: tak; „Powiązane”: 2.5.3 i 1.1.1 (także w „Ściądze”); pusty formularz i brak wyboru: jak w randce 1; teksty 3F: na razie bez zmian.
 
 **Do decyzji PO po budowie:**
-- [ ] **Krytyczność 3B** według reguły PO (5.6): 🚩, jeśli pól nie da się odróżnić z kontekstu, 🟡, jeśli się da. Propozycja: 🚩. Po decyzji dopisać poprawkę wytycznych (P-13) do `guidelines/proposed-corrections.md`.
+- [x] **Krytyczność 3B:** 🚩 czerwona flaga (PO, 2026-12-03; D-072, poprawka P-13).
 - [ ] **3F:** przycisk „Wyślij ankietę” i komunikat „Ankieta wysłana…” w demie o zaproszeniu.
 - [x] **3D:** komentarz „Czytnik czyta pełny tekst opcji.” w obu wersjach (PO, 2026-12-03).
 - [x] Nazwa sytuacji w 3E: „Przyciski” (PO, 2026-12-03). W 3B zostaje „Pola formularza”.
 
 **Po budowie (testy PO):**
 - [x] odczyty z testów PO na 3 zestawach dla 3A–3E (2026-12-03, D-063), układ według D-068,
-- [ ] odczyt 3F z testów PO,
+- [x] odczyt 3F z testów PO (2026-12-03),
 - [ ] jak {en:TalkBack} odczytuje listy pól i przycisków (czy jest odpowiednik listy pól, np. w menu {en:TalkBack}) i czy kroki w 5.4 i 8.4 trzeba uzupełnić (kroki {en:VoiceOver} uzupełnione według D-071),
 - [ ] czy ucięcie w 3D wygląda identycznie na wszystkich zestawach.
