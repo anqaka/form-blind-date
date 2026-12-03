@@ -1,0 +1,96 @@
+---
+/**
+ * Date 4, test 4F „Grafik bez podpisów” (docs/scenarios/date-04.md, section 9): a table with the
+ * caption „Kiedy masz czas?”, rows Piątek, Sobota, Niedziela, columns Rano, Wieczorem, one checkbox
+ * in each data cell. One component for both versions; they look the same.
+ *
+ * - `headers` (corrected version): header cells are <th scope="col"> / <th scope="row"> and every
+ *   checkbox is named by its row and column header with aria-labelledby („Piątek Rano”).
+ *   Without it (test version), one pattern (9.2): header cells are bold <td>, checkboxes have no
+ *   name at all. Header cells have the same ids in both versions (an id links nothing by itself).
+ * - Cells are aligned explicitly, so <th> and <td> look the same.
+ *
+ * „Zapisz profil” (intercepted, focus stays on the button) puts into the status region under the
+ * button „Zapisano: piątek wieczorem, sobota rano” or „Zapisano: brak wolnych terminów.” (9.1).
+ */
+import { profileTexts as t, scheduleDays, scheduleTimes } from '../../../data/demos/04-profile';
+import { scheduleCaption } from '../../../data/demos/04f';
+
+interface Props {
+  headers: boolean;
+}
+
+const { headers } = Astro.props;
+const Header = headers ? 'th' : 'td';
+const cell = 'border border-border px-3 py-2';
+---
+
+<div data-demo-04 data-demo-04-schedule class="flex flex-col gap-6">
+  <form data-form novalidate class="flex flex-col gap-4">
+    <table class="border-collapse self-start">
+      <caption class="pb-2 text-left font-semibold">{scheduleCaption}</caption>
+      <tr>
+        <td class={cell}></td>
+        {
+          scheduleTimes.map((time) => (
+            <Header id={`kol-${time.id}`} scope={headers ? 'col' : undefined} class:list={[cell, 'text-center font-bold']}>
+              {time.label}
+            </Header>
+          ))
+        }
+      </tr>
+      {
+        scheduleDays.map((day) => (
+          <tr>
+            <Header id={`dzien-${day.id}`} scope={headers ? 'row' : undefined} class:list={[cell, 'text-left font-bold']}>
+              {day.label}
+            </Header>
+            {scheduleTimes.map((time) => (
+              <td class:list={[cell, 'text-center']}>
+                <input
+                  type="checkbox"
+                  id={`${day.id}-${time.id}`}
+                  name={`${day.id}-${time.id}`}
+                  aria-labelledby={headers ? `dzien-${day.id} kol-${time.id}` : undefined}
+                  data-day={day.label}
+                  data-time={time.label}
+                  class="size-6 align-middle"
+                />
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </table>
+    <p>
+      <button
+        type="submit"
+        class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-link bg-bg px-4 font-semibold text-link hover:bg-surface"
+      >
+        {t.button}
+      </button>
+    </p>
+  </form>
+
+  <!-- Present from page load, empty at first. Never display:none. -->
+  <p role="status" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { scheduleSaved } from '../../../data/demos/04-profile';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-04-schedule]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const chosen = [...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked')].map((box) => ({
+        day: box.dataset.day!,
+        time: box.dataset.time!,
+      }));
+      announce(status, [scheduleSaved(chosen)]);
+    });
+  }
+</script>
