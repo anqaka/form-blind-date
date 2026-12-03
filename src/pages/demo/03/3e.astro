@@ -1,0 +1,29 @@
+---
+/** Test 3E „Wyślij czy wyślij?”, wersja do testu (docs/scenarios/date-03.md). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import SurveyForm from '../../../components/demos/03/SurveyForm.astro';
+import { texts, steps, surveyForm, newsletterForm, buttons } from '../../../data/demos/03e';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('03', '3E', 'test');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="3E"
+  testTitle={page.testTitle}
+  sceneTitle={texts.h1}
+  context={texts.context}
+  kind="test"
+  steps={steps}
+  otherHref={page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 3E „Wyślij czy wyślij?”: wersja do testu."
+>
+  <div class="flex flex-col gap-10">
+    <SurveyForm heading={surveyForm.heading} fields={surveyForm.fields} button={buttons('test').survey} sent={surveyForm.sent} />
+    <SurveyForm heading={newsletterForm.heading} fields={newsletterForm.fields} button={buttons('test').newsletter} sent={newsletterForm.sent} />
+  </div>
+</DemoLayout>
