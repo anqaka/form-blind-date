@@ -551,9 +551,9 @@ Ta sama lista na obu stronach.
 - [x] Skala „Jak ocenić?”: P-16 (D-073).
 
 **Przy budowie:**
-- [ ] kontekst „profil w aplikacji randkowej” w `src/data/dates.ts` (w `product.md` już zmieniony),
-- [ ] karta randki 4 aktywna, link „Przejdź do randki 4” (D-056),
-- [ ] automatyczne porównanie zrzutów obu wersji (3.2).
+- [x] kontekst „profil w aplikacji randkowej” w `src/data/dates.ts` (w `product.md` już zmieniony),
+- [x] karta randki 4 aktywna, link „Przejdź do randki 4” (D-056),
+- [x] automatyczne porównanie zrzutów obu wersji (3.2) (`expectSameLook` w `tests/helpers/demo.ts`: piksele z małą tolerancją na wygładzanie krawędzi; 4E także z błędami, 4F także z zaznaczonym polem).
 
 **Po budowie (testy PO):**
 - [ ] odczyty z testów PO na 3 zestawach (D-063), układ według D-068, także odczyt błędu w 4E,
