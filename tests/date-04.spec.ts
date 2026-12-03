@@ -90,9 +90,9 @@ test('4G verdicts per platform: Windows green, one „Do przegadania” for macO
   await page.locator('#ally-4g summary').click();
   const items = page.locator('#ally-4g li');
   await expect(items).toHaveCount(2);
-  await expect(items.nth(0)).toContainText('Zielona flaga: Windows (NVDA + Chrome)NVDA nie powtarza opisu, który brzmi tak samo jak nazwa pola, więc etykieta jest odczytywana tylko raz.');
+  await expect(items.nth(0)).toContainText('Zielona flaga: NVDA + Chrome (Windows)NVDA nie powtarza opisu, który brzmi tak samo jak nazwa pola, więc etykieta jest odczytywana tylko raz.');
   await expect(items.nth(1)).toContainText(
-    'Do przegadania (Marginalny): macOS (VoiceOver + Chrome) i Android (TalkBack + Chrome)Etykieta jest odczytywana kilka razy: VoiceOver mówi »e-mail« trzy razy, TalkBack dwa.',
+    'Do przegadania (Marginalny): VoiceOver + Chrome (macOS) i TalkBack + Chrome (Android)Etykieta jest odczytywana kilka razy: VoiceOver mówi »e-mail« trzy razy, TalkBack dwa.',
   );
   await expect(page.locator('#ally-4g')).toContainText(
     'Zielona flaga dla NVDA nie znaczy, że kod jest w porządku. Pole nadal ma zbędne powiązanie opisu z etykietą, tylko NVDA je pomija. Dlatego nie oceniamy kodu po jednym czytniku.',
@@ -100,8 +100,8 @@ test('4G verdicts per platform: Windows green, one „Do przegadania” for macO
 });
 
 for (const [flag, message] of [
-  ['Zielona flaga', 'Zgadza się z werdyktem Ally dla: Windows (NVDA + Chrome). Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
-  ['Do przegadania', 'Zgadza się z werdyktem Ally dla: macOS (VoiceOver + Chrome), Android (TalkBack + Chrome). Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
+  ['Zielona flaga', 'Zgadza się z werdyktem Ally dla: Windows (NVDA + Chrome). Na macOS z VoiceOver i na Androidzie z TalkBack Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
+  ['Do przegadania', 'Zgadza się z werdyktem Ally dla: macOS (VoiceOver + Chrome), Android (TalkBack + Chrome). Na Windowsie z NVDA Ally widzi to inaczej. Zobacz dlaczego poniżej.'],
   ['Czerwona flaga', 'Ally widzi to inaczej. Zobacz werdykty dla poszczególnych platform poniżej.'],
 ] as const) {
   test(`4G: ${flag} compared with Ally's per-platform verdicts (D-058)`, async ({ page }) => {

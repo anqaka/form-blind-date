@@ -8,7 +8,7 @@
 import { flags, type FlagType } from './flags';
 import { plainText } from './lang';
 import { parseStageLabel, type DemoLink } from './scenes';
-import { platformOrder, formatPlatform } from './platforms';
+import { platformOrder, formatPlatform, formatPlatformsWhere } from './platforms';
 import type { AllyAnswers } from './allyAnswers';
 
 export const yourTurnTexts = {
@@ -32,7 +32,8 @@ export type MessagePart = string | { flag: FlagType };
  * The message after „Porównaj z Ally” (product.md 5.2, 5.4, D-058). The site does not know the
  * tester's platform, so:
  * - one Ally flag for every platform: the usual „Zgadza się…” / „Ally widzi to inaczej: …”,
- * - Ally's flag depends on the platform (6A): which platforms match, or none.
+ * - Ally's flag depends on the platform (6A): which platforms match and where Ally sees it differently
+ *   („Na Windowsie z NVDA…”, PO 2026-12-03), or none.
  * A verdict that names several platforms (6A: macOS and Android, D-064) counts for each of them.
  */
 export const compareMessage = (chosen: FlagType, answers: AllyAnswers): MessagePart[] => {
@@ -46,7 +47,7 @@ export const compareMessage = (chosen: FlagType, answers: AllyAnswers): MessageP
   const matching = platformOrder.filter((p) => answers[p].flag === chosen);
   return matching.length > 0
     ? [
-        `Zgadza się z werdyktem Ally dla: ${matching.map(formatPlatform).join(', ')}. Na pozostałych platformach Ally widzi to inaczej. Zobacz dlaczego poniżej.`,
+        `Zgadza się z werdyktem Ally dla: ${matching.map(formatPlatform).join(', ')}. ${formatPlatformsWhere(platformOrder.filter((p) => !matching.includes(p)))} Ally widzi to inaczej. Zobacz dlaczego poniżej.`,
       ]
     : ['Ally widzi to inaczej. Zobacz werdykty dla poszczególnych platform poniżej.'];
 };
