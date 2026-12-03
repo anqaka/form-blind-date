@@ -32,13 +32,13 @@ test('„Narzędzia” starts with „skanery dostępności” and its „?” b
   await expect(page.locator('main')).toContainText(/Narzędzia:\s*skanery dostępności/);
 });
 
-test('„Jak ocenić?”: the scale of the guidelines (original wording)', async ({ page }) => {
+test('„Jak ocenić?”: the PO scale (D-070, P-15), „Do przegadania” in the original wording', async ({ page }) => {
   await page.goto('/dates/03');
   const section = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak ocenić?', level: 2 }) });
   const items = section.locator('li');
   await expect(items).toHaveCount(3);
-  await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): etykiety lub instrukcje są błędne albo bardzo trudne do zrozumienia.');
-  await expect(items.nth(1)).toContainText('Żółta flaga (Znaczący): etykiety lub instrukcje są niezrozumiałe albo zbyt ogólne');
+  await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): etykiety lub instrukcje są błędne, bardzo trudne do zrozumienia, nie informują, czego dotyczy pole, albo zawierają informacje wprowadzające w błąd.');
+  await expect(items.nth(1)).toContainText('Żółta flaga (Znaczący): etykiety lub instrukcje są częściowo niezrozumiałe albo zbyt ogólne i nie dają wystarczających informacji.');
   await expect(items.nth(2)).toContainText('Do przegadania (Marginalny): etykiety lub instrukcje są, ale można je ulepszyć');
 });
 
