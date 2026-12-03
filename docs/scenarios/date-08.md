@@ -337,7 +337,7 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po poprawieniu e-maila | „E-mail gwiazdka, pole edycji, wymagane, nieprawidłowe, ola@example.com. Błąd: Adres e-mail musi zawierać znak @…”, mimo że adres jest już poprawny. | »E-mail gwiazdka, pole edycji, wymagane, ola@example.com«. Gdy wartość jest poprawna, błąd się nie wyświetla. |
+| Po poprawieniu e-maila | „E-mail gwiazdka, pole edycji, wymagane, nieprawidłowe, ola@example.com. Błąd: Adres e-mail musi zawierać znak @…”, mimo że adres jest już poprawny. | „E-mail gwiazdka, pole edycji, wymagane, ola@example.com”. Gdy wartość jest poprawna, błąd się nie wyświetla. |
 
 ### 6.3 Werdykt
 - 🟡 **Żółta flaga:** komunikat o błędzie pozostaje widoczny po poprawieniu danych.

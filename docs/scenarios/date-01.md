@@ -250,11 +250,14 @@ Ta sama lista na obu stronach.
 | | Zła wersja | Dobra wersja |
 |---|---|---|
 | Puste pole | | |
-| NVDA i VoiceOver | „Twoje imię, pole edycji, puste” | nie dotyczy |
+| NVDA | „Twoje imię, pole edycji, pusta” | nie dotyczy |
+| NVDA i TalkBack | nie dotyczy | „Twoje imię, pole edycji” |
+| VoiceOver | „Twoje imię, edycja tekstu, puste” | „Twoje imię, edycja tekstu” |
 | TalkBack | „Twoje imię, pole edycji, wykryto tekst Twoje imię” | nie dotyczy |
-| (w polu sytuacji, dla wszystkich czytników) | nie dotyczy | „Twoje imię, pole edycji” |
 
-> 🔧 Notatka dla zespołu: odczyty wersji do testu z testów PO (2026-12-01), ujednolicone (D-061). NVDA i VoiceOver czytają placeholder jako nazwę pola. Wiersz „Wypełnione pole” usunięty, bo opisywał ekran, a nie czytnik. Nagłówki wierszy według D-063 („TalkBack (Android)”).
+🔧 Notatka dla zespołu: odczyty 1B z testów PO (2026-12-03), słowo w słowo (D-063). Czytniki grupują się inaczej w obu wersjach, stąd „nie dotyczy”.
+
+> 🔧 Notatka dla zespołu: wszystkie trzy czytniki czytają placeholder jako nazwę pola. Wiersz „Wypełnione pole” usunięty (2026-12-01, D-061), bo opisywał ekran, a nie czytnik. Nagłówki czytników według D-068.
 
 🔧 Notatka dla zespołu: przeglądarki Chromium zwykle używają placeholdera jako nazwy zastępczej, więc czytnik może „brzmieć dobrze”. Lekcja dla testera: **ten błąd łatwo przeoczyć, testując tylko czytnikiem**. Trzeba też patrzeć. Stąd ramka przy werdykcie (5.6).
 

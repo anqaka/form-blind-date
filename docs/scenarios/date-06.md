@@ -397,10 +397,10 @@ Strona ma jedną wersję (wersja do testu) i nie ma przycisku.
 |---|---|
 | NVDA | Co zjemy po drodze?, lista rozwijana, Pierogi. Zmiana wyboru odświeży listę miejsc poniżej. |
 | VoiceOver | Pierogi, Co zjemy po drodze? Zmiana wyboru odświeży listę miejsc poniżej, menu wyskakujące zwinięte, przycisk |
-| TalkBack | Widok zwinięty. Pierogi, Co zjemy po drodze?, wyskakujący przycisk otwierający menu |
+| TalkBack | Widok zwinięty. Pierogi, Co zjemy po drodze?, wyskakujący przycisk otwierający menu. Zmiana wyboru odświeży listę miejsc poniżej. |
 | (na końcu, dla wszystkich czytników) | Po zmianie opcji fokus się nie przesuwa, a czytnik ogłasza „Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”. |
 
-> 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo. Na stronie jedno pole: czytniki, a pod nimi komentarz dla wszystkich (D-068).
+> 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo; odczyt TalkBack poprawiony przez PO 2026-12-03 (dopisane uprzedzenie). Na stronie jedno pole: czytniki, a pod nimi komentarz dla wszystkich (D-068).
 
 ### 7.5 Werdykt
 - ✅ **Zielona flaga:** zgodne z 3.2.2, bo użytkownik wie z wyprzedzeniem, co się stanie.
