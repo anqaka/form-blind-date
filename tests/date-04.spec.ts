@@ -89,7 +89,7 @@ test('4D verdict: the question is not linked to the group (PO, after the tests)'
   await page.goto('/dates/04');
   await page.locator('#ally-4d summary').click();
   await expect(page.locator('#ally-4d li')).toHaveText(
-    /Żółta flaga \(Znaczący\):\s*przyciski opcji nie są poprawnie zgrupowane, bo pytanie nie jest powiązane z grupą w kodzie\. Opcje działają, ale użytkownik czytnika nie słyszy pytania, na które odpowiada\. Może je znaleźć, czytając tekst nad opcjami, albo zgadywać, że chodzi właśnie o to pytanie\./,
+    /Żółta flaga \(Znaczący\):\s*przyciski opcji nie są poprawnie zgrupowane, bo pytanie nie jest powiązane z grupą w kodzie\. Opcje działają, ale użytkownik czytnika nie słyszy pytania, na które odpowiada\. Może je znaleźć, czytając tekst nad opcjami i zgadywać, że chodzi właśnie o to pytanie\./,
   );
 });
 
