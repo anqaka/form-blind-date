@@ -1,7 +1,7 @@
 # Scenariusz: Randka 3, „Mówi ogólnikami”
 
-Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-068 (2026-12-03), do akceptacji PO** · Odczyty: **niezweryfikowane** (bez „≈”, D-061; do zastąpienia odczytami z testów PO, D-063)
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-063, D-066, D-067, D-068, D-069 · Poprawki wytycznych: krytyczność 3B do decyzji PO (sekcja 10)
+Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-068 i zaakceptowany przez PO do budowy (2026-12-03)**, krytyczność 3B do decyzji po budowie · Odczyty: **niezweryfikowane** (bez „≈”, D-061; do zastąpienia odczytami z testów PO, D-063)
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-063, D-066, D-067, D-068, D-069 · Poprawki wytycznych: krytyczność 3B do decyzji PO po budowie (5.6)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -9,7 +9,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 >
 > **Nazwy wersji:** w tym dokumencie „zła wersja” i „dobra wersja” to nazwy robocze. Na stronie: „Wersja do testu” i „Wersja poprawiona” (D-037).
 >
-> **Propozycje do akceptacji:** miejsca oznaczone **„(propozycja)”** dopisał Claude Code przy aktualizacji do obowiązujących decyzji. Wchodzą do budowy dopiero po akceptacji PO (lista w sekcji 10).
+> **Odpowiedzi PO (2026-12-03):** krok ze skanerem w 3A: tak; „Powiązane”: 2.5.3 i 1.1.1; pusty formularz i brak wyboru: jak w randce 1; teksty 3F bez zmian na razie; krytyczność 3B: decyzja po budowie (5.6). Miejsca oznaczone „(propozycja)” czekają jeszcze na decyzję PO (sekcja 10).
 
 ---
 
@@ -23,13 +23,13 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 | Kandydat | Pan Ankieta |
 | Kontekst | Pan Ankieta po randce przysyła ankietę „Jak było?” |
 | Obszar wytycznych | Etykiety i instrukcje są zrozumiałe i jasno informują o danych, które użytkownik ma wprowadzić |
-| KS | 3.3.2 Etykiety lub instrukcje (A), 2.4.6 Nagłówki i etykiety (AA). Pomocniczo: 2.5.3 Etykieta w nazwie (A), 1.1.1 Treść nietekstowa (A) |
-| Narzędzia | drzewo dostępności w {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome (D-021, D-047) |
+| KS | 3.3.2 Etykiety lub instrukcje (A), 2.4.6 Nagłówki i etykiety (AA). Powiązane: 2.5.3 Etykieta w nazwie (A), 1.1.1 Treść nietekstowa (A) |
+| Narzędzia | skanery dostępności, drzewo dostępności w {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome (D-021, D-047) |
 | Liczba mikro-scen | 6 testów (3A–3F), każdy jako para: wersja do testu i wersja poprawiona (12 stron demo) |
 
 🔧 Notatka dla zespołu: granice z innymi randkami. Randka 1 sprawdza, **czy etykieta istnieje**. Ta randka sprawdza, **czy etykieta coś mówi**: jest konkretna, unikalna i zrozumiała bez otoczenia. Randka 4 sprawdza, **czy etykieta jest poprawnie powiązana w kodzie**. W każdym teście tej randki etykiety są poprawnie powiązane z polami (`<label for>`), więc jedyna różnica to treść.
 
-🔧 Notatka dla zespołu: zmiana kontekstu względem opisu z czatu. Zamiast „ankiety satysfakcji” jest ankieta po randce, bo lepiej pasuje do serii. Przy budowie: kontekst na karcie randki (`src/data/dates.ts`) i w tabeli w `product.md` zmieniamy z „ankieta satysfakcji” na „ankieta po randce” (propozycja).
+🔧 Notatka dla zespołu: zmiana kontekstu względem opisu z czatu. Zamiast „ankiety satysfakcji” jest ankieta po randce, bo lepiej pasuje do serii. Kontekst na karcie randki (`src/data/dates.ts`) i w tabeli w `product.md`: „ankieta po randce”.
 
 ---
 
@@ -40,9 +40,9 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 - **Kontekst:** ankieta po randce („Jak było?”)
 - **Obszar:** Etykiety i instrukcje są zrozumiałe
 - **Kryteria sukcesu:** 3.3.2 Etykiety lub instrukcje (A), 2.4.6 Nagłówki i etykiety (AA)
-  - Powiązane: 2.5.3 Etykieta w nazwie (A), 1.1.1 Treść nietekstowa (A) (propozycja)
+  - Powiązane: 2.5.3 Etykieta w nazwie (A), 1.1.1 Treść nietekstowa (A)
 
-🔧 Notatka dla zespołu: „Powiązane” to dodatkowy punkt na liście KS karty, nie osobna linia (D-067). KS pomocnicze z metadanych: 2.5.3 dotyczy 3F (nazwa dostępna zgodna z widocznym tekstem), 1.1.1 dotyczy 3F (tekst alternatywny ikony). Nazwy z tłumaczenia irdpl (D-045), do sprawdzenia przy budowie. Oba KS trzeba dopisać do `src/data/wcag.ts`.
+🔧 Notatka dla zespołu: „Powiązane” to dodatkowy punkt na liście KS karty, nie osobna linia (D-067). KS pomocnicze z metadanych: 2.5.3 dotyczy 3F (nazwa dostępna zgodna z widocznym tekstem), 1.1.1 dotyczy 3F (tekst alternatywny ikony). Nazwy z tłumaczenia irdpl (D-045), sprawdzone 2026-12-03 (kotwice `tresc-nietekstowa`, `etykieta-w-nazwie`).
 
 ### 2.2 Scena
 
@@ -73,9 +73,9 @@ Nagłówek karty: „Test 3A: Pole 1, Pole 2” (tak samo 3B–3F). Pytanie: „
 
 ### 2.5 Jak sprawdzić?
 
-**Narzędzia:** drzewo dostępności w {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome.
+**Narzędzia:** skanery dostępności, drzewo dostępności w {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome.
 
-> 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048). Jeśli PO przyjmie krok ze skanerem w 3A (sekcja 10), linia „Narzędzia” zaczyna się od „skanery dostępności” z przyciskiem „?” (D-055), jak w randce 1.
+> 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048). Przy „skanery dostępności” przycisk „?” z podpowiedzią (D-055), jak w randce 1.
 
 1. **Przeczytaj wszystkie widoczne etykiety.** Każda musi jasno opisywać przeznaczenie pola, bez opierania się na otoczeniu (tekstach, ikonach, obrazkach).
 2. **Sprawdź, czy etykiety są unikalne.** Jeśli jest kilka podobnych pól (np. kilka pól „Imię”), każda etykieta musi je rozróżniać.
@@ -101,7 +101,7 @@ Nagłówek karty: „Test 3A: Pole 1, Pole 2” (tak samo 3B–3F). Pytanie: „
 
 - **KS 3.3.2 Etykiety lub instrukcje (A):** https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
 - **KS 2.4.6 Nagłówki i etykiety (AA):** https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html
-- **KS 2.5.3 Etykieta w nazwie (A), powiązane:** https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html
+- **Powiązane:** KS 2.5.3 Etykieta w nazwie (A): https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html, KS 1.1.1 Treść nietekstowa (A): https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
 - **Techniki:**
   - G131: opisowe etykiety
   - H44: element `label` powiązany z kontrolką formularza
@@ -137,7 +137,7 @@ Nagłówek karty: „Test 3A: Pole 1, Pole 2” (tak samo 3B–3F). Pytanie: „
 
 Przycisk: **„Wyślij ankietę”** (w obu wersjach). Po wysłaniu (przechwyconym w JS) region statusu (obecny od załadowania strony, pod przyciskiem): **„Ankieta wysłana. Pan Ankieta dziękuje i już szykuje kolejną.”** Fokus zostaje na przycisku. W całej randce ten sam wzór komunikatu po wysłaniu.
 
-🔧 Notatka dla zespołu: dema tej randki nie sprawdzają pól (bez walidacji, bez `aria-invalid`), więc zasady D-066 o błędach pod polem tu nie dotyczą. Formularze mają `novalidate`, żeby przeglądarka nie pokazywała własnych dymków (np. przy `type="email"` w 3E i 3F). Komunikat po wysłaniu jest komunikatem dla całego formularza, więc stoi w regionie statusu pod przyciskiem (D-066, „Zakres”). Co pokazać po wysłaniu **pustego** formularza (w randce 1: „Pusto? Napisz choć kilka słów.”), do decyzji PO (sekcja 10); do tego czasu zawsze komunikat o wysłaniu.
+🔧 Notatka dla zespołu: dema tej randki nie sprawdzają pól (bez walidacji, bez `aria-invalid`), więc zasady D-066 o błędach pod polem tu nie dotyczą. Formularze mają `novalidate`, żeby przeglądarka nie pokazywała własnych dymków (np. przy `type="email"` w 3E i 3F). Komunikat po wysłaniu jest komunikatem dla całego formularza, więc stoi w regionie statusu pod przyciskiem (D-066, „Zakres”). **Pusty formularz** (wszystkie pola formularza puste po przycięciu spacji; 3A, 3B, 3E osobno dla każdego formularza, 3F), w obu wersjach identycznie, jak w randce 1: region statusu pokazuje **„Pusto? Napisz choć kilka słów.”** zamiast komunikatu o wysłaniu. **Brak wyboru** (3C z „Wybierz…”, 3D): **„Najpierw wybierz opcję.”** (odpowiedź PO, 2026-12-03). Fokus zostaje na przycisku.
 
 ### 3.3 Oceny kolacji (3C)
 
@@ -168,7 +168,7 @@ Kolejność: „Tak, chętnie spotkam się ponownie” · „Tak, chętnie spotk
 
 Ta sama lista na obu stronach.
 
-1. **Narzędzia** (propozycja):
+1. **Narzędzia:**
    1. Uruchom skaner dostępności (z podpowiedzią „?”, D-055) i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet.
 2. **Mysz:**
    1. Przeczytaj etykiety. Czy wiesz, co wpisać w każde pole, bez zgadywania?
@@ -180,7 +180,7 @@ Ta sama lista na obu stronach.
    3. **TalkBack:** przesuwaj palcem w prawo przez pola i zanotuj, co TalkBack ogłasza.
    4. Zanotuj, czy z samego odczytu wiadomo, co wpisać.
 
-🔧 Notatka dla zespołu: krok ze skanerem (brzmienie jak w randce 1, D-059) pozwala testerowi samodzielnie zobaczyć to, co mówi ramka przy werdykcie: skaner milczy. Bez akceptacji PO grupy „Narzędzia” w 3A nie ma.
+🔧 Notatka dla zespołu: krok ze skanerem (brzmienie jak w randce 1, D-059, przyjęty przez PO 2026-12-03) pozwala testerowi samodzielnie zobaczyć to, co mówi ramka przy werdykcie: skaner milczy.
 
 ### 4.5 Oczekiwany wynik
 
@@ -194,7 +194,7 @@ Ta sama lista na obu stronach.
 
 ### 4.6 Werdykt
 - 🟡 **Żółta flaga:** etykiety są zbyt ogólne i nie mówią, czego dotyczy pole.
-- Ramka przy werdykcie: **„Skaner dostępności nie zgłosi tu błędu, bo etykiety istnieją i są powiązane z polami. To, czy etykieta coś znaczy, ocenia już człowiek.”**
+- Ramka „Z życia audytora” przy werdykcie (jak 1B): **„Skaner dostępności nie zgłosi tu błędu, bo etykiety istnieją i są powiązane z polami. To, czy etykieta coś znaczy, ocenia już człowiek.”**
 
 🔧 Notatka dla zespołu: w ramce po słowach „Skaner dostępności” przycisk „?” z podpowiedzią (D-055).
 
@@ -247,7 +247,9 @@ Ta sama lista na obu stronach.
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** etykieta nie jest unikalna, więc pól nie da się odróżnić i łatwo wpisać dane w złe miejsce.
 
-🔧 Notatka dla zespołu: wytyczne wymieniają „etykieta nie jest unikalna” jako Krytyczny w sekcji „Etykieta i instrukcje są zdefiniowane programistycznie”. W tej sekcji (zrozumiałość) nie ma osobnej pozycji, więc stosujemy tę samą krytyczność. Wcześniej oznaczone jako „P-13”, ale tej poprawki nie ma w `guidelines/proposed-corrections.md`. Do decyzji PO (sekcja 10).
+🔧 Notatka dla zespołu: wytyczne wymieniają „etykieta nie jest unikalna” jako Krytyczny w sekcji „Etykieta i instrukcje są zdefiniowane programistycznie”. W tej sekcji (zrozumiałość) nie ma osobnej pozycji, więc stosujemy tę samą krytyczność. Wcześniej oznaczone jako „P-13”, ale tej poprawki nie ma w `guidelines/proposed-corrections.md`.
+
+🔧 Notatka dla zespołu: **reguła PO (2026-12-03), decyzja po budowie:** jeśli pola da się odróżnić z kontekstu, 🟡 żółta flaga; jeśli nie, 🚩 czerwona flaga. **Propozycja Claude Code: 🚩 czerwona flaga.** Kontekst „Pan Ankieta chce wiedzieć, kto był na randce i kto Was umówił.” wymienia obie osoby w tej samej kolejności co pola, ale nie mówi, które pole jest które: kolejność to tylko domysł. Na liście pól formularza (NVDA + F7, pokrętło {en:VoiceOver}) kontekstu w ogóle nie słychać. Gdyby test miał dawać 🟡, kontekst musiałby jednoznacznie przypisywać pola (np. „Najpierw Twoje imię, potem imię osoby, która Was umówiła.”). Do czasu decyzji strona pokazuje 🚩.
 
 **Komentarz Ally:** „Dwa razy »Imię« i ani słowa, czyje. Tak łatwo pomylić siebie ze swatką, a to nie jest dobry początek znajomości.”
 
@@ -312,7 +314,7 @@ Ta sama lista na obu stronach.
 - `fieldset` z `legend` **„Czy spotkamy się znowu?”**, trzy przyciski opcji z 3.4, przycisk „Wyślij ankietę”, region statusu pod przyciskiem: „Zapisano: [pełny tekst opcji]”. Fokus zostaje na przycisku.
 - Szerokość kontenera z opcjami: taka, żeby przy szerokości ekranu od 320 px dwie pierwsze opcje się nie mieściły w jednej linii.
 
-🔧 Notatka dla zespołu: komunikat, gdy nic nie wybrano, do decyzji PO (sekcja 10). W randce 1 (1C, 1D) to „Najpierw wybierz opcję.”.
+🔧 Notatka dla zespołu: gdy nic nie wybrano: „Najpierw wybierz opcję.” (jak w randce 1, 3.2).
 
 ### 7.2 Zła wersja (`/demo/03/3d`)
 - **Błąd:** etykiety opcji są w jednej linii i ucinane wielokropkiem (`white-space: nowrap`, `overflow: hidden`, `text-overflow: ellipsis`). Dwie pierwsze opcje wyglądają jak „Tak, chętnie spotkam się…”.
@@ -348,7 +350,7 @@ Ta sama lista na obu stronach.
 
 ### 7.6 Werdykt
 - 🚩 **Czerwona flaga:** ucięte etykiety sprawiają, że dwie różne odpowiedzi wyglądają tak samo, więc łatwo wybrać nie tę, o którą chodziło.
-- Ramka przy werdykcie: **„Czytnik ekranu odczyta tu pełny tekst, więc ze słuchu wszystko się zgadza. Błąd widać dopiero na ekranie. Patrz też na ekran.”**
+- Ramka „Z życia audytora” przy werdykcie (jak 1B): **„Czytnik ekranu odczyta tu pełny tekst, więc ze słuchu wszystko się zgadza. Błąd widać dopiero na ekranie. Patrz też na ekran.”**
 
 **Komentarz Ally:** „Różnica między »spotkajmy się znowu« a »spotkajmy się znowu, ale jako znajomi« jest dość istotna. Szkoda, że ucięła ją kropka.”
 
@@ -419,7 +421,7 @@ Ta sama lista na obu stronach.
 - Kontekst (obie wersje): „Pan Ankieta chce wysłać zaproszenie na kolejną randkę.”
 - Pole `type="email"`, `autocomplete="email"`, przycisk „Wyślij ankietę”, komunikat jak w 3.2.
 
-🔧 Notatka dla zespołu: przycisk „Wyślij ankietę” i komunikat „Ankieta wysłana…” w demie o zaproszeniu: do potwierdzenia przez PO (sekcja 10). Tekst bez zmian, dopóki PO nie zdecyduje.
+🔧 Notatka dla zespołu: przycisk „Wyślij ankietę” i komunikat „Ankieta wysłana…” w demie o zaproszeniu: PO zostawia na razie bez zmian (2026-12-03).
 
 ### 9.2 Zła wersja (`/demo/03/3f`)
 - **Błąd:** jedyną etykietą jest ikona koperty w `<label for>`: obrazek z tekstem alternatywnym **„ikona”**. Nazwa pola to więc „ikona”.
@@ -469,15 +471,13 @@ Ta sama lista na obu stronach.
 
 ## 10. Do uzupełnienia
 
-**Decyzje PO przed budową:**
-- [ ] **Krytyczność 3B** (🚩 czerwona flaga za nieunikalną etykietę, przeniesiona z obszaru „Etykieta i instrukcje są zdefiniowane programistycznie”). Scenariusz odwoływał się do poprawki P-13, której nie ma w `guidelines/proposed-corrections.md`: dopisać P-13 i przyjąć (jak P-10, P-14) albo zmienić werdykt.
-- [ ] **Grupa „Narzędzia” w 3A** z krokiem ze skanerem (4.4) i, w konsekwencji, „skanery dostępności” w linii „Narzędzia” strony randki (2.5).
-- [ ] **„Powiązane” w karcie** (2.1): 2.5.3 i 1.1.1, tylko jedno z nich czy żadne.
-- [ ] **Pusty formularz** (3A, 3B, 3E, 3F) i **brak wyboru** (3C z „Wybierz…”, 3D): zawsze komunikat o wysłaniu czy osobny komunikat jak w randce 1 („Pusto? Napisz choć kilka słów.”, „Najpierw wybierz opcję.”)?
-- [ ] **3F:** przycisk „Wyślij ankietę” i komunikat „Ankieta wysłana…” w demie o zaproszeniu na kolejną randkę: zostają czy inne teksty?
+**Odpowiedzi PO (2026-12-03):** krok ze skanerem w 3A: tak; „Powiązane”: 2.5.3 i 1.1.1 (także w „Ściądze”); pusty formularz i brak wyboru: jak w randce 1; teksty 3F: na razie bez zmian.
+
+**Do decyzji PO po budowie:**
+- [ ] **Krytyczność 3B** według reguły PO (5.6): 🚩, jeśli pól nie da się odróżnić z kontekstu, 🟡, jeśli się da. Propozycja: 🚩. Po decyzji dopisać poprawkę wytycznych (P-13) do `guidelines/proposed-corrections.md`.
+- [ ] **3F:** przycisk „Wyślij ankietę” i komunikat „Ankieta wysłana…” w demie o zaproszeniu.
 - [ ] **3D:** komentarz „Czytnik czyta pełny tekst.” tylko w wersji do testu (7.5).
 - [ ] Nazwy sytuacji w odczytach 3B i 3E („Pola formularza”, „Przyciski”).
-- [ ] Kontekst randki: „ankieta po randce” zamiast „ankieta satysfakcji” w `dates.ts` i `product.md`.
 
 **Po budowie (testy PO):**
 - [ ] odczyty z testów PO na 3 zestawach (D-063), układ według D-068,

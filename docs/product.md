@@ -46,7 +46,7 @@ Pod tekstem jest siatka 12 randek. Nagłówek karty nie jest linkiem; na końcu 
 |---|---|---|---|---|---|
 | 1 | Nie przedstawił się | Pan Kontakt, formularz kontaktowy | Etykieta obecna | 1.3.1, 3.3.2, 4.1.2 | zbudowana i scalona: `scenarios/date-01.md` (paczka A, pull request #1) |
 | 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | zbudowana i scalona: `scenarios/date-02.md` (paczka A, pull request #2) |
-| 3 | Mówi ogólnikami | Pan Ankieta, ankieta satysfakcji | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | scenariusz: `scenarios/date-03.md` (paczka B, bieżąca, do akceptacji) |
+| 3 | Mówi ogólnikami | Pan Ankieta, ankieta po randce | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | scenariusz: `scenarios/date-03.md` (paczka B, bieżąca, w budowie) |
 | 4 | Catfishing | Pan Profil, edycja profilu | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | scenariusz: `scenarios/date-04.md` (paczka B, do akceptacji) |
 | 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | do przygotowania (paczka C) |
 | **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **zbudowana: `scenarios/date-06.md` (pilot, GO)** |
