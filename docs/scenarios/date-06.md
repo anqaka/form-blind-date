@@ -197,10 +197,10 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
 > 🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-02), słowo w słowo (D-063). Na stronie pole „Wybór opcji na liście” z dwoma czytnikami (D-068).
 
 ### 4.6 Werdykt (osobny dla każdej platformy, D-016)
-- 🚩 **Czerwona flaga:** Windows (NVDA + Chrome). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
-- 🟡 **Żółta flaga:** macOS (VoiceOver + Chrome) i Android (TalkBack + Chrome). Wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje, a fokus czytnika wraca na początek strony.
+- 🚩 **Czerwona flaga:** NVDA + Chrome (Windows). Strzałka na zamkniętej liście od razu zmienia wartość i przeładowuje stronę, więc nie da się wybrać dowolnej opcji z klawiatury.
+- 🟡 **Żółta flaga:** VoiceOver + Chrome (macOS) i TalkBack + Chrome (Android). Wybór jest możliwy, ale po zatwierdzeniu strona niespodziewanie się przeładowuje, a fokus czytnika wraca na początek strony.
 
-> 🔧 Notatka dla zespołu: VoiceOver i TalkBack zachowują się tak samo (testy PO, 2026-12-02), więc jeden werdykt dla obu platform. Werdykt dla Androida nie jest już przewidywany (bez „przewidywana, do potwierdzenia” i bez pola `predicted`). „Porównaj z Ally” sprawdza werdykt dla każdej platformy osobno (D-058, D-064).
+> 🔧 Notatka dla zespołu: VoiceOver i TalkBack zachowują się tak samo (testy PO, 2026-12-02), więc jeden werdykt dla obu platform. Werdykt dla Androida nie jest już przewidywany (bez „przewidywana, do potwierdzenia” i bez pola `predicted`). „Porównaj z Ally” sprawdza werdykt dla każdej platformy osobno (D-058, D-064). Od D-074 nazwy w werdyktach w kolejności „czytnik + przeglądarka (system)”, a komunikat po porównaniu mówi, gdzie Ally widzi to inaczej, np. przy 🚩: „… Na macOS z VoiceOver i na Androidzie z TalkBack Ally widzi to inaczej. Zobacz dlaczego poniżej.”
 
 **Komentarz Ally** (raz, po wszystkich werdyktach platform): „Pan Filtr kupił bilety, zanim skończyliście rozmawiać o kierunku. Z takim pośpiechem trudno cokolwiek zaplanować razem.”
 

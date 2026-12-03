@@ -211,8 +211,8 @@ Ta sama lista na obu stronach.
 | | Zła wersja | Dobra wersja |
 |---|---|---|
 | **Przejście przez pola** | | |
-| NVDA i {en:TalkBack} | „Pole edycji” | „Imię wyświetlane w profilu, pole edycji”, „Miasto, pole edycji”, „E-mail, pole edycji” |
-| {en:VoiceOver} | „Edycja tekstu, e-mail” | „Imię wyświetlane w profilu, edycja tekstu”, „Miasto, edycja tekstu”, „E-mail, e-mail” |
+| NVDA i {en:TalkBack} | „Pole edycji”, trzy razy | „Imię wyświetlane w profilu, pole edycji”, „Miasto, pole edycji”, „E-mail, pole edycji” |
+| {en:VoiceOver} | „Edycja tekstu”, dwa razy, „Edycja tekstu, e-mail” | „Imię wyświetlane w profilu, edycja tekstu”, „Miasto, edycja tekstu”, „E-mail, e-mail” |
 | (komentarz na końcu pola) | Gdy czytamy stronę element po elemencie, czytnik przeczyta etykietę jako osobny tekst. Nie przeczyta jej jednak, gdy jesteśmy na polu (nawigacja Tabem, po polach formularza, w trybie formularza). | nie dotyczy |
 
 🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Komentarz dotyczy tylko wersji do testu.
@@ -274,11 +274,11 @@ Ta sama lista na obu stronach.
 🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa”: „input_23”, źródło: `aria-label`; wersja poprawiona: „Nazwa”: „E-mail”, źródło: `label`. Sterowanie głosem: w wersji do testu „kliknij E-mail” nie znajduje pola, w wersji poprawionej przenosi do pola. Wcześniej były to wiersze „DevTools” i „Sterowanie głosem” w tabeli odczytów.
 
 ### 5.6 Werdykt
-- 🚩 **Czerwona flaga:** etykieta w kodzie różni się od widocznej. Użytkownik czytnika słyszy co innego, niż widać, a osoba sterująca głosem nie może wywołać pola po nazwie.
+- 🚩 **Czerwona flaga:** etykieta w kodzie różni się od widocznej. Użytkownik czytnika słyszy co innego, niż widać, a osoba sterująca głosem nie może wywołać pola po nazwie. Narusza też KS 2.5.3 Etykieta w nazwie: nazwa w kodzie nie zawiera widocznej etykiety »E-mail«.
 
 **Komentarz Ally:** „Na zdjęciu »E-mail«, na żywo »input_23«. To nie jest drobna różnica, to klasyczny {en:catfishing}.”
 
-🔧 Notatka dla zespołu: czy werdykt ma wymieniać KS 2.5.3 Etykieta w nazwie (jak 3F wymienia KS 1.1.1), do decyzji PO (sekcja 11). Do tego czasu tekst bez zmian.
+🔧 Notatka dla zespołu: zdanie o KS 2.5.3 dodane po testach PO (2026-12-03), jak 3F wymienia KS 1.1.1 (zmienia wcześniejszą odpowiedź „bez wymieniania KS 2.5.3”).
 
 ### 5.7 Kryteria akceptacji testu
 - [ ] Zła wersja: jedyną różnicą jest `aria-label` na polu „E-mail”.
@@ -383,7 +383,7 @@ Ta sama lista na obu stronach.
 🔧 Notatka dla zespołu: różnica względem testu 1D: tam pytanie na ekranie było ogólnikowe („To kiedy?”) i grupa nie miała nazwy w kodzie, więc pytania brakowało wszystkim. Tu pytanie widać, tylko nie jest powiązane w kodzie, więc brakuje go tylko osobom korzystającym z czytnika ekranu. Oba testy dają 🟡 żółtą flagę (1D według przyjętej poprawki P-14, D-062; 4D według wytycznych). Wcześniej ta notatka podawała dla 1D 🚩, co zmieniła D-062.
 
 ### 7.6 Werdykt
-- 🟡 **Żółta flaga:** przyciski opcji nie są poprawnie zgrupowane, bo pytanie nie jest powiązane z grupą w kodzie. Opcje działają, ale użytkownik czytnika nie słyszy pytania, na które odpowiada. Może je znaleźć, czytając tekst nad opcjami, albo zgadywać, że chodzi właśnie o to pytanie.
+- 🟡 **Żółta flaga:** przyciski opcji nie są poprawnie zgrupowane, bo pytanie nie jest powiązane z grupą w kodzie. Opcje działają, ale użytkownik czytnika nie słyszy pytania, na które odpowiada. Może je znaleźć, czytając tekst nad opcjami i zgadywać, że chodzi właśnie o to pytanie.
 
 🔧 Notatka dla zespołu: tekst werdyktu po testach PO (2026-12-03).
 
@@ -506,7 +506,7 @@ Ta sama lista na obu stronach.
 | {en:TalkBack} | „Nie zaznaczono, pole wyboru, wiersz 2, kolumna 2. W siatce. 4 wiersze, 3 kolumny” | „Nie zaznaczono, Piątek Rano, pole wyboru, Piątek, Rano. W siatce. 4 wiersze, 3 kolumny” |
 | **Kolejne pola (nawigacja po polach formularza)** | | |
 | NVDA | „Kolumna 3, pole wyboru, nieoznaczone”, „Linia 3, kolumna 2, pole wyboru, nieoznaczone” | „Wieczorem, kolumna 3, Piątek Wieczorem, pole wyboru, nieoznaczone”, „Sobota, linia 3, Rano, kolumna 2, Sobota Rano, pole wyboru, nieoznaczone” |
-| {en:VoiceOver} | „Niezaznaczone, pole wyboru”, pięć razy | „Piątek Wieczorem, niezaznaczone, pole wyboru” |
+| {en:VoiceOver} | „Niezaznaczone, pole wyboru” | „Piątek Wieczorem, niezaznaczone, pole wyboru” |
 | {en:TalkBack} | „Nie zaznaczono, pole wyboru, kolumna 3” | „Nie zaznaczono, Piątek Wieczorem, pole wyboru, Wieczorem” |
 
 🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Nazwy sytuacji z testów PO: „Wejście w pierwsze pole” i „Kolejne pola (nawigacja po polach formularza)”, jedna nazwa dla obu wersji (odpowiedź PO); wiersze „Przejście przez pola” i „Poruszanie się po tabeli” usunięte. Oczekiwany wynik narzędzi (D-055): wersja do testu: pola bez nazwy, skaner zgłasza brak etykiet; wersja poprawiona: pola z nazwą, nagłówki z rolami.
@@ -566,12 +566,12 @@ Ta sama lista na obu stronach.
 ### 10.6 Werdykt
 Werdykty osobno dla platform (testy PO, 2026-12-03):
 
-- ✅ **Zielona flaga: Windows (NVDA + Chrome).** NVDA nie powtarza opisu, który brzmi tak samo jak nazwa pola, więc etykieta jest odczytywana tylko raz.
-- 💬 **Do przegadania (Marginalny): macOS ({en:VoiceOver} + Chrome) i Android ({en:TalkBack} + Chrome).** Etykieta jest odczytywana kilka razy: {en:VoiceOver} mówi »e-mail« trzy razy, {en:TalkBack} dwa.
+- ✅ **Zielona flaga: NVDA + Chrome (Windows).** NVDA nie powtarza opisu, który brzmi tak samo jak nazwa pola, więc etykieta jest odczytywana tylko raz.
+- 💬 **Do przegadania (Marginalny): {en:VoiceOver} + Chrome (macOS) i {en:TalkBack} + Chrome (Android).** Etykieta jest odczytywana kilka razy: {en:VoiceOver} mówi »e-mail« trzy razy, {en:TalkBack} dwa.
 
 **Ramka „Dlaczego różne werdykty?”:** „Zielona flaga dla NVDA nie znaczy, że kod jest w porządku. Pole nadal ma zbędne powiązanie opisu z etykietą, tylko NVDA je pomija. Dlatego nie oceniamy kodu po jednym czytniku.”
 
-🔧 Notatka dla zespołu: jak 6A (D-016, D-064): nazwy platform i krytyczność strona dodaje sama. „Porównaj z Ally” pokazuje wszystkie werdykty platform; odpowiedzi: Windows ✅, macOS i Android 💬. Wcześniej jeden werdykt 💬 dla wszystkich („etykieta jest odczytywana dwa razy…”).
+🔧 Notatka dla zespołu: jak 6A (D-016, D-064): nazwy platform i krytyczność strona dodaje sama. „Porównaj z Ally” pokazuje wszystkie werdykty platform; odpowiedzi: Windows ✅, macOS i Android 💬. Komunikat po wyborze 💬: „Zgadza się z werdyktem Ally dla: macOS ({en:VoiceOver} + Chrome), Android ({en:TalkBack} + Chrome). Na Windowsie z NVDA Ally widzi to inaczej. Zobacz dlaczego poniżej.” (D-074). Wcześniej jeden werdykt 💬 dla wszystkich („etykieta jest odczytywana dwa razy…”).
 
 **Komentarz Ally:** „Przedstawił się dwa razy z rzędu. Wolę to niż wcale, ale za trzecim razem zaczęłabym się martwić.”
 
@@ -583,7 +583,7 @@ Werdykty osobno dla platform (testy PO, 2026-12-03):
 ## 11. Do uzupełnienia
 
 **Decyzje PO przed budową (przyjęte 2026-12-03, propozycje bez zmian):**
-- [x] 4B: werdykt bez wymieniania KS 2.5.3; bez kroku ze skanerem (5.4).
+- [x] 4B: bez kroku ze skanerem (5.4). Werdykt wymienia KS 2.5.3 (zmiana po testach PO, 2026-12-03; wcześniej bez).
 - [x] 4E: wygląd i zachowanie błędów według randki 8 (8.1).
 - [x] Tekst linku „Więcej” w „Ściądze”: „WebAIM, „Accessible Form Controls”” (2.7).
 - [x] Nazwy sytuacji w odczytach: „Przejście przez pola” (4A, 4F), „Przejście do pierwszej opcji” (4D), „Poruszanie się po tabeli” (4F).
