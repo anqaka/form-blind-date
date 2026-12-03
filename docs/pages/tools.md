@@ -123,7 +123,7 @@ Czytnik ekranu wbudowany w macOS.
 | `Tab`, `Shift` + `Tab` | przechodzi między elementami interaktywnymi |
 | `VO` + strzałka w prawo / w lewo | przechodzi do następnego / poprzedniego elementu |
 | `VO` + `Spacja` | aktywuje element, np. otwiera listę rozwijaną |
-| `VO` + `U` | pokrętło (rotor): listy nagłówków, linków, pól formularza. Strzałki w lewo i w prawo zmieniają listę |
+| `VO` + `U` | lista elementów: nagłówki, linki, pola formularza, przyciski. Strzałki w lewo i w prawo zmieniają listę. W dokumentacji Apple ta funkcja nazywa się »pokrętło« (rotor). |
 | `VO` + `Shift` + `F11` | kurtyna ekranu |
 
 **W naszym zakresie** używamy VoiceOvera z Chrome. Apple projektuje VoiceOvera przede wszystkim pod Safari, więc wyniki mogą się różnić. Więcej na stronie „Na czym testować?”.
