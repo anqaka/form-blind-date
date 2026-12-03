@@ -76,7 +76,7 @@ test('readings (D-068): one box per situation, screen readers that differ as lin
         ],
         [
           "TalkBack",
-          "Widok zwinięty. Pierogi, Co zjemy po drodze?, wyskakujący przycisk otwierający menu"
+          "Widok zwinięty. Pierogi, Co zjemy po drodze?, wyskakujący przycisk otwierający menu. Zmiana wyboru odświeży listę miejsc poniżej."
         ]
       ],
       "after": "Po zmianie opcji fokus się nie przesuwa, a czytnik ogłasza „Lista miejsc zaktualizowana: 3 miejsca po drodze z kategorii Pizza”."
