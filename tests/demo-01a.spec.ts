@@ -92,9 +92,13 @@ test('readings (D-068): one box per situation, screen readers that differ as lin
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      "situation": "Przejście przez pola",
-      "text": "„Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji, wielowierszowe”"
-    }
+      situation: 'Przejście przez pola',
+      readers: [
+        ['NVDA', '„Twoje imię, pole edycji, pusta”, „Twój e-mail, pole edycji, pusta”, „Wiadomość, pole edycji wielowierszowe, pusta”'],
+        ['VoiceOver', '„Twoje imię, edycja tekstu, puste”, „Twój e-mail, email, puste”, „Wiadomość, obszar wprowadzania tekstu, puste”'],
+        ['TalkBack', '„Twoje imię, pole edycji”, „Twój e-mail, pole edycji”, „Wiadomość, pole edycji”'],
+      ],
+    },
   ]);
 });
 
