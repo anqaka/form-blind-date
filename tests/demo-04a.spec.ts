@@ -87,11 +87,11 @@ test('readings (PO tests, 2026-12-03, D-068): reader lines differ per screen rea
       "readers": [
         [
           "NVDA i TalkBack",
-          "„Pole edycji”"
+          "„Pole edycji”, trzy razy"
         ],
         [
           "VoiceOver",
-          "„Edycja tekstu, e-mail”"
+          "„Edycja tekstu”, dwa razy, „Edycja tekstu, e-mail”"
         ]
       ],
       "after": "Gdy czytamy stronę element po elemencie, czytnik przeczyta etykietę jako osobny tekst. Nie przeczyta jej jednak, gdy jesteśmy na polu (nawigacja Tabem, po polach formularza, w trybie formularza)."
