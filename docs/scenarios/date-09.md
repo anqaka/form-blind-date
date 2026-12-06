@@ -1,7 +1,7 @@
 # Scenariusz: Randka 9, „Mówi, co możesz poprawić”
 
 Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-075 i zaakceptowany przez PO do budowy (2026-12-04), zmiany 9A i 9B oraz odczyty według D-079 i D-081 (2026-12-06)** · Odczyty: **niezweryfikowane** (tekst scenariusza, bez „≈”, D-061; do zastąpienia po testach PO, D-063)
-Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
+Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -124,7 +124,8 @@ Jak w randce 1 (`date-01.md`, 3.1), z numerem randki 9:
    - pod polem pojawia się komunikat błędu z ikoną ostrzeżenia (ikona `aria-hidden`, a tekst zaczyna się od „Błąd:” w `sr-only`),
    - pole dostaje czerwoną ramkę i `aria-invalid="true"`,
    - komunikat jest powiązany z polem przez `aria-describedby` (obok ewentualnej instrukcji), **z wyjątkiem złej wersji 9D**,
-   - fokus przechodzi na pole z błędem.
+   - fokus zostaje na przycisku (D-082, po testach PO z TalkBackiem: TalkBack nie zawsze podąża za przeniesionym fokusem, a zmieniony komunikat nie był ogłaszany). Komunikat jest w kontenerze pod polem, który jest regionem na żywo (`role="status"`, `aria-atomic="true"`, `aria-relevant="all"`), obecnym od załadowania strony i pustym, powiązanym z polem przez `aria-describedby` (jak w randce 2, D-066). Po każdym naciśnięciu przycisku komunikat jest ogłaszany ponownie, a w trakcie wpisywania tylko wtedy, gdy się zmienia.
+   - **Wyjątek na razie: 9D** zostaje przy poprzednim wzorcu (komunikat tworzony po błędzie, fokus na polu), do decyzji PO: w wersji do testu komunikat w regionie na żywo zostałby ogłoszony, choć nie jest powiązany z polem, więc błąd by zniknął.
 3. Komunikat znika, gdy wartość staje się poprawna (sprawdzane przy każdej zmianie po pierwszym wysłaniu), a `aria-invalid` jest usuwane.
 4. Przy poprawnej wartości region statusu pod przyciskiem (obecny od załadowania strony) pokazuje komunikat sukcesu z danego testu. Fokus zostaje na przycisku.
 
@@ -177,15 +178,20 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz „rower1”, przejdź Tabem do „Załóż konto” i naciśnij Enter. Zanotuj, gdzie jest fokus i co mówi komunikat.
 3. **Czytnik ekranu:**
-   1. **NVDA:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać, gdy fokus wraca na pole.
+   1. **NVDA:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać po wysłaniu. Potem wróć do pola (Shift + Tab) i zanotuj, co słychać.
    2. **VoiceOver:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać.
    3. **TalkBack:** wpisz „rower1” na klawiaturze ekranowej, stuknij dwukrotnie „Załóż konto” i zanotuj, co TalkBack ogłasza.
 
 ### 4.5 Oczekiwany wynik
 
-Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru, do sprawdzenia w testach PO (lista w sekcji 10).
+Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru. Od D-082 komunikat jest ogłaszany po wysłaniu, a fokus zostaje na przycisku, więc odczyty PO z pola są w sytuacji „Po powrocie do pola”. Ogłoszenia po wysłaniu i pozostałe odczyty do sprawdzenia w testach PO (lista w sekcji 10).
 
-**Po wpisaniu wartości „rower1”**
+**Po wpisaniu wartości „rower1” i wysłaniu formularza**
+
+- Zła wersja: „Błąd: Hasło jest zbyt słabe.” Fokus zostaje na przycisku.
+- Dobra wersja: „Błąd: Hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę.” Fokus zostaje na przycisku.
+
+**Po powrocie do pola**
 
 - Zła wersja:
   - NVDA: „Hasło do kalendarza. Pole edycji zabezpieczone. Nieprawidłowy wpis. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe.”
@@ -245,9 +251,20 @@ Ta sama lista na obu stronach.
 
 ### 5.5 Oczekiwany wynik
 
-Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru, do sprawdzenia w testach PO (lista w sekcji 10).
+Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru. Od D-082 komunikat jest ogłaszany po wysłaniu, a fokus zostaje na przycisku, więc odczyty PO z pola są w sytuacji „Po powrocie do pola”. Ogłoszenia po wysłaniu i pozostałe odczyty do sprawdzenia w testach PO (lista w sekcji 10).
 
-**Po wpisaniu wartości „14 lutego”**
+**Po wpisaniu wartości „14 lutego” i wysłaniu formularza**
+
+- Zła wersja:
+  - NVDA: „Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”
+  - VoiceOver i TalkBack: „Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”
+  - Komentarz: Fokus zostaje na przycisku.
+- Dobra wersja:
+  - NVDA: „Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku.”
+  - VoiceOver i TalkBack: „Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku.”
+  - Komentarz: Fokus zostaje na przycisku.
+
+**Po powrocie do pola**
 
 - Zła wersja:
   - NVDA: „Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”
@@ -313,9 +330,14 @@ Ta sama lista na obu stronach.
 
 ### 6.5 Oczekiwany wynik
 
-Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru, do sprawdzenia w testach PO (lista w sekcji 10).
+Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru. Od D-082 komunikat jest ogłaszany po wysłaniu, a fokus zostaje na przycisku, więc odczyty PO z pola są w sytuacji „Po powrocie do pola”. Ogłoszenia po wysłaniu i pozostałe odczyty do sprawdzenia w testach PO (lista w sekcji 10).
 
-**Po wpisaniu wartości „123”**
+**Po wpisaniu wartości „123” i wysłaniu formularza**
+
+- Zła wersja: „Błąd: Nieprawidłowy kod. Więcej informacji.” Fokus zostaje na przycisku.
+- Dobra wersja: „Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.” Fokus zostaje na przycisku.
+
+**Po powrocie do pola**
 
 - Zła wersja:
   - NVDA i TalkBack: „Błąd, nieprawidłowy wpis. Kod zaproszenia, pole edycji. Błąd: nieprawidłowy kod. Więcej informacji.”
@@ -376,7 +398,7 @@ Ta sama lista na obu stronach.
 
 ### 7.5 Oczekiwany wynik
 
-Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru, do sprawdzenia w testach PO (lista w sekcji 10).
+Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru. Od D-082 komunikat jest ogłaszany po wysłaniu, a fokus zostaje na przycisku, więc odczyty PO z pola są w sytuacji „Po powrocie do pola”. Ogłoszenia po wysłaniu i pozostałe odczyty do sprawdzenia w testach PO (lista w sekcji 10).
 
 **Po wpisaniu wartości „600 100”**
 
@@ -432,9 +454,14 @@ Ta sama lista na obu stronach.
 
 ### 8.5 Oczekiwany wynik
 
-Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru, do sprawdzenia w testach PO (lista w sekcji 10).
+Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru. Od D-082 komunikat jest ogłaszany po wysłaniu, a fokus zostaje na przycisku, więc odczyty PO z pola są w sytuacji „Po powrocie do pola”. Ogłoszenia po wysłaniu i pozostałe odczyty do sprawdzenia w testach PO (lista w sekcji 10).
 
-**Po wpisaniu wartości „20”**
+**Po wpisaniu wartości „20” i wysłaniu formularza**
+
+- Zła wersja: „Błąd: Błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.” Fokus zostaje na przycisku.
+- Dobra wersja: „Błąd: Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.” Fokus zostaje na przycisku.
+
+**Po powrocie do pola**
 
 - Zła wersja:
   - NVDA i TalkBack: „Błąd, nieprawidłowy wpis. Liczba gości, pole edycji. Błąd: błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.”
@@ -465,8 +492,8 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 - Kontekst: „Pani Hasło pilnuje Waszego kalendarza. Spróbuj się zalogować.”
 - Ramka „Twoja notatka” (3.3).
 - Pola: **„E-mail”** (`type="email"`, `autocomplete="username"`), **„Hasło”** (`type="password"`, `autocomplete="current-password"`), przycisk „Pokaż hasło” (jak w 9A), przycisk **„Zaloguj się”**, link **„Nie pamiętasz hasła?”** (pokazuje krótki tekst na tej samej stronie: „W prawdziwym serwisie na Twój e-mail przyszedłby teraz link do ustawienia nowego hasła.”).
-- Puste pola (decyzja PO, 2026-12-04): pod każdym pustym polem komunikat jak w 3.2 (ikona, „Błąd:”, `aria-invalid`, `aria-describedby`): **„Podaj swój adres e-mail.”** / **„Podaj hasło.”**, fokus na pierwszym pustym polu. Ogólny komunikat poniżej pojawia się dopiero wtedy, gdy oba pola są wypełnione. Informacja, że pole jest puste, nie zdradza niczego, co pomogłoby się włamać.
-- Błędne dane (oba pola wypełnione): komunikat nad formularzem, powiązany z oboma polami (`aria-describedby`), oba pola z `aria-invalid="true"`, fokus na polu „E-mail”: **„Nieprawidłowy e-mail lub hasło.”** Komunikat celowo nie mówi, które pole jest złe ani jakie jest hasło. Ikona i „Błąd:” jak w 3.2.
+- Puste pola (decyzja PO, 2026-12-04): pod każdym pustym polem komunikat jak w 3.2 (ikona, „Błąd:”, `aria-invalid`, `aria-describedby`): **„Podaj swój adres e-mail.”** / **„Podaj hasło.”**, fokus zostaje na przycisku (D-082: komunikaty w regionach na żywo pod polami). Ogólny komunikat poniżej pojawia się dopiero wtedy, gdy oba pola są wypełnione. Informacja, że pole jest puste, nie zdradza niczego, co pomogłoby się włamać.
+- Błędne dane (oba pola wypełnione): komunikat nad formularzem, powiązany z oboma polami (`aria-describedby`), oba pola z `aria-invalid="true"`, fokus zostaje na przycisku (D-082: komunikat w regionie na żywo nad formularzem): **„Nieprawidłowy e-mail lub hasło.”** Komunikat celowo nie mówi, które pole jest złe ani jakie jest hasło. Ikona i „Błąd:” jak w 3.2.
 - Poprawne dane: region statusu „Zalogowano. Witaj w Waszym kalendarzu!”, fokus zostaje na przycisku.
 
 🔧 Notatka dla zespołu: „Nie pamiętasz hasła?” to przycisk rozwijający (`aria-expanded`), wystylowany jak link, bo niczego nie otwiera ani nie przenosi.
@@ -485,7 +512,13 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 
 ### 9.3 Oczekiwany wynik
 
-Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru, do sprawdzenia w testach PO (lista w sekcji 10).
+Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru. Od D-082 komunikat jest ogłaszany po wysłaniu, a fokus zostaje na przycisku, więc odczyty PO z pola są w sytuacji „Po powrocie do pola”. Ogłoszenia po wysłaniu i pozostałe odczyty do sprawdzenia w testach PO (lista w sekcji 10).
+
+**Po wysłaniu z błędnym hasłem**
+
+- „Błąd: Nieprawidłowy e-mail lub hasło.” Fokus zostaje na przycisku.
+
+**Po powrocie do pola „E-mail”**
 
 - NVDA i TalkBack: „Błąd, nieprawidłowy wpis. E-mail, pole edycji. Błąd: nieprawidłowy e-mail lub hasło.”
 - VoiceOver: „ola.test@example.com, E-mail Błąd: Nieprawidłowy e-mail lub hasło. nieprawidłowe dane, e-mail.”
@@ -519,5 +552,7 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
   - czy NVDA i TalkBack czytają „np.” jako „np.” (9C) czy „na przykład” (randka 2),
 - [ ] czy dopisek „Błąd:” w `sr-only` nie dubluje się z „nieprawidłowy wpis” w odczycie (wspólne z randką 8),
 - [ ] próba `aria-atomic` i `aria-relevant` w regionach statusu (D-080): czy przy drugim wysłaniu nic się nie dubluje,
+- [ ] komunikaty w regionach na żywo (D-082): ogłoszenia po wysłaniu we wszystkich testach (poza 9D), w 9F oba „Podaj …” naraz przy pustym formularzu (czy nie za dużo ogłoszeń),
+- [ ] 9D: decyzja PO (komunikat w regionie na żywo w wersji do testu usunąłby błąd testu),
 - [x] decyzja PO o P-03 (przyjęta, D-075; zmieniona, D-081),
 - [x] czy w 9C do opisu pola dochodzi „Więcej informacji” z ikony (tak, NVDA i TalkBack, D-081).
