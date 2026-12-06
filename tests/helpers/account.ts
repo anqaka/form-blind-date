@@ -25,14 +25,16 @@ export const send = async (page: Page, button: string, value: string) => {
 /**
  * 3.2, point 2 (D-082): the error in the live container under the field (role="status",
  * aria-atomic, aria-relevant, linked with aria-describedby), red border, aria-invalid, focus stays
- * where it was (on the button). 9D (D-083): the message is not live; a hidden live region says only
- * that there is an error.
+ * where it was (on the button). 9D (D-083, D-084): the message is not live; a visible live region
+ * under the button says only that there is an error.
  */
 export const expectError = async (page: Page, message: string) => {
   const field = theField(page);
   await expect(field).toHaveAttribute('aria-invalid', 'true');
   await expect(field).toHaveClass(/border-error/);
-  await expect.poll(() => errorTexts(page)).toEqual([message]);
+  await expect.poll(() => errorTexts(page)).toEqual(
+    (await page.locator('[data-demo-09-form] [data-error-announce]').count()) ? [message, 'Błąd w polu Telefon do przypomnień.'] : [message],
+  );
   await expect(page.locator('[data-demo-09-form] [data-status]')).toHaveText('');
   const live = page.locator('[data-demo-09-form] [data-error]');
   await expect(field).not.toBeFocused();
@@ -40,7 +42,14 @@ export const expectError = async (page: Page, message: string) => {
     const general = page.locator('[data-demo-09-form] [data-error-announce]');
     await expectLiveRegion(general);
     await expect(general).toHaveText('Błąd w polu Telefon do przypomnień.');
-    await expect(general).toHaveClass(/sr-only/);
+    await expect(general).toBeVisible();
+    await expect(general.locator('svg[aria-hidden="true"]')).toHaveCount(1);
+    // Under the button.
+    const below = await general.evaluate((el) => {
+      const button = el.closest('[data-demo-09-form]')!.querySelector('button[type="submit"]')!;
+      return Boolean(button.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    expect(below).toBe(true);
     return;
   }
   await expectLiveRegion(live);

@@ -38,7 +38,7 @@ export interface SuggestionTest {
   success: (value: string) => string;
   /**
    * 9D (D-083): a general announcement after the button with an error, the same in both versions,
-   * in a visually hidden live region; the message itself is not live (the test version does not link it).
+   * in a live region under the button, visible (D-084); the message itself is not live (the test version does not link it).
    */
   announceError?: string;
 }

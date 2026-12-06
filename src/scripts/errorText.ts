@@ -43,13 +43,15 @@ const timers = new WeakMap<HTMLElement, number>();
 /**
  * Shows a message in a live error container (D-082). The container is emptied first and filled a
  * moment later, so the same message after the next button press is announced again (as announce.ts).
- * `extra`: nodes added after the text, e.g. the 9C „i” icon.
+ * `extra`: nodes added after the text, e.g. the 9C „i” icon. `withPrefix: false` leaves out the hidden
+ * „Błąd:” when the message itself starts with „Błąd” (9D, D-084).
  */
 export const showLiveError = (
   container: HTMLElement,
   message: string,
   iconTemplate: HTMLTemplateElement,
   extra: Node[] = [],
+  withPrefix = true,
 ): void => {
   window.clearTimeout(timers.get(container));
   container.replaceChildren();
@@ -62,7 +64,8 @@ export const showLiveError = (
       const text = document.createElement('span');
       text.dataset.errorText = '';
       container.replaceChildren(icon, text, ...extra);
-      setErrorText(container, message);
+      if (withPrefix) setErrorText(container, message);
+      else text.textContent = message;
     }, 100),
   );
 };
