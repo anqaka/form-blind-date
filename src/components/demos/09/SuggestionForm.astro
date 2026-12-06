@@ -7,7 +7,7 @@
  * 1. The form has novalidate.
  * 2. The button with a wrong or empty value (D-082): the error text with a warning icon (icon
  *    aria-hidden, the text starts with a visually hidden „Błąd:”) appears in the container under the
- *    field, a live region (role="status", aria-atomic, aria-relevant) present from page load and
+ *    field, a live region (role="status", aria-atomic; D-086: no aria-relevant) present from page load and
  *    linked with aria-describedby (after the instruction, if any); a red border, aria-invalid="true";
  *    focus stays on the button. 9D (D-083): the error element is created when needed and is not live;
  *    a live region under the button says „Błąd w polu Telefon do przypomnień.” in both versions (D-084).
@@ -77,7 +77,7 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
       {
         live && (
           // D-082: present from page load, empty at first. Never display:none.
-          <p id={errorId} role="status" aria-atomic="true" aria-relevant="all" data-error class="flex items-start gap-2 font-semibold text-error" />
+          <p id={errorId} role="status" aria-atomic="true" data-error class="flex items-start gap-2 font-semibold text-error" />
         )
       }
     </div>
@@ -89,13 +89,13 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
   {
     t.announceError && (
       // 9D (D-083, D-084): under the button, visible, present from page load, empty at first. Never display:none.
-      <p role="status" aria-atomic="true" aria-relevant="all" data-error-announce class="flex items-start gap-2 font-semibold text-error" />
+      <p role="status" aria-atomic="true" data-error-announce class="flex items-start gap-2 font-semibold text-error" />
     )
   }
 
   <!-- Present from page load, empty at first. Never display:none.
-       aria-atomic and aria-relevant: a trial in date 9 only (PO, 2026-12-06, D-080). -->
-  <p role="status" aria-atomic="true" aria-relevant="all" data-status class="font-semibold"></p>
+       aria-atomic: date 9 (D-080); no aria-relevant="all", so emptying is not announced (D-086). -->
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
   <!-- The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). -->
   <template data-error-icon><Icon name="circle-alert" /></template>

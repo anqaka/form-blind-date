@@ -24,7 +24,7 @@ export const send = async (page: Page, button: string, value: string) => {
 
 /**
  * 3.2, point 2 (D-082): the error in the live container under the field (role="status",
- * aria-atomic, aria-relevant, linked with aria-describedby), red border, aria-invalid, focus stays
+ * aria-atomic, no aria-relevant (D-086), linked with aria-describedby), red border, aria-invalid, focus stays
  * where it was (on the button). 9D (D-083, D-084): the message is not live; a visible live region
  * under the button says only that there is an error.
  */
@@ -57,11 +57,11 @@ export const expectError = async (page: Page, message: string) => {
   await expect(field).toHaveAttribute('aria-describedby', new RegExp(`(^| )${id}$`));
 };
 
-/** D-082 (with the D-080 trial): a live region for error texts. */
+/** D-082, D-086: a live region for error texts: aria-atomic, without aria-relevant (emptying is not announced). */
 export const expectLiveRegion = async (region: Locator) => {
   await expect(region).toHaveAttribute('role', 'status');
   await expect(region).toHaveAttribute('aria-atomic', 'true');
-  await expect(region).toHaveAttribute('aria-relevant', 'all');
+  await expect(region).not.toHaveAttribute('aria-relevant');
 };
 
 /** 3.2, point 4: the success message in the status region, no error, focus on the button. */

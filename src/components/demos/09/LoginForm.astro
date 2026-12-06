@@ -4,7 +4,7 @@
  * deliberately does not say how to fix the password (the 3.3.3 exception). One version only.
  *
  * More than one checked field (D-085, trial of variant b): the errors under the fields are not live
- * regions; one live region under the button (role="status", aria-atomic, without aria-relevant="all")
+ * regions; one live region under the button (role="status", aria-atomic; without aria-relevant="all", D-086)
  * says what to fix. Focus stays on the button (D-082).
  * 1. „Zaloguj się” with an empty field (D-075): under each empty field „Podaj swój adres e-mail.” /
  *    „Podaj hasło.” (icon, „Błąd:”, aria-invalid, aria-describedby, as in 3.2); under the button the
@@ -48,7 +48,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
       <button type="submit" class={buttonClass}>{t.button}</button>
     </p>
     <!-- D-085: the summary or the general error, under the button. Present from page load, empty at first.
-         Never display:none. Trial: without aria-relevant="all", so emptying it is not announced. -->
+         Never display:none. Without aria-relevant="all", so emptying it is not announced (D-086). -->
     <p id="login-error" role="status" aria-atomic="true" data-login-error class="flex items-start gap-2 font-semibold text-error"></p>
     <div>
       <button
@@ -65,8 +65,8 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
   </form>
 
   <!-- Present from page load, empty at first. Never display:none.
-       aria-atomic and aria-relevant: a trial in date 9 only (PO, 2026-12-06, D-080). -->
-  <p role="status" aria-atomic="true" aria-relevant="all" data-status class="font-semibold"></p>
+       aria-atomic: date 9 (D-080); no aria-relevant="all", so emptying is not announced (D-086). -->
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
   <template data-error-icon><Icon name="circle-alert" /></template>
 </div>

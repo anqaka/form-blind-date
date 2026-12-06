@@ -45,7 +45,7 @@ test('„Pokaż hasło” as in 9A: the text changes, no aria-pressed (D-075)', 
 const summaryRegion = (page: Page) => page.locator('#login-error');
 const button = (page: Page) => page.getByRole('button', { name: 'Zaloguj się' });
 
-/** D-085: the summary region is under the button, inside the form, live, without aria-relevant (trial). */
+/** D-085, D-086: the summary region is under the button, inside the form, live, without aria-relevant. */
 const expectSummaryRegion = async (page: Page) => {
   const region = summaryRegion(page);
   await expect(region).toHaveAttribute('role', 'status');

@@ -4,7 +4,7 @@
  * visually hidden „Błąd:”.
  *
  * D-082 (after the PO's TalkBack tests): the message lives in a container under the field that is a
- * live region (`role="status"`, `aria-atomic="true"`, `aria-relevant="all"`), present from page
+ * live region (`role="status"`, `aria-atomic="true"`; D-086: without `aria-relevant="all"`), present from page
  * load and empty, and linked with the field through aria-describedby. Focus stays on the button.
  * 9D keeps the elements created when needed (createErrorElement) until the PO decides on it.
  */

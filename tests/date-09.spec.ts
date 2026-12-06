@@ -84,7 +84,7 @@ test('9A: red flag, the box without a title about giving the requirements up fro
   await expect(ally).toContainText('Wystarczyło od razu powiedzieć: co najmniej 8 znaków, cyfra i wielka litera.”');
 });
 
-test('demo pages: every status region has aria-atomic="true" and aria-relevant="all" (trial in date 9, D-080)', async ({ page }) => {
+test('demo pages: every status region has aria-atomic="true" and no aria-relevant (D-080, D-086)', async ({ page }) => {
   for (const path of ['9a', '9a-fixed', '9b', '9b-fixed', '9c', '9c-fixed', '9d', '9d-fixed', '9e', '9e-fixed', '9f']) {
     await page.goto(`/demo/09/${path}`);
     // The success region and (D-082) the error containers; 9D keeps only the success region for now.
@@ -92,9 +92,7 @@ test('demo pages: every status region has aria-atomic="true" and aria-relevant="
     expect(await regions.count(), path).toBeGreaterThanOrEqual(1);
     for (const region of await regions.all()) {
       await expect(region, path).toHaveAttribute('aria-atomic', 'true');
-      // D-085: the 9F summary is a trial without aria-relevant="all".
-      if ((await region.getAttribute('id')) === 'login-error') await expect(region, path).not.toHaveAttribute('aria-relevant');
-      else await expect(region, path).toHaveAttribute('aria-relevant', 'all');
+      await expect(region, path).not.toHaveAttribute('aria-relevant');
     }
   }
 });
