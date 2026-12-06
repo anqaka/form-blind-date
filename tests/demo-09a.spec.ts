@@ -99,6 +99,23 @@ test('live error region (D-082): the same message is put in again after the butt
   expect(await page.evaluate(() => (window as unknown as { __changes: number }).__changes)).toBeGreaterThan(0);
 });
 
+test('typing pause (D-087): a changed message waits about 1 s after the last key; going away is at once', async ({ page }) => {
+  await page.goto(TEST);
+  await page.getByRole('button', { name: BUTTON }).click();
+  await expectError(page, 'Podaj hasło.');
+  await theField(page).pressSequentially('ro');
+  await page.waitForTimeout(400);
+  expect(await errorTexts(page)).toEqual(['Podaj hasło.']);
+  await expect.poll(() => errorTexts(page)).toEqual(['Hasło jest zbyt słabe.']);
+  await theField(page).fill('');
+  await page.waitForTimeout(400);
+  expect(await errorTexts(page)).toEqual(['Hasło jest zbyt słabe.']);
+  await expect.poll(() => errorTexts(page)).toEqual(['Podaj hasło.']);
+  // A correct value: the error goes away without waiting.
+  await theField(page).fill('Rowerek1');
+  expect(await errorTexts(page)).toEqual([]);
+});
+
 test('only one bug: the pages are the same until the first error („Zasady dem” 1 and 2)', async ({ page }) => {
   expect(await mainHtml(page, FIXED)).toBe(await mainHtml(page, TEST));
 });

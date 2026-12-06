@@ -68,8 +68,11 @@ test('empty fields (D-075, D-085): „Podaj …” under each empty field (not l
   await expect(email(page)).toHaveAttribute('aria-invalid', 'true');
   await expect(email(page)).toHaveAccessibleDescription('Błąd: Podaj swój adres e-mail.');
   await expect(password(page)).toHaveAccessibleDescription('Błąd: Podaj hasło.');
-  // Variant b: filling a field removes its „Podaj …” and the summary changes in place.
+  // Variant b: filling a field removes its „Podaj …” at once; the summary changes in place after a pause (D-087).
   await email(page).fill(EMAIL);
+  await expect(page.locator('#email-error')).toHaveText('');
+  await page.waitForTimeout(400);
+  await expect(summaryRegion(page)).toContainText('Popraw pola: E-mail, Hasło.');
   await expect.poll(() => errorTexts(page)).toEqual(['Podaj hasło.', 'Popraw pole: Hasło.']);
   await expect(email(page)).not.toHaveAttribute('aria-invalid');
   await button(page).click();

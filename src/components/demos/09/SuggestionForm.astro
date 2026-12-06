@@ -116,6 +116,7 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
   import { announce, clearRegion } from '../../../scripts/announce';
   import { initPasswordToggles } from '../../../scripts/passwordToggle';
   import { createErrorElement, setErrorText, setDescribedBy, showLiveError, clearLiveError, liveErrorMessage } from '../../../scripts/errorText';
+  import { createTypingPause } from '../../../scripts/typingPause';
 
   const root = document.querySelector<HTMLElement>('[data-demo-09-form]');
   if (root) {
@@ -137,6 +138,8 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
     // 9D (D-083, D-084): only „there is an error”, in a live region under the button.
     const errorAnnounce = root.querySelector<HTMLElement>('[data-error-announce]');
     let submitted = false;
+    // D-087: while typing, a new or changed message waits for a pause in typing.
+    const typing = createTypingPause();
 
     initPasswordToggles(root);
 
@@ -180,6 +183,7 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      typing.cancel();
       submitted = true;
       const message = suggestionMessage(id, input.value, version);
       if (message) {
@@ -196,8 +200,13 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
     input.addEventListener('input', () => {
       if (!submitted || !hasError()) return;
       const message = suggestionMessage(id, input.value, version);
-      if (message) showError(message, false);
-      else clearError();
+      if (message) {
+        typing.schedule(() => showError(message, false));
+      } else {
+        // The error goes away at once (D-087).
+        typing.cancel();
+        clearError();
+      }
     });
   }
 </script>

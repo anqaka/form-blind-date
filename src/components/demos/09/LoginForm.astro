@@ -77,6 +77,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
   import { initPasswordToggles } from '../../../scripts/passwordToggle';
   import { showLiveError, clearLiveError, updateLiveError, showFieldError, setDescribedBy } from '../../../scripts/errorText';
   import { errorSummaryText } from '../../../scripts/errorSummary';
+  import { createTypingPause } from '../../../scripts/typingPause';
 
   const root = document.querySelector<HTMLElement>('[data-demo-09-login]');
   if (root) {
@@ -90,6 +91,8 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
     ].map((f) => ({ ...f, error: root.querySelector<HTMLElement>(`#${f.input.id}-error`)! }));
 
     initPasswordToggles(root);
+    // D-087: while typing, a changed summary waits for a pause in typing.
+    const typing = createTypingPause();
 
     const isEmpty = (input: HTMLInputElement) => input.value.trim() === '';
     const hasFieldError = (f: (typeof fields)[number]) => f.error.childNodes.length > 0;
@@ -116,6 +119,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      typing.cancel();
       clearLiveError(general);
       linkGeneral(false);
       const anyEmpty = fields.some((f) => isEmpty(f.input));
@@ -148,9 +152,14 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
       f.input.addEventListener('input', () => {
         if (!hasFieldError(f) || isEmpty(f.input)) return;
         clearField(f);
-        // D-085, variant b: the summary follows the fields in place; nothing left, it goes away.
-        if (fields.some(hasFieldError)) updateLiveError(general, summary(), errorIcon);
-        else clearLiveError(general);
+        // D-085, variant b: the summary follows the fields in place, after a pause in typing (D-087);
+        // nothing left, it goes away at once.
+        if (fields.some(hasFieldError)) {
+          typing.schedule(() => updateLiveError(general, summary(), errorIcon));
+        } else {
+          typing.cancel();
+          clearLiveError(general);
+        }
       });
     }
 
