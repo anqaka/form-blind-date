@@ -41,9 +41,12 @@ export interface SuggestionTest {
 /** Before every error text, visually hidden (3.2, point 2). */
 export const errorPrefix = 'Błąd:';
 
+/** 9A, corrected version (D-081). */
+const passwordRequirements = 'Hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę.';
+
 export const passwordToggle = { show: 'Pokaż hasło', hide: 'Ukryj hasło' };
 
-/** 9A, 4.3: what is missing, in this order, joined with commas and „i” before the last one. */
+/** 9A: the rule (4.1); the value is correct when nothing is missing. */
 export const missingInPassword = (value: string): string[] => {
   const missing: string[] = [];
   if ([...value].length < 8) missing.push('co najmniej 8 znaków');
@@ -51,9 +54,6 @@ export const missingInPassword = (value: string): string[] => {
   if (!/\p{Lu}/u.test(value)) missing.push('wielkiej litery');
   return missing;
 };
-
-const listWithAnd = (items: string[]) =>
-  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} i ${items[items.length - 1]}`;
 
 /** 9C: the hint; in the test version only in the title of the „i” icon (6.2). */
 /** 9B: the instruction in both versions and the error of the corrected version (the same text, as in 2A). */
@@ -79,9 +79,9 @@ export const suggestionTests: Record<SuggestionTestId, SuggestionTest> = {
     button: 'Załóż konto',
     empty: 'Podaj hasło.',
     error: (value, version) => {
-      const missing = missingInPassword(value);
-      if (missing.length === 0) return null;
-      return version === 'test' ? 'Hasło jest zbyt słabe.' : `Hasło jest zbyt słabe. Brakuje: ${listWithAnd(missing)}.`;
+      if (missingInPassword(value).length === 0) return null;
+      // D-081: the corrected version always gives every requirement.
+      return version === 'test' ? 'Hasło jest zbyt słabe.' : passwordRequirements;
     },
     success: () => 'Konto założone. Pani Hasło jest pod wrażeniem.',
   },

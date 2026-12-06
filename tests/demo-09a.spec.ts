@@ -67,26 +67,16 @@ test('test version, the bug (4.2): always „Hasło jest zbyt słabe.”', async
   await expect(theField(page)).toHaveAccessibleDescription(`${HINT} Błąd: Hasło jest zbyt słabe.`);
 });
 
-test('corrected version (4.3): the message lists what is missing, in order, with „i” before the last', async ({ page }) => {
+test('corrected version (4.3, D-081): the message always gives every requirement', async ({ page }) => {
   await page.goto(FIXED);
-  for (const [value, missing] of [
-    ['rower', 'co najmniej 8 znaków, cyfry i wielkiej litery'],
-    ['rower1', 'co najmniej 8 znaków i wielkiej litery'],
-    ['Rower', 'co najmniej 8 znaków i cyfry'],
-    ['Rower1', 'co najmniej 8 znaków'],
-    ['rowerowy', 'cyfry i wielkiej litery'],
-    ['rowerek1', 'wielkiej litery'],
-    ['Rowerowy', 'cyfry'],
-    ['Łódź', 'co najmniej 8 znaków i cyfry'],
-  ] as const) {
+  const message = 'Hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę.';
+  for (const value of ['rower', 'rower1', 'Rower', 'Rower1', 'rowerowy', 'rowerek1', 'Rowerowy', 'Łódź']) {
     await send(page, BUTTON, value);
-    await expectError(page, `Hasło jest zbyt słabe. Brakuje: ${missing}.`);
+    await expectError(page, message);
   }
-  await send(page, BUTTON, 'rower1');
-  await expect(theField(page)).toHaveAccessibleDescription(`${HINT} Błąd: Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.`);
-  // While typing (3.2, point 3) the list follows the value.
-  await theField(page).fill('rowerek1');
-  expect(await errorTexts(page)).toEqual(['Hasło jest zbyt słabe. Brakuje: wielkiej litery.']);
+  await expect(theField(page)).toHaveAccessibleDescription(`${HINT} Błąd: ${message}`);
+  await theField(page).fill('Rowerek1');
+  expect(await errorTexts(page)).toEqual([]);
 });
 
 test('only one bug: the pages are the same until the first error („Zasady dem” 1 and 2)', async ({ page }) => {
@@ -96,22 +86,22 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Po wysłaniu »rower1«',
+      situation: 'Po wpisaniu wartości »rower1«',
       readers: [
-        ['NVDA', '„Hasło do kalendarza, pole edycji chronione, nieprawidłowy wpis. Wprowadź silne hasło. Błąd: Hasło jest zbyt słabe.”'],
-        ['VoiceOver', '„Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe, nieprawidłowe dane, pole edycji chronione.”'],
-        ['TalkBack', '„Błąd, nieprawidłowy wpis. Hasło do kalendarza, pole edycji chronione. Wprowadź silne hasło. Błąd: hasło jest zbyt słabe.”'],
+        ['NVDA', '„Hasło do kalendarza. Pole edycji zabezpieczone. Nieprawidłowy wpis. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe.”'],
+        ['VoiceOver', '„Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe, nieprawidłowe dane, bezpieczne pole tekstowe”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. hasło 6 znaków. Hasło do kalendarza, pole edycji. Wprowadź silne hasło. Błąd: hasło jest zbyt słabe.”'],
       ],
-      after: 'Ani instrukcja, ani komunikat nie mówią, czego brakuje.',
+      after: 'Ani instrukcja, ani komunikat nie mówią, jakie wymagania musi spełnić hasło.',
     },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      situation: 'Po wysłaniu »rower1«',
+      situation: 'Po wpisaniu wartości »rower1«',
       readers: [
-        ['NVDA', '„Hasło do kalendarza, pole edycji chronione, nieprawidłowy wpis. Wprowadź silne hasło. Błąd: Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.”'],
-        ['VoiceOver', '„Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery, nieprawidłowe dane, pole edycji chronione.”'],
-        ['TalkBack', '„Błąd, nieprawidłowy wpis. Hasło do kalendarza, pole edycji chronione. Wprowadź silne hasło. Błąd: hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.”'],
+        ['NVDA', '„Hasło do kalendarza. Pole edycji zabezpieczone. Nieprawidłowy wpis. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę.”'],
+        ['VoiceOver', '„Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę, nieprawidłowe dane, bezpieczne pole tekstowe”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. hasło 6 znaków. Hasło do kalendarza, pole edycji. Wprowadź silne hasło. Błąd: hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę.”'],
       ],
     },
   ]);

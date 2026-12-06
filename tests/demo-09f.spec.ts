@@ -114,9 +114,8 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
   expect(await readingBoxes(page, PAGE)).toEqual([
     {
       readers: [
-        ['NVDA', '„E-mail, pole edycji, nieprawidłowy wpis. Błąd: Nieprawidłowy e-mail lub hasło.”'],
-        ['VoiceOver', '„E-mail. Błąd, nieprawidłowy e-mail lub hasło, nieprawidłowe dane, e-mail.”'],
-        ['TalkBack', '„Błąd, nieprawidłowy wpis. E-mail, pole edycji. Błąd: nieprawidłowy e-mail lub hasło.”'],
+        ['NVDA i TalkBack', '„Błąd, nieprawidłowy wpis. E-mail, pole edycji. Błąd: nieprawidłowy e-mail lub hasło.”'],
+        ['VoiceOver', '„ola.test@example.com, E-mail Błąd: Nieprawidłowy e-mail lub hasło. nieprawidłowe dane, e-mail.”'],
       ],
       after: 'Komunikat nie mówi, czy błąd jest w e-mailu, czy w haśle, ani jakie jest hasło.',
     },

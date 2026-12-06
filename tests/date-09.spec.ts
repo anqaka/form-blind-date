@@ -5,7 +5,7 @@
 import { test, expect } from '@playwright/test';
 
 const TESTS = [
-  ['9A', 'Za słabe', 'Żółta flaga', true],
+  ['9A', 'Za słabe', 'Czerwona flaga', true],
   ['9B', 'Nie ten format', 'Czerwona flaga', true],
   ['9C', 'Szept w dymku', 'Żółta flaga', true],
   ['9D', 'Mówi w bok', 'Żółta flaga', true],
@@ -31,13 +31,13 @@ test('„Narzędzia” names the accessibility tree in DevTools (in English) and
   await expect(page.locator('main [lang="en"]', { hasText: 'DevTools' }).first()).toBeVisible();
 });
 
-test('„Jak ocenić?”: P-03 (D-075)', async ({ page }) => {
+test('„Jak ocenić?”: P-03 (D-075, D-081)', async ({ page }) => {
   await page.goto('/dates/09');
   const section = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak ocenić?', level: 2 }) });
   const items = section.locator('li');
   await expect(items).toHaveCount(3);
-  await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): sugestia jest błędna lub wprowadza w błąd.');
-  await expect(items.nth(1)).toContainText('Żółta flaga (Znaczący): brakuje informacji, jak poprawić dane, pojawia się tylko ogólny komunikat. Sugestia nie jest powiązana z polem.');
+  await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): sugestia jest błędna, wprowadza w błąd. Jeśli jej brak może zablokować użytkownika przed podaniem poprawnych danych i przejściem dalej, to również jest czerwona flaga (zależnie od kontekstu).');
+  await expect(items.nth(1)).toContainText('Żółta flaga (Znaczący): brakuje informacji, jak poprawić dane, pojawia się tylko ogólny komunikat, ale da się przejść dalej. Sugestia nie jest powiązana z polem.');
   await expect(items.nth(2)).toContainText('Do przegadania (Marginalny): sugestie są, ale można je ulepszyć.');
 });
 
@@ -73,14 +73,15 @@ test('9F: green flag, the box without a title, then Ally’s comment', async ({ 
   await expect(ally).toContainText('„Są sekrety, których nie zdradza się nawet na trzeciej randce. Hasło do wspólnego kalendarza jest jednym z nich.”');
 });
 
-test('9A: yellow flag, Ally’s comment and the box without a title about giving the requirements up front (D-079)', async ({ page }) => {
+test('9A: red flag, the box without a title about giving the requirements up front, Ally’s comment (D-079, D-081)', async ({ page }) => {
   await page.goto('/dates/09');
   const ally = page.locator('#ally-9a');
   await ally.locator('summary').click();
-  await expect(ally.locator('li')).toContainText('Żółta flaga (Znaczący): pojawia się tylko ogólny komunikat, który nie mówi, co poprawić.');
+  await expect(ally.locator('li')).toContainText('Czerwona flaga (Krytyczny): ani instrukcja, ani komunikat nie mówią, jakie wymagania musi spełnić hasło.');
   await expect(ally).toContainText(
-    'Wersja poprawiona mówi, czego brakuje, i to wystarcza dla kryterium 3.3.3. Jeszcze lepiej byłoby podać wymagania od razu, pod etykietą pola, zanim zaczniesz pisać.',
+    'Wersja poprawiona mówi w komunikacie, jakie wymagania musi spełnić hasło, i to wystarcza dla kryterium 3.3.3. Jeszcze lepiej byłoby podać je od razu, pod etykietą pola, zanim zaczniesz pisać.',
   );
+  await expect(ally).toContainText('Wystarczyło od razu powiedzieć: co najmniej 8 znaków, cyfra i wielka litera.”');
 });
 
 test('demo pages: every status region has aria-atomic="true" and aria-relevant="all" (trial in date 9, D-080)', async ({ page }) => {
