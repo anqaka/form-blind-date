@@ -1,7 +1,7 @@
 # Scenariusz: Randka 9, „Mówi, co możesz poprawić”
 
 Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-075 i zaakceptowany przez PO do budowy (2026-12-04), zmiany 9A i 9B oraz odczyty według D-079 i D-081 (2026-12-06)** · Odczyty: **niezweryfikowane** (tekst scenariusza, bez „≈”, D-061; do zastąpienia po testach PO, D-063)
-Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082, D-083, D-084 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
+Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082, D-083, D-084, D-085 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -499,8 +499,8 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 - Kontekst: „Pani Hasło pilnuje Waszego kalendarza. Spróbuj się zalogować.”
 - Ramka „Twoja notatka” (3.3).
 - Pola: **„E-mail”** (`type="email"`, `autocomplete="username"`), **„Hasło”** (`type="password"`, `autocomplete="current-password"`), przycisk „Pokaż hasło” (jak w 9A), przycisk **„Zaloguj się”**, link **„Nie pamiętasz hasła?”** (pokazuje krótki tekst na tej samej stronie: „W prawdziwym serwisie na Twój e-mail przyszedłby teraz link do ustawienia nowego hasła.”).
-- Puste pola (decyzja PO, 2026-12-04): pod każdym pustym polem komunikat jak w 3.2 (ikona, „Błąd:”, `aria-invalid`, `aria-describedby`): **„Podaj swój adres e-mail.”** / **„Podaj hasło.”**, fokus zostaje na przycisku (D-082: komunikaty w regionach na żywo pod polami). Ogólny komunikat poniżej pojawia się dopiero wtedy, gdy oba pola są wypełnione. Informacja, że pole jest puste, nie zdradza niczego, co pomogłoby się włamać.
-- Błędne dane (oba pola wypełnione): komunikat nad formularzem, powiązany z oboma polami (`aria-describedby`), oba pola z `aria-invalid="true"`, fokus zostaje na przycisku (D-082: komunikat w regionie na żywo nad formularzem): **„Nieprawidłowy e-mail lub hasło.”** Komunikat celowo nie mówi, które pole jest złe ani jakie jest hasło. Ikona i „Błąd:” jak w 3.2.
+- Puste pola (decyzja PO, 2026-12-04): pod każdym pustym polem komunikat jak w 3.2 (ikona, „Błąd:”, `aria-invalid`, `aria-describedby`): **„Podaj swój adres e-mail.”** / **„Podaj hasło.”**, fokus zostaje na przycisku. Formularz ma więcej niż jedno pole, więc (D-085) komunikaty pod polami **nie są** regionami na żywo; pod przyciskiem region na żywo (`role="status"`, `aria-atomic="true"`, próbnie **bez** `aria-relevant="all"`) pokazuje podsumowanie: **„Popraw pole: [etykieta].”** albo **„Popraw pola: E-mail, Hasło.”**. W trakcie wpisywania podsumowanie zmienia się na miejscu (np. na „Popraw pole: Hasło.”), a gdy nie ma już błędów, znika (próba wariantu b, D-085). Ogólny komunikat poniżej pojawia się dopiero wtedy, gdy oba pola są wypełnione. Informacja, że pole jest puste, nie zdradza niczego, co pomogłoby się włamać.
+- Błędne dane (oba pola wypełnione): komunikat w tym samym regionie pod przyciskiem (D-085), powiązany z oboma polami (`aria-describedby`, tylko gdy jest widoczny), oba pola z `aria-invalid="true"`, fokus zostaje na przycisku; zostaje do następnego „Zaloguj się”: **„Nieprawidłowy e-mail lub hasło.”** Komunikat celowo nie mówi, które pole jest złe ani jakie jest hasło. Ikona i „Błąd:” jak w 3.2.
 - Poprawne dane: region statusu „Zalogowano. Witaj w Waszym kalendarzu!”, fokus zostaje na przycisku.
 
 🔧 Notatka dla zespołu: „Nie pamiętasz hasła?” to przycisk rozwijający (`aria-expanded`), wystylowany jak link, bo niczego nie otwiera ani nie przenosi.
@@ -520,6 +520,14 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 ### 9.3 Oczekiwany wynik
 
 Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru. Od D-082 komunikat jest ogłaszany po wysłaniu, a fokus zostaje na przycisku, więc odczyty PO z pola są w sytuacji „Po powrocie do pola”. Ogłoszenia po wysłaniu i pozostałe odczyty do sprawdzenia w testach PO (lista w sekcji 10).
+
+**Po wysłaniu pustego formularza**
+
+- „Błąd: Popraw pola: E-mail, Hasło.” Fokus zostaje na przycisku.
+
+**Po wpisaniu adresu e-mail (hasło nadal puste)**
+
+- „Błąd: Popraw pole: Hasło.” Gdy hasło też jest wpisane, podsumowanie znika.
 
 **Po wysłaniu z błędnym hasłem**
 
@@ -560,7 +568,8 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
   - jak NVDA czyta ukośniki w złej wersji 9B (VoiceOver: „ukośnik”, TalkBack je pomija, D-083),
 - [ ] czy dopisek „Błąd:” w `sr-only` nie dubluje się z „nieprawidłowy wpis” w odczycie (wspólne z randką 8),
 - [ ] próba `aria-atomic` i `aria-relevant` w regionach statusu (D-080): czy przy drugim wysłaniu nic się nie dubluje,
-- [ ] komunikaty w regionach na żywo (D-082): ogłoszenia po wysłaniu we wszystkich testach (poza 9D), w 9F oba „Podaj …” naraz przy pustym formularzu (czy nie za dużo ogłoszeń),
+- [ ] komunikaty w regionach na żywo (D-082): ogłoszenia po wysłaniu we wszystkich testach,
+- [ ] próba wariantu b w 9F (D-085): czy ogłoszenie zmiany podsumowania w trakcie wpisywania pomaga, czy przeszkadza; czy zniknięcie podsumowania jest ogłaszane (region bez `aria-relevant="all"`). Od wyniku zależy wzór dla 4E i randki 8,
 - [x] 9D: ogólne ogłoszenie „Błąd w polu Telefon do przypomnień.” w ukrytym regionie na żywo (D-083),
 - [ ] werdykt 9C (🟡 czy 🚩) po nowej skali: do decyzji PO,
 - [x] decyzja PO o P-03 (przyjęta, D-075; zmieniona, D-081),
