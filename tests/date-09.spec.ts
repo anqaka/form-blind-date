@@ -83,6 +83,16 @@ test('9A: yellow flag, Ally’s comment and the box without a title about giving
   );
 });
 
+test('demo pages: every status region has aria-atomic="true" and aria-relevant="all" (trial in date 9, D-080)', async ({ page }) => {
+  for (const path of ['9a', '9a-fixed', '9b', '9b-fixed', '9c', '9c-fixed', '9d', '9d-fixed', '9e', '9e-fixed', '9f']) {
+    await page.goto(`/demo/09/${path}`);
+    const regions = page.locator('main [role="status"], main [aria-live]');
+    await expect(regions, path).toHaveCount(1);
+    await expect(regions, path).toHaveAttribute('aria-atomic', 'true');
+    await expect(regions, path).toHaveAttribute('aria-relevant', 'all');
+  }
+});
+
 test('cheat sheet: 3.3.3, techniques, related 3.3.1 and 1.4.13 (test 9C)', async ({ page }) => {
   await page.goto('/dates/09');
   const sheet = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Ściąga', level: 2 }) });

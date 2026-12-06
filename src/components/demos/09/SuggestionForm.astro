@@ -72,8 +72,9 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
     </p>
   </form>
 
-  <!-- Present from page load, empty at first. Never display:none. -->
-  <p role="status" data-status class="font-semibold"></p>
+  <!-- Present from page load, empty at first. Never display:none.
+       aria-atomic and aria-relevant: a trial in date 9 only (PO, 2026-12-06, D-080). -->
+  <p role="status" aria-atomic="true" aria-relevant="all" data-status class="font-semibold"></p>
 
   <!-- The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). -->
   <template data-error-icon><Icon name="circle-alert" /></template>
