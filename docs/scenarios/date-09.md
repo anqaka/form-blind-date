@@ -1,7 +1,7 @@
 # Scenariusz: Randka 9, „Mówi, co możesz poprawić”
 
-Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-075 i zaakceptowany przez PO do budowy (2026-12-04)** · Odczyty: **niezweryfikowane** (tekst scenariusza, bez „≈”, D-061; do zastąpienia po testach PO, D-063)
-Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075 · Poprawka wytycznych: P-03 (przyjęta, D-075)
+Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-075 i zaakceptowany przez PO do budowy (2026-12-04), zmiany 9A i 9B oraz odczyty według D-079 (2026-12-06)** · Odczyty: **niezweryfikowane** (tekst scenariusza, bez „≈”, D-061; do zastąpienia po testach PO, D-063)
+Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079 · Poprawka wytycznych: P-03 (przyjęta, D-075)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -156,7 +156,7 @@ Komponent `NoteBox` jak w randce 12: „Dane do demo, fikcyjne. Możesz je zazna
 ### 4.1 Wspólne elementy
 - `h1`: „Załóż wspólne konto”
 - Kontekst (obie wersje): „Pani Hasło prosi o hasło do Waszego wspólnego kalendarza.”
-- Pole `type="password"` z etykietą **„Hasło do kalendarza”** i `autocomplete="new-password"`, pod etykietą instrukcja (powiązana przez `aria-describedby`, w obu wersjach): **„Co najmniej 8 znaków, w tym cyfra i wielka litera.”**
+- Pole `type="password"` z etykietą **„Hasło do kalendarza”** i `autocomplete="new-password"`, pod etykietą instrukcja (powiązana przez `aria-describedby`, w obu wersjach): **„Wprowadź silne hasło.”** (D-079: instrukcja nie zdradza wymagań, więc w złej wersji nie ma żadnej sugestii)
 - Przycisk **„Pokaż hasło”** (`type="button"`, bez `aria-pressed`): po naciśnięciu pole pokazuje hasło, a tekst przycisku zmienia się na „Ukryj hasło” (i z powrotem). Fokus zostaje na przycisku (decyzja PO, 2026-12-04).
 - Przycisk **„Załóż konto”**. Sukces: „Konto założone. Pani Hasło jest pod wrażeniem.”
 - Reguła: co najmniej 8 znaków, co najmniej jedna cyfra, co najmniej jedna wielka litera.
@@ -173,7 +173,7 @@ Ta sama lista na obu stronach.
 
 1. **Mysz:**
    1. Wpisz „rower” i kliknij „Załóż konto”. Przeczytaj komunikat.
-   2. Popraw hasło tylko na podstawie komunikatu (bez czytania instrukcji). Ile prób było potrzebnych?
+   2. Popraw hasło na podstawie komunikatu. Ile prób było potrzebnych?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz „rower1”, przejdź Tabem do „Załóż konto” i naciśnij Enter. Zanotuj, gdzie jest fokus i co mówi komunikat.
 3. **Czytnik ekranu:**
@@ -183,14 +183,26 @@ Ta sama lista na obu stronach.
 
 ### 4.5 Oczekiwany wynik
 
-| | Zła wersja | Dobra wersja |
-|---|---|---|
-| Po wysłaniu „rower1” | „Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe.” | „Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.” |
+Odczyty według wzoru z testów PO w randkach 2 i 8 (D-079), do sprawdzenia w testach PO (lista w sekcji 10).
+
+**Po wysłaniu „rower1”**
+
+- Zła wersja:
+  - NVDA: „Hasło do kalendarza, pole edycji chronione, nieprawidłowy wpis. Wprowadź silne hasło. Błąd: Hasło jest zbyt słabe.”
+  - VoiceOver: „Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe, nieprawidłowe dane, pole edycji chronione.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Hasło do kalendarza, pole edycji chronione. Wprowadź silne hasło. Błąd: hasło jest zbyt słabe.”
+  - Komentarz: Ani instrukcja, ani komunikat nie mówią, czego brakuje.
+- Dobra wersja:
+  - NVDA: „Hasło do kalendarza, pole edycji chronione, nieprawidłowy wpis. Wprowadź silne hasło. Błąd: Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.”
+  - VoiceOver: „Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery, nieprawidłowe dane, pole edycji chronione.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Hasło do kalendarza, pole edycji chronione. Wprowadź silne hasło. Błąd: hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.”
 
 ### 4.6 Werdykt
 - 🟡 **Żółta flaga:** pojawia się tylko ogólny komunikat, który nie mówi, co poprawić.
 
-🔧 Notatka dla zespołu: instrukcja przed polem jest w obu wersjach, żeby zła wersja miała tylko jeden błąd. Ogólny komunikat nadal zmusza do porównywania hasła z instrukcją na własną rękę.
+- Ramka przy werdykcie: **„Wersja poprawiona mówi, czego brakuje, i to wystarcza dla kryterium 3.3.3. Jeszcze lepiej byłoby podać wymagania od razu, pod etykietą pola, zanim zaczniesz pisać.”**
+
+🔧 Notatka dla zespołu: instrukcja „Wprowadź silne hasło.” jest taka sama w obu wersjach, żeby zła wersja miała tylko jeden błąd (D-079). Nie zdradza wymagań, więc w złej wersji nie da się ich poznać ani z instrukcji, ani z komunikatu. Wersja poprawiona podaje je dopiero w komunikacie, co spełnia 3.3.3; ramka mówi, że jeszcze lepiej podać je od razu (KS 3.3.2).
 
 **Komentarz Ally:** „»Za słabe« sześć razy z rzędu to nie rozmowa, to zgadywanka. Wystarczyło powiedzieć: brakuje wielkiej litery.”
 
@@ -207,15 +219,15 @@ Ta sama lista na obu stronach.
 ### 5.1 Wspólne elementy
 - `h1`: „Wasza rocznica”
 - Kontekst (obie wersje): „Pani Hasło zapisuje datę Waszej rocznicy.”
-- Pole tekstowe z etykietą **„Data rocznicy”**, **bez `inputmode`** (klawiatura numeryczna na telefonie nie zawsze ma kropkę; decyzja PO, 2026-12-04), pod etykietą instrukcja (powiązana, w obu wersjach): **„Format: DD.MM.RRRR”**.
+- Pole tekstowe z etykietą **„Data rocznicy”**, **bez `inputmode`** (klawiatura numeryczna na telefonie nie zawsze ma kropkę; decyzja PO, 2026-12-04), pod etykietą instrukcja (powiązana, w obu wersjach): **„Wpisz dzień, miesiąc i rok, oddzielone kropkami (DD.MM.RRRR), np. 14.02.2027.”** (D-079: format opisany słowami, zapis symbolami jako uzupełnienie, jak w teście 2A, bo VoiceOver i TalkBack pomijają kropki).
 - Przycisk **„Zapisz datę”**. Sukces: „Zapisano: [data]. Pani Hasło już kupuje kwiaty.”
 - Reguła: dokładnie DD.MM.RRRR (dwie cyfry, kropka, dwie cyfry, kropka, cztery cyfry), bez sprawdzania, czy data istnieje.
 
 ### 5.2 Zła wersja (`/demo/09/9b`)
-- **Błąd:** komunikat podaje inny format niż oczekiwany: **„Wpisz datę w formacie MM/DD/RRRR, np. 02/14/2027.”** Wpisanie daty w tym formacie znowu daje błąd.
+- **Błąd:** komunikat podaje inny format niż oczekiwany: **„Wpisz miesiąc, dzień i rok, oddzielone ukośnikami (MM/DD/RRRR), np. 02/14/2027.”** Wpisanie daty w tym formacie znowu daje błąd.
 
 ### 5.3 Dobra wersja (`/demo/09/9b-fixed`)
-- Komunikat: **„Wpisz datę w formacie DD.MM.RRRR, np. 14.02.2027.”**
+- Komunikat ma ten sam tekst co instrukcja (jak w 2A): **„Wpisz dzień, miesiąc i rok, oddzielone kropkami (DD.MM.RRRR), np. 14.02.2027.”**
 
 ### 5.4 Kroki testera
 
@@ -233,10 +245,25 @@ Ta sama lista na obu stronach.
 
 ### 5.5 Oczekiwany wynik
 
-| | Zła wersja | Dobra wersja |
-|---|---|---|
-| Po „14 lutego” | „Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie MM/DD/RRRR, np. 02/14/2027.” | „Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie DD.MM.RRRR, np. 14.02.2027.” |
-| Po wpisaniu daty według komunikatu | ten sam błąd jeszcze raz | „Zapisano: 14.02.2027. Pani Hasło już kupuje kwiaty.” |
+Odczyty według wzoru z testów PO w randkach 2 i 8 (D-079), do sprawdzenia w testach PO (lista w sekcji 10).
+
+**Po „14 lutego”**
+
+- Zła wersja:
+  - NVDA: „Data rocznicy, pole edycji, nieprawidłowy wpis. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”
+  - VoiceOver: „Data rocznicy. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd, wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027, nieprawidłowe dane, edycja tekstu.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”
+  - Komentarz: Instrukcja i komunikat podają różną kolejność i różne znaki.
+- Dobra wersja:
+  - NVDA: „Data rocznicy, pole edycji, nieprawidłowy wpis. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku.”
+  - VoiceOver: „Data rocznicy. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd, wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku, nieprawidłowe dane, edycja tekstu.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku.”
+  - Komentarz: Instrukcja i komunikat mówią to samo.
+
+**Po wpisaniu daty według komunikatu**
+
+- Zła wersja: ten sam błąd jeszcze raz
+- Dobra wersja: „Zapisano: 14 lutego 2027 roku. Pani Hasło już kupuje kwiaty.”
 
 ### 5.6 Werdykt
 - 🚩 **Czerwona flaga:** sugestia jest błędna i wprowadza w błąd. Kto jej posłucha, nadal nie wypełni formularza.
@@ -286,10 +313,24 @@ Ta sama lista na obu stronach.
 
 ### 6.5 Oczekiwany wynik
 
-| | Zła wersja | Dobra wersja |
-|---|---|---|
-| Po „123” | „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod.” Wskazówka pojawia się tylko po najechaniu myszą na ikonę | „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.” |
-| Ikona „i” | klawiaturą nie da się do niej dotrzeć. Na telefonie dotknięcie zwykle nie pokazuje dymku | brak ikony |
+Odczyty według wzoru z testów PO w randkach 2 i 8 (D-079), do sprawdzenia w testach PO (lista w sekcji 10).
+
+**Po „123”**
+
+- Zła wersja:
+  - NVDA: „Kod zaproszenia, pole edycji, nieprawidłowy wpis. Błąd: Nieprawidłowy kod. Więcej informacji.”
+  - VoiceOver: „Kod zaproszenia. Błąd, nieprawidłowy kod. Więcej informacji, nieprawidłowe dane, edycja tekstu.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Kod zaproszenia, pole edycji. Błąd: nieprawidłowy kod. Więcej informacji.”
+  - Komentarz: Wskazówka pojawia się tylko po najechaniu myszą na ikonę.
+- Dobra wersja:
+  - NVDA: „Kod zaproszenia, pole edycji, nieprawidłowy wpis. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD.”
+  - VoiceOver: „Kod zaproszenia. Błąd, nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD, nieprawidłowe dane, edycja tekstu.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Kod zaproszenia, pole edycji. Błąd: nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD.”
+
+**Ikona „i”**
+
+- Zła wersja: klawiaturą nie da się do niej dotrzeć. Na telefonie dotknięcie zwykle nie pokazuje dymku
+- Dobra wersja: nie dotyczy
 
 🔧 Notatka dla zespołu: na stronie dema wiersz „Ikona »i«” tylko w wersji do testu (w wersji poprawionej ikony nie ma). Do sprawdzenia w testach PO, jak czytniki odczytują `title` obrazka (część może go odczytać jako opis) i czy do opisu pola dochodzi „Więcej informacji” (ikona jest w komunikacie wskazywanym przez `aria-describedby`).
 
@@ -342,9 +383,19 @@ Ta sama lista na obu stronach.
 
 ### 7.5 Oczekiwany wynik
 
-| | Zła wersja | Dobra wersja |
-|---|---|---|
-| Fokus na polu po błędzie | „Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100”. Bez sugestii | „Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100. Błąd: Numer musi mieć 9 cyfr, np. 600100200.” |
+Odczyty według wzoru z testów PO w randkach 2 i 8 (D-079), do sprawdzenia w testach PO (lista w sekcji 10).
+
+**Fokus na polu po błędzie**
+
+- Zła wersja:
+  - NVDA: „Telefon do przypomnień, pole edycji, nieprawidłowy wpis.”
+  - VoiceOver: „Telefon do przypomnień, nieprawidłowe dane, edycja tekstu.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji.”
+  - Komentarz: Bez sugestii. Komunikat widać pod polem, ale czytnik nie odczytuje go razem z polem.
+- Dobra wersja:
+  - NVDA: „Telefon do przypomnień, pole edycji, nieprawidłowy wpis. Błąd: Numer musi mieć 9 cyfr, na przykład 600100200.”
+  - VoiceOver: „Telefon do przypomnień. Błąd, numer musi mieć 9 cyfr, na przykład 600100200, nieprawidłowe dane, edycja tekstu.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji. Błąd: numer musi mieć 9 cyfr, na przykład 600100200.”
 
 🔧 Notatka dla zespołu: wynik w DevTools (nie trafia do „Co mówi czytnik ekranu”, D-055): zła wersja: „Opis” pusty; dobra wersja: „Opis”: treść komunikatu.
 
@@ -390,9 +441,19 @@ Ta sama lista na obu stronach.
 
 ### 8.5 Oczekiwany wynik
 
-| | Zła wersja | Dobra wersja |
-|---|---|---|
-| Po „20” | „Liczba gości, pole edycji, nieprawidłowe. Błąd: Błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.” (zależnie od ustawień interpunkcji czytnika) | „Liczba gości, pole edycji, nieprawidłowe. Błąd: Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.” |
+Odczyty według wzoru z testów PO w randkach 2 i 8 (D-079), do sprawdzenia w testach PO (lista w sekcji 10).
+
+**Po „20”**
+
+- Zła wersja:
+  - NVDA: „Liczba gości, pole edycji, nieprawidłowy wpis. Błąd: Błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.”
+  - VoiceOver: „Liczba gości. Błąd, błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy, nieprawidłowe dane, edycja tekstu.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Liczba gości, pole edycji. Błąd: błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.”
+  - Komentarz: Nawiasy i średnik czytnik czyta zależnie od ustawień interpunkcji.
+- Dobra wersja:
+  - NVDA: „Liczba gości, pole edycji, nieprawidłowy wpis. Błąd: Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.”
+  - VoiceOver: „Liczba gości. Błąd, wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała, nieprawidłowe dane, edycja tekstu.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Liczba gości, pole edycji. Błąd: wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.”
 
 ### 8.6 Werdykt
 - 💬 **Do przegadania:** sugestia jest poprawna i powiązana z polem, ale napisana żargonem, więc nie każdy ją zrozumie.
@@ -434,10 +495,15 @@ Ta sama lista na obu stronach.
    3. **TalkBack:** to samo.
 
 ### 9.3 Oczekiwany wynik
-- „E-mail, pole edycji, nieprawidłowe, ola.test@example.com. Błąd: Nieprawidłowy e-mail lub hasło.”
+
+Odczyty według wzoru z testów PO w randkach 2 i 8 (D-079), do sprawdzenia w testach PO (lista w sekcji 10).
+
+- NVDA: „E-mail, pole edycji, nieprawidłowy wpis. Błąd: Nieprawidłowy e-mail lub hasło.”
+- VoiceOver: „E-mail. Błąd, nieprawidłowy e-mail lub hasło, nieprawidłowe dane, e-mail.”
+- TalkBack: „Błąd, nieprawidłowy wpis. E-mail, pole edycji. Błąd: nieprawidłowy e-mail lub hasło.”
+- Komentarz: Komunikat nie mówi, czy błąd jest w e-mailu, czy w haśle, ani jakie jest hasło.
 
 🔧 Notatka dla zespołu: „Błąd:” dopisane do odczytu, bo komunikat ma ten sam początek w `sr-only` co w 3.2 (2026-12-04). Do weryfikacji w testach PO.
-- Komunikat nie mówi, czy błąd jest w e-mailu, czy w haśle, ani jakie jest hasło.
 
 ### 9.4 Werdykt
 - ✅ **Zielona flaga:** to wyjątek przewidziany w 3.3.3. Podpowiedź, jakie jest hasło albo które pole jest złe, ułatwiłaby włamanie, więc ogólny komunikat jest tu właściwy.
@@ -455,7 +521,12 @@ Ta sama lista na obu stronach.
 
 ## 10. Do uzupełnienia
 
-- [ ] zweryfikowane transkrypcje dla 3 zestawów,
+- [ ] zweryfikowane transkrypcje dla 3 zestawów (D-079: odczyty ułożone według Twoich testów randek 2 i 8). Najbardziej niepewne, bo nie było ich w żadnej wcześniejszej randce:
+  - nazwa pola hasła w każdym czytniku (9A; w odczycie „pole edycji chronione” ze scenariusza),
+  - jak czytniki czytają „MM/DD/RRRR” i „02/14/2027” w złej wersji 9B,
+  - rola pola `type="tel"` w VoiceOverze (9D; w odczycie „edycja tekstu”),
+  - czy i w którym miejscu czytnik czyta wartość wpisaną w pole (odczyty jej nie zawierają),
+  - czy po błędzie VoiceOver czyta instrukcję i komunikat w tej kolejności co w randce 8,
 - [ ] jak czytniki odczytują `title` ikony w 9C (czy w ogóle),
 - [ ] jak czytniki odczytują nawiasy i średnik w 9E przy domyślnych ustawieniach interpunkcji,
 - [ ] czy dopisek „Błąd:” w `sr-only` nie dubluje się z „nieprawidłowe” w odczycie (wspólne z randką 8),
