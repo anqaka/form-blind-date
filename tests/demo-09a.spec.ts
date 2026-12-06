@@ -79,6 +79,26 @@ test('corrected version (4.3, D-081): the message always gives every requirement
   expect(await errorTexts(page)).toEqual([]);
 });
 
+test('live error region (D-082): the same message is put in again after the button, but not while typing', async ({ page }) => {
+  await page.goto(TEST);
+  await send(page, BUTTON, 'rower1');
+  await expectError(page, 'Hasło jest zbyt słabe.');
+  const changes = () =>
+    page.evaluate(() => {
+      const region = document.querySelector('[data-demo-09-form] [data-error]')!;
+      const w = window as unknown as { __changes: number };
+      w.__changes = 0;
+      new MutationObserver(() => w.__changes++).observe(region, { childList: true, subtree: true });
+    });
+  await changes();
+  await theField(page).pressSequentially('ab');
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => (window as unknown as { __changes: number }).__changes)).toBe(0);
+  await page.getByRole('button', { name: BUTTON }).click();
+  await expectError(page, 'Hasło jest zbyt słabe.');
+  expect(await page.evaluate(() => (window as unknown as { __changes: number }).__changes)).toBeGreaterThan(0);
+});
+
 test('only one bug: the pages are the same until the first error („Zasady dem” 1 and 2)', async ({ page }) => {
   expect(await mainHtml(page, FIXED)).toBe(await mainHtml(page, TEST));
 });
@@ -86,7 +106,11 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »rower1«',
+      situation: 'Po wpisaniu wartości »rower1« i wysłaniu formularza',
+      text: '„Błąd: Hasło jest zbyt słabe.” Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po powrocie do pola',
       readers: [
         ['NVDA', '„Hasło do kalendarza. Pole edycji zabezpieczone. Nieprawidłowy wpis. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe.”'],
         ['VoiceOver', '„Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe, nieprawidłowe dane, bezpieczne pole tekstowe”'],
@@ -97,7 +121,11 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »rower1«',
+      situation: 'Po wpisaniu wartości »rower1« i wysłaniu formularza',
+      text: '„Błąd: Hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę.” Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po powrocie do pola',
       readers: [
         ['NVDA', '„Hasło do kalendarza. Pole edycji zabezpieczone. Nieprawidłowy wpis. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę.”'],
         ['VoiceOver', '„Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę, nieprawidłowe dane, bezpieczne pole tekstowe”'],

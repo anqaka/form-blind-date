@@ -44,6 +44,7 @@ test('test version, the bug (6.2): „Nieprawidłowy kod.” and the hint only i
   await expect(icon).not.toHaveAttribute('tabindex');
   await expect(page.getByText(HINT)).toHaveCount(0);
   // Tab from the field goes to the button: the icon is not on the way.
+  await theField(page).focus();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: BUTTON })).toBeFocused();
   await send(page, BUTTON, 'AB12C!');
@@ -66,7 +67,11 @@ test('only one bug: the pages are the same until the first error, apart from the
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »123«',
+      situation: 'Po wpisaniu wartości »123« i wysłaniu formularza',
+      text: '„Błąd: Nieprawidłowy kod. Więcej informacji.” Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po powrocie do pola',
       readers: [
         ['NVDA i TalkBack', '„Błąd, nieprawidłowy wpis. Kod zaproszenia, pole edycji. Błąd: nieprawidłowy kod. Więcej informacji.”'],
         ['VoiceOver', '„123, Kod zaproszenia Błąd: Nieprawidłowy kod. Więcej informacji. nieprawidłowe dane, edycja tekstu.”'],
@@ -76,7 +81,11 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »123«',
+      situation: 'Po wpisaniu wartości »123« i wysłaniu formularza',
+      text: '„Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.” Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po powrocie do pola',
       readers: [
         ['NVDA i TalkBack', '„Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.”'],
         ['VoiceOver', '„123, Kod zaproszenia Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD. nieprawidłowe dane, edycja tekstu.”'],

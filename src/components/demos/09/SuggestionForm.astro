@@ -5,19 +5,21 @@
  *
  * Base behaviour (3.2), both versions:
  * 1. The form has novalidate.
- * 2. The button with a wrong or empty value: under the field an error text with a warning icon
- *    (icon aria-hidden, the text starts with a visually hidden „Błąd:”), a red border,
- *    aria-invalid="true", aria-describedby pointing to the error (after the instruction, if any),
- *    and focus moves to the field.
+ * 2. The button with a wrong or empty value (D-082): the error text with a warning icon (icon
+ *    aria-hidden, the text starts with a visually hidden „Błąd:”) appears in the container under the
+ *    field, a live region (role="status", aria-atomic, aria-relevant) present from page load and
+ *    linked with aria-describedby (after the instruction, if any); a red border, aria-invalid="true";
+ *    focus stays on the button. 9D keeps the old pattern until the PO decides: the error element is
+ *    created when needed and focus moves to the field.
  * 3. After the first submission every change is checked again: a correct value removes the error
- *    and aria-invalid; a still wrong value may change the error text (9A lists what is missing).
+ *    and aria-invalid; a changed message is put in again (and so announced).
  * 4. A correct value: the status region under the button (present from page load) says the test's
  *    success message; focus stays on the button.
  * 5. An empty field gets the test's „Podaj …” message, the same in both versions (3.4, D-075).
  *
  * The one difference of a test version (09-account.ts): the error text (9A, 9B, 9E), the hint only in
  * the title of an „i” icon (9C), or no aria-describedby to the error (9D).
- * Error texts are created in the DOM after the button (SCR32), so on page load the versions are the
+ * The error containers are empty on page load (9D: created after the button), so the versions are the
  * same, apart from the 9C icon template. Nothing leaves the browser.
  */
 import Icon from '../../Icon.astro';
@@ -33,6 +35,12 @@ const { test, version } = Astro.props;
 const t = suggestionTests[test];
 const f = t.field;
 const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+// D-082: a live error container under the field, present from page load. 9D keeps the old pattern
+// (an element created when needed, focus moved to the field) until the PO decides (live text would
+// remove the bug of the test version, which does not link the error).
+const live = test !== '9D';
+const errorId = `${f.name}-error`;
+const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : undefined].filter(Boolean).join(' ') || undefined;
 ---
 
 <div data-demo-09-form data-test={test} data-version={version} class="flex flex-col gap-6">
@@ -55,7 +63,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
           inputmode={f.inputmode}
           autocapitalize={f.autocapitalize}
           spellcheck={f.type === 'text' ? 'false' : undefined}
-          aria-describedby={f.hint ? `${f.name}-hint` : undefined}
+          aria-describedby={describedBy}
           class={inputClass}
         />
         {
@@ -66,6 +74,12 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
           )
         }
       </div>
+      {
+        live && (
+          // D-082: present from page load, empty at first. Never display:none.
+          <p id={errorId} role="status" aria-atomic="true" aria-relevant="all" data-error class="flex items-start gap-2 font-semibold text-error" />
+        )
+      }
     </div>
     <p>
       <button type="submit" class={buttonClass}>{t.button}</button>
@@ -94,7 +108,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
   import { suggestionTests, suggestionMessage, type SuggestionTestId, type Version } from '../../../data/demos/09-account';
   import { announce, clearRegion } from '../../../scripts/announce';
   import { initPasswordToggles } from '../../../scripts/passwordToggle';
-  import { createErrorElement, setErrorText, setDescribedBy } from '../../../scripts/errorText';
+  import { createErrorElement, setErrorText, setDescribedBy, showLiveError, clearLiveError, liveErrorMessage } from '../../../scripts/errorText';
 
   const root = document.querySelector<HTMLElement>('[data-demo-09-form]');
   if (root) {
@@ -111,35 +125,46 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
     const errorId = `${t.field.name}-error`;
     // 9D, test version: the error is shown, but not linked to the field (7.2).
     const linkError = !(id === '9D' && version === 'test');
+    // D-082: a live error container (all tests but 9D, see the frontmatter).
+    const liveError = root.querySelector<HTMLElement>('[data-error]');
     let submitted = false;
 
     initPasswordToggles(root);
 
     const hasError = () => input.getAttribute('aria-invalid') === 'true';
 
-    const showError = (message: string) => {
+    /** 9C, test version: the „i” icon next to the error about a wrong code (not next to „Podaj …”). */
+    const hintIconFor = (message: string): Node[] => {
+      if (!hintIcon || message === t.empty) return [];
+      const icon = hintIcon.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      icon.dataset.hint = '';
+      return [icon];
+    };
+
+    /** `announceAgain`: after the button the message is said again, even if it has not changed. */
+    const showError = (message: string, announceAgain: boolean) => {
       input.classList.replace('border-border', 'border-error');
+      input.setAttribute('aria-invalid', 'true');
+      if (liveError) {
+        // While typing, only a changed message is put in again (and so announced).
+        if (announceAgain || liveErrorMessage(liveError) !== message) showLiveError(liveError, message, errorIcon, hintIconFor(message));
+        return;
+      }
+      // 9D (old pattern until the PO decides): the element is created when needed.
       let error = root.querySelector<HTMLElement>(`#${errorId}`);
       if (!error) {
         error = createErrorElement(errorId, errorIcon);
         row.after(error);
       }
       setErrorText(error, message);
-      // 9C, test version: the „i” icon next to the error about a wrong code (not next to „Podaj …”).
-      error.querySelector('[data-hint]')?.remove();
-      if (hintIcon && message !== t.empty) {
-        const icon = hintIcon.content.firstElementChild!.cloneNode(true) as HTMLElement;
-        icon.dataset.hint = '';
-        error.append(icon);
-      }
-      input.setAttribute('aria-invalid', 'true');
       setDescribedBy(input, [hintId, linkError ? errorId : undefined]);
     };
 
     const clearError = () => {
       input.classList.replace('border-error', 'border-border');
-      root.querySelector(`#${errorId}`)?.remove();
       input.removeAttribute('aria-invalid');
+      if (liveError) return clearLiveError(liveError);
+      root.querySelector(`#${errorId}`)?.remove();
       setDescribedBy(input, [hintId]);
     };
 
@@ -149,8 +174,9 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
       const message = suggestionMessage(id, input.value, version);
       if (message) {
         clearRegion(status);
-        showError(message);
-        input.focus();
+        showError(message, true);
+        // D-082: focus stays on the button; 9D still moves it to the field.
+        if (!liveError) input.focus();
         return;
       }
       clearError();
@@ -160,7 +186,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
     input.addEventListener('input', () => {
       if (!submitted || !hasError()) return;
       const message = suggestionMessage(id, input.value, version);
-      if (message) showError(message);
+      if (message) showError(message, false);
       else clearError();
     });
   }

@@ -66,7 +66,15 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »14 lutego«',
+      situation: 'Po wpisaniu wartości »14 lutego« i wysłaniu formularza',
+      readers: [
+        ['NVDA', '„Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”'],
+        ['VoiceOver i TalkBack', '„Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”'],
+      ],
+      after: 'Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po powrocie do pola',
       readers: [
         ['NVDA', '„Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”'],
         ['VoiceOver', '„14 lutego, Data rocznicy Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027. nieprawidłowe dane, edycja tekstu.”'],
@@ -81,7 +89,15 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »14 lutego«',
+      situation: 'Po wpisaniu wartości »14 lutego« i wysłaniu formularza',
+      readers: [
+        ['NVDA', '„Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku.”'],
+        ['VoiceOver i TalkBack', '„Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku.”'],
+      ],
+      after: 'Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po powrocie do pola',
       readers: [
         ['NVDA', '„Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku.”'],
         ['VoiceOver', '„14 lutego, Data rocznicy Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. nieprawidłowe dane, edycja tekstu.”'],

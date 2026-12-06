@@ -4,7 +4,7 @@
  */
 import { test, expect, type Page } from '@playwright/test';
 import { expectFrame, axeRuleIds, stepsText, readingBoxes, expectNarrowOk } from './helpers/demo';
-import { errorTexts } from './helpers/account';
+import { errorTexts, expectLiveRegion } from './helpers/account';
 
 const PAGE = '/demo/09/9f';
 const EMAIL = 'ola.test@example.com';
@@ -42,28 +42,28 @@ test('„Pokaż hasło” as in 9A: the text changes, no aria-pressed (D-075)', 
   await expect(page.getByRole('button', { name: 'Ukryj hasło' })).not.toHaveAttribute('aria-pressed');
 });
 
-test('empty fields (D-075): „Podaj …” under each empty field, focus on the first, no general message', async ({ page }) => {
+test('empty fields (D-075, D-082): „Podaj …” in the live region under each empty field, focus stays on the button, no general message', async ({ page }) => {
   await page.goto(PAGE);
   await page.getByRole('button', { name: 'Zaloguj się' }).click();
-  expect(await errorTexts(page)).toEqual(['Podaj swój adres e-mail.', 'Podaj hasło.']);
-  await expect(email(page)).toBeFocused();
+  await expect.poll(() => errorTexts(page)).toEqual(['Podaj swój adres e-mail.', 'Podaj hasło.']);
+  await expect(page.getByRole('button', { name: 'Zaloguj się' })).toBeFocused();
   await expect(email(page)).toHaveAttribute('aria-invalid', 'true');
   await expect(email(page)).toHaveAccessibleDescription('Błąd: Podaj swój adres e-mail.');
   await expect(password(page)).toHaveAccessibleDescription('Błąd: Podaj hasło.');
   // Filling a field removes its „Podaj …”.
   await email(page).fill(EMAIL);
-  expect(await errorTexts(page)).toEqual(['Podaj hasło.']);
+  await expect.poll(() => errorTexts(page)).toEqual(['Podaj hasło.']);
   await expect(email(page)).not.toHaveAttribute('aria-invalid');
   await page.getByRole('button', { name: 'Zaloguj się' }).click();
-  await expect(password(page)).toBeFocused();
-  expect(await errorTexts(page)).toEqual(['Podaj hasło.']);
+  await expect(page.getByRole('button', { name: 'Zaloguj się' })).toBeFocused();
+  await expect.poll(() => errorTexts(page)).toEqual(['Podaj hasło.']);
 });
 
-test('wrong data: one general message above the form, linked with both fields, focus on „E-mail” (9.1)', async ({ page }) => {
+test('wrong data (D-082): one general message in the live region above the form, linked with both fields, focus stays on the button (9.1)', async ({ page }) => {
   await page.goto(PAGE);
   await logIn(page, EMAIL, 'Rower-Plaza-41');
-  expect(await errorTexts(page)).toEqual([WRONG]);
-  await expect(email(page)).toBeFocused();
+  await expect.poll(() => errorTexts(page)).toEqual([WRONG]);
+  await expect(page.getByRole('button', { name: 'Zaloguj się' })).toBeFocused();
   for (const field of [email(page), password(page)]) {
     await expect(field).toHaveAttribute('aria-invalid', 'true');
     await expect(field).toHaveAccessibleDescription(`Błąd: ${WRONG}`);
@@ -76,14 +76,15 @@ test('wrong data: one general message above the form, linked with both fields, f
   });
   expect(above).toBe(true);
   await expect(status(page)).toHaveText('');
+  for (const id of ['login-error', 'email-error', 'haslo-error']) await expectLiveRegion(page.locator(`#${id}`));
 });
 
 test('the same message for a wrong e-mail and a wrong password (9.5)', async ({ page }) => {
   await page.goto(PAGE);
   await logIn(page, 'ala.test@example.com', PASSWORD);
-  expect(await errorTexts(page)).toEqual([WRONG]);
+  await expect.poll(() => errorTexts(page)).toEqual([WRONG]);
   await logIn(page, EMAIL, 'rower-plaza-42');
-  expect(await errorTexts(page)).toEqual([WRONG]);
+  await expect.poll(() => errorTexts(page)).toEqual([WRONG]);
 });
 
 test('correct data from the note: „Zalogowano…”, focus stays on the button', async ({ page }) => {
@@ -91,7 +92,7 @@ test('correct data from the note: „Zalogowano…”, focus stays on the button
   await logIn(page, EMAIL, 'wrong-one');
   await logIn(page, ` ${EMAIL.toUpperCase()} `, PASSWORD);
   await expect(status(page)).toHaveText('Zalogowano. Witaj w Waszym kalendarzu!');
-  expect(await errorTexts(page)).toEqual([]);
+  await expect.poll(() => errorTexts(page)).toEqual([]);
   await expect(email(page)).not.toHaveAttribute('aria-invalid');
   await expect(page.getByRole('button', { name: 'Zaloguj się' })).toBeFocused();
 });
@@ -113,6 +114,11 @@ test('„Nie pamiętasz hasła?” shows the sentence in place, focus stays on i
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, PAGE)).toEqual([
     {
+      situation: 'Po wysłaniu z błędnym hasłem',
+      text: '„Błąd: Nieprawidłowy e-mail lub hasło.” Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po powrocie do pola »E-mail«',
       readers: [
         ['NVDA i TalkBack', '„Błąd, nieprawidłowy wpis. E-mail, pole edycji. Błąd: nieprawidłowy e-mail lub hasło.”'],
         ['VoiceOver', '„ola.test@example.com, E-mail Błąd: Nieprawidłowy e-mail lub hasło. nieprawidłowe dane, e-mail.”'],

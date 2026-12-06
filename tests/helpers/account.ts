@@ -1,7 +1,7 @@
 /**
  * Shared checks for the date 9 demos (docs/scenarios/date-09.md, 3.2). Not a test file itself (no .spec).
  */
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /** The one field of tests 9A–9E (the input, not the „Pokaż hasło” button). */
 export const theField = (page: Page) => page.locator('[data-demo-09-form] input');
@@ -22,20 +22,39 @@ export const send = async (page: Page, button: string, value: string) => {
   await page.getByRole('button', { name: button }).click();
 };
 
-/** 3.2, point 2: error under the field, red border, aria-invalid, focus on the field. */
+/**
+ * 3.2, point 2 (D-082): the error in the live container under the field (role="status",
+ * aria-atomic, aria-relevant, linked with aria-describedby), red border, aria-invalid, focus stays
+ * where it was (on the button). 9D keeps the old pattern until the PO decides: focus on the field.
+ */
 export const expectError = async (page: Page, message: string) => {
   const field = theField(page);
-  await expect(field).toBeFocused();
   await expect(field).toHaveAttribute('aria-invalid', 'true');
   await expect(field).toHaveClass(/border-error/);
-  expect(await errorTexts(page)).toEqual([message]);
+  await expect.poll(() => errorTexts(page)).toEqual([message]);
   await expect(page.locator('[data-demo-09-form] [data-status]')).toHaveText('');
+  const live = page.locator('[data-demo-09-form] [data-error]');
+  if ((await live.count()) === 0) {
+    await expect(field).toBeFocused();
+    return;
+  }
+  await expect(field).not.toBeFocused();
+  await expectLiveRegion(live);
+  const id = await live.getAttribute('id');
+  await expect(field).toHaveAttribute('aria-describedby', new RegExp(`(^| )${id}$`));
+};
+
+/** D-082 (with the D-080 trial): a live region for error texts. */
+export const expectLiveRegion = async (region: Locator) => {
+  await expect(region).toHaveAttribute('role', 'status');
+  await expect(region).toHaveAttribute('aria-atomic', 'true');
+  await expect(region).toHaveAttribute('aria-relevant', 'all');
 };
 
 /** 3.2, point 4: the success message in the status region, no error, focus on the button. */
 export const expectSuccess = async (page: Page, button: string, message: string) => {
   await expect(page.locator('[data-demo-09-form] [data-status]')).toHaveText(message);
   await expect(theField(page)).not.toHaveAttribute('aria-invalid');
-  expect(await errorTexts(page)).toEqual([]);
+  await expect.poll(() => errorTexts(page)).toEqual([]);
   await expect(page.getByRole('button', { name: button })).toBeFocused();
 };

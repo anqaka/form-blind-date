@@ -20,7 +20,7 @@ export const steps: TestStep[] = [
   {
     text: '**Czytnik ekranu:**',
     substeps: [
-      '**NVDA:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać, gdy fokus wraca na pole.',
+      '**NVDA:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać po wysłaniu. Potem wróć do pola (Shift + Tab) i zanotuj, co słychać.',
       '**{en:VoiceOver}:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać.',
       '**{en:TalkBack}:** wpisz „rower1” na klawiaturze ekranowej, stuknij dwukrotnie „Załóż konto” i zanotuj, co {en:TalkBack} ogłasza.',
     ],
