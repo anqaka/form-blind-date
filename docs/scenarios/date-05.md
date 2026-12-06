@@ -48,7 +48,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-037, D-038, D-039, D-040, D
 
 ### 2.3 A w formularzu to znaczy…
 
-Gdy formularz prosi o dane o Tobie (imię, nazwisko, adres, telefon, e-mail), każde takie pole musi mieć w kodzie **określone przeznaczenie**: atrybut `autocomplete` z właściwą wartością, np. `given-name` dla imienia czy `postal-code` dla kodu pocztowego. Dzięki temu przeglądarka i technologie wspomagające mogą same podpowiedzieć dane, a niektóre narzędzia mogą pokazać przy polu znajomą ikonę. Ważny jest też właściwy typ pola (`type="email"`, `type="tel"`): wpływa na klawiaturę na telefonie i na to, jak czytnik przedstawia pole. Wyłączanie autouzupełniania (`autocomplete="off"`) przy danych osobowych jest dopuszczalne tylko z ważnego powodu, np. przy kodach jednorazowych. Kryterium nie dotyczy pól, które nie zbierają danych o użytkowniku.
+Gdy formularz prosi o dane o Tobie (imię, nazwisko, adres, telefon, e-mail), każde takie pole musi mieć w kodzie **określone przeznaczenie**: atrybut `autocomplete` z właściwą wartością, np. `given-name` dla imienia czy `postal-code` dla kodu pocztowego. Dzięki temu przeglądarka i technologie wspomagające mogą same podpowiedzieć dane, a niektóre narzędzia mogą pokazać przy polu znajomą ikonę. Właściwy typ pola (`type="email"`, `type="tel"`) nie jest wymogiem tego kryterium, ale to dobra praktyka: wpływa na klawiaturę na telefonie i na to, jak czytnik przedstawia pole. Wyłączanie autouzupełniania (`autocomplete="off"`) przy danych osobowych jest dopuszczalne tylko z ważnego powodu, np. przy kodach jednorazowych. Kryterium nie dotyczy pól, które nie zbierają danych o użytkowniku.
 
 ### 2.4 Mikro-sceny (lista na stronie randki)
 
@@ -81,16 +81,16 @@ Nagłówek karty: „Test 5A: Nic nie pamięta” (tak samo 5B–5F). Pytanie: �
    6. hasło: `current-password` albo `new-password`,
    7. karta płatnicza: `cc-number`, `cc-exp`, `cc-csc`.
 3. **Sprawdź autouzupełnianie w przeglądarce.** Zapisz w przeglądarce fikcyjny adres z ramki „Twoja notatka”, kliknij pole i sprawdź, czy przeglądarka proponuje właściwe dane we właściwych polach.
-4. **Sprawdź typ pola:** `type="email"`, `type="tel"`, `type="password"`, `type="number"`, `type="date"` muszą pasować do przeznaczenia pola. Zły typ utrudnia autouzupełnianie i może zmylić technologie wspomagające.
+4. **Sprawdź typ pola (dobra praktyka):** `type="email"`, `type="tel"`, `type="password"`, `type="number"`, `type="date"` powinny pasować do przeznaczenia pola. `type="number"` jest tylko dla liczb, którymi się liczy (ilość, wiek, kwota), a nie dla ciągów cyfr, takich jak numer telefonu, kod pocztowy czy numer karty. Zły typ może utrudnić obsługę pola i zmylić technologie wspomagające, ale sam w sobie nie narusza 1.3.5.
 5. **`autocomplete="off"`:** oznacz każde pole z danymi osobowymi, w którym autouzupełnianie jest wyłączone. To dopuszczalne tylko z udokumentowanego powodu bezpieczeństwa, np. przy kodach jednorazowych.
 
 ### 2.6 Jak ocenić? (skala dla obszaru)
 
-- 🚩 **Czerwona flaga:** zły typ pola, który wpływa na obsługę pola albo wprowadza w błąd.
+- 🚩 **Czerwona flaga:** w tym obszarze wytyczne jej nie przewidują.
 - 🟡 **Żółta flaga:** brak atrybutu `autocomplete` albo nieprawidłowa wartość.
-- 💬 **Do przegadania:** wartości `autocomplete` są poprawne, ale niekompletne, np. brakuje ich w polu mniej ważnym dla użytkownika.
+- 💬 **Do przegadania:** wartości `autocomplete` są poprawne, ale niekompletne, np. brakuje ich w polu mniej ważnym dla użytkownika. Albo typ pola nie pasuje do danych (np. numer telefonu w polu liczbowym), co utrudnia obsługę, choć nie narusza 1.3.5.
 
-🔧 Notatka dla zespołu: „Do przegadania” to proponowana poprawka P-02 (w wytycznych jest „– (??)”). Do potwierdzenia przez PO przed budową. Jeśli PO jej nie przyjmie, test 5E trzeba przenieść na 🟡 albo usunąć.
+🔧 Notatka dla zespołu: zmiana skali względem wytycznych. W wytycznych zły typ pola był Krytyczny. Decyzja PO z 2026-12-06: zły typ pola to dobra praktyka spoza 1.3.5, więc 💬 (Marginalny). Do zapisania jako poprawka wytycznych (kolejny wolny numer P), razem z P-02 (niekompletne wartości, w wytycznych „– (??)”, nadal do decyzji PO). Czerwona flaga w tym obszarze zostaje pusta. Jeśli PO nie przyjmie P-02, test 5E trzeba przenieść na 🟡 albo usunąć.
 
 ### 2.7 Ściąga
 
@@ -101,6 +101,10 @@ Nagłówek karty: „Test 5A: Nic nie pamięta” (tak samo 5B–5F). Pytanie: �
 - **Techniki:**
   - H98: atrybut `autocomplete` w HTML
   - F107 (typowy błąd): wartość `autocomplete` niezgodna z przeznaczeniem pola
+- **Typ pola telefonu (do testu 5D):**
+  - MDN, `<input type="tel">`: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/tel
+  - GOV.UK Design System, numery telefonów: https://design-system.service.gov.uk/patterns/telephone-numbers/
+  - GOV.UK, dlaczego zrezygnowano z `type="number"`: https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/
 - **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android)
 
 ---
@@ -300,7 +304,7 @@ Ta sama lista na obu stronach.
 
 ## 7. Test 5D: „Telefon na pokrętło”
 
-**Cel:** numer telefonu w polu liczbowym (`type="number"`).
+**Cel:** numer telefonu w polu liczbowym (`type="number"`). Dobra praktyka spoza 1.3.5: przeznaczenie pola jest poprawnie określone przez `autocomplete`, problemem jest sam typ pola.
 
 ### 7.1 Wspólne elementy
 - Kontekst (obie wersje): „Pani Dostawa potrzebuje numeru dla kuriera.”
@@ -308,20 +312,26 @@ Ta sama lista na obu stronach.
 
 ### 7.2 Zła wersja (`/demo/05/5d`)
 - **Błąd:** pole „Telefon do kuriera” ma `type="number"`.
-- Skutki, które tester ma zauważyć: strzałki w górę i w dół zmieniają numer o 1, przewijanie kółkiem myszy nad polem też go zmienia, nie da się wpisać spacji ani znaku „+”, a w niektórych przeglądarkach zero na początku znika po wysłaniu. Czytnik przedstawia pole jako liczbowe.
+- Skutki, które tester ma zauważyć:
+  - strzałka w górę i w dół zmienia numer o 1,
+  - przeglądarka po cichu odrzuca to, co nie jest liczbą, np. spacje w „600 100 200”, i nikt o tym nie informuje,
+  - zero na początku numeru może zniknąć (ważne przy numerach zagranicznych),
+  - pole ma przyciski do zwiększania i zmniejszania wartości, a czytnik przedstawia je jako pole liczbowe.
+
+🔧 Notatka dla zespołu: zachowanie spacji, „+” i kółka myszy w Chrome sprawdzić w teście PO i opisać tylko to, co się potwierdzi. Nie twierdzić, że „+” jest blokowany (Chrome go przyjmuje).
 
 ### 7.3 Dobra wersja (`/demo/05/5d-fixed`)
-- Pole „Telefon do kuriera” ma `type="tel"`.
+- Pole „Telefon do kuriera” ma `type="tel"`. Na telefonie nadal pojawia się klawiatura numeryczna (telefoniczna).
 
 ### 7.4 Kroki testera
 
 Ta sama lista na obu stronach.
 
 1. **Narzędzia:**
-   1. W DevTools sprawdź atrybut `type` pola „Telefon do kuriera”.
+   1. W DevTools sprawdź atrybuty `type` i `autocomplete` pola „Telefon do kuriera”.
 2. **Mysz:**
-   1. Wpisz „600 100 200”. Zanotuj, czy spacje się wpisują.
-   2. Najedź na pole i przewiń kółkiem myszy. Zanotuj, czy numer się zmienił.
+   1. Wpisz „600 100 200”. Zanotuj, co widać w polu.
+   2. Kliknij „Wyślij kwiaty” i sprawdź, czy numer dotarł w całości (komunikat pod przyciskiem pokazuje wysłany numer).
 3. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz numer, a potem naciśnij strzałkę w górę. Zanotuj, co stało się z numerem.
 4. **Czytnik ekranu:**
@@ -329,24 +339,31 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** to samo.
    3. **TalkBack:** stuknij dwukrotnie w pole. Zanotuj, jak TalkBack je przedstawia i jaka klawiatura ekranowa się pojawia.
 
+🔧 Notatka dla zespołu: w 5D komunikat sukcesu w obu wersjach dopisuje numer: „Kwiaty w drodze do: [imię], [miasto]. Kurier zadzwoni pod: [telefon].” (pusty numer: „Kurier zadzwoni pod: brak numeru.”). To jedyny test randki 5 z tym dopiskiem, bo bez niego nie widać, że numer się zgubił. Ten sam tekst w obu wersjach (D-006).
+
 ### 7.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole | czytnik przedstawia pole jako liczbowe (np. „pole numeryczne” albo podobnie, zależnie od czytnika) | „Telefon do kuriera, pole edycji” |
-| Strzałka w górę po wpisaniu numeru | numer zwiększa się o 1, np. z 600100200 na 600100201 | nic się nie zmienia, kursor przesuwa się w tekście |
-| Klawiatura ekranowa (TalkBack) | klawiatura liczbowa, często bez spacji i „+” | klawiatura telefoniczna z „+” |
+| Wejście w pole | czytnik przedstawia pole jako liczbowe (np. „pokrętło”, zależnie od czytnika) | „Telefon do kuriera, pole edycji” |
+| Strzałka w górę po wpisaniu numeru | numer zwiększa się o 1, np. z 600100200 na 600100201 | nic się nie zmienia, kursor zostaje w tekście |
+| Numer ze spacjami | odrzucony albo okrojony, bez żadnego komunikatu | zapisany tak, jak go wpisano |
+| Klawiatura ekranowa (TalkBack) | klawiatura liczbowa | klawiatura telefoniczna |
 
-🔧 Notatka dla zespołu: nazwa roli pola liczbowego zależy od czytnika (np. „pokrętło”, „pole przewijane”, „pole numeryczne”). Po teście PO wpisać dokładne odczyty według D-068 i ewentualnie zmienić tytuł testu (2.4).
+🔧 Notatka dla zespołu: dokładne odczyty i zachowanie ze spacjami po teście PO (D-068).
 
 ### 7.6 Werdykt
-- 🚩 **Czerwona flaga (Krytyczny):** zły typ pola zmienia jego obsługę (strzałki i kółko myszy zmieniają numer, nie da się wpisać spacji ani „+”) i wprowadza w błąd, bo czytnik przedstawia numer telefonu jako liczbę.
+- 💬 **Do przegadania (Marginalny):** przeznaczenie pola jest poprawnie określone (`autocomplete="tel-national"`), więc 1.3.5 jest spełnione. Ale pole liczbowe nie pasuje do numeru telefonu: strzałki zmieniają numer, przeglądarka po cichu odrzuca spacje, a czytnik przedstawia pole jako liczbę.
+- Ramka przy werdykcie: **„Kryterium 1.3.5 dotyczy atrybutu autocomplete, a ten jest tu poprawny. Typ pola to osobna sprawa: WCAG go nie wymaga, ale pole liczbowe jest przeznaczone dla liczb, którymi się liczy, a numer telefonu to ciąg cyfr. Wersja poprawiona używa type="tel" i na telefonie nadal pokazuje klawiaturę numeryczną.”**
 
-**Komentarz Ally:** „Numer telefonu to nie liczba do podkręcania. Jedno przypadkowe przewinięcie i kurier dzwoni do kogoś zupełnie innego.”
+🔧 Notatka dla zespołu: w ramce `autocomplete` i `type="tel"` w znacznikach kodu.
+
+**Komentarz Ally:** „Numer telefonu to nie liczba do podkręcania. Jedno przypadkowe naciśnięcie strzałki i kurier dzwoni do kogoś zupełnie innego.”
 
 ### 7.7 Kryteria akceptacji testu
 - [ ] Zła wersja: jedyną różnicą jest `type="number"` w polu telefonu.
-- [ ] Zła wersja: strzałki i kółko myszy rzeczywiście zmieniają wartość w Chrome.
+- [ ] Obie wersje: ten sam komunikat sukcesu z numerem.
+- [ ] Opisane skutki potwierdzone w Chrome (patrz notatka w 7.2).
 
 ---
 
@@ -439,6 +456,6 @@ Ta sama lista na obu stronach.
 
 - [ ] decyzja PO o P-02 (skala „Do przegadania” i test 5E),
 - [ ] odczyty z testów PO dla 5A–5F (D-063), zwłaszcza czy czytniki informują o propozycjach autouzupełniania,
-- [ ] dokładna rola pola liczbowego w 5D na każdym czytniku i ewentualna zmiana tytułu 5D,
+- [ ] dokładna rola pola liczbowego w 5D na każdym czytniku, zachowanie spacji i kółka myszy w Chrome, ewentualna zmiana tytułu 5D,
 - [ ] zachowanie Chrome przy `autocomplete="off"` (5C) i przy neutralnych nazwach pól (5A),
 - [ ] sekcja `#autouzupelnianie` na stronie „Narzędzia” (nazwy menu do potwierdzenia przez PO).
