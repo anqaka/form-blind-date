@@ -80,3 +80,27 @@ export const clearLiveError = (container: HTMLElement): void => {
   delete container.dataset.message;
   container.replaceChildren();
 };
+
+/**
+ * D-085 (trial in 9F): changes the text of a live error container in place, without emptying it
+ * first, so the change is one announcement. Falls back to showLiveError when nothing is shown yet.
+ */
+export const updateLiveError = (container: HTMLElement, message: string, iconTemplate: HTMLTemplateElement): void => {
+  if (container.dataset.message === message) return;
+  if (!container.querySelector('[data-error-text]')) return showLiveError(container, message, iconTemplate);
+  container.dataset.message = message;
+  setErrorText(container, message);
+};
+
+/**
+ * D-085: an error under a field of a form with more than one checked field: not a live region (the
+ * summary under the button is), linked with the field through aria-describedby. Shown at once.
+ */
+export const showFieldError = (container: HTMLElement, message: string, iconTemplate: HTMLTemplateElement): void => {
+  const icon = iconTemplate.content.firstElementChild!.cloneNode(true) as SVGElement;
+  icon.classList.add('size-5', 'mt-0.5', 'shrink-0');
+  const text = document.createElement('span');
+  text.dataset.errorText = '';
+  container.replaceChildren(icon, text);
+  setErrorText(container, message);
+};

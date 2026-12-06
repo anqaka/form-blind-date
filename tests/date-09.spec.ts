@@ -92,7 +92,9 @@ test('demo pages: every status region has aria-atomic="true" and aria-relevant="
     expect(await regions.count(), path).toBeGreaterThanOrEqual(1);
     for (const region of await regions.all()) {
       await expect(region, path).toHaveAttribute('aria-atomic', 'true');
-      await expect(region, path).toHaveAttribute('aria-relevant', 'all');
+      // D-085: the 9F summary is a trial without aria-relevant="all".
+      if ((await region.getAttribute('id')) === 'login-error') await expect(region, path).not.toHaveAttribute('aria-relevant');
+      else await expect(region, path).toHaveAttribute('aria-relevant', 'all');
     }
   }
 });

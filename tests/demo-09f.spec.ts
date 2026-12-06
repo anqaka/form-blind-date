@@ -4,7 +4,7 @@
  */
 import { test, expect, type Page } from '@playwright/test';
 import { expectFrame, axeRuleIds, stepsText, readingBoxes, expectNarrowOk } from './helpers/demo';
-import { errorTexts, expectLiveRegion } from './helpers/account';
+import { errorTexts } from './helpers/account';
 
 const PAGE = '/demo/09/9f';
 const EMAIL = 'ola.test@example.com';
@@ -42,41 +42,59 @@ test('„Pokaż hasło” as in 9A: the text changes, no aria-pressed (D-075)', 
   await expect(page.getByRole('button', { name: 'Ukryj hasło' })).not.toHaveAttribute('aria-pressed');
 });
 
-test('empty fields (D-075, D-082): „Podaj …” in the live region under each empty field, focus stays on the button, no general message', async ({ page }) => {
+const summaryRegion = (page: Page) => page.locator('#login-error');
+const button = (page: Page) => page.getByRole('button', { name: 'Zaloguj się' });
+
+/** D-085: the summary region is under the button, inside the form, live, without aria-relevant (trial). */
+const expectSummaryRegion = async (page: Page) => {
+  const region = summaryRegion(page);
+  await expect(region).toHaveAttribute('role', 'status');
+  await expect(region).toHaveAttribute('aria-atomic', 'true');
+  await expect(region).not.toHaveAttribute('aria-relevant');
+  const below = await region.evaluate((el) => {
+    const submit = el.closest('form')!.querySelector('button[type="submit"]')!;
+    return Boolean(submit.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(below).toBe(true);
+  for (const id of ['email-error', 'haslo-error']) await expect(page.locator(`#${id}`)).not.toHaveAttribute('role');
+};
+
+test('empty fields (D-075, D-085): „Podaj …” under each empty field (not live), the summary under the button, focus stays on the button', async ({ page }) => {
   await page.goto(PAGE);
-  await page.getByRole('button', { name: 'Zaloguj się' }).click();
-  await expect.poll(() => errorTexts(page)).toEqual(['Podaj swój adres e-mail.', 'Podaj hasło.']);
-  await expect(page.getByRole('button', { name: 'Zaloguj się' })).toBeFocused();
+  await expectSummaryRegion(page);
+  await button(page).click();
+  await expect.poll(() => errorTexts(page)).toEqual(['Podaj swój adres e-mail.', 'Podaj hasło.', 'Popraw pola: E-mail, Hasło.']);
+  await expect(button(page)).toBeFocused();
   await expect(email(page)).toHaveAttribute('aria-invalid', 'true');
   await expect(email(page)).toHaveAccessibleDescription('Błąd: Podaj swój adres e-mail.');
   await expect(password(page)).toHaveAccessibleDescription('Błąd: Podaj hasło.');
-  // Filling a field removes its „Podaj …”.
+  // Variant b: filling a field removes its „Podaj …” and the summary changes in place.
   await email(page).fill(EMAIL);
-  await expect.poll(() => errorTexts(page)).toEqual(['Podaj hasło.']);
+  await expect.poll(() => errorTexts(page)).toEqual(['Podaj hasło.', 'Popraw pole: Hasło.']);
   await expect(email(page)).not.toHaveAttribute('aria-invalid');
-  await page.getByRole('button', { name: 'Zaloguj się' }).click();
-  await expect(page.getByRole('button', { name: 'Zaloguj się' })).toBeFocused();
-  await expect.poll(() => errorTexts(page)).toEqual(['Podaj hasło.']);
+  await button(page).click();
+  await expect(button(page)).toBeFocused();
+  await expect.poll(() => errorTexts(page)).toEqual(['Podaj hasło.', 'Popraw pole: Hasło.']);
+  // Nothing left: the summary goes away.
+  await password(page).fill('x');
+  await expect.poll(() => errorTexts(page)).toEqual([]);
+  await expect(summaryRegion(page)).toHaveText('');
 });
 
-test('wrong data (D-082): one general message in the live region above the form, linked with both fields, focus stays on the button (9.1)', async ({ page }) => {
+test('wrong data (D-085): one general message under the button, linked with both fields, focus stays on the button (9.1)', async ({ page }) => {
   await page.goto(PAGE);
   await logIn(page, EMAIL, 'Rower-Plaza-41');
   await expect.poll(() => errorTexts(page)).toEqual([WRONG]);
-  await expect(page.getByRole('button', { name: 'Zaloguj się' })).toBeFocused();
+  await expect(button(page)).toBeFocused();
   for (const field of [email(page), password(page)]) {
     await expect(field).toHaveAttribute('aria-invalid', 'true');
     await expect(field).toHaveAccessibleDescription(`Błąd: ${WRONG}`);
   }
-  // Above the form.
-  const above = await page.evaluate(() => {
-    const error = document.getElementById('login-error')!;
-    const form = document.querySelector('[data-demo-09-login] form')!;
-    return Boolean(error.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING);
-  });
-  expect(above).toBe(true);
+  await expectSummaryRegion(page);
   await expect(status(page)).toHaveText('');
-  for (const id of ['login-error', 'email-error', 'haslo-error']) await expectLiveRegion(page.locator(`#${id}`));
+  // It stays while typing, until the next „Zaloguj się”.
+  await password(page).fill('Rower-Plaza-42');
+  await expect.poll(() => errorTexts(page)).toEqual([WRONG]);
 });
 
 test('the same message for a wrong e-mail and a wrong password (9.5)', async ({ page }) => {
@@ -114,6 +132,14 @@ test('„Nie pamiętasz hasła?” shows the sentence in place, focus stays on i
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, PAGE)).toEqual([
     {
+      situation: 'Po wysłaniu pustego formularza',
+      text: '„Błąd: Popraw pola: E-mail, Hasło.” Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po wpisaniu adresu e-mail (hasło nadal puste)',
+      text: '„Błąd: Popraw pole: Hasło.” Gdy hasło też jest wpisane, podsumowanie znika.',
+    },
+    {
       situation: 'Po wysłaniu z błędnym hasłem',
       text: '„Błąd: Nieprawidłowy e-mail lub hasło.” Fokus zostaje na przycisku.',
     },
@@ -140,4 +166,15 @@ test('axe: no violations (a green flag)', async ({ page }) => {
 
 test('320 px and 400%: no sideways scrolling, controls at least 24 × 24 px', async ({ page }) => {
   await expectNarrowOk(page, [PAGE]);
+});
+
+test('summary text (D-085): up to 3 fields named, more only counted, with the right plural', async () => {
+  const { errorSummaryText } = await import('../src/scripts/errorSummary');
+  expect(errorSummaryText(['Hasło'])).toBe('Popraw pole: Hasło.');
+  expect(errorSummaryText(['E-mail', 'Hasło'])).toBe('Popraw pola: E-mail, Hasło.');
+  expect(errorSummaryText(['A', 'B', 'C'])).toBe('Popraw pola: A, B, C.');
+  expect(errorSummaryText(['A', 'B', 'C', 'D'])).toBe('Popraw 4 pola w formularzu.');
+  expect(errorSummaryText(Array(5).fill('X'))).toBe('Popraw 5 pól w formularzu.');
+  expect(errorSummaryText(Array(12).fill('X'))).toBe('Popraw 12 pól w formularzu.');
+  expect(errorSummaryText(Array(22).fill('X'))).toBe('Popraw 22 pola w formularzu.');
 });
