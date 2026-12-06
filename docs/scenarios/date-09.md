@@ -1,7 +1,7 @@
 # Scenariusz: Randka 9, „Mówi, co możesz poprawić”
 
 Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-075 i zaakceptowany przez PO do budowy (2026-12-04), zmiany 9A i 9B oraz odczyty według D-079 i D-081 (2026-12-06)** · Odczyty: **niezweryfikowane** (tekst scenariusza, bez „≈”, D-061; do zastąpienia po testach PO, D-063)
-Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
+Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082, D-083 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -59,7 +59,7 @@ Nagłówek karty: „Test 9A: Za słabe” (tak samo 9B–9F). Pytanie: „Twój
 | 9A | Za słabe | Hasło odrzucone bez słowa, czego brakuje. | `/demo/09/9a` | `/demo/09/9a-fixed` |
 | 9B | Nie ten format | Podpowiedź, która wprowadza w błąd. | `/demo/09/9b` | `/demo/09/9b-fixed` |
 | 9C | Szept w dymku | Wskazówka schowana w dymku po najechaniu. | `/demo/09/9c` | `/demo/09/9c-fixed` |
-| 9D | Mówi w bok | Sugestia widoczna, ale niepowiązana z polem. | `/demo/09/9d` | `/demo/09/9d-fixed` |
+| 9D | Na serwetce | Sugestia widoczna, ale niepowiązana z polem. | `/demo/09/9d` | `/demo/09/9d-fixed` |
 | 9E | Żargon | Sugestia jest, ale trudno ją zrozumieć. | `/demo/09/9e` | `/demo/09/9e-fixed` |
 | 9F | Nie zdradza sekretów | Logowanie, które celowo nie podpowiada. | `/demo/09/9f` | brak |
 
@@ -125,7 +125,7 @@ Jak w randce 1 (`date-01.md`, 3.1), z numerem randki 9:
    - pole dostaje czerwoną ramkę i `aria-invalid="true"`,
    - komunikat jest powiązany z polem przez `aria-describedby` (obok ewentualnej instrukcji), **z wyjątkiem złej wersji 9D**,
    - fokus zostaje na przycisku (D-082, po testach PO z TalkBackiem: TalkBack nie zawsze podąża za przeniesionym fokusem, a zmieniony komunikat nie był ogłaszany). Komunikat jest w kontenerze pod polem, który jest regionem na żywo (`role="status"`, `aria-atomic="true"`, `aria-relevant="all"`), obecnym od załadowania strony i pustym, powiązanym z polem przez `aria-describedby` (jak w randce 2, D-066). Po każdym naciśnięciu przycisku komunikat jest ogłaszany ponownie, a w trakcie wpisywania tylko wtedy, gdy się zmienia.
-   - **Wyjątek na razie: 9D** zostaje przy poprzednim wzorcu (komunikat tworzony po błędzie, fokus na polu), do decyzji PO: w wersji do testu komunikat w regionie na żywo zostałby ogłoszony, choć nie jest powiązany z polem, więc błąd by zniknął.
+   - **Wyjątek: 9D** (decyzja PO, D-083): komunikat pod polem nie jest regionem na żywo, bo w wersji do testu zostałby ogłoszony, choć nie jest powiązany z polem, i błąd by zniknął. Zamiast tego ukryty wizualnie region na żywo (`sr-only`, `role="status"`, `aria-atomic`, `aria-relevant`) ogłasza w obu wersjach tylko: **„Błąd w polu Telefon do przypomnień.”** Fokus zostaje na przycisku.
 3. Komunikat znika, gdy wartość staje się poprawna (sprawdzane przy każdej zmianie po pierwszym wysłaniu), a `aria-invalid` jest usuwane.
 4. Przy poprawnej wartości region statusu pod przyciskiem (obecny od załadowania strony) pokazuje komunikat sukcesu z danego testu. Fokus zostaje na przycisku.
 
@@ -257,19 +257,21 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 
 - Zła wersja:
   - NVDA: „Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”
-  - VoiceOver i TalkBack: „Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”
+  - VoiceOver: „Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM ukośnik DD ukośnik RRRR, na przykład 02 ukośnik 14 ukośnik 2027.”
+  - TalkBack: „Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM DD RRRR, na przykład 02 14 2027.”
   - Komentarz: Fokus zostaje na przycisku.
 - Dobra wersja:
   - NVDA: „Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku.”
-  - VoiceOver i TalkBack: „Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku.”
+  - VoiceOver: „Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku.”
+  - TalkBack: „Błąd: wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku.”
   - Komentarz: Fokus zostaje na przycisku.
 
 **Po powrocie do pola**
 
 - Zła wersja:
   - NVDA: „Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”
-  - VoiceOver: „14 lutego, Data rocznicy Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027. nieprawidłowe dane, edycja tekstu.”
-  - TalkBack: „Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”
+  - VoiceOver: „14 lutego, Data rocznicy Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM ukośnik DD ukośnik RRRR, na przykład 02 ukośnik 14 ukośnik 2027. nieprawidłowe dane, edycja tekstu.”
+  - TalkBack: „Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM DD RRRR, na przykład 02 14 2027.”
   - Komentarz: Instrukcja i komunikat podają różną kolejność i różne znaki.
 - Dobra wersja:
   - NVDA: „Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku.”
@@ -335,17 +337,17 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 **Po wpisaniu wartości „123” i wysłaniu formularza**
 
 - Zła wersja: „Błąd: Nieprawidłowy kod. Więcej informacji.” Fokus zostaje na przycisku.
-- Dobra wersja: „Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.” Fokus zostaje na przycisku.
+- Dobra wersja: „Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD.” Fokus zostaje na przycisku.
 
 **Po powrocie do pola**
 
 - Zła wersja:
   - NVDA i TalkBack: „Błąd, nieprawidłowy wpis. Kod zaproszenia, pole edycji. Błąd: nieprawidłowy kod. Więcej informacji.”
   - VoiceOver: „123, Kod zaproszenia Błąd: Nieprawidłowy kod. Więcej informacji. nieprawidłowe dane, edycja tekstu.”
-  - Komentarz: Wskazówka pojawia się tylko po najechaniu myszą na ikonę.
+  - Komentarz: Wskazówka pojawia się tylko po najechaniu myszą na ikonę. Czytniki anonsują wskazówkę, jeśli nawigują element po elemencie i sprawdzą obrazek.
 - Dobra wersja:
-  - NVDA i TalkBack: „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.”
-  - VoiceOver: „123, Kod zaproszenia Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD. nieprawidłowe dane, edycja tekstu.”
+  - NVDA i TalkBack: „Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD.”
+  - VoiceOver: „123, Kod zaproszenia Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD. nieprawidłowe dane, edycja tekstu.”
 
 🔧 Notatka dla zespołu: wiersz „Ikona »i«” usunięty (PO, 2026-12-06, D-081). Testy PO potwierdziły, że do opisu pola dochodzi „Więcej informacji” z ikony (NVDA i TalkBack).
 
@@ -362,7 +364,7 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 
 ---
 
-## 7. Test 9D: „Mówi w bok”
+## 7. Test 9D: „Na serwetce”
 
 **Cel:** sugestia widoczna przy polu, ale niepowiązana z nim w kodzie.
 
@@ -384,13 +386,13 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 Ta sama lista na obu stronach.
 
 1. **Narzędzia:**
-   1. W DevTools (panel Accessibility) sprawdź „Opis” pola z błędem.
+   1. Wpisz „600 100” i kliknij „Zapisz numer”. W DevTools (panel Accessibility) sprawdź „Opis” pola z błędem.
 2. **Mysz:**
    1. Wpisz „600 100” i kliknij „Zapisz numer”. Czy wizualnie widać różnicę między wersjami?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus.
 4. **Czytnik ekranu:**
-   1. **NVDA:** wpisz „600 100” i wyślij. Zanotuj, co słychać, gdy fokus wraca na pole. Potem przejdź Tabem dalej i z powrotem (Shift + Tab).
+   1. **NVDA:** wpisz „600 100” i wyślij. Zanotuj, co słychać po wysłaniu. Potem wróć do pola (Shift + Tab) i zanotuj, co słychać.
    2. **VoiceOver:** to samo. Zanotuj, co słychać.
    3. **TalkBack:** to samo. Zanotuj, co TalkBack ogłasza.
 
@@ -400,22 +402,27 @@ Ta sama lista na obu stronach.
 
 Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, pozostałe według ich wzoru. Od D-082 komunikat jest ogłaszany po wysłaniu, a fokus zostaje na przycisku, więc odczyty PO z pola są w sytuacji „Po powrocie do pola”. Ogłoszenia po wysłaniu i pozostałe odczyty do sprawdzenia w testach PO (lista w sekcji 10).
 
-**Po wpisaniu wartości „600 100”**
+**Po wpisaniu wartości „600 100” i wysłaniu formularza**
+
+- Zła wersja: „Błąd w polu Telefon do przypomnień.” Fokus zostaje na przycisku.
+- Dobra wersja: „Błąd w polu Telefon do przypomnień.” Fokus zostaje na przycisku.
+
+**Po powrocie do pola**
 
 - Zła wersja:
   - NVDA i TalkBack: „Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji.”
-  - VoiceOver: „600 100, Telefon do przypomnień nieprawidłowe dane, edycja tekstu.”
+  - VoiceOver: „600 100, Telefon do przypomnień nieprawidłowe dane, telefon.”
   - Komentarz: Bez sugestii. Komunikat widać pod polem, ale czytnik nie odczytuje go razem z polem.
 - Dobra wersja:
-  - NVDA i TalkBack: „Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji. Błąd: numer musi mieć 9 cyfr, np. 600100200.”
-  - VoiceOver: „600 100, Telefon do przypomnień Błąd: Numer musi mieć 9 cyfr, np. 600100200. nieprawidłowe dane, edycja tekstu.”
+  - NVDA i TalkBack: „Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji. Błąd: numer musi mieć 9 cyfr, na przykład 600100200.”
+  - VoiceOver: „600 100, Telefon do przypomnień Błąd: Numer musi mieć 9 cyfr, na przykład 600100200. nieprawidłowe dane, telefon.”
 
 🔧 Notatka dla zespołu: wynik w DevTools (nie trafia do „Co mówi czytnik ekranu”, D-055): zła wersja: „Opis” pusty; dobra wersja: „Opis”: treść komunikatu.
 
 ### 7.6 Werdykt
 - 🟡 **Żółta flaga:** sugerowana poprawka nie jest powiązana z polem, więc użytkownik czytnika słyszy, że pole jest nieprawidłowe, ale nie słyszy, jak to naprawić.
 
-**Komentarz Ally:** „Powiedziała, co poprawić, tylko odwrócona w drugą stronę. Kto nie patrzył, ten nie usłyszał.”
+**Komentarz Ally:** „Zapisała podpowiedź na serwetce i położyła obok. Kto patrzy, ten przeczyta. Kto słucha, przy polu usłyszy tylko, że coś jest nie tak.”
 
 ### 7.7 Kryteria akceptacji testu
 - [ ] Zła wersja: jedyną różnicą jest brak `aria-describedby`.
@@ -501,7 +508,7 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 ### 9.2 Kroki testera
 
 1. **Mysz:**
-   1. Wpisz e-mail z notatki i hasło „Rower-Plaza-41”. Kliknij „Zaloguj się” i przeczytaj komunikat.
+   1. Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Kliknij „Zaloguj się” i przeczytaj komunikat.
    2. Zastanów się: czy komunikat powinien podpowiedzieć, jak poprawić hasło?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus po błędzie.
@@ -549,10 +556,12 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
   - 9D: rola pola `type="tel"` w VoiceOverze (w odczycie „edycja tekstu”); wersja do testu bez powiązanego komunikatu,
   - 9E: nawiasy i średnik przy domyślnych ustawieniach interpunkcji,
   - 9F: czy VoiceOver czyta wpisany e-mail i rolę „e-mail” (jak w randce 4),
-  - czy NVDA i TalkBack czytają „np.” jako „np.” (9C) czy „na przykład” (randka 2),
+  - [x] „np.” wszystkie czytniki czytają jako „na przykład” (D-083),
+  - jak NVDA czyta ukośniki w złej wersji 9B (VoiceOver: „ukośnik”, TalkBack je pomija, D-083),
 - [ ] czy dopisek „Błąd:” w `sr-only` nie dubluje się z „nieprawidłowy wpis” w odczycie (wspólne z randką 8),
 - [ ] próba `aria-atomic` i `aria-relevant` w regionach statusu (D-080): czy przy drugim wysłaniu nic się nie dubluje,
 - [ ] komunikaty w regionach na żywo (D-082): ogłoszenia po wysłaniu we wszystkich testach (poza 9D), w 9F oba „Podaj …” naraz przy pustym formularzu (czy nie za dużo ogłoszeń),
-- [ ] 9D: decyzja PO (komunikat w regionie na żywo w wersji do testu usunąłby błąd testu),
+- [x] 9D: ogólne ogłoszenie „Błąd w polu Telefon do przypomnień.” w ukrytym regionie na żywo (D-083),
+- [ ] werdykt 9C (🟡 czy 🚩) po nowej skali: do decyzji PO,
 - [x] decyzja PO o P-03 (przyjęta, D-075; zmieniona, D-081),
 - [x] czy w 9C do opisu pola dochodzi „Więcej informacji” z ikony (tak, NVDA i TalkBack, D-081).
