@@ -57,15 +57,27 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
   expect(await mainHtml(page, FIXED)).toBe(await mainHtml(page, TEST));
 });
 
-test('readings: only this version (scenario 8.5)', async ({ page }) => {
+test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
       situation: 'Po »20«',
-      text: '„Liczba gości, pole edycji, nieprawidłowe. Błąd: Błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.” (zależnie od ustawień interpunkcji czytnika)',
+      readers: [
+        ['NVDA', '„Liczba gości, pole edycji, nieprawidłowy wpis. Błąd: Błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.”'],
+        ['VoiceOver', '„Liczba gości. Błąd, błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy, nieprawidłowe dane, edycja tekstu.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Liczba gości, pole edycji. Błąd: błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.”'],
+      ],
+      after: 'Nawiasy i średnik czytnik czyta zależnie od ustawień interpunkcji.',
     },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Po »20«', text: '„Liczba gości, pole edycji, nieprawidłowe. Błąd: Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.”' },
+    {
+      situation: 'Po »20«',
+      readers: [
+        ['NVDA', '„Liczba gości, pole edycji, nieprawidłowy wpis. Błąd: Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.”'],
+        ['VoiceOver', '„Liczba gości. Błąd, wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała, nieprawidłowe dane, edycja tekstu.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Liczba gości, pole edycji. Błąd: wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.”'],
+      ],
+    },
   ]);
 });
 

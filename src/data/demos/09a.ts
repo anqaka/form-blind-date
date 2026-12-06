@@ -10,7 +10,7 @@ export const steps: TestStep[] = [
     text: '**Mysz:**',
     substeps: [
       'Wpisz „rower” i kliknij „Załóż konto”. Przeczytaj komunikat.',
-      'Popraw hasło tylko na podstawie komunikatu (bez czytania instrukcji). Ile prób było potrzebnych?',
+      'Popraw hasło na podstawie komunikatu. Ile prób było potrzebnych?',
     ],
   },
   {

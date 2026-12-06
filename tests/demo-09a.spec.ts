@@ -9,7 +9,8 @@ import { theField, send, expectError, expectSuccess, errorTexts } from './helper
 const TEST = '/demo/09/9a';
 const FIXED = '/demo/09/9a-fixed';
 const BUTTON = 'Załóż konto';
-const HINT = 'Co najmniej 8 znaków, w tym cyfra i wielka litera.';
+// D-079: a general instruction, the same in both versions.
+const HINT = 'Wprowadź silne hasło.';
 
 for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja poprawiona']] as const) {
   test(`${path}: frame, context, password field with its instruction`, async ({ page }) => {
@@ -92,17 +93,26 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
   expect(await mainHtml(page, FIXED)).toBe(await mainHtml(page, TEST));
 });
 
-test('readings: only this version (scenario 4.5)', async ({ page }) => {
+test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
       situation: 'Po wysłaniu »rower1«',
-      text: '„Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe.”',
+      readers: [
+        ['NVDA', '„Hasło do kalendarza, pole edycji chronione, nieprawidłowy wpis. Wprowadź silne hasło. Błąd: Hasło jest zbyt słabe.”'],
+        ['VoiceOver', '„Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe, nieprawidłowe dane, pole edycji chronione.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Hasło do kalendarza, pole edycji chronione. Wprowadź silne hasło. Błąd: hasło jest zbyt słabe.”'],
+      ],
+      after: 'Ani instrukcja, ani komunikat nie mówią, czego brakuje.',
     },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
       situation: 'Po wysłaniu »rower1«',
-      text: '„Hasło do kalendarza, pole edycji chronione, nieprawidłowe. Co najmniej 8 znaków, w tym cyfra i wielka litera. Błąd: Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.”',
+      readers: [
+        ['NVDA', '„Hasło do kalendarza, pole edycji chronione, nieprawidłowy wpis. Wprowadź silne hasło. Błąd: Hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.”'],
+        ['VoiceOver', '„Hasło do kalendarza. Wprowadź silne hasło. Błąd, hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery, nieprawidłowe dane, pole edycji chronione.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Hasło do kalendarza, pole edycji chronione. Wprowadź silne hasło. Błąd: hasło jest zbyt słabe. Brakuje: co najmniej 8 znaków i wielkiej litery.”'],
+      ],
     },
   ]);
 });
@@ -110,7 +120,7 @@ test('readings: only this version (scenario 4.5)', async ({ page }) => {
 test('„Co sprawdzić”: three groups, the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
   for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:']) expect(steps).toContain(text);
-  expect(steps).toContain('Popraw hasło tylko na podstawie komunikatu (bez czytania instrukcji). Ile prób było potrzebnych?');
+  expect(steps).toContain('Popraw hasło na podstawie komunikatu. Ile prób było potrzebnych?');
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 

@@ -63,13 +63,31 @@ test('only one bug: the pages are the same until the first error, apart from the
   expect(await mainHtml(page, FIXED, normalize)).toBe(await mainHtml(page, TEST, normalize));
 });
 
-test('readings: only this version; the „Ikona »i«” box only on the test page (scenario 6.5)', async ({ page }) => {
+test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Po »123«', text: '„Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod.” Wskazówka pojawia się tylko po najechaniu myszą na ikonę' },
-    { situation: 'Ikona »i«', text: 'klawiaturą nie da się do niej dotrzeć. Na telefonie dotknięcie zwykle nie pokazuje dymku' },
+    {
+      situation: 'Po »123«',
+      readers: [
+        ['NVDA', '„Kod zaproszenia, pole edycji, nieprawidłowy wpis. Błąd: Nieprawidłowy kod. Więcej informacji.”'],
+        ['VoiceOver', '„Kod zaproszenia. Błąd, nieprawidłowy kod. Więcej informacji, nieprawidłowe dane, edycja tekstu.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Kod zaproszenia, pole edycji. Błąd: nieprawidłowy kod. Więcej informacji.”'],
+      ],
+      after: 'Wskazówka pojawia się tylko po najechaniu myszą na ikonę.',
+    },
+    {
+      situation: 'Ikona »i«',
+      text: 'klawiaturą nie da się do niej dotrzeć. Na telefonie dotknięcie zwykle nie pokazuje dymku',
+    },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Po »123«', text: `„Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. ${HINT}”` },
+    {
+      situation: 'Po »123«',
+      readers: [
+        ['NVDA', '„Kod zaproszenia, pole edycji, nieprawidłowy wpis. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD.”'],
+        ['VoiceOver', '„Kod zaproszenia. Błąd, nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD, nieprawidłowe dane, edycja tekstu.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Kod zaproszenia, pole edycji. Błąd: nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD.”'],
+      ],
+    },
   ]);
 });
 

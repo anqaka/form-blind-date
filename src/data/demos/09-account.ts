@@ -56,6 +56,9 @@ const listWithAnd = (items: string[]) =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} i ${items[items.length - 1]}`;
 
 /** 9C: the hint; in the test version only in the title of the „i” icon (6.2). */
+/** 9B: the instruction in both versions and the error of the corrected version (the same text, as in 2A). */
+const dateFormatRight = 'Wpisz dzień, miesiąc i rok, oddzielone kropkami (DD.MM.RRRR), np. 14.02.2027.';
+
 export const codeHint = 'Kod ma 6 znaków: litery i cyfry, np. AB12CD.';
 export const codeIconLabel = 'Więcej informacji';
 
@@ -69,7 +72,8 @@ export const suggestionTests: Record<SuggestionTestId, SuggestionTest> = {
       label: 'Hasło do kalendarza',
       type: 'password',
       autocomplete: 'new-password',
-      hint: 'Co najmniej 8 znaków, w tym cyfra i wielka litera.',
+      // D-079: a general instruction in both versions, so the test version gives no suggestion at all.
+      hint: 'Wprowadź silne hasło.',
       toggle: true,
     },
     button: 'Załóż konto',
@@ -81,19 +85,20 @@ export const suggestionTests: Record<SuggestionTestId, SuggestionTest> = {
     },
     success: () => 'Konto założone. Pani Hasło jest pod wrażeniem.',
   },
-  // 5. „Nie ten format” (no inputmode: a numeric keyboard may have no full stop, D-075)
+  // 5. „Nie ten format” (no inputmode: a numeric keyboard may have no full stop, D-075).
+  // D-079: the format in words, the symbols only as an addition, as in test 2A (screen readers skip the full stops).
   '9B': {
     h1: 'Wasza rocznica',
     context: 'Pani Hasło zapisuje datę Waszej rocznicy.',
-    field: { name: 'data-rocznicy', label: 'Data rocznicy', type: 'text', autocomplete: 'off', hint: 'Format: DD.MM.RRRR' },
+    field: { name: 'data-rocznicy', label: 'Data rocznicy', type: 'text', autocomplete: 'off', hint: dateFormatRight },
     button: 'Zapisz datę',
     empty: 'Podaj datę rocznicy.',
     // Exactly DD.MM.RRRR, without checking that the date exists (5.1).
     error: (value, version) => {
       if (/^\d{2}\.\d{2}\.\d{4}$/.test(value.trim())) return null;
       return version === 'test'
-        ? 'Wpisz datę w formacie MM/DD/RRRR, np. 02/14/2027.'
-        : 'Wpisz datę w formacie DD.MM.RRRR, np. 14.02.2027.';
+        ? 'Wpisz miesiąc, dzień i rok, oddzielone ukośnikami (MM/DD/RRRR), np. 02/14/2027.'
+        : dateFormatRight;
     },
     success: (value) => `Zapisano: ${value.trim()}. Pani Hasło już kupuje kwiaty.`,
   },

@@ -55,12 +55,27 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
   expect(await mainHtml(page, FIXED)).toBe(await mainHtml(page, TEST));
 });
 
-test('readings: only this version, without the DevTools result (scenario 7.5, D-055)', async ({ page }) => {
+test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Fokus na polu po błędzie', text: '„Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100”. Bez sugestii' },
+    {
+      situation: 'Fokus na polu po błędzie',
+      readers: [
+        ['NVDA', '„Telefon do przypomnień, pole edycji, nieprawidłowy wpis.”'],
+        ['VoiceOver', '„Telefon do przypomnień, nieprawidłowe dane, edycja tekstu.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji.”'],
+      ],
+      after: 'Bez sugestii. Komunikat widać pod polem, ale czytnik nie odczytuje go razem z polem.',
+    },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Fokus na polu po błędzie', text: `„Telefon do przypomnień, pole edycji, nieprawidłowe, 600 100. Błąd: ${MESSAGE}”` },
+    {
+      situation: 'Fokus na polu po błędzie',
+      readers: [
+        ['NVDA', '„Telefon do przypomnień, pole edycji, nieprawidłowy wpis. Błąd: Numer musi mieć 9 cyfr, na przykład 600100200.”'],
+        ['VoiceOver', '„Telefon do przypomnień. Błąd, numer musi mieć 9 cyfr, na przykład 600100200, nieprawidłowe dane, edycja tekstu.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji. Błąd: numer musi mieć 9 cyfr, na przykład 600100200.”'],
+      ],
+    },
   ]);
 });
 

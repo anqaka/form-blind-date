@@ -73,6 +73,16 @@ test('9F: green flag, the box without a title, then Ally’s comment', async ({ 
   await expect(ally).toContainText('„Są sekrety, których nie zdradza się nawet na trzeciej randce. Hasło do wspólnego kalendarza jest jednym z nich.”');
 });
 
+test('9A: yellow flag, Ally’s comment and the box without a title about giving the requirements up front (D-079)', async ({ page }) => {
+  await page.goto('/dates/09');
+  const ally = page.locator('#ally-9a');
+  await ally.locator('summary').click();
+  await expect(ally.locator('li')).toContainText('Żółta flaga (Znaczący): pojawia się tylko ogólny komunikat, który nie mówi, co poprawić.');
+  await expect(ally).toContainText(
+    'Wersja poprawiona mówi, czego brakuje, i to wystarcza dla kryterium 3.3.3. Jeszcze lepiej byłoby podać wymagania od razu, pod etykietą pola, zanim zaczniesz pisać.',
+  );
+});
+
 test('cheat sheet: 3.3.3, techniques, related 3.3.1 and 1.4.13 (test 9C)', async ({ page }) => {
   await page.goto('/dates/09');
   const sheet = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Ściąga', level: 2 }) });

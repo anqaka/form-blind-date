@@ -9,7 +9,8 @@ import { theField, send, expectError, expectSuccess } from './helpers/account';
 const TEST = '/demo/09/9b';
 const FIXED = '/demo/09/9b-fixed';
 const BUTTON = 'Zapisz datę';
-const HINT = 'Format: DD.MM.RRRR';
+// D-079: the format in words, as in test 2A; the corrected version's error has the same text.
+const HINT = 'Wpisz dzień, miesiąc i rok, oddzielone kropkami (DD.MM.RRRR), np. 14.02.2027.';
 
 for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja poprawiona']] as const) {
   test(`${path}: frame, context, text field with its instruction and without inputmode (D-075)`, async ({ page }) => {
@@ -38,7 +39,7 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
 
 test('test version, the bug (5.2): the message suggests MM/DD/RRRR, and following it fails again', async ({ page }) => {
   await page.goto(TEST);
-  const wrong = 'Wpisz datę w formacie MM/DD/RRRR, np. 02/14/2027.';
+  const wrong = 'Wpisz miesiąc, dzień i rok, oddzielone ukośnikami (MM/DD/RRRR), np. 02/14/2027.';
   await send(page, BUTTON, '14 lutego');
   await expectError(page, wrong);
   await expect(theField(page)).toHaveAccessibleDescription(`${HINT} Błąd: ${wrong}`);
@@ -48,7 +49,7 @@ test('test version, the bug (5.2): the message suggests MM/DD/RRRR, and followin
 
 test('corrected version (5.3): the message gives the expected format, and following it works', async ({ page }) => {
   await page.goto(FIXED);
-  const right = 'Wpisz datę w formacie DD.MM.RRRR, np. 14.02.2027.';
+  const right = HINT;
   await send(page, BUTTON, '14 lutego');
   await expectError(page, right);
   await expect(theField(page)).toHaveAccessibleDescription(`${HINT} Błąd: ${right}`);
@@ -62,14 +63,36 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
   expect(await mainHtml(page, FIXED)).toBe(await mainHtml(page, TEST));
 });
 
-test('readings: only this version (scenario 5.5)', async ({ page }) => {
+test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Po »14 lutego«', text: '„Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie MM/DD/RRRR, np. 02/14/2027.”' },
-    { situation: 'Po wpisaniu daty według komunikatu', text: 'ten sam błąd jeszcze raz' },
+    {
+      situation: 'Po »14 lutego«',
+      readers: [
+        ['NVDA', '„Data rocznicy, pole edycji, nieprawidłowy wpis. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”'],
+        ['VoiceOver', '„Data rocznicy. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd, wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027, nieprawidłowe dane, edycja tekstu.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”'],
+      ],
+      after: 'Instrukcja i komunikat podają różną kolejność i różne znaki.',
+    },
+    {
+      situation: 'Po wpisaniu daty według komunikatu',
+      text: 'ten sam błąd jeszcze raz',
+    },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Po »14 lutego«', text: '„Data rocznicy, pole edycji, nieprawidłowe. Format: DD.MM.RRRR. Błąd: Wpisz datę w formacie DD.MM.RRRR, np. 14.02.2027.”' },
-    { situation: 'Po wpisaniu daty według komunikatu', text: '„Zapisano: 14.02.2027. Pani Hasło już kupuje kwiaty.”' },
+    {
+      situation: 'Po »14 lutego«',
+      readers: [
+        ['NVDA', '„Data rocznicy, pole edycji, nieprawidłowy wpis. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku.”'],
+        ['VoiceOver', '„Data rocznicy. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd, wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku, nieprawidłowe dane, edycja tekstu.”'],
+        ['TalkBack', '„Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku.”'],
+      ],
+      after: 'Instrukcja i komunikat mówią to samo.',
+    },
+    {
+      situation: 'Po wpisaniu daty według komunikatu',
+      text: '„Zapisano: 14 lutego 2027 roku. Pani Hasło już kupuje kwiaty.”',
+    },
   ]);
 });
 
