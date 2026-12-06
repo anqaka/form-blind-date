@@ -1,7 +1,7 @@
 # Scenariusz: Randka 9, „Mówi, co możesz poprawić”
 
 Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-075 i zaakceptowany przez PO do budowy (2026-12-04), zmiany 9A i 9B oraz odczyty według D-079 i D-081 (2026-12-06)** · Odczyty: **niezweryfikowane** (tekst scenariusza, bez „≈”, D-061; do zastąpienia po testach PO, D-063)
-Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082, D-083 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
+Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082, D-083, D-084 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -42,7 +42,7 @@ Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D
 
 > Pani Hasło zakłada Wam wspólne konto w aplikacji „Kalendarz randek”. „Wymyśl hasło”, mówi. Wpisujesz. „Za słabe”. Dodajesz cyfrę. „Za słabe”. Dodajesz wykrzyknik. „Za słabe”. Dopiero po szóstej próbie przyznaje, że chodziło o wielką literę.
 >
-> Potem prosi o datę Waszej rocznicy i podpowiada format, tylko że nie ten, którego sama oczekuje. Przy kodzie zaproszenia szepcze wskazówkę w dymku, który znika, gdy tylko odwrócisz wzrok. „Numer musi mieć 9 cyfr” mówi gdzieś w bok, nie do Ciebie. Na pytanie o liczbę gości odpowiada: „Błąd walidacji: wartość spoza zakresu”. Tylko przy logowaniu zachowuje się bez zarzutu: nie zdradza, jakie jest hasło, nawet gdy bardzo prosisz.
+> Potem prosi o datę Waszej rocznicy i podpowiada format, tylko że nie ten, którego sama oczekuje. Przy kodzie zaproszenia szepcze wskazówkę w dymku, który znika, gdy tylko odwrócisz wzrok. „Numer musi mieć 9 cyfr” zapisuje na serwetce i kładzie obok. Na pytanie o liczbę gości odpowiada: „Błąd walidacji: wartość spoza zakresu”. Tylko przy logowaniu zachowuje się bez zarzutu: nie zdradza, jakie jest hasło, nawet gdy bardzo prosisz.
 
 **Ally:** „Krytykować łatwo. Sztuka to powiedzieć, co dokładnie poprawić, i to tak, żeby druga strona zrozumiała”.
 
@@ -125,7 +125,7 @@ Jak w randce 1 (`date-01.md`, 3.1), z numerem randki 9:
    - pole dostaje czerwoną ramkę i `aria-invalid="true"`,
    - komunikat jest powiązany z polem przez `aria-describedby` (obok ewentualnej instrukcji), **z wyjątkiem złej wersji 9D**,
    - fokus zostaje na przycisku (D-082, po testach PO z TalkBackiem: TalkBack nie zawsze podąża za przeniesionym fokusem, a zmieniony komunikat nie był ogłaszany). Komunikat jest w kontenerze pod polem, który jest regionem na żywo (`role="status"`, `aria-atomic="true"`, `aria-relevant="all"`), obecnym od załadowania strony i pustym, powiązanym z polem przez `aria-describedby` (jak w randce 2, D-066). Po każdym naciśnięciu przycisku komunikat jest ogłaszany ponownie, a w trakcie wpisywania tylko wtedy, gdy się zmienia.
-   - **Wyjątek: 9D** (decyzja PO, D-083): komunikat pod polem nie jest regionem na żywo, bo w wersji do testu zostałby ogłoszony, choć nie jest powiązany z polem, i błąd by zniknął. Zamiast tego ukryty wizualnie region na żywo (`sr-only`, `role="status"`, `aria-atomic`, `aria-relevant`) ogłasza w obu wersjach tylko: **„Błąd w polu Telefon do przypomnień.”** Fokus zostaje na przycisku.
+   - **Wyjątek: 9D** (decyzja PO, D-083): komunikat pod polem nie jest regionem na żywo, bo w wersji do testu zostałby ogłoszony, choć nie jest powiązany z polem, i błąd by zniknął. Zamiast tego region na żywo pod przyciskiem (`role="status"`, `aria-atomic`, `aria-relevant`), **widoczny** (D-084: informacja ogłaszana przez region na żywo musi być też widoczna), z ikoną błędu, w obu wersjach mówi tylko: **„Błąd w polu Telefon do przypomnień.”** Fokus zostaje na przycisku.
 3. Komunikat znika, gdy wartość staje się poprawna (sprawdzane przy każdej zmianie po pierwszym wysłaniu), a `aria-invalid` jest usuwane.
 4. Przy poprawnej wartości region statusu pod przyciskiem (obecny od załadowania strony) pokazuje komunikat sukcesu z danego testu. Fokus zostaje na przycisku.
 
