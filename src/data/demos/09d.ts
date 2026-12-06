@@ -1,5 +1,5 @@
 /**
- * Test 9D „Mówi w bok”: tester steps for both demo pages, verbatim from docs/scenarios/date-09.md,
+ * Test 9D „Na serwetce”: tester steps for both demo pages, verbatim from docs/scenarios/date-09.md,
  * section 7 (form: 09-account.ts). „Narzędzia” first (D-055), with the panel name as in date 1 (D-059).
  */
 import type { TestStep } from '../../components/TestSteps.astro';
@@ -8,7 +8,7 @@ import type { TestStep } from '../../components/TestSteps.astro';
 export const steps: TestStep[] = [
   {
     text: '**Narzędzia:**',
-    substeps: ['W {en:DevTools} (panel Accessibility) sprawdź „Opis” pola z błędem.'],
+    substeps: ['Wpisz „600 100” i kliknij „Zapisz numer”. W {en:DevTools} (panel Accessibility) sprawdź „Opis” pola z błędem.'],
   },
   {
     text: '**Mysz:**',
@@ -21,7 +21,7 @@ export const steps: TestStep[] = [
   {
     text: '**Czytnik ekranu:**',
     substeps: [
-      '**NVDA:** wpisz „600 100” i wyślij. Zanotuj, co słychać, gdy fokus wraca na pole. Potem przejdź Tabem dalej i z powrotem (Shift + Tab).',
+      '**NVDA:** wpisz „600 100” i wyślij. Zanotuj, co słychać po wysłaniu. Potem wróć do pola (Shift + Tab) i zanotuj, co słychać.',
       '**{en:VoiceOver}:** to samo. Zanotuj, co słychać.',
       '**{en:TalkBack}:** to samo. Zanotuj, co {en:TalkBack} ogłasza.',
     ],

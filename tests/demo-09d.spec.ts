@@ -1,5 +1,5 @@
 /**
- * Test 9D „Mówi w bok” (docs/scenarios/date-09.md, sections 3 and 7).
+ * Test 9D „Na serwetce” (docs/scenarios/date-09.md, sections 3 and 7).
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
@@ -13,7 +13,7 @@ const MESSAGE = 'Numer musi mieć 9 cyfr, np. 600100200.';
 
 for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja poprawiona']] as const) {
   test(`${path}: frame, context, phone field`, async ({ page }) => {
-    await expectFrame(page, path, `Test 9D: Mówi w bok · ${version} · Randka w ciemno z formularzem`, 'Numer do przypomnień', 'Randka 9');
+    await expectFrame(page, path, `Test 9D: Na serwetce · ${version} · Randka w ciemno z formularzem`, 'Numer do przypomnień', 'Randka 9');
     await expect(page.getByText('Pani Hasło będzie przypominać SMS-em o randkach.', { exact: true })).toBeVisible();
     const field = page.getByLabel('Telefon do przypomnień');
     await expect(field).toHaveAttribute('type', 'tel');
@@ -58,20 +58,28 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »600 100«',
+      situation: 'Po wpisaniu wartości »600 100« i wysłaniu formularza',
+      text: '„Błąd w polu Telefon do przypomnień.” Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po powrocie do pola',
       readers: [
         ['NVDA i TalkBack', '„Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji.”'],
-        ['VoiceOver', '„600 100, Telefon do przypomnień nieprawidłowe dane, edycja tekstu.”'],
+        ['VoiceOver', '„600 100, Telefon do przypomnień nieprawidłowe dane, telefon.”'],
       ],
       after: 'Bez sugestii. Komunikat widać pod polem, ale czytnik nie odczytuje go razem z polem.',
     },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »600 100«',
+      situation: 'Po wpisaniu wartości »600 100« i wysłaniu formularza',
+      text: '„Błąd w polu Telefon do przypomnień.” Fokus zostaje na przycisku.',
+    },
+    {
+      situation: 'Po powrocie do pola',
       readers: [
-        ['NVDA i TalkBack', '„Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji. Błąd: numer musi mieć 9 cyfr, np. 600100200.”'],
-        ['VoiceOver', '„600 100, Telefon do przypomnień Błąd: Numer musi mieć 9 cyfr, np. 600100200. nieprawidłowe dane, edycja tekstu.”'],
+        ['NVDA i TalkBack', '„Błąd, nieprawidłowy wpis. Telefon do przypomnień, pole edycji. Błąd: numer musi mieć 9 cyfr, na przykład 600100200.”'],
+        ['VoiceOver', '„600 100, Telefon do przypomnień Błąd: Numer musi mieć 9 cyfr, na przykład 600100200. nieprawidłowe dane, telefon.”'],
       ],
     },
   ]);
@@ -82,7 +90,7 @@ test('„Co sprawdzić”: „Narzędzia” first (D-055), the same on both page
   const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
   expect(order.every((at) => at >= 0)).toBe(true);
   expect([...order].sort((a, b) => a - b)).toEqual(order);
-  expect(steps).toContain('W DevTools (panel Accessibility) sprawdź „Opis” pola z błędem.');
+  expect(steps).toContain('Wpisz „600 100” i kliknij „Zapisz numer”. W DevTools (panel Accessibility) sprawdź „Opis” pola z błędem.');
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 

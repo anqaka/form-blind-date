@@ -9,7 +9,7 @@ export const steps: TestStep[] = [
   {
     text: '**Mysz:**',
     substeps: [
-      'Wpisz e-mail z notatki i hasło „Rower-Plaza-41”. Kliknij „Zaloguj się” i przeczytaj komunikat.',
+      'Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Kliknij „Zaloguj się” i przeczytaj komunikat.',
       'Zastanów się: czy komunikat powinien podpowiedzieć, jak poprawić hasło?',
     ],
   },

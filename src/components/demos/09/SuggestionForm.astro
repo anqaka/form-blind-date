@@ -9,8 +9,8 @@
  *    aria-hidden, the text starts with a visually hidden „Błąd:”) appears in the container under the
  *    field, a live region (role="status", aria-atomic, aria-relevant) present from page load and
  *    linked with aria-describedby (after the instruction, if any); a red border, aria-invalid="true";
- *    focus stays on the button. 9D keeps the old pattern until the PO decides: the error element is
- *    created when needed and focus moves to the field.
+ *    focus stays on the button. 9D (D-083): the error element is created when needed and is not live;
+ *    a visually hidden live region says „Błąd w polu Telefon do przypomnień.” in both versions.
  * 3. After the first submission every change is checked again: a correct value removes the error
  *    and aria-invalid; a changed message is put in again (and so announced).
  * 4. A correct value: the status region under the button (present from page load) says the test's
@@ -35,9 +35,9 @@ const { test, version } = Astro.props;
 const t = suggestionTests[test];
 const f = t.field;
 const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
-// D-082: a live error container under the field, present from page load. 9D keeps the old pattern
-// (an element created when needed, focus moved to the field) until the PO decides (live text would
-// remove the bug of the test version, which does not link the error).
+// D-082: a live error container under the field, present from page load. 9D (D-083): the message is
+// not live (live text would remove the bug of the test version, which does not link it); instead a
+// visually hidden live region says only that there is an error, the same in both versions.
 const live = test !== '9D';
 const errorId = `${f.name}-error`;
 const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : undefined].filter(Boolean).join(' ') || undefined;
@@ -86,6 +86,13 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
     </p>
   </form>
 
+  {
+    t.announceError && (
+      // 9D (D-083): present from page load, empty at first; visually hidden, never display:none.
+      <p role="status" aria-atomic="true" aria-relevant="all" data-error-announce class="sr-only" />
+    )
+  }
+
   <!-- Present from page load, empty at first. Never display:none.
        aria-atomic and aria-relevant: a trial in date 9 only (PO, 2026-12-06, D-080). -->
   <p role="status" aria-atomic="true" aria-relevant="all" data-status class="font-semibold"></p>
@@ -127,6 +134,8 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
     const linkError = !(id === '9D' && version === 'test');
     // D-082: a live error container (all tests but 9D, see the frontmatter).
     const liveError = root.querySelector<HTMLElement>('[data-error]');
+    // 9D (D-083): only „there is an error”, in a visually hidden live region.
+    const errorAnnounce = root.querySelector<HTMLElement>('[data-error-announce]');
     let submitted = false;
 
     initPasswordToggles(root);
@@ -150,7 +159,7 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
         if (announceAgain || liveErrorMessage(liveError) !== message) showLiveError(liveError, message, errorIcon, hintIconFor(message));
         return;
       }
-      // 9D (old pattern until the PO decides): the element is created when needed.
+      // 9D (D-083): the message is not live; the element is created when needed.
       let error = root.querySelector<HTMLElement>(`#${errorId}`);
       if (!error) {
         error = createErrorElement(errorId, errorIcon);
@@ -163,6 +172,7 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
     const clearError = () => {
       input.classList.replace('border-error', 'border-border');
       input.removeAttribute('aria-invalid');
+      if (errorAnnounce) clearRegion(errorAnnounce);
       if (liveError) return clearLiveError(liveError);
       root.querySelector(`#${errorId}`)?.remove();
       setDescribedBy(input, [hintId]);
@@ -175,8 +185,8 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
       if (message) {
         clearRegion(status);
         showError(message, true);
-        // D-082: focus stays on the button; 9D still moves it to the field.
-        if (!liveError) input.focus();
+        // D-082, D-083: focus stays on the button.
+        if (errorAnnounce && t.announceError) announce(errorAnnounce, [t.announceError]);
         return;
       }
       clearError();

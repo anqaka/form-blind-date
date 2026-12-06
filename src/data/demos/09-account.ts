@@ -36,6 +36,11 @@ export interface SuggestionTest {
   error: (value: string, version: Version) => string | null;
   /** The success message in the status region under the button. */
   success: (value: string) => string;
+  /**
+   * 9D (D-083): a general announcement after the button with an error, the same in both versions,
+   * in a visually hidden live region; the message itself is not live (the test version does not link it).
+   */
+  announceError?: string;
 }
 
 /** Before every error text, visually hidden (3.2, point 2). */
@@ -116,7 +121,7 @@ export const suggestionTests: Record<SuggestionTestId, SuggestionTest> = {
     },
     success: () => 'Dołączono do kalendarza. Pierwsza randka już w planach.',
   },
-  // 7. „Mówi w bok”: the same text in both versions; the test version does not link it (SuggestionForm).
+  // 7. „Na serwetce”: the same text in both versions; the test version does not link it (SuggestionForm).
   '9D': {
     h1: 'Numer do przypomnień',
     context: 'Pani Hasło będzie przypominać SMS-em o randkach.',
@@ -126,6 +131,7 @@ export const suggestionTests: Record<SuggestionTestId, SuggestionTest> = {
     // Exactly 9 digits, spaces removed first (7.1).
     error: (value) => (/^\d{9}$/.test(value.replace(/\s+/g, '')) ? null : 'Numer musi mieć 9 cyfr, np. 600100200.'),
     success: () => 'Zapisano numer. Przypomnienia już się szykują.',
+    announceError: 'Błąd w polu Telefon do przypomnień.',
   },
   // 8. „Żargon”
   '9E': {

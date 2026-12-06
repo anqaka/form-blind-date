@@ -8,7 +8,7 @@ const TESTS = [
   ['9A', 'Za słabe', 'Czerwona flaga', true],
   ['9B', 'Nie ten format', 'Czerwona flaga', true],
   ['9C', 'Szept w dymku', 'Żółta flaga', true],
-  ['9D', 'Mówi w bok', 'Żółta flaga', true],
+  ['9D', 'Na serwetce', 'Żółta flaga', true],
   ['9E', 'Żargon', 'Do przegadania', true],
   ['9F', 'Nie zdradza sekretów', 'Zielona flaga', false],
 ] as const;
@@ -95,6 +95,13 @@ test('demo pages: every status region has aria-atomic="true" and aria-relevant="
       await expect(region, path).toHaveAttribute('aria-relevant', 'all');
     }
   }
+});
+
+test('9D „Na serwetce”: Ally’s comment (D-083)', async ({ page }) => {
+  await page.goto('/dates/09');
+  const ally = page.locator('#ally-9d');
+  await ally.locator('summary').click();
+  await expect(ally).toContainText('„Zapisała podpowiedź na serwetce i położyła obok. Kto patrzy, ten przeczyta. Kto słucha, przy polu usłyszy tylko, że coś jest nie tak.”');
 });
 
 test('cheat sheet: 3.3.3, techniques, related 3.3.1 and 1.4.13 (test 9C)', async ({ page }) => {

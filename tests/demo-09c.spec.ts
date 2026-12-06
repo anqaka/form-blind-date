@@ -76,19 +76,19 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
         ['NVDA i TalkBack', '„Błąd, nieprawidłowy wpis. Kod zaproszenia, pole edycji. Błąd: nieprawidłowy kod. Więcej informacji.”'],
         ['VoiceOver', '„123, Kod zaproszenia Błąd: Nieprawidłowy kod. Więcej informacji. nieprawidłowe dane, edycja tekstu.”'],
       ],
-      after: 'Wskazówka pojawia się tylko po najechaniu myszą na ikonę.',
+      after: 'Wskazówka pojawia się tylko po najechaniu myszą na ikonę. Czytniki anonsują wskazówkę, jeśli nawigują element po elemencie i sprawdzą obrazek.',
     },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
       situation: 'Po wpisaniu wartości »123« i wysłaniu formularza',
-      text: '„Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.” Fokus zostaje na przycisku.',
+      text: '„Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD.” Fokus zostaje na przycisku.',
     },
     {
       situation: 'Po powrocie do pola',
       readers: [
-        ['NVDA i TalkBack', '„Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.”'],
-        ['VoiceOver', '„123, Kod zaproszenia Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD. nieprawidłowe dane, edycja tekstu.”'],
+        ['NVDA i TalkBack', '„Kod zaproszenia, pole edycji, nieprawidłowe. Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD.”'],
+        ['VoiceOver', '„123, Kod zaproszenia Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD. nieprawidłowe dane, edycja tekstu.”'],
       ],
     },
   ]);

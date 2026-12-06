@@ -25,7 +25,8 @@ export const send = async (page: Page, button: string, value: string) => {
 /**
  * 3.2, point 2 (D-082): the error in the live container under the field (role="status",
  * aria-atomic, aria-relevant, linked with aria-describedby), red border, aria-invalid, focus stays
- * where it was (on the button). 9D keeps the old pattern until the PO decides: focus on the field.
+ * where it was (on the button). 9D (D-083): the message is not live; a hidden live region says only
+ * that there is an error.
  */
 export const expectError = async (page: Page, message: string) => {
   const field = theField(page);
@@ -34,11 +35,14 @@ export const expectError = async (page: Page, message: string) => {
   await expect.poll(() => errorTexts(page)).toEqual([message]);
   await expect(page.locator('[data-demo-09-form] [data-status]')).toHaveText('');
   const live = page.locator('[data-demo-09-form] [data-error]');
+  await expect(field).not.toBeFocused();
   if ((await live.count()) === 0) {
-    await expect(field).toBeFocused();
+    const general = page.locator('[data-demo-09-form] [data-error-announce]');
+    await expectLiveRegion(general);
+    await expect(general).toHaveText('Błąd w polu Telefon do przypomnień.');
+    await expect(general).toHaveClass(/sr-only/);
     return;
   }
-  await expect(field).not.toBeFocused();
   await expectLiveRegion(live);
   const id = await live.getAttribute('id');
   await expect(field).toHaveAttribute('aria-describedby', new RegExp(`(^| )${id}$`));
