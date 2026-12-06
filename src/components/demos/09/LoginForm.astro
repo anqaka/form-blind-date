@@ -33,7 +33,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
       <div class="flex flex-wrap items-center gap-2" data-input-row>
         <input id="email" name="email" type="email" autocomplete="username" spellcheck="false" aria-describedby="email-error" class={inputClass} />
       </div>
-      <!-- D-085: not a live region (the summary under the button is). -->
+      {/* D-085: not a live region (the summary under the button is). */}
       <p id="email-error" data-field-error class="flex items-start gap-2 font-semibold text-error"></p>
     </div>
     <div class="flex flex-col gap-1" data-field="haslo">
@@ -47,8 +47,8 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
     <p>
       <button type="submit" class={buttonClass}>{t.button}</button>
     </p>
-    <!-- D-085: the summary or the general error, under the button. Present from page load, empty at first.
-         Never display:none. Without aria-relevant="all", so emptying it is not announced (D-086). -->
+    {/* D-085: the summary or the general error, under the button. Present from page load, empty at first.
+         Never display:none. Without aria-relevant="all", so emptying it is not announced (D-086). */}
     <p id="login-error" role="status" aria-atomic="true" data-login-error class="flex items-start gap-2 font-semibold text-error"></p>
     <div>
       <button
@@ -64,8 +64,8 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
     </div>
   </form>
 
-  <!-- Present from page load, empty at first. Never display:none.
-       aria-atomic: date 9 (D-080); no aria-relevant="all", so emptying is not announced (D-086). -->
+  {/* Present from page load, empty at first. Never display:none.
+       aria-atomic: date 9 (D-080); no aria-relevant="all", so emptying is not announced (D-086). */}
   <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
   <template data-error-icon><Icon name="circle-alert" /></template>

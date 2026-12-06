@@ -93,11 +93,11 @@ const describedBy = [f.hint ? `${f.name}-hint` : undefined, live ? errorId : und
     )
   }
 
-  <!-- Present from page load, empty at first. Never display:none.
-       aria-atomic: date 9 (D-080); no aria-relevant="all", so emptying is not announced (D-086). -->
+  {/* Present from page load, empty at first. Never display:none.
+       aria-atomic: date 9 (D-080); no aria-relevant="all", so emptying is not announced (D-086). */}
   <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
-  <!-- The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). -->
+  {/* The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). */}
   <template data-error-icon><Icon name="circle-alert" /></template>
   {
     // 9C, test version only (6.2): the hint lives only in the title of an „i” image that cannot be focused.
