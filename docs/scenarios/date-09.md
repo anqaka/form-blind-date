@@ -1,6 +1,6 @@
 # Scenariusz: Randka 9, „Mówi, co możesz poprawić”
 
-Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-075 i zaakceptowany przez PO do budowy (2026-12-04), zmiany 9A i 9B oraz odczyty według D-079 i D-081 (2026-12-06)** · Odczyty: **niezweryfikowane** (tekst scenariusza, bez „≈”, D-061; do zastąpienia po testach PO, D-063)
+Status: **PACZKA B (D-069), zbudowana, zaakceptowana przez PO i scalona z `main` (2026-12-07, pull request #6)**, decyzje D-075, D-079–D-088 · Odczyty: **z testów PO** (2026-12-06 i 2026-12-07, D-063), bez „≈” (D-061)
 Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082, D-083, D-084, D-085, D-086, D-087, D-088 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.

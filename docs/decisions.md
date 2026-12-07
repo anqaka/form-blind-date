@@ -110,7 +110,7 @@ Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmieni
 
 1. **Pilot:** randka 6, szkielet strony, wspólne komponenty, testy na 3 zestawach, decyzja go/no-go. **Zakończony: GO (D-052).**
 2. **Paczka A:** randki 1, 2, 8. **Zakończona (D-069).** Randka 1 scalona z `main` (pull request #1, razem z poprawkami randki 6, D-064), randka 2 (pull request #2, poprawki po testach PO, D-066), randka 8 (pull request #3, wariant B, D-065).
-3. **Paczka B (bieżąca, D-069):** randki 3, 4, 9. Randka 3 zbudowana i scalona z `main` (pull request #4, D-070–D-072). Randka 4 zbudowana i scalona z `main` (pull request #5, D-073, D-074). Teraz randka 9: `scenarios/date-09.md` (zaakceptowany do budowy, D-075).
+3. **Paczka B:** randki 3, 4, 9. **Zakończona (2026-12-07).** Randka 3 zbudowana i scalona z `main` (pull request #4, D-070–D-072). Randka 4 zbudowana i scalona z `main` (pull request #5, D-073, D-074). Randka 9 zbudowana, zaakceptowana przez PO i scalona z `main` (pull request #6, D-075, D-079–D-088).
 4. **Paczka C:** randki 5, 10, 11.
 5. **Paczka D:** randki 7 i 12. Scenariusze gotowe (`scenarios/date-07.md`, `date-12.md`), czekają na akceptację PO i decyzję go po pilocie.
 6. **Strony zbiorcze:** start, bilans randek (checklista), finał „Ten jedyny”.
