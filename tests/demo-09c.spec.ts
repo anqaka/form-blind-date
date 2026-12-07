@@ -35,14 +35,28 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
   });
 }
 
-test('test version, the bug (6.2): „Nieprawidłowy kod.” and the hint only in the title of an „i” image that cannot be focused', async ({ page }) => {
+test('test version, the bug (6.2, D-088): „Nieprawidłowy kod.” and the hint only in a tooltip on mouse hover over an „i” image that cannot be focused', async ({ page }) => {
   await page.goto(TEST);
   await send(page, BUTTON, '123');
   await expectError(page, 'Nieprawidłowy kod.');
   const icon = page.getByRole('img', { name: 'Więcej informacji' });
-  await expect(icon).toHaveAttribute('title', HINT);
+  const tooltip = page.locator('[data-hint-tooltip]');
+  await expect(icon).not.toHaveAttribute('title');
   await expect(icon).not.toHaveAttribute('tabindex');
-  await expect(page.getByText(HINT)).toHaveCount(0);
+  await expect(icon).toHaveAccessibleDescription('');
+  // Hidden until the mouse is over the icon; hidden from screen readers; never in the live error text.
+  await expect(tooltip).toBeHidden();
+  await expect(tooltip).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('[data-error]')).not.toContainText('Kod ma 6', { useInnerText: true });
+  await icon.hover();
+  await expect(tooltip).toBeVisible();
+  await expect(tooltip).toHaveText(HINT);
+  // It does not cover the field: it starts below it and fits in the page.
+  const field = await theField(page).boundingBox();
+  const box = await tooltip.boundingBox();
+  expect(box!.y).toBeGreaterThanOrEqual(field!.y + field!.height);
+  await page.mouse.move(0, 0);
+  await expect(tooltip).toBeHidden();
   // Tab from the field goes to the button: the icon is not on the way.
   await theField(page).focus();
   await page.keyboard.press('Tab');
