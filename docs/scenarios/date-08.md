@@ -1,7 +1,7 @@
 # Scenariusz: Randka 8, „Ma focha i nie mówi o co”
 
-Status: **PACZKA A, zbudowana i scalona z `main`** (pull request #3, wariant B) · Transkrypcje: **niezweryfikowane** (bez „≈”, D-061)
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067 · Poprawki wytycznych: P-11 i P-12 (przyjęte, D-065)
+Status: **PACZKA A, zbudowana i scalona z `main`** (pull request #3, wariant B); komunikaty o błędach według D-082, D-085–D-087 (D-089, 2026-12-07) · Transkrypcje: **niezweryfikowane** (bez „≈”, D-061); ogłoszenia po wysłaniu do sprawdzenia w testach PO
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-082, D-085, D-086, D-087, D-089 · Poprawki wytycznych: P-11 i P-12 (przyjęte, D-065)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -106,7 +106,7 @@ Nagłówek karty: „Test 8A: Foch i „Nieprawidłowe dane”” (tak samo 8B�
 
 🔧 Notatka dla zespołu: ramka stoi w sekcji „Werdykt swatki Ally” karty 8A, po werdykcie i komentarzu etapu 2 (pole `link` ramki wskazuje `8a-2`).
 
-> Po zgłoszeniu „błąd sygnalizowany tylko kolorem” poprawka bywa minimalna: dochodzi jeden ogólny komunikat nad formularzem. Kolor plus „Nieprawidłowe dane” nadal nie mówi, które pole i co poprawić, więc przy reteście 3.3.1 wciąż nie jest spełnione.
+> Po zgłoszeniu „błąd sygnalizowany tylko kolorem” poprawka bywa minimalna: dochodzi jeden ogólny komunikat. Kolor plus „Nieprawidłowe dane” nadal nie mówi, które pole i co poprawić, więc przy reteście 3.3.1 wciąż nie jest spełnione.
 
 ### 2.8 Ściąga
 
@@ -178,8 +178,8 @@ Przycisk: **„Zapisz nas”**.
 1. Po „Zapisz nas” z błędami:
    - pod każdym polem z błędem pojawia się tekst błędu z ikoną ostrzeżenia (ikona `aria-hidden`, tekst zaczyna się od „Błąd:” w `sr-only`),
    - pole dostaje czerwoną ramkę **i** `aria-invalid="true"` oraz `aria-describedby` wskazujące tekst błędu (obok ewentualnej instrukcji),
-   - **fokus przechodzi na pierwsze pole z błędem.**
-2. Błąd danego pola znika, gdy wartość staje się poprawna (sprawdzane przy każdej zmianie wartości po pierwszym wysłaniu). Wtedy `aria-invalid` jest usuwane.
+   - Pod przyciskiem region na żywo (`role="status"`, `aria-atomic="true"`, bez `aria-relevant`, obecny od załadowania strony, pusty) pokazuje podsumowanie z ikoną ostrzeżenia i „Błąd:” w `sr-only`: **„Popraw pole: [etykieta].”** albo **„Popraw pola: [etykieta], [etykieta].”** (etykiety bez gwiazdki, D-085). Teksty błędów pod polami **nie są** regionami na żywo. **Fokus zostaje na przycisku** (D-082). (Wcześniej fokus przechodził na pierwsze pole z błędem; zmiana po testach PO z {en:TalkBack}, który nie zawsze ogłaszał błąd po przeniesieniu fokusu, D-089.)
+2. Błąd danego pola znika, gdy wartość staje się poprawna (sprawdzane przy każdej zmianie wartości po pierwszym wysłaniu). Wtedy `aria-invalid` jest usuwane od razu. Podsumowanie zmienia się po przerwie w pisaniu (około 1 sekundy, D-087), a gdy nie ma już błędów, znika od razu. Zmieniona treść błędu przy polu (np. z „Wpisz adres e-mail.” na „Adres e-mail musi zawierać znak @…”) też pojawia się po przerwie w pisaniu. Podsumowanie zawsze wymienia pola, które w tej chwili pokazują błąd, więc błąd z 8B i 8C dotyczy też podsumowania.
 3. Błąd **nie znika** przy wyjściu z pola, jeśli wartość nadal jest błędna.
 4. Przy pierwszym wejściu na stronę żadne pole nie ma `aria-invalid`.
 5. Po poprawnym wysłaniu region statusu (obecny od załadowania strony): **„Zapisani! Pierwsza lekcja w czwartek o 19:00.”** Fokus zostaje na przycisku.
@@ -199,12 +199,12 @@ Każda zła wersja (i każdy zły etap) odbiera **jeden** z tych elementów (opi
 | Etap | URL | Kontekst | Zachowanie | Werdykt |
 |---|---|---|---|---|
 | 1. Foch | `/demo/08/8a-1` | „Pan Rejestracja czerwienieje. Ale nie mówi, o co chodzi.” | po wysłaniu pola z błędem mają **tylko czerwoną ramkę**: bez tekstu, ikony, `aria-invalid` i `aria-describedby`. **Fokus zostaje na przycisku**, nic nie jest ogłaszane (D-067) | 🚩 Czerwona flaga |
-| 2. Po prośbie | `/demo/08/8a-2` | „Po prośbie, żeby powiedział, o co chodzi.” | czerwone ramki jak w etapie 1 **plus** komunikat nad formularzem w `role="alert"`: **„Nieprawidłowe dane. Popraw formularz.”** Bez tekstów przy polach i bez `aria-invalid`. Fokus zostaje na przycisku | 🚩 Czerwona flaga |
+| 2. Po prośbie | `/demo/08/8a-2` | „Po prośbie, żeby powiedział, o co chodzi.” | czerwone ramki jak w etapie 1 **plus** komunikat w regionie podsumowania pod przyciskiem (D-085, to samo miejsce i wygląd co podsumowanie w etapie 3): **„Nieprawidłowe dane. Popraw formularz.”** Bez tekstów przy polach i bez `aria-invalid`. Komunikat nie zmienia się w trakcie poprawiania pól, znika, gdy żadne pole nie ma już błędu. Fokus zostaje na przycisku | 🚩 Czerwona flaga |
 | 3. Idealnie | `/demo/08/8a-fixed` | „Za trzecim razem: mówi, co i gdzie.” | zachowanie bazowe | ✅ Zielona flaga |
 
-🔧 Notatka dla zespołu: etapy budują się na sobie (D-067): etap 1 to fokus na przycisku i tylko kolor, etap 2 to fokus na przycisku i ogólny komunikat, etap 3 (wersja poprawiona) to fokus na pierwszym błędnym polu i konkretny komunikat przy polu.
+🔧 Notatka dla zespołu: etapy budują się na sobie (D-067): etap 1 to fokus na przycisku i tylko kolor, etap 2 to fokus na przycisku i ogólny komunikat, etap 3 (wersja poprawiona) to konkretny komunikat przy polu i podsumowanie z nazwami pól pod przyciskiem, fokus na przycisku (D-089).
 
-🔧 Notatka dla zespołu: etap 2 łączy dwa błędy (kolor i ogólny komunikat), bo to historia poprawki. Fokus zostaje na przycisku, bo nie ma pola, na które można by go przenieść. Element `role="alert"` istnieje od załadowania strony (pusty), żeby ogłoszenie było niezawodne. Czerwona ramka w etapach 1 i 2 ma kontrast co najmniej 3:1 z tłem, żeby błąd dotyczył wyłącznie braku tekstu.
+🔧 Notatka dla zespołu: etap 2 łączy dwa błędy (kolor i ogólny komunikat), bo to historia poprawki. Fokus zostaje na przycisku, jak we wszystkich etapach. Region pod przyciskiem istnieje od załadowania strony (pusty), żeby ogłoszenie było niezawodne (wcześniej `role="alert"` nad formularzem, zmiana D-089). Czerwona ramka w etapach 1 i 2 ma kontrast co najmniej 3:1 z tłem, żeby błąd dotyczył wyłącznie braku tekstu.
 
 ### 4.2 Kroki testera
 
@@ -246,17 +246,19 @@ Każda strona etapu pokazuje tylko swoje wiersze.
 | 1. Foch | VoiceOver | Twoje imię gwiazdka, wymagane, edycja tekstu |
 | 1. Foch | TalkBack | Wymagany, Twoje imię gwiazdka, pole edycji |
 | 1. Foch | (na końcu, dla wszystkich czytników) | Nic nie wskazuje na błąd. |
-| 2. Po prośbie | Po »Zapisz nas« z nieprawidłowymi danymi | »Nieprawidłowe dane. Popraw formularz.« Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku. |
-| 3. Idealnie | Po »Zapisz nas« z nieprawidłowymi danymi | Fokus przechodzi na pierwsze błędne pole (np. »Twoje imię«). |
+| 2. Po prośbie | Po »Zapisz nas« z nieprawidłowymi danymi | „Błąd: Nieprawidłowe dane. Popraw formularz.” Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku. |
+| 3. Idealnie | Po »Zapisz nas« z pustym formularzem | „Błąd: Popraw pola: Twoje imię, E-mail, Telefon.” Fokus zostaje na przycisku. |
+| 3. Idealnie | Po powrocie do pola »Twoje imię« | |
 | 3. Idealnie | NVDA | Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz swoje imię. |
 | 3. Idealnie | VoiceOver | Twoje imię gwiazdka. Błąd, wpisz swoje imię, wymagane, nieprawidłowe dane, edycja tekstu. |
 | 3. Idealnie | TalkBack | Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji. Błąd: wpisz swoje imię. |
-| 3. Idealnie | Po ponownym wysłaniu (imię uzupełnione, e-mail pusty) | Fokus przechodzi na pole »E-mail«. |
+| 3. Idealnie | Po ponownym wysłaniu (imię i telefon uzupełnione, e-mail pusty) | „Błąd: Popraw pole: E-mail.” Fokus zostaje na przycisku. |
+| 3. Idealnie | Po powrocie do pola »E-mail« | |
 | 3. Idealnie | NVDA | E-mail gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz adres e-mail. |
 | 3. Idealnie | VoiceOver | E-mail gwiazdka. Błąd, wpisz adres e-mail, wymagane, nieprawidłowe dane, e-mail. |
 | 3. Idealnie | TalkBack | Błąd, nieprawidłowy wpis. Wymagany. E-mail gwiazdka, pole edycji. Błąd: wpisz adres e-mail. |
 
-🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), słowo w słowo (D-063). Różnice między czytnikami zostają dokładnie tak, jak w testach: „wymagany” w {en:TalkBack}, „wymagane” w NVDA i {en:VoiceOver}, „nieprawidłowy wpis” w NVDA i {en:TalkBack}, „nieprawidłowe dane” w {en:VoiceOver}. Końcowe „e-mail” w odczycie {en:VoiceOver} to typ pola. Wiersze czytników pod wierszem sytuacji mają nagłówek z samą nazwą czytnika (D-067, D-068).
+🔧 Notatka dla zespołu: odczyty z testów PO (2026-12-03), słowo w słowo (D-063). Wtedy fokus przechodził na pole, więc odczyty pola trafiły do sytuacji „Po powrocie do pola”. Ogłoszenia po wysłaniu (etap 2 i 3) są wyprowadzone z D-085, do sprawdzenia w testach PO (D-089). Różnice między czytnikami zostają dokładnie tak, jak w testach: „wymagany” w {en:TalkBack}, „wymagane” w NVDA i {en:VoiceOver}, „nieprawidłowy wpis” w NVDA i {en:TalkBack}, „nieprawidłowe dane” w {en:VoiceOver}. Końcowe „e-mail” w odczycie {en:VoiceOver} to typ pola. Wiersze czytników pod wierszem sytuacji mają nagłówek z samą nazwą czytnika (D-067, D-068).
 
 🔧 Notatka dla zespołu: wynik w skali szarości (etapy 1 i 2: ramka jest ledwo odróżnialna; etap 3: tekst błędu i ikona są widoczne) to obserwacja wzrokowa, a nie odczyt czytnika, więc nie trafia do „Co mówi czytnik ekranu” (D-055).
 
@@ -288,14 +290,14 @@ Ta sama lista na obu stronach.
 
 1. **Mysz:**
    1. Zostaw wszystkie pola puste i kliknij „Zapisz nas”.
-   2. Kliknij w pole „E-mail”, nic nie wpisując. Spójrz na pole „Twoje imię”.
+   2. Kliknij w pole „Twoje imię”, a później „E-mail”, nic nie wpisując. Spójrz na pole „Twoje imię”.
 2. **Klawiatura (bez czytnika ekranu):**
-   1. Zostaw wszystkie pola puste i naciśnij Enter na „Zapisz nas”. Fokus trafi na „Twoje imię”.
+   1. Zostaw wszystkie pola puste i naciśnij Enter na „Zapisz nas”. Wróć do pola „Twoje imię” (Shift + Tab).
    2. Naciśnij Tab, nic nie wpisując. Spójrz na pole „Twoje imię”.
 3. **Czytnik ekranu:**
-   1. **NVDA:** wyślij pusty formularz, naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
-   2. **{en:VoiceOver}:** wyślij pusty formularz, naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
-   3. **{en:TalkBack}:** wyślij pusty formularz, przesuń palcem w prawo, a potem w lewo. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
+   1. **NVDA:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
+   2. **{en:VoiceOver}:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
+   3. **{en:TalkBack}:** wyślij pusty formularz i wróć do pola „Twoje imię”. Przesuń palcem w prawo, a potem w lewo. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
 
 ### 5.2 Oczekiwany wynik
 
@@ -394,5 +396,6 @@ Ta sama lista na obu stronach.
 
 - [x] odczyty z testów PO dla 3 zestawów (2026-12-03, D-067),
 - [ ] jak zestawy odczytują `sr-only` „Błąd:” przed tekstem błędu,
+- [ ] ogłoszenia podsumowania pod przyciskiem (D-089): etap 2 i 3 testu 8A, 8B (podsumowanie zmienia się po wyjściu z pola), 8C (podsumowanie zostaje), czy przerwa w pisaniu wystarcza,
 - [ ] polskie nazwy menu skali szarości w {en:DevTools} (przy polskim interfejsie Chrome), Windows, macOS, Androidzie i iPhonie,
 - [ ] co dokładnie symuluje wtyczka {en:Pour} i czy nie wysyła treści strony poza przeglądarkę (przed publikacją).

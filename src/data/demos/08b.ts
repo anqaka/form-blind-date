@@ -12,21 +12,21 @@ export const texts = {
 export const steps: TestStep[] = [
   {
     text: '**Mysz:**',
-    substeps: ['Zostaw wszystkie pola puste i kliknij „Zapisz nas”.', 'Kliknij w pole „E-mail”, nic nie wpisując. Spójrz na pole „Twoje imię”.'],
+    substeps: ['Zostaw wszystkie pola puste i kliknij „Zapisz nas”.', 'Kliknij w pole „Twoje imię”, a później „E-mail”, nic nie wpisując. Spójrz na pole „Twoje imię”.'],
   },
   {
     text: '**Klawiatura (bez czytnika ekranu):**',
     substeps: [
-      'Zostaw wszystkie pola puste i naciśnij Enter na „Zapisz nas”. Fokus trafi na „Twoje imię”.',
+      'Zostaw wszystkie pola puste i naciśnij Enter na „Zapisz nas”. Wróć do pola „Twoje imię” (Shift + Tab).',
       'Naciśnij Tab, nic nie wpisując. Spójrz na pole „Twoje imię”.',
     ],
   },
   {
     text: '**Czytnik ekranu:**',
     substeps: [
-      '**NVDA:** wyślij pusty formularz, naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
-      '**{en:VoiceOver}:** wyślij pusty formularz, naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
-      '**{en:TalkBack}:** wyślij pusty formularz, przesuń palcem w prawo, a potem w lewo. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
+      '**NVDA:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
+      '**{en:VoiceOver}:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
+      '**{en:TalkBack}:** wyślij pusty formularz i wróć do pola „Twoje imię”. Przesuń palcem w prawo, a potem w lewo. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
     ],
   },
 ];

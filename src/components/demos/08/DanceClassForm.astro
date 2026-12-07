@@ -3,22 +3,26 @@
  * Date 8, form „Zapisz nas na kurs tańca” (docs/scenarios/date-08.md, 3.3–3.5), shared by every
  * demo page of the date, so the versions cannot drift apart. Plain DOM, own validation, no framework.
  *
- * Base behaviour (`mode="fixed"`, 3.5):
+ * Base behaviour (`mode="fixed"`, 3.5; D-082, D-085–D-087, a form with more than one field):
  * 1. „Zapisz nas” with errors: under each wrong field an error text with a warning icon (icon
  *    aria-hidden, the text starts with a visually hidden „Błąd:”), the field gets a red border,
- *    aria-invalid="true" and aria-describedby pointing to the error (after the instruction, if any),
- *    and focus moves to the first wrong field.
+ *    aria-invalid="true" and aria-describedby pointing to the error (after the instruction, if any).
+ *    These texts are not live regions. Under the button, a live region (role="status", aria-atomic)
+ *    shows the summary „Popraw pole: …” / „Popraw pola: …” (errorSummary.ts). Focus stays on the button.
  * 2. After the first submission, every change of a wrong field is checked again: once the value is
- *    correct, the error and aria-invalid go away (a still wrong value may change the error text).
- *    New errors appear only after the next „Zapisz nas”.
+ *    correct, the error and aria-invalid go away at once and the summary follows after a pause in
+ *    typing (gone at once when nothing is left); a still wrong value may change the error text, also
+ *    after the pause (D-087). New errors appear only after the next „Zapisz nas”.
  * 3. Leaving a field never removes its error.
  * 4. On page load no field has aria-invalid.
  * 5. A correct submission: the status region (present from page load) says „Zapisani! …”, focus
  *    stays on the button.
  * Every other `mode` removes one of these (08-dance.ts, DanceMode).
  *
- * Error texts are created in the DOM after „Zapisz nas” (technique SCR32), so on page load the
- * versions differ only in what the test is about. Nothing leaves the browser.
+ * Field error texts are created in the DOM after „Zapisz nas” (technique SCR32), so on page load the
+ * versions differ only in what the test is about. The summary always lists the fields that show an
+ * error, so each mode's bug reaches it too (8B drops a field on leaving it, 8C keeps it). Nothing
+ * leaves the browser.
  */
 import Icon from '../../Icon.astro';
 import { danceFields, danceTexts as t, type DanceMode } from '../../../data/demos/08-dance';
@@ -32,13 +36,6 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
 ---
 
 <div data-demo-08-form data-mode={mode} class="flex flex-col gap-6">
-  {
-    mode === 'color-and-general' && (
-      // 8A, stage 2: present from page load, empty, so the message is announced reliably (4.1).
-      <p role="alert" data-alert class="font-semibold" />
-    )
-  }
-
   <form data-form novalidate class="flex flex-col gap-4">
     <p>{t.requiredNote}</p>
     {
@@ -71,25 +68,31 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
         {t.button}
       </button>
     </p>
+    {/* D-085: the summary (or, in 8A stage 2, the general message), under the button, in every mode.
+        Present from page load, empty at first. Never display:none. aria-atomic, no aria-relevant (D-086). */}
+    <p id="form-error" role="status" aria-atomic="true" data-form-error class="flex items-start gap-2 font-semibold text-error"></p>
   </form>
 
-  <!-- Present from page load, empty at first. Never display:none. -->
-  <p role="status" data-status class="font-semibold"></p>
+  {/* Present from page load, empty at first. Never display:none. */}
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
-  <!-- The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). -->
+  {/* The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). */}
   <template data-error-icon><Icon name="circle-alert" /></template>
 </div>
 
 <script>
   import { danceFields, danceTexts, danceError, type DanceField, type DanceMode } from '../../../data/demos/08-dance';
   import { announce, clearRegion } from '../../../scripts/announce';
+  import { showLiveError, clearLiveError, updateLiveError } from '../../../scripts/errorText';
+  import { errorSummaryText } from '../../../scripts/errorSummary';
+  import { createTypingPause } from '../../../scripts/typingPause';
 
   const root = document.querySelector<HTMLElement>('[data-demo-08-form]');
   if (root) {
     const mode = root.dataset.mode as DanceMode;
     const form = root.querySelector<HTMLFormElement>('[data-form]')!;
     const status = root.querySelector<HTMLElement>('[data-status]')!;
-    const alert = root.querySelector<HTMLElement>('[data-alert]');
+    const summary = root.querySelector<HTMLElement>('[data-form-error]')!;
     const iconTemplate = root.querySelector<HTMLTemplateElement>('[data-error-icon]')!;
     const inputs = new Map(
       danceFields.map((f) => [f.name, form.querySelector<HTMLInputElement>(`#${f.name}`)!] as const),
@@ -98,6 +101,11 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
     // Modes that show the error in words at the field (text, aria-invalid, aria-describedby).
     const inWords = mode !== 'color-only' && mode !== 'color-and-general';
     let submitted = false;
+    // D-087: while typing, a changed field error or summary waits for a pause in typing.
+    const fieldTyping = new Map(danceFields.map((f) => [f.name, createTypingPause()] as const));
+    const summaryTyping = createTypingPause();
+    /** Labels as on screen, without „ *” (D-085). */
+    const plainLabel = (f: DanceField) => f.label.replace(/\s*\*$/, '');
 
     const errorElement = (f: DanceField) => root.querySelector<HTMLElement>(`#${f.name}-error`);
     const hasError = (f: DanceField) => inputs.get(f.name)!.classList.contains('border-error');
@@ -137,29 +145,44 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
       else input.removeAttribute('aria-describedby');
     };
 
+    /** The summary lists the fields that show an error now; nothing left, it goes away at once. */
+    const refreshSummary = () => {
+      if (mode === 'color-only') return;
+      if (!danceFields.some(hasError)) {
+        summaryTyping.cancel();
+        clearLiveError(summary);
+        return;
+      }
+      // 8A stage 2: the general message does not change while fields are being fixed.
+      if (mode === 'color-and-general') return;
+      summaryTyping.schedule(() => {
+        const wrong = danceFields.filter(hasError);
+        if (wrong.length) updateLiveError(summary, errorSummaryText(wrong.map(plainLabel)), iconTemplate);
+      });
+    };
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       submitted = true;
+      summaryTyping.cancel();
+      fieldTyping.forEach((t) => t.cancel());
       const errors = danceFields.map((f) => ({ f, message: danceError(f.name, inputs.get(f.name)!.value) }));
       for (const { f, message } of errors) {
         if (message) showError(f, message);
         else clearError(f);
       }
-      const first = errors.find((e) => e.message);
-      if (!first) {
-        if (alert) clearRegion(alert);
+      const wrong = errors.filter((e) => e.message);
+      if (wrong.length === 0) {
+        clearLiveError(summary);
         announce(status, [danceTexts.sent]);
         return;
       }
       clearRegion(status);
-      // 8A stage 1 (D-067): only the border colour changes; focus stays on the button, nothing is said.
+      // 8A stage 1 (D-067): only the border colour changes; nothing is said.
       if (mode === 'color-only') return;
-      if (mode === 'color-and-general') {
-        // One general message; focus stays on the button (there is no field to point to).
-        announce(alert!, [danceTexts.general]);
-        return;
-      }
-      inputs.get(first.f.name)!.focus();
+      // Focus stays on the button (D-082). Emptied first, so the same text is announced again.
+      const message = mode === 'color-and-general' ? danceTexts.general : errorSummaryText(wrong.map((e) => plainLabel(e.f)));
+      showLiveError(summary, message, iconTemplate);
     });
 
     for (const f of danceFields) {
@@ -168,13 +191,24 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
         // 8C: the error stays until the next „Zapisz nas”.
         if (!submitted || !hasError(f) || mode === 'grudge') return;
         const message = danceError(f.name, input.value);
-        if (!message) clearError(f);
-        else if (inWords) showError(f, message);
+        if (!message) {
+          // The error goes away at once (D-087).
+          fieldTyping.get(f.name)!.cancel();
+          clearError(f);
+          refreshSummary();
+        } else if (inWords) {
+          fieldTyping.get(f.name)!.schedule(() => {
+            if (hasError(f)) showError(f, message);
+          });
+        }
       });
       if (mode === 'forgetful') {
         // 8B: leaving the field removes the error, even if the value is still wrong.
         input.addEventListener('blur', () => {
-          if (hasError(f)) clearError(f);
+          if (!hasError(f)) return;
+          fieldTyping.get(f.name)!.cancel();
+          clearError(f);
+          refreshSummary();
         });
       }
     }

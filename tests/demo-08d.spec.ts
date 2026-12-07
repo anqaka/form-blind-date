@@ -4,7 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, expectDemoLinks, readingBoxes } from './helpers/demo';
-import { field, submit, invalidFields, redFields, expectBaseErrors, expectSent } from './helpers/dance';
+import { field, submit, invalidFields, redFields, expectBaseErrors, expectSent, button } from './helpers/dance';
 
 const TEST = '/demo/08/8d';
 const FIXED = '/demo/08/8d-fixed';
@@ -22,11 +22,11 @@ test('test version, the bug (7): every field is aria-invalid from page load; not
   await page.goto(TEST);
   expect(await invalidFields(page)).toEqual(['imie', 'email', 'telefon']);
   expect(await redFields(page)).toEqual([]);
-  await expect(page.locator('[id$="-error"]')).toHaveCount(0);
+  await expect(page.locator('[id$="-error"]:not(#form-error)')).toHaveCount(0);
   // „Reszta jak w bazie”: after the first „Zapisz nas” only the wrong fields stay invalid.
   await submit(page, { imie: 'Ola', email: 'ola@example.com', telefon: '' });
   expect(await invalidFields(page)).toEqual(['telefon']);
-  await expect(field(page, 'Telefon *')).toBeFocused();
+  await expect(button(page)).toBeFocused();
 });
 
 test('corrected version (3.5, point 4): no field is aria-invalid on page load', async ({ page }) => {

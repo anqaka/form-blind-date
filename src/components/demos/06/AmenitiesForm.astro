@@ -62,7 +62,7 @@ for (let mask = 0; mask < 1 << amenities.length; mask++) {
   </form>
 
   <!-- Present from page load, empty at first (5.1). Never display:none. -->
-  <p role="status" data-status class="font-semibold"></p>
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
   <section aria-labelledby="twoje-wybory" class="flex flex-col gap-2">
     <h2 id="twoje-wybory" class="text-2xl">{texts.choicesHeading}</h2>

@@ -1,6 +1,6 @@
 # Scenariusz: Randka 4, „Catfishing”
 
-Status: **PACZKA B, zbudowana i scalona z `main`** (pull request #5, 2026-12-04) · Odczyty: **zweryfikowane** (testy PO na 3 zestawach, 2026-12-03, D-063; bez „≈”, D-061)
+Status: **PACZKA B, zbudowana i scalona z `main`** (pull request #5, 2026-12-04); 4E: komunikaty o błędach według D-082, D-085–D-087 (D-089, 2026-12-07) · Odczyty: **zweryfikowane** (testy PO na 3 zestawach, 2026-12-03, D-063; bez „≈”, D-061)
 Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-056, D-057, D-058, D-059, D-060, D-061, D-062, D-063, D-065, D-066, D-067, D-068, D-069, D-073 · Poprawki wytycznych: P-16 (skala, D-073)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -406,8 +406,9 @@ Ta sama lista na obu stronach.
 - Walidacja (wzorzec randki 8, `date-08.md` 3.5, identycznie w obu wersjach):
   - po „Zapisz profil” z pustym polem obowiązkowym (po przycięciu spacji) pod tym polem pojawia się tekst błędu **„To pole jest obowiązkowe.”** z ikoną ostrzeżenia (Lucide `circle-alert`, `aria-hidden`), w kolorze `--color-error`, z „Błąd:” w `sr-only` na początku (D-065, propozycja),
   - pole dostaje ramkę w kolorze błędu, `aria-invalid="true"` i `aria-describedby` wskazujące tekst błędu,
-  - fokus przechodzi na pierwsze pole z błędem,
-  - błąd danego pola znika, gdy pole przestaje być puste (sprawdzane przy każdej zmianie po pierwszym wysłaniu); wtedy `aria-invalid` jest usuwane,
+  - tekst błędu pod polem nie jest regionem na żywo; pod przyciskiem region na żywo (`role="status"`, `aria-atomic="true"`, bez `aria-relevant`) pokazuje podsumowanie: **„Popraw pole: [etykieta].”** albo **„Popraw pola: Imię wyświetlane w profilu, E-mail.”** (D-085),
+  - fokus zostaje na przycisku (D-082; wcześniej przechodził na pierwsze pole z błędem, zmiana D-089),
+  - błąd danego pola znika od razu, gdy pole przestaje być puste (sprawdzane przy każdej zmianie po pierwszym wysłaniu); wtedy `aria-invalid` jest usuwane. Podsumowanie zmienia się po przerwie w pisaniu (około 1 sekundy, D-087), a gdy nie ma już błędów, znika od razu,
   - przy pierwszym wejściu na stronę żadne pole nie ma `aria-invalid`,
   - po poprawnym zapisaniu komunikat z 3.3 w regionie statusu pod przyciskiem, fokus zostaje na przycisku.
 
@@ -596,7 +597,7 @@ Werdykty osobno dla platform (testy PO, 2026-12-03):
 
 **Po budowie (testy PO):**
 - [x] odczyty z testów PO na 3 zestawach (D-063), układ według D-068 (2026-12-03),
-- [ ] odczyt komunikatu o błędzie w 4E,
+- [ ] odczyt komunikatu o błędzie w 4E (od D-089: ogłoszenie podsumowania pod przyciskiem i odczyt pola po powrocie),
 - [x] czy {en:VoiceOver} i {en:TalkBack} odczytują opis z `aria-describedby` (4C, 4G) od razu, po pauzie czy wcale: od razu (4C); w 4G {en:VoiceOver} i {en:TalkBack} powtarzają „e-mail”, NVDA nie,
 - [x] dokładna forma odczytu nagłówków tabeli w 4F na każdym zestawie,
 - [ ] potwierdzenie sterowania głosem w 4B (jeśli PO ma dostęp) i polskiego brzmienia polecenia.
