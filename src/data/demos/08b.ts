@@ -12,7 +12,7 @@ export const texts = {
 export const steps: TestStep[] = [
   {
     text: '**Mysz:**',
-    substeps: ['Zostaw wszystkie pola puste i kliknij „Zapisz nas”.', 'Kliknij w pole „E-mail”, nic nie wpisując. Spójrz na pole „Twoje imię”.'],
+    substeps: ['Zostaw wszystkie pola puste i kliknij „Zapisz nas”.', 'Kliknij w pole „Twoje imię”, a później „E-mail”, nic nie wpisując. Spójrz na pole „Twoje imię”.'],
   },
   {
     text: '**Klawiatura (bez czytnika ekranu):**',

@@ -290,7 +290,7 @@ Ta sama lista na obu stronach.
 
 1. **Mysz:**
    1. Zostaw wszystkie pola puste i kliknij „Zapisz nas”.
-   2. Kliknij w pole „E-mail”, nic nie wpisując. Spójrz na pole „Twoje imię”.
+   2. Kliknij w pole „Twoje imię”, a później „E-mail”, nic nie wpisując. Spójrz na pole „Twoje imię”.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Zostaw wszystkie pola puste i naciśnij Enter na „Zapisz nas”. Wróć do pola „Twoje imię” (Shift + Tab).
    2. Naciśnij Tab, nic nie wpisując. Spójrz na pole „Twoje imię”.
