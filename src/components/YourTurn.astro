@@ -25,7 +25,7 @@ const { date, candidateLabel } = Astro.props;
     <p class="text-lg">{t.subtitle[candidateLabel]}</p>
   </div>
 
-  <p role="status" data-storage-notice class="font-semibold"></p>
+  <p role="status" aria-atomic="true" data-storage-notice class="font-semibold"></p>
 
   <ul class="flex flex-col gap-6">
     <slot />
@@ -33,7 +33,7 @@ const { date, candidateLabel } = Astro.props;
 
   <div class="flex flex-col gap-2">
     <p><Button data-clear-verdicts>{t.clear}</Button></p>
-    <p role="status" data-clear-status class="font-semibold"></p>
+    <p role="status" aria-atomic="true" data-clear-status class="font-semibold"></p>
   </div>
 </section>
 

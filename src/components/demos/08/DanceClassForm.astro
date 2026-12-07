@@ -35,7 +35,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
   {
     mode === 'color-and-general' && (
       // 8A, stage 2: present from page load, empty, so the message is announced reliably (4.1).
-      <p role="alert" data-alert class="font-semibold" />
+      <p role="alert" aria-atomic="true" data-alert class="font-semibold" />
     )
   }
 
@@ -74,7 +74,7 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
   </form>
 
   <!-- Present from page load, empty at first. Never display:none. -->
-  <p role="status" data-status class="font-semibold"></p>
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
   <!-- The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). -->
   <template data-error-icon><Icon name="circle-alert" /></template>

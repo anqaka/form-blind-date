@@ -59,7 +59,7 @@ const widthClass = { 2: 'w-16', 4: 'w-24' } as const;
   </form>
 
   <!-- Present from page load, empty at first (6.1). Never display:none. -->
-  <p role="status" data-status class="font-semibold"></p>
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 </div>
 
 <script>

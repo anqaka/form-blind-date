@@ -60,7 +60,7 @@ const bookedHeadings = Object.fromEntries(destinations.map((d) => [d.value, text
   </form>
 
   <!-- Present from page load, empty at first (4.3). Never display:none. -->
-  <p role="status" data-status class="font-semibold"></p>
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
   <section aria-labelledby="nasz-plan" class="flex flex-col gap-2">
     <h2 id="nasz-plan" class="text-2xl">{texts.planHeading}</h2>

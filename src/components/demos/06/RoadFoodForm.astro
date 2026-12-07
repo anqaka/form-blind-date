@@ -30,7 +30,7 @@ const [initial] = categories;
   </div>
 
   <!-- Present from page load, empty at first (7.1). Never display:none. -->
-  <p role="status" data-status class="font-semibold"></p>
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
   <section aria-labelledby="miejsca-po-drodze" class="flex flex-col gap-2">
     <h2 id="miejsca-po-drodze" class="text-2xl">{texts.placesHeading}</h2>
