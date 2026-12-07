@@ -4,7 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { mainHtml, expectFrame, axeRuleIds, stepsText, expectNarrowOk, readingBoxes } from './helpers/demo';
-import { field, button, submit, redFields, invalidFields, errorTexts, borderContrast, expectBaseErrors, expectSent } from './helpers/dance';
+import { field, button, submit, redFields, invalidFields, errorTexts, borderContrast, expectBaseErrors, expectSent, summary, summaryText, expectSummaryRegion } from './helpers/dance';
 
 const S1 = '/demo/08/8a-1';
 const S2 = '/demo/08/8a-2';
@@ -55,24 +55,25 @@ test('stage 1 „Foch” (4.1, D-067): only the red border; focus stays on the b
   expect(await redFields(page)).toEqual(['email', 'telefon']);
 });
 
-test('stage 2 „Po prośbie” (4.1): red borders and one general message in role="alert"; focus stays on the button', async ({ page }) => {
+test('stage 2 „Po prośbie” (4.1, D-085): red borders and one general message under the button; focus stays on the button', async ({ page }) => {
   await page.goto(S2);
-  const alert = page.getByRole('alert');
-  await expect(alert).toBeEmpty();
+  await expect(summary(page)).toBeEmpty();
   await submit(page, { imie: 'Ola', email: '', telefon: '600 100' });
-  await expect(alert).toHaveText('Nieprawidłowe dane. Popraw formularz.');
+  await expect.poll(() => summaryText(page)).toBe('Nieprawidłowe dane. Popraw formularz.');
   expect(await redFields(page)).toEqual(['email', 'telefon']);
   expect(await invalidFields(page)).toEqual([]);
   expect(await errorTexts(page)).toEqual([]);
   await expect(button(page)).toBeFocused();
-  // The alert stands above the form.
-  const above = await page.evaluate(() =>
-    Boolean(document.querySelector('[data-alert]')!.compareDocumentPosition(document.querySelector('[data-form]')!) & Node.DOCUMENT_POSITION_FOLLOWING),
-  );
-  expect(above).toBe(true);
+  await expectSummaryRegion(page);
+  // The general message does not change while fields are being fixed; it goes away when nothing is wrong.
+  await field(page, 'E-mail *').fill('ola@example.com');
+  await page.waitForTimeout(1300);
+  expect(await summaryText(page)).toBe('Nieprawidłowe dane. Popraw formularz.');
+  await field(page, 'Telefon *').fill('600 100 200');
+  expect(await summaryText(page)).toBe('');
 });
 
-test('stage 3 „Idealnie” (3.5): errors in words, linked to the fields, focus on the first wrong field', async ({ page }) => {
+test('stage 3 „Idealnie” (3.5, D-085): errors in words, linked to the fields, the summary under the button, focus stays on the button', async ({ page }) => {
   await page.goto(FIXED);
   await expectBaseErrors(page);
 });
@@ -86,23 +87,33 @@ test('stage 3: a corrected value loses its error at once; leaving a wrong field 
   expect(await invalidFields(page)).toEqual(['imie', 'telefon']);
   await expect(page.locator('#email-error')).toHaveCount(0);
   await expect(field(page, 'E-mail *')).toHaveAccessibleDescription('');
-  // A still wrong value may change the text; no new error appears before the next „Zapisz nas”.
+  // The summary follows after a pause in typing (D-087).
+  await page.waitForTimeout(400);
+  expect(await summaryText(page)).toBe('Popraw pola: Twoje imię, E-mail, Telefon.');
+  await expect.poll(() => summaryText(page)).toBe('Popraw pola: Twoje imię, Telefon.');
+  // A still wrong value may change the text, after the pause; no new error appears before the next „Zapisz nas”.
   await field(page, 'Telefon *').fill('60');
-  expect(await errorTexts(page)).toEqual(['Wpisz swoje imię.', 'Numer telefonu musi mieć 9 cyfr.']);
+  await page.waitForTimeout(400);
+  expect(await errorTexts(page)).toEqual(['Wpisz swoje imię.', 'Wpisz numer telefonu.']);
+  await expect.poll(() => errorTexts(page)).toEqual(['Wpisz swoje imię.', 'Numer telefonu musi mieć 9 cyfr.']);
+  // Nothing left: the summary goes away at once.
+  await field(page, 'Twoje imię *').fill('Ola');
+  await field(page, 'Telefon *').fill('600100200');
+  expect(await summaryText(page)).toBe('');
 });
 
-test('stage 3, resubmission with the e-mail empty (4.3): focus on „E-mail *” with its error', async ({ page }) => {
+test('stage 3, resubmission with the e-mail empty (4.3): the summary names „E-mail” and „Telefon”, focus stays on the button', async ({ page }) => {
   await page.goto(FIXED);
   await submit(page, { imie: '', email: 'ola', telefon: '' });
   await submit(page, { imie: 'Ola', email: '', telefon: '600 100' });
-  await expect(field(page, 'E-mail *')).toBeFocused();
+  await expect(button(page)).toBeFocused();
+  await expect.poll(() => summaryText(page)).toBe('Popraw pola: E-mail, Telefon.');
   await expect(field(page, 'E-mail *')).toHaveAccessibleDescription('Błąd: Wpisz adres e-mail.');
   expect(await errorTexts(page)).toEqual(['Wpisz adres e-mail.', 'Numer telefonu musi mieć 9 cyfr.']);
 });
 
-test('only one difference: every stage has the same form; stage 2 adds only the empty alert („Zasady dem” 1 and 2)', async ({ page }) => {
+test('only one difference: every stage has the same form („Zasady dem” 1 and 2)', async ({ page }) => {
   const normalize = (main: HTMLElement) => {
-    main.querySelector('[data-alert]')?.remove();
     main.querySelector('[data-mode]')?.removeAttribute('data-mode');
     // The context sentence and the stage in the breadcrumbs are the stage's own (4.1, 3.2).
     main.querySelector('p.text-lg')?.remove();
@@ -175,13 +186,16 @@ test('readings (D-068): one box per situation, screen readers that differ as lin
   expect(await readingBoxes(page, S2)).toEqual([
     {
       "situation": "Po »Zapisz nas« z nieprawidłowymi danymi",
-      "text": "»Nieprawidłowe dane. Popraw formularz.« Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku."
+      "text": "„Błąd: Nieprawidłowe dane. Popraw formularz.” Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku."
     }
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      "situation": "Po »Zapisz nas« z nieprawidłowymi danymi",
-      "text": "Fokus przechodzi na pierwsze błędne pole (np. »Twoje imię«).",
+      "situation": "Po »Zapisz nas« z pustym formularzem",
+      "text": "„Błąd: Popraw pola: Twoje imię, E-mail, Telefon.” Fokus zostaje na przycisku."
+    },
+    {
+      "situation": "Po powrocie do pola »Twoje imię«",
       "readers": [
         [
           "NVDA",
@@ -198,8 +212,11 @@ test('readings (D-068): one box per situation, screen readers that differ as lin
       ]
     },
     {
-      "situation": "Po ponownym wysłaniu (imię uzupełnione, e-mail pusty)",
-      "text": "Fokus przechodzi na pole »E-mail«.",
+      "situation": "Po ponownym wysłaniu (imię i telefon uzupełnione, e-mail pusty)",
+      "text": "„Błąd: Popraw pole: E-mail.” Fokus zostaje na przycisku."
+    },
+    {
+      "situation": "Po powrocie do pola »E-mail«",
       "readers": [
         [
           "NVDA",

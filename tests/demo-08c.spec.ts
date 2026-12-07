@@ -4,7 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
-import { field, submit, invalidFields, errorTexts, redFields, expectBaseErrors, expectSent } from './helpers/dance';
+import { field, submit, invalidFields, errorTexts, redFields, expectBaseErrors, expectSent, summaryText } from './helpers/dance';
 
 const TEST = '/demo/08/8c';
 const FIXED = '/demo/08/8c-fixed';
@@ -26,6 +26,9 @@ test('test version, the bug (6): a corrected e-mail keeps its error until the ne
   expect(await redFields(page)).toEqual(['email']);
   expect(await errorTexts(page)).toEqual(['Adres e-mail musi zawierać znak @, np. ola@example.com.']);
   await expect(field(page, 'E-mail *')).toHaveAccessibleDescription('Błąd: Adres e-mail musi zawierać znak @, np. ola@example.com.');
+  // The summary keeps it too.
+  await page.waitForTimeout(1300);
+  expect(await summaryText(page)).toBe('Popraw pole: E-mail.');
   await submit(page);
   expect(await invalidFields(page)).toEqual([]);
 });
@@ -36,6 +39,7 @@ test('corrected version (3.5, point 2): a corrected e-mail loses its error at on
   await field(page, 'E-mail *').fill('ola@example.com');
   expect(await invalidFields(page)).toEqual([]);
   expect(await errorTexts(page)).toEqual([]);
+  expect(await summaryText(page)).toBe('');
   await expect(field(page, 'E-mail *')).toHaveAccessibleDescription('');
 });
 

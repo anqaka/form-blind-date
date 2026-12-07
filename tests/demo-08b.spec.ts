@@ -4,7 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { mainHtml, expectFrame, axeRuleIds, stepsText, readingsText, expectNarrowOk, expectDemoLinks } from './helpers/demo';
-import { field, submit, invalidFields, errorTexts, redFields, expectBaseErrors, expectSent } from './helpers/dance';
+import { field, submit, invalidFields, errorTexts, redFields, expectBaseErrors, expectSent, summaryText } from './helpers/dance';
 
 const TEST = '/demo/08/8b';
 const FIXED = '/demo/08/8b-fixed';
@@ -21,11 +21,15 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
 test('test version, the bug (5): leaving a wrong field removes its error, although the value is still wrong', async ({ page }) => {
   await page.goto(TEST);
   await submit(page);
-  await expect(field(page, 'Twoje imię *')).toBeFocused();
+  await expect.poll(() => summaryText(page)).toBe('Popraw pola: Twoje imię, E-mail, Telefon.');
+  // Focus stays on the button (D-082): the tester goes to the field first.
+  await field(page, 'Twoje imię *').focus();
   await page.keyboard.press('Tab');
   expect(await invalidFields(page)).toEqual(['email', 'telefon']);
   expect(await redFields(page)).toEqual(['email', 'telefon']);
   expect(await errorTexts(page)).toEqual(['Wpisz adres e-mail.', 'Wpisz numer telefonu.']);
+  // The summary lists the fields that show an error, so it forgets „Twoje imię” too.
+  await expect.poll(() => summaryText(page)).toBe('Popraw pola: E-mail, Telefon.');
   await page.keyboard.press('Shift+Tab');
   await expect(field(page, 'Twoje imię *')).toHaveAccessibleDescription('');
   await expect(field(page, 'Twoje imię *')).not.toHaveAttribute('aria-invalid');
@@ -34,6 +38,7 @@ test('test version, the bug (5): leaving a wrong field removes its error, althou
 test('corrected version (3.5, point 3): leaving a wrong field keeps its error', async ({ page }) => {
   await page.goto(FIXED);
   await submit(page);
+  await field(page, 'Twoje imię *').focus();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Shift+Tab');
   expect(await invalidFields(page)).toEqual(['imie', 'email', 'telefon']);

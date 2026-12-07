@@ -25,9 +25,32 @@ export const redFields = (page: Page) =>
 export const invalidFields = (page: Page) =>
   page.evaluate(() => [...document.querySelectorAll('input[aria-invalid="true"]')].map((el) => el.id));
 
-/** The error texts shown at the fields (visible text, without the hidden „Błąd:”). */
+/** The error texts shown at the fields (visible text, without the hidden „Błąd:”); not the summary. */
 export const errorTexts = (page: Page) =>
-  page.evaluate(() => [...document.querySelectorAll('[id$="-error"] [data-error-text]')].map((el) => el.lastChild?.textContent?.trim()));
+  page.evaluate(() =>
+    [...document.querySelectorAll('[id$="-error"]:not(#form-error) [data-error-text]')].map((el) => el.lastChild?.textContent?.trim()),
+  );
+
+/** D-085: the summary region under the button. */
+export const summary = (page: Page) => page.locator('#form-error');
+
+/** The summary text without the hidden „Błąd:” ('' when empty). */
+export const summaryText = (page: Page) =>
+  page.evaluate(() => document.querySelector('#form-error [data-error-text]')?.lastChild?.textContent?.trim() ?? '');
+
+/** D-085, D-086: under the button, inside the form, live, aria-atomic, no aria-relevant; field errors not live. */
+export const expectSummaryRegion = async (page: Page) => {
+  const region = summary(page);
+  await expect(region).toHaveAttribute('role', 'status');
+  await expect(region).toHaveAttribute('aria-atomic', 'true');
+  await expect(region).not.toHaveAttribute('aria-relevant');
+  const below = await region.evaluate((el) => {
+    const submit = el.closest('form')!.querySelector('button[type="submit"]')!;
+    return Boolean(submit.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(below).toBe(true);
+  await expect(page.locator('[id$="-error"]:not(#form-error)[role]')).toHaveCount(0);
+};
 
 /** Contrast ratio between the red border of a field and the page background (KS 1.4.11: at least 3:1). */
 export const borderContrast = (page: Page, id: string) =>
@@ -46,13 +69,15 @@ export const borderContrast = (page: Page, id: string) =>
     return (hi + 0.05) / (lo + 0.05);
   }, id);
 
-/** The base behaviour (3.5, points 1 and 5): errors in words, focus on the first wrong field; a correct form is „Zapisani!”. */
+/** The base behaviour (3.5, points 1 and 5; D-085): errors in words, the summary under the button, focus stays on the button; a correct form is „Zapisani!”. */
 export const expectBaseErrors = async (page: Page) => {
   await submit(page, { imie: '', email: 'ola', telefon: '' });
   expect(await redFields(page)).toEqual(['imie', 'email', 'telefon']);
   expect(await invalidFields(page)).toEqual(['imie', 'email', 'telefon']);
   expect(await errorTexts(page)).toEqual(['Wpisz swoje imię.', 'Adres e-mail musi zawierać znak @, np. ola@example.com.', 'Wpisz numer telefonu.']);
-  await expect(field(page, 'Twoje imię *')).toBeFocused();
+  await expect(button(page)).toBeFocused();
+  await expect.poll(() => summaryText(page)).toBe('Popraw pola: Twoje imię, E-mail, Telefon.');
+  await expectSummaryRegion(page);
   await expect(field(page, 'Twoje imię *')).toHaveAccessibleDescription('Błąd: Wpisz swoje imię.');
   await expect(field(page, 'Telefon *')).toHaveAttribute('aria-describedby', 'telefon-hint telefon-error');
   await expect(field(page, 'Telefon *')).toHaveAccessibleDescription('9 cyfr, np. 600100200 Błąd: Wpisz numer telefonu.');
@@ -66,4 +91,5 @@ export const expectSent = async (page: Page) => {
   await expect(button(page)).toBeFocused();
   expect(await redFields(page)).toEqual([]);
   expect(await invalidFields(page)).toEqual([]);
+  expect(await summaryText(page)).toBe('');
 };

@@ -30,7 +30,7 @@ export const danceTexts = {
   sent: 'Zapisani! Pierwsza lekcja w czwartek o 19:00.',
   /** Before every error text, visually hidden (3.5, point 1). */
   errorPrefix: 'Błąd:',
-  /** 8A, stage 2 only: one message above the form, in role="alert" (4.1). */
+  /** 8A, stage 2 only: one general message, in the summary region under the button (4.1, D-085). */
   general: 'Nieprawidłowe dane. Popraw formularz.',
 };
 
@@ -65,8 +65,8 @@ export const danceError = (name: DanceField['name'], raw: string): string | null
  * How a version shows errors: the base behaviour (3.5) minus one element.
  * - fixed: the base behaviour (every corrected version, 8A stage 3),
  * - color-only: 8A stage 1 „Foch”: only the red border, focus stays on the button, nothing is said (D-067),
- * - color-and-general: 8A stage 2 „Po prośbie”: red borders and one general message in role="alert",
- *   focus stays on the button,
+ * - color-and-general: 8A stage 2 „Po prośbie”: red borders and one general message under the button
+ *   (the summary region, D-085), focus stays on the button,
  * - forgetful: 8B: the error disappears when you leave the field, even if the value is still wrong,
  * - grudge: 8C: the error stays after the value is corrected, until the next „Zapisz nas”,
  * - offended: 8D: aria-invalid="true" on every field from page load.
