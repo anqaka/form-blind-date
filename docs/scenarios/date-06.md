@@ -65,15 +65,17 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 1. **Klawiatura: każdy element formularza.**
    1. Przejdź Tabem do pola tekstowego i zacznij pisać. Strona nie może się odświeżyć, przekierować, otworzyć okna ani przenieść fokusa.
    2. Przejdź Tabem do pola wyboru i naciśnij spację. Zmienia się tylko stan pola wyboru.
-   3. W grupie przycisków opcji poruszaj się strzałkami. Zmienia się tylko zaznaczenie.
-   4. Na liście rozwijanej zmień wybór strzałkami. Nie ma automatycznego wysłania formularza ani przejścia na inną stronę.
-   5. W polach podzielonych na części (data, kod) wpisz wartość. Fokus nie przeskakuje sam do następnego pola.
-2. **Mysz:** kliknij w pole i pisz, kliknij przycisk opcji, zmień wartość listy. Nic poza samą kontrolką nie może się zmienić.
-3. **Komponenty niestandardowe:** przełączniki, wybór daty i godziny. Interakcja zmienia tylko stan komponentu.
-4. **Dopuszczalne zmiany:** jeśli zmiana kontekstu jest konieczna, sprawdź, czy:
-   1. użytkownik jest o niej uprzedzony, zanim zmieni wartość (np. „Zmiana wyboru odświeży listę miejsc poniżej”),
-   2. po zmianie fokus wraca do pola, które użytkownik wypełniał, a zmiana jest ogłaszana czytnikowi ekranu.
-5. **Czytnik ekranu (NVDA, VoiceOver lub TalkBack):** zmieniaj wartości pól i sprawdź, czy fokus nie przeskakuje w nieoczekiwany sposób. Na telefonie z TalkBack przechodź między elementami przesunięciem palca w prawo i w lewo, a aktywuj dwukrotnym stuknięciem.
+   3. Na liście rozwijanej zmień wybór strzałkami. Nie ma automatycznego wysłania formularza ani przejścia na inną stronę.
+   4. W polach podzielonych na części (data, kod) wpisz wartość. Fokus nie przeskakuje sam do następnego pola.
+2. **Mysz:** kliknij w pole i pisz, zaznacz pole wyboru, zmień wartość listy. Nic poza samą kontrolką nie może się zmienić.
+3. **Dopuszczalne zmiany:** jeśli zmiana kontekstu jest konieczna, sprawdź, czy użytkownik jest o niej uprzedzony, zanim zmieni wartość (np. „Zmiana wyboru odświeży listę miejsc poniżej”).
+4. **Czytnik ekranu (NVDA, VoiceOver lub TalkBack):** zmieniaj wartości pól i sprawdź, czy fokus nie przeskakuje w nieoczekiwany sposób. Na telefonie z TalkBack przechodź między elementami przesunięciem palca w prawo i w lewo, a aktywuj dwukrotnym stuknięciem.
+
+Ramka „Z życia audytora” pod krokami (D-091):
+
+> W formularzach spotkasz też przyciski opcji i komponenty niestandardowe, np. przełączniki albo wybór daty i godziny. Sprawdzaj je tak samo: interakcja zmienia tylko stan kontrolki. Jeśli zmiana kontekstu jest konieczna, spotkasz też rozwiązanie, w którym fokus wraca do pola, które wypełniasz, a czytnik ekranu ogłasza zmianę. To też może działać dobrze, ale trzeba je sprawdzić z czytnikiem ekranu.
+
+🔧 Notatka dla zespołu: przyciski opcji, komponenty niestandardowe i powrót fokusu do pola przeniesione z kroków do ramki, bo nie ma ich w testach (decyzja PO, 2026-12-07, D-091).
 
 ### 2.6 Werdykt Ally (ogólny, dla obszaru)
 

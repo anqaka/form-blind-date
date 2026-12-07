@@ -79,3 +79,16 @@ test('6D (D-064): green flag is Ally\'s answer, new „Do przegadania” text', 
     'tylko na Windows strzałki odświeżają listę przy każdej opcji. Przycisk „Pokaż miejsca” byłby wygodniejszy. Na VoiceOver i TalkBack problem nie występuje, bo wybór odbywa się w oknie wyboru.',
   );
 });
+
+test('„Jak sprawdzić?” (D-091): no radio buttons, custom components or focus return in the steps; they are in „Z życia audytora”', async ({ page }) => {
+  await page.goto('/dates/06');
+  const section = page.locator('section', { has: page.getByRole('heading', { name: 'Jak sprawdzić?', level: 2 }) }).first();
+  await expect(section).toContainText('Mysz: kliknij w pole i pisz, zaznacz pole wyboru, zmień wartość listy.');
+  await expect(section).toContainText('Dopuszczalne zmiany: jeśli zmiana kontekstu jest konieczna, sprawdź, czy użytkownik jest o niej uprzedzony');
+  await expect(section.locator('li', { hasText: 'przycisków opcji' })).toHaveCount(0);
+  await expect(section.locator('li', { hasText: 'Komponenty niestandardowe' })).toHaveCount(0);
+  await expect(section.locator('li', { hasText: 'fokus wraca do pola' })).toHaveCount(0);
+  const box = section.locator('aside, section, div').filter({ has: page.getByRole('heading', { name: 'Z życia audytora', level: 3 }) }).last();
+  await expect(box).toContainText('W formularzach spotkasz też przyciski opcji i komponenty niestandardowe');
+  await expect(box).toContainText('fokus wraca do pola, które wypełniasz, a czytnik ekranu ogłasza zmianę');
+});
