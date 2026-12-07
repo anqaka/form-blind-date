@@ -130,3 +130,10 @@ test('navigation: previous date 8, next date 10 „Wkrótce”; date 9 card has 
     await expect(page.getByRole('link', { name: 'Przejdź do randki 9', exact: true })).toHaveAttribute('href', '/dates/09');
   }
 });
+
+test('„Jak sprawdzić?” (D-091): the screen reader step describes what the tests do', async ({ page }) => {
+  await page.goto('/dates/09');
+  const section = page.locator('section', { has: page.getByRole('heading', { name: 'Jak sprawdzić?', level: 2 }) }).first();
+  await expect(section).toContainText('Czytnik ekranu: sprawdź, czy sugestia jest ogłaszana po wysłaniu formularza i odczytywana po powrocie do pola z błędem.');
+  await expect(section).not.toContainText('podsumowanie błędów');
+});
