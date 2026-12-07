@@ -68,7 +68,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
     {
       situation: 'Po wpisaniu wartości »14 lutego« i wysłaniu formularza',
       readers: [
-        ['NVDA', '„Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”'],
+        ['NVDA', '„Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM slash DD slash RRRR, na przykład 02 slash 14 slash 2027.”'],
         ['VoiceOver', '„Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM ukośnik DD ukośnik RRRR, na przykład 02 ukośnik 14 ukośnik 2027.”'],
         ['TalkBack', '„Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM DD RRRR, na przykład 02 14 2027.”'],
       ],
@@ -77,7 +77,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
     {
       situation: 'Po powrocie do pola',
       readers: [
-        ['NVDA', '„Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM/DD/RRRR, na przykład 02/14/2027.”'],
+        ['NVDA', '„Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM slash DD slash RRRR, na przykład 02 slash 14 slash 2027.”'],
         ['VoiceOver', '„14 lutego, Data rocznicy Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM ukośnik DD ukośnik RRRR, na przykład 02 ukośnik 14 ukośnik 2027. nieprawidłowe dane, edycja tekstu.”'],
         ['TalkBack', '„Błąd, nieprawidłowy wpis. Data rocznicy, pole edycji. Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku. Błąd: wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM DD RRRR, na przykład 02 14 2027.”'],
       ],
