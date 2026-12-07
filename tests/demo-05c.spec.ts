@@ -27,7 +27,7 @@ test('readings (D-063, D-078): predicted, per version, browser behaviour include
     },
     {
       situation: 'Odczyt pola',
-      text: '„Imię, pole edycji”',
+      readers: [['NVDA i TalkBack', '„Imię, pole edycji”'], ['VoiceOver', '„Imię, edycja tekstu”']],
     },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
@@ -37,7 +37,10 @@ test('readings (D-063, D-078): predicted, per version, browser behaviour include
     },
     {
       situation: 'Odczyt pola',
-      text: '„Imię, pole edycji”, czasem z informacją o propozycjach',
+      readers: [
+        ['NVDA i TalkBack', '„Imię, pole edycji”, czasem z informacją o propozycjach'],
+        ['VoiceOver', '„Imię, edycja tekstu”, czasem z informacją o propozycjach'],
+      ],
     },
   ]);
 });

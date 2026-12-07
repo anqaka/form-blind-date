@@ -36,11 +36,15 @@ test('sending (9.1): „Liścik dodany. Wstążka: …”, focus stays on the bu
   await expect(button).toBeFocused();
 });
 
-test('readings (D-063): predicted, one version', async ({ page }) => {
+test('readings (D-063): derived from other dates, not verified, one version', async ({ page }) => {
   expect(await readingBoxes(page, PAGE)).toEqual([
     {
       situation: 'Przejście przez pola',
-      text: '„Treść liściku, pole edycji, wielowierszowe”, „Kolor wstążki, lista rozwijana, Czerwona” (nazwy ról zależą od czytnika).',
+      readers: [
+        ['NVDA', '„Treść liściku, pole edycji, wielowierszowe”, „Czerwona, Kolor wstążki, lista rozwijana”'],
+        ['VoiceOver', '„Treść liściku, obszar wprowadzania tekstu”, „Czerwona, Kolor wstążki, menu wyskakujące zwinięte, przycisk”'],
+        ['TalkBack', '„Treść liściku, pole edycji”, „Widok zwinięty. Czerwona, Kolor wstążki, wyskakujący przycisk otwierający menu.”'],
+      ],
     },
     { situation: 'Autouzupełnianie', text: 'Przeglądarka nie proponuje danych osobowych i nie powinna.' },
   ]);

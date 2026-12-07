@@ -24,13 +24,19 @@ test('readings (D-063, D-078): predicted, per version, browser behaviour include
   expect(await readingBoxes(page, TEST)).toEqual([
     {
       situation: 'Po autouzupełnieniu',
-      text: '„Imię, pole edycji, Testowa”, „Nazwisko, pole edycji, Ola”',
+      readers: [
+        ['NVDA i TalkBack', '„Imię, pole edycji, Testowa”, „Nazwisko, pole edycji, Ola”'],
+        ['VoiceOver', '„Testowa, Imię, edycja tekstu”, „Ola, Nazwisko, edycja tekstu”'],
+      ],
     },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
       situation: 'Po autouzupełnieniu',
-      text: '„Imię, pole edycji, Ola”, „Nazwisko, pole edycji, Testowa”',
+      readers: [
+        ['NVDA i TalkBack', '„Imię, pole edycji, Ola”, „Nazwisko, pole edycji, Testowa”'],
+        ['VoiceOver', '„Ola, Imię, edycja tekstu”, „Testowa, Nazwisko, edycja tekstu”'],
+      ],
     },
   ]);
 });

@@ -23,13 +23,19 @@ test('readings (D-063, D-078): predicted, per version, browser behaviour include
   expect(await readingBoxes(page, TEST)).toEqual([
     {
       situation: 'Po autouzupełnieniu',
-      text: 'wszystkie pola wypełnione poza „Numer mieszkania, pole edycji” (puste)',
+      readers: [
+        ['NVDA i TalkBack', 'wszystkie pola wypełnione poza „Numer mieszkania, pole edycji” (puste)'],
+        ['VoiceOver', 'wszystkie pola wypełnione poza „Numer mieszkania, edycja tekstu” (puste)'],
+      ],
     },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
       situation: 'Po autouzupełnieniu',
-      text: 'wszystkie pola wypełnione, także „Numer mieszkania, pole edycji, 3”',
+      readers: [
+        ['NVDA i TalkBack', 'wszystkie pola wypełnione, także „Numer mieszkania, pole edycji, 3”'],
+        ['VoiceOver', 'wszystkie pola wypełnione, także „3, Numer mieszkania, edycja tekstu”'],
+      ],
     },
   ]);
 });

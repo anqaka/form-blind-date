@@ -59,7 +59,13 @@ test('readings (D-063, D-078): predicted, per version, browser behaviour include
     { situation: 'Klawiatura ekranowa (TalkBack)', text: 'klawiatura liczbowa' },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Wejście w pole', text: '„Telefon do kuriera, pole edycji”' },
+    {
+      situation: 'Wejście w pole',
+      readers: [
+        ['NVDA i TalkBack', '„Telefon do kuriera, pole edycji”'],
+        ['VoiceOver', '„Telefon do kuriera, telefon”'],
+      ],
+    },
     { situation: 'Strzałka w górę po wpisaniu numeru', text: 'nic się nie zmienia, kursor zostaje w tekście' },
     { situation: 'Numer ze spacjami', text: 'zapisany tak, jak go wpisano' },
     { situation: 'Klawiatura ekranowa (TalkBack)', text: 'klawiatura telefoniczna' },
