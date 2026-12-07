@@ -1,7 +1,7 @@
 # Scenariusz: Randka 5, „Pamięta, co lubisz”
 
-Status: **PACZKA C, po odpowiedziach PO (2026-12-06, D-078), do akceptacji PO** · Odczyty: **przewidywane, do zastąpienia odczytami z testów PO (D-063)**
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-049, D-050, D-055, D-057, D-058, D-060, D-063, D-067, D-068, D-074, D-078 · Poprawki wytycznych: P-18 (przyjęta, D-078), P-02 (w przeglądzie PO)
+Status: **PACZKA C (bieżąca, D-090), zaakceptowany przez PO do budowy (2026-12-07)** · Odczyty: **przewidywane, do zastąpienia odczytami z testów PO (D-063)**
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-049, D-050, D-055, D-057, D-058, D-060, D-063, D-067, D-068, D-074, D-078, D-090 · Poprawki wytycznych: P-18 (przyjęta, D-078), P-02 (przyjęta, D-090)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -89,7 +89,7 @@ Nagłówek karty: „Test 5A: Nic nie pamięta” (tak samo 5B–5F). Pytanie: �
 - 🟡 **Żółta flaga:** brak atrybutu `autocomplete` albo nieprawidłowa wartość.
 - 💬 **Do przegadania:** wartości `autocomplete` są poprawne, ale niekompletne, np. brakuje ich w polu mniej ważnym dla użytkownika. Albo typ pola nie pasuje do danych (np. numer telefonu w polu liczbowym), co utrudnia obsługę, choć nie narusza 1.3.5.
 
-🔧 Notatka dla zespołu: zmiana skali względem wytycznych. W wytycznych zły typ pola był Krytyczny. Decyzja PO z 2026-12-06: zły typ pola to dobra praktyka spoza 1.3.5, więc 💬 (Marginalny). Zapisane jako poprawka wytycznych P-18 (przyjęta, D-078). Osobno P-02 (niekompletne wartości, w wytycznych „– (??)”, nadal do decyzji PO). Czerwona flaga w tym obszarze zostaje pusta. Jeśli PO nie przyjmie P-02, test 5E trzeba przenieść na 🟡 albo usunąć.
+🔧 Notatka dla zespołu: zmiana skali względem wytycznych. W wytycznych zły typ pola był Krytyczny. Decyzja PO z 2026-12-06: zły typ pola to dobra praktyka spoza 1.3.5, więc 💬 (Marginalny). Zapisane jako poprawka wytycznych P-18 (przyjęta, D-078). Osobno P-02 (niekompletne wartości, w wytycznych „– (??)”), przyjęta przez PO 2026-12-07 (D-090): 💬, test 5E zostaje. Czerwona flaga w tym obszarze zostaje pusta.
 
 ### 2.7 Ściąga
 
@@ -453,7 +453,7 @@ Ta sama lista na obu stronach.
 
 ## 10. Do uzupełnienia
 
-- [ ] decyzja PO o P-02 (skala „Do przegadania” i test 5E); P-18 (zły typ pola) przyjęta, D-078,
+- [x] decyzja PO o P-02: przyjęta, 💬 dla 5E (D-090); P-18 (zły typ pola) przyjęta, D-078,
 - [ ] odczyty z testów PO dla 5A–5F (D-063), zwłaszcza czy czytniki informują o propozycjach autouzupełniania,
 - [ ] dokładna rola pola liczbowego w 5D na każdym czytniku, zachowanie spacji i kółka myszy w Chrome, ewentualna zmiana tytułu 5D,
 - [ ] zachowanie Chrome przy `autocomplete="off"` (5C) i przy neutralnych nazwach pól (5A),
