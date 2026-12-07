@@ -90,9 +90,15 @@ Nagłówek karty: „Test 8A: Foch i „Nieprawidłowe dane”” (tak samo 8B�
 3. **Powiązanie z polem:** komunikat jest powiązany z polem przez `aria-describedby`.
 4. **Nie tylko kolor:** czerwona ramka bez tekstu nie wystarczy. Oprócz koloru jest tekst, a do tego może być ikona.
 5. **`aria-invalid` w {en:DevTools}:** pole z błędem ma `aria-invalid="true"`, ustawiane **po** interakcji, a nie domyślnie.
-6. **Czytnik ekranu:** wyślij pusty formularz i formularz z błędami. Komunikaty muszą być odczytywane. Najlepiej, gdy fokus trafia na podsumowanie błędów albo na pierwsze pole z błędem.
+6. **Czytnik ekranu:** wyślij pusty formularz i formularz z błędami. Błędy muszą zostać ogłoszone po wysłaniu albo po próbie wysłania formularza.
 7. **Trwałość:** błąd zostaje widoczny, dopóki nie zostanie poprawiony, i nie znika przedwcześnie po zmianie fokusa. Po poprawieniu znika.
-8. **Klawiatura (zalecane):** po wysłaniu fokus trafia na podsumowanie błędów z linkami albo na pierwsze pole z błędem.
+8. **Klawiatura:** po wysłaniu da się łatwo dotrzeć do pól z błędami.
+
+Ramka „Z życia audytora” pod krokami (D-091):
+
+> Ogłoszenie błędów to nie jedyne rozwiązanie. Często spotkasz też przeniesienie fokusu na pierwsze pole z błędem albo na podsumowanie błędów z linkami do tych pól. Każde z nich może działać dobrze, ale każde trzeba sprawdzić z czytnikiem ekranu: komunikat ma być zrozumiały i niezbyt długi.
+
+🔧 Notatka dla zespołu: w krokach tylko rozwiązania, które są w testach; inne dobre praktyki w ramce (decyzja PO, 2026-12-07, D-091).
 
 ### 2.6 Jak ocenić?
 
