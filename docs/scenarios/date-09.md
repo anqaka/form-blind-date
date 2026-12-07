@@ -1,7 +1,7 @@
 # Scenariusz: Randka 9, „Mówi, co możesz poprawić”
 
 Status: **PACZKA B (bieżąca, D-069), zaktualizowany do D-075 i zaakceptowany przez PO do budowy (2026-12-04), zmiany 9A i 9B oraz odczyty według D-079 i D-081 (2026-12-06)** · Odczyty: **niezweryfikowane** (tekst scenariusza, bez „≈”, D-061; do zastąpienia po testach PO, D-063)
-Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082, D-083, D-084, D-085, D-086, D-087 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
+Decyzje: D-005, D-006, D-015, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-061, D-063, D-065, D-067, D-068, D-069, D-074, D-075, D-079, D-080, D-081, D-082, D-083, D-084, D-085, D-086, D-087, D-088 · Poprawka wytycznych: P-03 (przyjęta, D-075, zmieniona D-081)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -307,12 +307,12 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 - Reguła: dokładnie 6 znaków, tylko litery A–Z i cyfry (wielkość liter bez znaczenia).
 
 ### 6.2 Zła wersja (`/demo/09/9c`)
-- **Błąd:** komunikat: **„Nieprawidłowy kod.”**, a obok niego mała ikona „i” (obrazek z tekstem alternatywnym „Więcej informacji”). Wskazówka **„Kod ma 6 znaków: litery i cyfry, np. AB12CD.”** jest tylko w atrybucie `title` ikony, czyli w dymku po najechaniu myszą. Ikona nie jest fokusowalna.
+- **Błąd:** komunikat: **„Nieprawidłowy kod.”**, a obok niego mała ikona „i” (obrazek z tekstem alternatywnym „Więcej informacji”). Wskazówka **„Kod ma 6 znaków: litery i cyfry, np. AB12CD.”** jest tylko w dymku, który pojawia się po najechaniu myszą na ikonę (decyzja PO, 2026-12-07, D-088: zamiast atrybutu `title`, bo NVDA i TalkBack czytały `title` razem z komunikatem w regionie na żywo). Bez najechania dymek ma `display: none`, jest ukryty przed czytnikiem (`aria-hidden="true"`) i nie pokazuje się na telefonie (tylko przy prawdziwym najechaniu, `@media (hover: hover)`). Ikona nie jest fokusowalna, więc klawiatura do dymku nie dotrze. Dymek nie zasłania pola (pojawia się pod komunikatem). Poza tym może mieć błędy kryterium 1.4.13 (np. nie znika po Esc), bo jest częścią badanego błędu (decyzja PO).
 
 ### 6.3 Dobra wersja (`/demo/09/9c-fixed`)
 - Komunikat zawiera wskazówkę: **„Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, np. AB12CD.”** Bez ikony „i”.
 
-🔧 Notatka dla zespołu: to jeden wzorzec: wskazówka tylko w `title` niefokusowalnej ikony. Nie budujemy dostępnego dymku w złej wersji, bo lekcja dotyczy właśnie tego, że takiej wskazówki nie da się niezawodnie przeczytać.
+🔧 Notatka dla zespołu: to jeden wzorzec: wskazówka tylko w dymku po najechaniu na niefokusowalną ikonę (D-088). Nie budujemy dostępnego dymku w złej wersji, bo lekcja dotyczy właśnie tego, że takiej wskazówki nie da się niezawodnie przeczytać.
 
 ### 6.4 Kroki testera
 
@@ -351,7 +351,7 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 
 🔧 Notatka dla zespołu: wiersz „Ikona »i«” usunięty (PO, 2026-12-06, D-081). Testy PO potwierdziły, że do opisu pola dochodzi „Więcej informacji” z ikony (NVDA i TalkBack).
 
-🔧 Notatka dla zespołu (budowa): ikona to `<span role="img" aria-label="Więcej informacji" title="…">` z ikoną Lucide `info` w środku (ukrytą przed czytnikiem), bez `tabindex`. Dzięki temu kolor ikony idzie za tokenami i trybem ciemnym.
+🔧 Notatka dla zespołu (budowa): ikona to `<span role="img" aria-label="Więcej informacji">` z ikoną Lucide `info` w środku (ukrytą przed czytnikiem) i dymkiem (`aria-hidden="true"`, widoczny tylko przy `:hover`), bez `title` i bez `tabindex` (D-088). Dzięki temu kolor ikony idzie za tokenami i trybem ciemnym.
 
 ### 6.6 Werdykt
 - 🟡 **Żółta flaga:** wskazówka istnieje, ale jest schowana w dymku, do którego nie dotrze klawiatura ani telefon, więc dla wielu osób brakuje informacji, jak poprawić kod.
@@ -360,7 +360,7 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 
 ### 6.7 Kryteria akceptacji testu
 - [ ] Reguła walidacji identyczna w obu wersjach.
-- [ ] Zła wersja: wskazówka wyłącznie w `title`, ikona niefokusowalna.
+- [ ] Zła wersja: wskazówka wyłącznie w dymku po najechaniu myszą (bez `title`), ikona niefokusowalna, dymek nie zasłania pola.
 
 ---
 
