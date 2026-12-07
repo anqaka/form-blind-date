@@ -111,3 +111,14 @@ test('navigation: date 7 „Wkrótce” without a link, next date 9; date 8 card
   await page.goto('/dates');
   await expect(page.getByRole('link', { name: 'Przejdź do randki 8', exact: true })).toHaveAttribute('href', '/dates/08');
 });
+
+test('„Jak sprawdzić?” (D-091): steps only about what the tests show; other good practice in „Z życia audytora”', async ({ page }) => {
+  await page.goto('/dates/08');
+  const section = page.locator('section', { has: page.getByRole('heading', { name: 'Jak sprawdzić?', level: 2 }) }).first();
+  await expect(section).toContainText('Błędy muszą zostać ogłoszone po wysłaniu albo po próbie wysłania formularza.');
+  await expect(section).toContainText('Klawiatura: po wysłaniu da się łatwo dotrzeć do pól z błędami.');
+  await expect(section).not.toContainText('Najlepiej, gdy fokus');
+  await expect(section).not.toContainText('(zalecane)');
+  const box = section.locator('aside, section, div').filter({ has: page.getByRole('heading', { name: 'Z życia audytora', level: 3 }) }).last();
+  await expect(box).toContainText('Często spotkasz też przeniesienie fokusu na pierwsze pole z błędem albo na podsumowanie błędów z linkami do tych pól.');
+});
