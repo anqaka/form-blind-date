@@ -19,11 +19,14 @@
  * zapisany…”, in the status region under the button; focus stays on the button; no field is
  * checked on its own (3.3).
  *
- * With `obligatory` (8.1, the pattern of date 8): after „Zapisz profil” with an empty obligatory
- * field, an error text with a warning icon (aria-hidden, a visually hidden „Błąd:” first) appears
- * under the field, the field gets the error border, aria-invalid="true" and aria-describedby
- * pointing to the error, and focus moves to the first field with an error. After the first try,
- * an error goes away as soon as its field is not empty. On page load no field has aria-invalid.
+ * With `obligatory` (8.1, the pattern of date 8; D-082, D-085–D-087): after „Zapisz profil” with an
+ * empty obligatory field, an error text with a warning icon (aria-hidden, a visually hidden „Błąd:”
+ * first) appears under the field (not a live region), the field gets the error border,
+ * aria-invalid="true" and aria-describedby pointing to the error. Under the button a live region
+ * (role="status", aria-atomic) shows the summary „Popraw pole: …” / „Popraw pola: …”. Focus stays on
+ * the button. After the first try, an error goes away as soon as its field is not empty, and the
+ * summary follows after a pause in typing (gone at once when nothing is left). On page load no field
+ * has aria-invalid.
  */
 import Icon from '../../Icon.astro';
 import { profileFields, profileTexts as t } from '../../../data/demos/04-profile';
@@ -71,18 +74,27 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
         {t.button}
       </button>
     </p>
+    {
+      // 4E (D-085): the error summary under the button. Present from page load, empty. Never display:none.
+      obligatory && (
+        <p id="form-error" role="status" aria-atomic="true" data-form-error class="flex items-start gap-2 font-semibold text-error" />
+      )
+    }
   </form>
 
-  <!-- Present from page load, empty at first. Never display:none. -->
+  {/* Present from page load, empty at first. Never display:none. */}
   <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
 
-  <!-- The warning icon for error texts (4E), cloned by the script. -->
+  {/* The warning icon for error texts (4E), cloned by the script. */}
   {obligatory && <template data-error-icon><Icon name="circle-alert" /></template>}
 </div>
 
 <script>
-  import { profileTexts } from '../../../data/demos/04-profile';
+  import { profileFields, profileTexts } from '../../../data/demos/04-profile';
   import { announce, clearRegion } from '../../../scripts/announce';
+  import { showLiveError, clearLiveError, updateLiveError } from '../../../scripts/errorText';
+  import { errorSummaryText } from '../../../scripts/errorSummary';
+  import { createTypingPause } from '../../../scripts/typingPause';
 
   document.querySelectorAll<HTMLElement>('[data-demo-04-profile]').forEach((root) => {
     const form = root.querySelector<HTMLFormElement>('[data-form]')!;
@@ -129,19 +141,40 @@ const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border b
       input.removeAttribute('aria-describedby');
     };
 
+    const summary = root.querySelector<HTMLElement>('[data-form-error]')!;
+    // D-087: while typing, a changed summary waits for a pause in typing.
+    const typing = createTypingPause();
+    const labelOf = (input: HTMLInputElement) => profileFields.find((f) => f.name === input.id)!.label;
+    const hasError = (input: HTMLInputElement) => input.getAttribute('aria-invalid') === 'true';
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       submitted = true;
+      typing.cancel();
       const wrong = obligatory.filter(empty);
       obligatory.forEach((input) => (wrong.includes(input) ? showError(input) : clearError(input)));
-      if (wrong.length === 0) return announce(status, [profileTexts.saved]);
+      if (wrong.length === 0) {
+        clearLiveError(summary);
+        return announce(status, [profileTexts.saved]);
+      }
       clearRegion(status);
-      wrong[0].focus();
+      // Focus stays on the button (D-082). Emptied first, so the same summary is announced again.
+      showLiveError(summary, errorSummaryText(wrong.map(labelOf)), iconTemplate);
     });
 
     for (const input of obligatory) {
       input.addEventListener('input', () => {
-        if (submitted && !empty(input)) clearError(input);
+        if (!submitted || empty(input) || !hasError(input)) return;
+        clearError(input);
+        if (!obligatory.some(hasError)) {
+          typing.cancel();
+          clearLiveError(summary);
+          return;
+        }
+        typing.schedule(() => {
+          const left = obligatory.filter(hasError);
+          if (left.length) updateLiveError(summary, errorSummaryText(left.map(labelOf)), iconTemplate);
+        });
       });
     }
   });
