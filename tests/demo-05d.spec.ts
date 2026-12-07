@@ -51,9 +51,17 @@ test('both versions (7 note): an empty number says „brak numeru”', async ({ 
   }
 });
 
-test('readings (D-063, D-078): predicted, per version, browser behaviour included', async ({ page }) => {
+test('readings (D-063, D-078, D-092): per version, browser behaviour included', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Wejście w pole', text: 'czytnik przedstawia pole jako liczbowe (np. „pokrętło”, zależnie od czytnika)' },
+    {
+      situation: 'Wejście w pole',
+      text: 'czytnik przedstawia pole jako liczbowe',
+      readers: [
+        ['NVDA', '„pokrętło edytowalne”'],
+        ['VoiceOver', '„element kroczący”'],
+        ['TalkBack', '„przycisk przewijany”'],
+      ],
+    },
     { situation: 'Strzałka w górę po wpisaniu numeru', text: 'numer zwiększa się o 1, np. z 600100200 na 600100201' },
     { situation: 'Numer ze spacjami', text: 'odrzucony albo okrojony, bez żadnego komunikatu' },
     { situation: 'Klawiatura ekranowa (TalkBack)', text: 'klawiatura liczbowa' },

@@ -4,7 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { readingBoxes } from './helpers/demo';
-import { pairTests, fieldAttrs, baseAttrs, formHtml } from './helpers/delivery';
+import { pairTests, fieldAttrs, baseAttrs, formHtml, AUTOFILL_READERS, AUTOFILL_NOTE } from './helpers/delivery';
 
 const { TEST, FIXED } = pairTests('5B', 'Pamięta, ale nie to', 'Pani Dostawa tym razem coś pamięta.');
 
@@ -20,8 +20,14 @@ test('only one bug: the swapped values are the only difference (5.7)', async ({ 
   expect(await formHtml(page, FIXED, ['autocomplete'])).toBe(await formHtml(page, TEST, ['autocomplete']));
 });
 
-test('readings (D-063, D-078): predicted, per version, browser behaviour included', async ({ page }) => {
+test('readings (D-063, D-078, D-092): per version, browser behaviour included', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
+    {
+      situation: 'Pole »Imię« z zapisanym adresem',
+      text: 'przeglądarka proponuje zapisany adres i wypełnia pola według autocomplete, więc przy pomylonych wartościach wpisuje dane w złe pola',
+      readers: AUTOFILL_READERS,
+      after: AUTOFILL_NOTE,
+    },
     {
       situation: 'Po autouzupełnieniu',
       readers: [
@@ -31,6 +37,12 @@ test('readings (D-063, D-078): predicted, per version, browser behaviour include
     },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
+    {
+      situation: 'Pole »Imię« z zapisanym adresem',
+      text: 'przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola',
+      readers: AUTOFILL_READERS,
+      after: AUTOFILL_NOTE,
+    },
     {
       situation: 'Po autouzupełnieniu',
       readers: [

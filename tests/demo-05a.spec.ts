@@ -4,7 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { readingBoxes } from './helpers/demo';
-import { pairTests, fieldAttrs, baseAttrs, formHtml } from './helpers/delivery';
+import { pairTests, fieldAttrs, baseAttrs, formHtml, AUTOFILL_READERS, AUTOFILL_NOTE, PLAIN_READERS } from './helpers/delivery';
 
 const { TEST, FIXED } = pairTests('5A', 'Nic nie pamięta', 'Pani Dostawa prosi o adres do wysyłki kwiatów.');
 
@@ -19,28 +19,11 @@ test('only one bug: without autocomplete, the corrected page is the test page (4
   expect(await formHtml(page, FIXED, ['autocomplete'])).toBe(await formHtml(page, TEST, ['autocomplete']));
 });
 
-test('readings (D-063, D-078): predicted, per version, browser behaviour included', async ({ page }) => {
+test('readings (D-063, D-078, D-092): per version, browser behaviour included', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    {
-      situation: 'Pole »Imię« z zapisanym adresem',
-      text: 'brak propozycji, wszystko trzeba wpisać ręcznie',
-    },
-    {
-      situation: 'Odczyt pola',
-      readers: [['NVDA i TalkBack', '„Imię, pole edycji”'], ['VoiceOver', '„Imię, edycja tekstu”']],
-    },
+    { situation: 'Pole »Imię« z zapisanym adresem', text: 'przeglądarka może i tak proponować zapisany adres, bo zgaduje po etykietach. To zależy od przeglądarki. Bez autocomplete nie ma jednak pewności, że dane trafią we właściwe pola.', readers: PLAIN_READERS },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    {
-      situation: 'Pole »Imię« z zapisanym adresem',
-      text: 'przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola',
-    },
-    {
-      situation: 'Odczyt pola',
-      readers: [
-        ['NVDA i TalkBack', '„Imię, pole edycji”, czasem z informacją o propozycjach'],
-        ['VoiceOver', '„Imię, edycja tekstu”, czasem z informacją o propozycjach'],
-      ],
-    },
+    { situation: 'Pole »Imię« z zapisanym adresem', text: 'przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola', readers: AUTOFILL_READERS, after: AUTOFILL_NOTE },
   ]);
 });

@@ -4,7 +4,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { readingBoxes } from './helpers/demo';
-import { pairTests, fieldAttrs, baseAttrs, formHtml } from './helpers/delivery';
+import { pairTests, fieldAttrs, baseAttrs, formHtml, AUTOFILL_READERS, AUTOFILL_NOTE, PLAIN_READERS } from './helpers/delivery';
 
 const { TEST, FIXED } = pairTests('5C', 'Udaje, że nie pamięta', 'Pani Dostawa twierdzi, że to dla Twojego bezpieczeństwa.');
 
@@ -19,28 +19,11 @@ test('only one bug: autocomplete="off" is the only difference (6.7)', async ({ p
   expect(await formHtml(page, FIXED, ['autocomplete'])).toBe(await formHtml(page, TEST, ['autocomplete']));
 });
 
-test('readings (D-063, D-078): predicted, per version, browser behaviour included', async ({ page }) => {
+test('readings (D-063, D-078, D-092): per version, browser behaviour included', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    {
-      situation: 'Pole »Imię« z zapisanym adresem',
-      text: 'propozycji nie ma albo Chrome je pokazuje, mimo wyłączenia (zależnie od przeglądarki)',
-    },
-    {
-      situation: 'Odczyt pola',
-      readers: [['NVDA i TalkBack', '„Imię, pole edycji”'], ['VoiceOver', '„Imię, edycja tekstu”']],
-    },
+    { situation: 'Pole »Imię« z zapisanym adresem', text: 'propozycji nie ma albo Chrome je pokazuje, mimo wyłączenia (zależnie od przeglądarki)', readers: PLAIN_READERS },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    {
-      situation: 'Pole »Imię« z zapisanym adresem',
-      text: 'przeglądarka proponuje zapisany adres',
-    },
-    {
-      situation: 'Odczyt pola',
-      readers: [
-        ['NVDA i TalkBack', '„Imię, pole edycji”, czasem z informacją o propozycjach'],
-        ['VoiceOver', '„Imię, edycja tekstu”, czasem z informacją o propozycjach'],
-      ],
-    },
+    { situation: 'Pole »Imię« z zapisanym adresem', text: 'przeglądarka proponuje zapisany adres', readers: AUTOFILL_READERS, after: AUTOFILL_NOTE },
   ]);
 });

@@ -46,7 +46,7 @@ test('readings (D-063): derived from other dates, not verified, one version', as
         ['TalkBack', '„Treść liściku, pole edycji”, „Widok zwinięty. Czerwona, Kolor wstążki, wyskakujący przycisk otwierający menu.”'],
       ],
     },
-    { situation: 'Autouzupełnianie', text: 'Przeglądarka nie proponuje danych osobowych i nie powinna.' },
+    { situation: 'Autouzupełnianie', text: 'Przeglądarka nie proponuje danych osobowych.' },
   ]);
 });
 

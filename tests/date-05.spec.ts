@@ -8,7 +8,7 @@ const TESTS = [
   ['5A', 'Nic nie pamięta', 'Żółta flaga', true],
   ['5B', 'Pamięta, ale nie to', 'Żółta flaga', true],
   ['5C', 'Udaje, że nie pamięta', 'Żółta flaga', true],
-  ['5D', 'Telefon na pokrętło', 'Do przegadania', true],
+  ['5D', 'Telefon na pokrętło', 'Żółta flaga', true],
   ['5E', 'Prawie wszystko', 'Do przegadania', true],
   ['5F', 'Liścik do bukietu', 'Zielona flaga', false],
 ] as const;
@@ -28,14 +28,13 @@ test('„Narzędzia”: DevTools and the Elements panel in English, autofill, th
   await expect(page.locator('main [lang="en"]', { hasText: 'Elements' }).first()).toBeVisible();
 });
 
-test('„Jak ocenić?”: no red flag in this area, P-18 and P-02 in „Do przegadania” (D-078, D-090)', async ({ page }) => {
+test('„Jak ocenić?”: no red flag in this area, a misleading field type in the yellow flag, P-02 in „Do przegadania” (D-078, D-090, D-092)', async ({ page }) => {
   await page.goto('/dates/05');
   const items = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak ocenić?', level: 2 }) }).locator('li');
   await expect(items).toHaveCount(3);
   await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): w tym obszarze wytyczne jej nie przewidują.');
-  await expect(items.nth(1)).toContainText('Żółta flaga (Znaczący): brak atrybutu autocomplete albo nieprawidłowa wartość.');
-  await expect(items.nth(2)).toContainText('Do przegadania (Marginalny): wartości autocomplete są poprawne, ale niekompletne');
-  await expect(items.nth(2)).toContainText('Albo typ pola nie pasuje do danych (np. numer telefonu w polu liczbowym)');
+  await expect(items.nth(1)).toContainText('Żółta flaga (Znaczący): brak atrybutu autocomplete albo nieprawidłowa wartość. Albo typ pola nie pasuje do danych i wprowadza w błąd (np. numer telefonu w polu liczbowym).');
+  await expect(items.nth(2)).toHaveText(/Do przegadania \(Marginalny\): wartości autocomplete są poprawne, ale niekompletne, np\. brakuje ich w polu mniej ważnym dla użytkownika\.$/);
 });
 
 test('six test cards: test link and verdict group; 5F has no corrected version', async ({ page }) => {
@@ -92,4 +91,14 @@ test('navigation: previous date 4, next date 6', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
   await expect(nav.getByRole('link', { name: /Poprzednia randka/ })).toHaveAttribute('href', '/dates/04');
   await expect(nav.getByRole('link', { name: /Następna randka/ })).toHaveAttribute('href', '/dates/06');
+});
+
+test('D-092: the description says the field type alone is not enough; „Jak sprawdzić?” warns that browsers guess by labels', async ({ page }) => {
+  await page.goto('/dates/05');
+  await expect(page.locator('main')).toContainText('Sam właściwy typ pola (type="email", type="tel") nie wystarczy, żeby spełnić to kryterium, ponieważ szczegółowe przeznaczenie pola określa atrybut autocomplete.');
+  await expect(page.locator('main')).toContainText('Przeglądarka może proponować dane także w polach bez autocomplete, zgadując po etykietach, dlatego zawsze sprawdź atrybut w DevTools.');
+  const d = page.locator('#ally-5d');
+  await d.locator('summary').click();
+  await expect(d.locator('li')).toContainText('Żółta flaga (Znaczący): autocomplete jest poprawny, ale typ pola wprowadza w błąd');
+  await expect(d).toContainText('Mimo to dajemy żółtą flagę');
 });

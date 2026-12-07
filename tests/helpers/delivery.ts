@@ -30,6 +30,19 @@ export const fieldAttrs = (page: Page) =>
 
 export const baseAttrs = () => Object.entries(BASE).map(([id, [label, type, ac]]) => [id, label, type, ac]);
 
+/** D-092: the PO's readings of the field „Imię” with autocomplete, and the closing note on autofilled data. */
+export const AUTOFILL_READERS: [string, string][] = [
+  ['NVDA', '„Imię, pole edycji, z autouzupełnieniem”'],
+  ['VoiceOver', '„Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”'],
+  ['TalkBack', '„Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia.'],
+];
+export const AUTOFILL_NOTE = 'Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić („do potwierdzenia”).';
+/** Test versions without autocomplete (5A, 5C): the readings from other dates. */
+export const PLAIN_READERS: [string, string][] = [
+  ['NVDA i TalkBack', '„Imię, pole edycji”'],
+  ['VoiceOver', '„Imię, edycja tekstu”'],
+];
+
 export const status = (page: Page) => page.locator('[data-demo-05-address] [data-status]');
 export const button = (page: Page) => page.getByRole('button', { name: 'Wyślij kwiaty' });
 
@@ -48,7 +61,7 @@ export const pairTests = (id: string, title: string, context: string) => {
       const how = note.locator('details');
       await expect(how.locator('summary')).toHaveText('Jak zapisać adres w przeglądarce?');
       await how.locator('summary').click();
-      await expect(how).toContainText('Ustawienia → Autouzupełnianie i hasła → Adresy i inne → Dodaj.');
+      await expect(how).toContainText('Ustawienia → Autouzupełnianie i hasła → Dane kontaktowe, Adresy → Dodaj. W polu adresu wpisz „ul. Kwiatowa 12”, a numer mieszkania „3” w drugiej linii wewnątrz pola adresu.');
       // D-078: the top of „Narzędzia” until its section exists.
       await expect(how.getByRole('link', { name: '„Narzędzia”' })).toHaveAttribute('href', '/tools');
     });
