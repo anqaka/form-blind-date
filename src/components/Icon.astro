@@ -11,12 +11,14 @@
  * aria-hidden mark: phone, mail, message-circle (date 1, test 1C: Telefon, E-mail, SMS).
  * Error messages in demo forms (date 8, D-065), never on a link: circle-alert, always next to the
  * error text and aria-hidden like every icon.
+Hint icon in demo forms, never on a link: info (date 9, test 9C, test version only: the „i” next to
+an error text, inside a role="img" wrapper that carries the name and the title tooltip).
  * One exception, the deliberate bug of a demo: `imgLabel` turns the icon into an image with that
  * name (role="img", aria-label, not hidden). Only date 3, test 3F, test version: the envelope is the
  * whole label of a field and its name is the useless „ikona”. Never anywhere else.
  * Size (1.25em) and alignment come from .icon-link in global.css.
  *
- * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left, external-link, phone, mail, message-circle, circle-alert),
+ * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left, external-link, phone, mail, message-circle, circle-alert, info),
  * https://lucide.dev. Licence:
  *
  * ISC License
@@ -36,7 +38,7 @@
  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
-export type IconName = 'search' | 'circle-check' | 'arrow-left' | 'external-link' | 'phone' | 'mail' | 'message-circle' | 'circle-alert';
+export type IconName = 'search' | 'circle-check' | 'arrow-left' | 'external-link' | 'phone' | 'mail' | 'message-circle' | 'circle-alert' | 'info';
 
 interface Props {
   name: IconName;
@@ -110,6 +112,15 @@ const { name, imgLabel } = Astro.props;
   }
   {
     name === 'message-circle' && <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+  }
+  {
+    name === 'info' && (
+      <>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4" />
+        <path d="M12 8h.01" />
+      </>
+    )
   }
   {
     name === 'arrow-left' && (

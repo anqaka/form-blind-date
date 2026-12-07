@@ -1,0 +1,28 @@
+/**
+ * Test 9B „Nie ten format”: tester steps for both demo pages, verbatim from docs/scenarios/date-09.md,
+ * section 5 (form: 09-account.ts).
+ */
+import type { TestStep } from '../../components/TestSteps.astro';
+
+/** 5.4 Kroki testera („Co sprawdzić”): the same list on both pages. */
+export const steps: TestStep[] = [
+  {
+    text: '**Mysz:**',
+    substeps: [
+      'Wpisz „14 lutego” i kliknij „Zapisz datę”. Przeczytaj komunikat.',
+      'Popraw datę dokładnie według komunikatu i zapisz ponownie. Zanotuj, co się stało.',
+    ],
+  },
+  {
+    text: '**Klawiatura (bez czytnika ekranu):**',
+    substeps: ['Zrób to samo klawiaturą. Zanotuj, czy komunikat zgadza się z instrukcją nad polem.'],
+  },
+  {
+    text: '**Czytnik ekranu:**',
+    substeps: [
+      '**NVDA:** wpisz „14 lutego”, wyślij i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.',
+      '**{en:VoiceOver}:** to samo. Zanotuj, czy instrukcja i komunikat mówią to samo.',
+      '**{en:TalkBack}:** to samo na klawiaturze ekranowej.',
+    ],
+  },
+];

@@ -1,0 +1,174 @@
+---
+/**
+ * Date 9, test 9F „Nie zdradza sekretów” (docs/scenarios/date-09.md, section 9): a login form that
+ * deliberately does not say how to fix the password (the 3.3.3 exception). One version only.
+ *
+ * More than one checked field (D-085, trial of variant b): the errors under the fields are not live
+ * regions; one live region under the button (role="status", aria-atomic; without aria-relevant="all", D-086)
+ * says what to fix. Focus stays on the button (D-082).
+ * 1. „Zaloguj się” with an empty field (D-075): under each empty field „Podaj swój adres e-mail.” /
+ *    „Podaj hasło.” (icon, „Błąd:”, aria-invalid, aria-describedby, as in 3.2); under the button the
+ *    summary „Popraw pole: …” / „Popraw pola: E-mail, Hasło.” (errorSummary.ts). No general message.
+ * 2. Both fields filled, wrong data: „Nieprawidłowy e-mail lub hasło.” in the same region under the
+ *    button, linked with both fields, both fields aria-invalid="true". The same message for a wrong
+ *    e-mail and a wrong password. It stays until the next „Zaloguj się”.
+ * 3. Correct data (from „Twoja notatka”): the status region says „Zalogowano. …”, focus stays on the button.
+ * 4. Typing into a field with „Podaj …” removes that error once the field is not empty; the summary
+ *    changes in place (one announcement) and goes away when nothing is left (D-085).
+ * 5. „Nie pamiętasz hasła?” is a disclosure button styled as a link (it neither opens nor moves
+ *    anything): aria-expanded, shows a sentence right under it, focus stays on it.
+ * Nothing leaves the browser.
+ */
+import Icon from '../../Icon.astro';
+import { buttonClass } from '../../buttonStyle';
+import { login as t, passwordToggle } from '../../../data/demos/09-account';
+
+const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+---
+
+<div data-demo-09-login class="flex flex-col gap-6">
+  <form data-form novalidate class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1" data-field="email">
+      <label for="email">{t.emailLabel}</label>
+      <div class="flex flex-wrap items-center gap-2" data-input-row>
+        <input id="email" name="email" type="email" autocomplete="username" spellcheck="false" aria-describedby="email-error" class={inputClass} />
+      </div>
+      {/* D-085: not a live region (the summary under the button is). */}
+      <p id="email-error" data-field-error class="flex items-start gap-2 font-semibold text-error"></p>
+    </div>
+    <div class="flex flex-col gap-1" data-field="haslo">
+      <label for="haslo">{t.passwordLabel}</label>
+      <div class="flex flex-wrap items-center gap-2" data-input-row>
+        <input id="haslo" name="haslo" type="password" autocomplete="current-password" aria-describedby="haslo-error" class={inputClass} />
+        <button type="button" data-password-toggle="haslo" class={buttonClass}>{passwordToggle.show}</button>
+      </div>
+      <p id="haslo-error" data-field-error class="flex items-start gap-2 font-semibold text-error"></p>
+    </div>
+    <p>
+      <button type="submit" class={buttonClass}>{t.button}</button>
+    </p>
+    {/* D-085: the summary or the general error, under the button. Present from page load, empty at first.
+         Never display:none. Without aria-relevant="all", so emptying it is not announced (D-086). */}
+    <p id="login-error" role="status" aria-atomic="true" data-login-error class="flex items-start gap-2 font-semibold text-error"></p>
+    <div>
+      <button
+        type="button"
+        data-forgot
+        aria-expanded="false"
+        aria-controls="forgot-text"
+        class="inline-flex min-h-11 cursor-pointer items-center text-link underline decoration-1 underline-offset-[0.2em] hover:text-link-hover hover:decoration-2"
+      >
+        {t.forgot}
+      </button>
+      <p id="forgot-text" data-forgot-text hidden>{t.forgotText}</p>
+    </div>
+  </form>
+
+  {/* Present from page load, empty at first. Never display:none.
+       aria-atomic: date 9 (D-080); no aria-relevant="all", so emptying is not announced (D-086). */}
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
+
+  <template data-error-icon><Icon name="circle-alert" /></template>
+</div>
+
+<script>
+  import { login, loginCorrect } from '../../../data/demos/09-account';
+  import { announce, clearRegion } from '../../../scripts/announce';
+  import { initPasswordToggles } from '../../../scripts/passwordToggle';
+  import { showLiveError, clearLiveError, updateLiveError, showFieldError, setDescribedBy } from '../../../scripts/errorText';
+  import { errorSummaryText } from '../../../scripts/errorSummary';
+  import { createTypingPause } from '../../../scripts/typingPause';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-09-login]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const errorIcon = root.querySelector<HTMLTemplateElement>('[data-error-icon]')!;
+    const general = root.querySelector<HTMLElement>('[data-login-error]')!;
+    const fields = [
+      { input: form.querySelector<HTMLInputElement>('#email')!, empty: login.emailEmpty, label: login.emailLabel },
+      { input: form.querySelector<HTMLInputElement>('#haslo')!, empty: login.passwordEmpty, label: login.passwordLabel },
+    ].map((f) => ({ ...f, error: root.querySelector<HTMLElement>(`#${f.input.id}-error`)! }));
+
+    initPasswordToggles(root);
+    // D-087: while typing, a changed summary waits for a pause in typing.
+    const typing = createTypingPause();
+
+    const isEmpty = (input: HTMLInputElement) => input.value.trim() === '';
+    const hasFieldError = (f: (typeof fields)[number]) => f.error.childNodes.length > 0;
+    /** The labels of the fields that still show „Podaj …”. */
+    const summary = () => errorSummaryText(fields.filter(hasFieldError).map((f) => f.label));
+
+    const markInvalid = (input: HTMLInputElement) => {
+      input.classList.replace('border-border', 'border-error');
+      input.setAttribute('aria-invalid', 'true');
+    };
+
+    const markValid = (input: HTMLInputElement) => {
+      input.classList.replace('border-error', 'border-border');
+      input.removeAttribute('aria-invalid');
+    };
+
+    /** The general error is linked with both fields only while it is shown (9.1). */
+    const linkGeneral = (on: boolean) => fields.forEach((f) => setDescribedBy(f.input, [f.error.id, on ? general.id : undefined]));
+
+    const clearField = (f: (typeof fields)[number]) => {
+      f.error.replaceChildren();
+      markValid(f.input);
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      typing.cancel();
+      clearLiveError(general);
+      linkGeneral(false);
+      const anyEmpty = fields.some((f) => isEmpty(f.input));
+      if (anyEmpty) {
+        clearRegion(status);
+        for (const f of fields) {
+          if (isEmpty(f.input)) {
+            showFieldError(f.error, f.empty, errorIcon);
+            markInvalid(f.input);
+          } else {
+            clearField(f);
+          }
+        }
+        // After the button: emptied first, so the same summary is announced again.
+        showLiveError(general, summary(), errorIcon);
+        return;
+      }
+      fields.forEach(clearField);
+      if (loginCorrect(fields[0].input.value, fields[1].input.value)) {
+        announce(status, [login.success]);
+        return;
+      }
+      clearRegion(status);
+      showLiveError(general, login.wrong, errorIcon);
+      linkGeneral(true);
+      fields.forEach((f) => markInvalid(f.input));
+    });
+
+    for (const f of fields) {
+      f.input.addEventListener('input', () => {
+        if (!hasFieldError(f) || isEmpty(f.input)) return;
+        clearField(f);
+        // D-085, variant b: the summary follows the fields in place, after a pause in typing (D-087);
+        // nothing left, it goes away at once.
+        if (fields.some(hasFieldError)) {
+          typing.schedule(() => updateLiveError(general, summary(), errorIcon));
+        } else {
+          typing.cancel();
+          clearLiveError(general);
+        }
+      });
+    }
+
+    const forgot = root.querySelector<HTMLButtonElement>('[data-forgot]')!;
+    const forgotText = root.querySelector<HTMLElement>('[data-forgot-text]')!;
+    forgot.addEventListener('click', () => {
+      const open = forgot.getAttribute('aria-expanded') !== 'true';
+      forgot.setAttribute('aria-expanded', String(open));
+      forgotText.hidden = !open;
+    });
+  }
+</script>

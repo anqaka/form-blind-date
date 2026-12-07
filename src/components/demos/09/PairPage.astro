@@ -1,0 +1,40 @@
+---
+/**
+ * A demo page of tests 9A–9E (docs/scenarios/date-09.md, sections 4–8): both versions share the
+ * one-field form; the version decides the one difference (09-account.ts).
+ */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import SuggestionForm from './SuggestionForm.astro';
+import type { TestStep } from '../../TestSteps.astro';
+import { suggestionTests, type SuggestionTestId } from '../../../data/demos/09-account';
+import { demoPageData } from '../../../data/demos/demoPage';
+import type { DemoKind } from '../../../data/scenes';
+
+interface Props {
+  sceneId: SuggestionTestId;
+  kind: DemoKind;
+  steps: TestStep[];
+}
+
+const { sceneId, kind, steps } = Astro.props;
+const t = suggestionTests[sceneId];
+const page = await demoPageData('09', sceneId, kind);
+const versionText = kind === 'test' ? 'wersja do testu' : 'wersja poprawiona';
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId={sceneId}
+  testTitle={page.testTitle}
+  sceneTitle={t.h1}
+  context={t.context}
+  kind={kind}
+  steps={steps}
+  otherHref={kind === 'fixed' ? page.testHref : page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description={`Test ${sceneId} „${page.testTitle}”: ${versionText}.`}
+>
+  <SuggestionForm test={sceneId} version={kind} />
+</DemoLayout>
