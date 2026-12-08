@@ -28,11 +28,11 @@ test('„Narzędzia”: DevTools and the Elements panel in English, autofill, th
   await expect(page.locator('main [lang="en"]', { hasText: 'Elements' }).first()).toBeVisible();
 });
 
-test('„Jak ocenić?”: no red flag in this area, a misleading field type in the yellow flag, P-02 in „Do przegadania” (D-078, D-090, D-092)', async ({ page }) => {
+test('„Jak ocenić?”: red flag hardly ever given, a misleading field type in the yellow flag, P-02 in „Do przegadania” (D-078, D-090, D-092, D-094)', async ({ page }) => {
   await page.goto('/dates/05');
   const items = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak ocenić?', level: 2 }) }).locator('li');
   await expect(items).toHaveCount(3);
-  await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): w tym obszarze wytyczne jej nie przewidują.');
+  await expect(items.nth(0)).toContainText('Czerwona flaga (Krytyczny): raczej nie przyznawany, nawet zły atrybut autocomplete nie blokuje użytkownika, a jedynie może znacznie utrudnić wprowadzanie danych.');
   await expect(items.nth(1)).toContainText('Żółta flaga (Znaczący): brak atrybutu autocomplete albo nieprawidłowa wartość. Albo typ pola nie pasuje do danych i wprowadza w błąd (np. numer telefonu w polu liczbowym).');
   await expect(items.nth(2)).toHaveText(/Do przegadania \(Marginalny\): wartości autocomplete są poprawne, ale niekompletne, np\. brakuje ich w polu mniej ważnym dla użytkownika\.$/);
 });
@@ -60,15 +60,17 @@ for (const [id, , flag] of TESTS) {
   });
 }
 
-test('5D and 5F: the boxes without a title at the verdict', async ({ page }) => {
+test('5D: „Z życia audytora” at the verdict (D-094); 5F: the box without a title, Ally: „od serca”', async ({ page }) => {
   await page.goto('/dates/05');
   const d = page.locator('#ally-5d');
   await d.locator('summary').click();
-  await expect(d).toContainText('Kryterium 1.3.5 dotyczy atrybutu autocomplete, a ten jest tu poprawny.');
+  await expect(d).toContainText('Z życia audytora');
+  await expect(d).toContainText('Kryterium 1.3.5 dotyczy atrybutu autocomplete, a ten jest tu poprawny, jednak jest zastosowany na złym typie pola (type="number") i dlatego dajemy żółtą flagę. Argument o klawiaturze numerycznej na telefonie nas nie przekonuje: wersja poprawiona używa type="tel" i na telefonie nadal pokazuje klawiaturę numeryczną.');
   await expect(d).toContainText('„Numer telefonu to nie liczba do podkręcania.');
   const f = page.locator('#ally-5f');
   await f.locator('summary').click();
   await expect(f).toContainText('Treść liściku czy kolor wstążki to nie dane osobowe');
+  await expect(f).toContainText('Treść liściku zawsze warto napisać od serca.');
 });
 
 test('cheat sheet: 1.3.5, H98, F107 and the links (external, D-049)', async ({ page }) => {
@@ -100,5 +102,15 @@ test('D-092: the description says the field type alone is not enough; „Jak spr
   const d = page.locator('#ally-5d');
   await d.locator('summary').click();
   await expect(d.locator('li')).toContainText('Żółta flaga (Znaczący): autocomplete jest poprawny, ale typ pola wprowadza w błąd');
-  await expect(d).toContainText('Mimo to dajemy żółtą flagę');
+  await expect(d).toContainText('dlatego dajemy żółtą flagę');
+});
+
+test('D-094: „Jak sprawdzić?” points 3 and 4, the 5A verdict', async ({ page }) => {
+  await page.goto('/dates/05');
+  const main = page.locator('main');
+  await expect(main).toContainText('Sprawdź autouzupełnianie w przeglądarce. Zapisz w przeglądarce adres, może być fikcyjny, z ramki „Twoja notatka” na widoku testu, kliknij pole');
+  await expect(main).toContainText('Zły typ utrudnia obsługę pola i może przekazać złą rolę do technologii asystującej, więc dotyczy kryterium 4.1.2 (Nazwa, rola, wartość).');
+  const a = page.locator('#ally-5a');
+  await a.locator('summary').click();
+  await expect(a.locator('li')).toContainText('Żółta flaga (Znaczący): pola z danymi osobowymi nie mają atrybutu autocomplete, więc przeglądarka nie wie, jakie dane podpowiedzieć, może zgadywać po etykietach i podpowiedzieć źle.');
 });

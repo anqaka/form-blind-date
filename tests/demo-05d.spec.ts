@@ -64,7 +64,6 @@ test('readings (D-063, D-078, D-092): per version, browser behaviour included', 
     },
     { situation: 'Strzałka w górę po wpisaniu numeru', text: 'numer zwiększa się o 1, np. z 600100200 na 600100201' },
     { situation: 'Numer ze spacjami', text: 'odrzucony albo okrojony, bez żadnego komunikatu' },
-    { situation: 'Klawiatura ekranowa (TalkBack)', text: 'klawiatura liczbowa' },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
@@ -76,6 +75,5 @@ test('readings (D-063, D-078, D-092): per version, browser behaviour included', 
     },
     { situation: 'Strzałka w górę po wpisaniu numeru', text: 'nic się nie zmienia, kursor zostaje w tekście' },
     { situation: 'Numer ze spacjami', text: 'zapisany tak, jak go wpisano' },
-    { situation: 'Klawiatura ekranowa (TalkBack)', text: 'klawiatura telefoniczna' },
   ]);
 });

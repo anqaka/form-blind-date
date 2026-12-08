@@ -36,7 +36,7 @@ export const AUTOFILL_READERS: [string, string][] = [
   ['VoiceOver', '„Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”'],
   ['TalkBack', '„Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia.'],
 ];
-export const AUTOFILL_NOTE = 'Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić („do potwierdzenia”).';
+export const AUTOFILL_NOTE = 'Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić: „do potwierdzenia”.';
 /** Test versions without autocomplete (5A, 5C): the readings from other dates. */
 export const PLAIN_READERS: [string, string][] = [
   ['NVDA i TalkBack', '„Imię, pole edycji”'],

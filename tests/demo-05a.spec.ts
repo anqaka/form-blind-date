@@ -19,11 +19,11 @@ test('only one bug: without autocomplete, the corrected page is the test page (4
   expect(await formHtml(page, FIXED, ['autocomplete'])).toBe(await formHtml(page, TEST, ['autocomplete']));
 });
 
-test('readings (D-063, D-078, D-092): per version, browser behaviour included', async ({ page }) => {
+test('readings (D-063, D-078, D-092, D-094): per version, readers first, then the browser behaviour and the note', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Pole »Imię« z zapisanym adresem', text: 'przeglądarka może i tak proponować zapisany adres, bo zgaduje po etykietach. To zależy od przeglądarki. Bez autocomplete nie ma jednak pewności, że dane trafią we właściwe pola.', readers: PLAIN_READERS },
+    { situation: 'Pole „Imię” z zapisanym adresem', readers: PLAIN_READERS, after: 'przeglądarka może i tak proponować zapisany adres, bo zgaduje po etykietach. To zależy od przeglądarki. Bez autocomplete nie ma jednak pewności, że dane trafią we właściwe pola.' },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Pole »Imię« z zapisanym adresem', text: 'przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola', readers: AUTOFILL_READERS, after: AUTOFILL_NOTE },
+    { situation: 'Pole „Imię” z zapisanym adresem', readers: AUTOFILL_READERS, after: `przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola ${AUTOFILL_NOTE}` },
   ]);
 });
