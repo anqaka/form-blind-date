@@ -119,14 +119,35 @@ test('cheat sheet: 3.3.3, techniques, related 3.3.1 and 1.4.13 (test 9C)', async
   await expect(sheet).toContainText('(test 9C)');
 });
 
-test('navigation: previous date 8, next date 10 „Wkrótce”; date 9 card has „Przejdź do randki 9” on / and /dates (D-056)', async ({ page }) => {
+const allyNote = 'Ally ustala termin, prawdopodobnie dopiero po Nowym Roku.';
+
+test('navigation: previous date 8, next date 10 „W przygotowaniu” with Ally\'s note (D-093); date 9 card has „Przejdź do randki 9” on / and /dates (D-056)', async ({ page }) => {
   await page.goto('/dates/09');
   const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
   await expect(nav.getByRole('link', { name: /Poprzednia randka/ })).toHaveAttribute('href', '/dates/08');
-  await expect(nav).toContainText('Wkrótce');
+  await expect(nav).toContainText('W przygotowaniu');
+  await expect(nav).toContainText(allyNote);
+  await expect(nav).not.toContainText('Wkrótce');
   await expect(nav.locator('a[href="/dates/10"]')).toHaveCount(0);
   for (const path of ['/', '/dates']) {
     await page.goto(path);
     await expect(page.getByRole('link', { name: 'Przejdź do randki 9', exact: true })).toHaveAttribute('href', '/dates/09');
+  }
+});
+
+test('date cards: date 7 „Wkrótce” without a note, dates 10–12 „W przygotowaniu” with Ally\'s note, no links (D-093)', async ({ page }) => {
+  for (const path of ['/', '/dates']) {
+    await page.goto(path);
+    const card = (n: number) => page.locator('main li').filter({ has: page.getByRole('heading', { name: new RegExp(`^Randka ${n}:`) }) });
+    await expect(card(7)).toContainText('Wkrótce');
+    await expect(card(7)).not.toContainText('W przygotowaniu');
+    await expect(card(7)).not.toContainText(allyNote);
+    await expect(card(7).getByRole('link')).toHaveCount(0);
+    for (const n of [10, 11, 12]) {
+      await expect(card(n)).toContainText('W przygotowaniu');
+      await expect(card(n)).toContainText(allyNote);
+      await expect(card(n)).not.toContainText('Wkrótce');
+      await expect(card(n).getByRole('link')).toHaveCount(0);
+    }
   }
 });

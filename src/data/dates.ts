@@ -1,10 +1,17 @@
 /**
  * The 12 dates of the series. Source: docs/product.md, section 3.
- * Active dates are built (date 6: pilot, D-017, GO D-052; then package A, starting with date 1).
+ * Active dates are built (date 6: pilot, D-017, GO D-052; then packages A and B, date 5).
+ * Not built yet (D-093): "soon" = in the MVP (date 7), "planned" = after the MVP (dates 10–12).
  */
 import type { CriterionId } from './wcag';
 
-export type DateStatus = 'active' | 'soon';
+export type DateStatus = 'active' | 'soon' | 'planned';
+
+/** Label (and optional note) shown on cards and in the date navigation for dates without a page (D-093). */
+export const statusTexts: Record<Exclude<DateStatus, 'active'>, { label: string; note?: string }> = {
+  soon: { label: 'Wkrótce' },
+  planned: { label: 'W przygotowaniu', note: 'Ally ustala termin, prawdopodobnie dopiero po Nowym Roku.' },
+};
 
 export interface BlindDate {
   number: number;
@@ -33,9 +40,9 @@ const entries: DateInput[] = [
   { number: 7, title: 'Nie mówi, co się zmieniło', candidateLabel: 'Kandydatka', candidate: 'Pani Wyszukiwarka', context: 'wspólne gotowanie', area: 'Walidacja dynamiczna i powiadomienie o zmianach', criteria: ['4.1.2', '4.1.3'], status: 'soon' },
   { number: 8, title: 'Ma focha i nie mówi o co', candidateLabel: 'Kandydat', candidate: 'Pan Rejestracja', context: 'zapis na kurs tańca dla par', area: 'Identyfikacja błędów', criteria: ['3.3.1'], status: 'active' },
   { number: 9, title: 'Mówi, co możesz poprawić', candidateLabel: 'Kandydatka', candidate: 'Pani Hasło', context: 'wspólne konto w aplikacji „Kalendarz randek”', area: 'Sugestie korekty błędów', criteria: ['3.3.3'], status: 'active' },
-  { number: 10, title: 'Oświadczyny na pierwszej randce', candidateLabel: 'Kandydat', candidate: 'Pan Zamówienie', context: 'koszyk i płatność', area: 'Zapobieganie błędom prawnym i finansowym', criteria: ['3.3.4'], status: 'soon' },
-  { number: 11, title: 'Trzeci raz pyta, jak masz na imię', candidateLabel: 'Kandydatka', candidate: 'Pani Kreator', context: 'wieloetapowy wniosek', area: 'Ponowne wprowadzanie danych', criteria: ['3.3.7'], status: 'soon' },
-  { number: 12, title: 'Quiz z pamięci na drugiej randce', candidateLabel: 'Kandydat', candidate: 'Pan Logowanie', context: 'album „Nasze zdjęcia”', area: 'Dostępne uwierzytelnianie (minimum)', criteria: ['3.3.8'], status: 'soon' },
+  { number: 10, title: 'Oświadczyny na pierwszej randce', candidateLabel: 'Kandydat', candidate: 'Pan Zamówienie', context: 'koszyk i płatność', area: 'Zapobieganie błędom prawnym i finansowym', criteria: ['3.3.4'], status: 'planned' },
+  { number: 11, title: 'Trzeci raz pyta, jak masz na imię', candidateLabel: 'Kandydatka', candidate: 'Pani Kreator', context: 'wieloetapowy wniosek', area: 'Ponowne wprowadzanie danych', criteria: ['3.3.7'], status: 'planned' },
+  { number: 12, title: 'Quiz z pamięci na drugiej randce', candidateLabel: 'Kandydat', candidate: 'Pan Logowanie', context: 'album „Nasze zdjęcia”', area: 'Dostępne uwierzytelnianie (minimum)', criteria: ['3.3.8'], status: 'planned' },
 ];
 
 // Build check: the label must match the candidate ("Pan …" → Kandydat, "Pani …" → Kandydatka).
