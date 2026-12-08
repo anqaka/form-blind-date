@@ -1,0 +1,21 @@
+---
+/**
+ * Status of a date without a page (D-093): a bordered label („Wkrótce”, „W przygotowaniu”) and,
+ * for dates after the MVP, Ally's note. Used by DateCard and DateNav, so the text stays the same.
+ * Renders phrasing content only (spans), so it fits inside a <p>.
+ */
+import { type DateStatus, statusTexts } from '../data/dates';
+
+interface Props {
+  status: Exclude<DateStatus, 'active'>;
+}
+
+const { label, note } = statusTexts[Astro.props.status];
+---
+
+<span class="flex flex-col gap-1">
+  <span>
+    <span class="inline-block rounded border border-border px-2 text-sm font-semibold">{label}</span>
+  </span>
+  {note && <span>{note}</span>}
+</span>

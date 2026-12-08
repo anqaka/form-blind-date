@@ -1,6 +1,7 @@
 ---
 import InlineText from './InlineText.astro';
 import ButtonLink from './ButtonLink.astro';
+import DateStatusBadge from './DateStatusBadge.astro';
 import { type BlindDate, dateUrl } from '../data/dates';
 import { formatCriterion } from '../data/wcag';
 
@@ -28,11 +29,9 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
   </Heading>
 
   {
-    !isActive && (
+    date.status !== 'active' && (
       <p>
-        <span class="inline-block rounded border border-border px-2 text-sm font-semibold">
-          Wkrótce
-        </span>
+        <DateStatusBadge status={date.status} />
       </p>
     )
   }

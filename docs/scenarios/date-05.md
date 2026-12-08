@@ -1,6 +1,6 @@
 # Scenariusz: Randka 5, „Pamięta, co lubisz”
 
-Status: **PACZKA C (bieżąca, D-090), zaakceptowany przez PO do budowy (2026-12-07)** · Odczyty: **przewidywane, do zastąpienia odczytami z testów PO (D-063)**
+Status: **zbudowana i scalona z `main` (pull request #8, 2026-12-09), zaakceptowana przez PO (D-094)** · Odczyty: **przewidywane, do zastąpienia odczytami z testów PO (D-063)**
 Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-049, D-050, D-055, D-057, D-058, D-060, D-063, D-067, D-068, D-074, D-078, D-090, D-092, D-094 · Poprawki wytycznych: P-18 (przyjęta, D-078), P-02 (przyjęta, D-090)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
