@@ -9,8 +9,8 @@ Statyczna strona edukacyjna zbudowana w Astro. Uczy ręcznego testowania dostęp
 - Scenariusze randek (specyfikacja do budowy): `docs/scenarios/`
 - Wytyczne źródłowe: `docs/guidelines/forms-audit.md` + `docs/guidelines/proposed-corrections.md`
 
-**Obecny etap: PACZKA C, randki 5, 10 i 11** (D-090). Paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone i scalone z `main`; pilot z randką 6 zakończony: GO (D-052).
-Buduj tylko randki z bieżącej paczki i tylko tę, o którą prosi PO. Kolejną paczkę zaczynamy, gdy `docs/decisions.md` zmieni etap. Strona startowa i lista randek mogą pokazywać pozostałe randki jako nieklikalne „wkrótce”.
+**Obecny etap: MVP, randki 1–9 i strony stałe** (D-093). Teraz kończymy randkę 5, potem randka 7 (najpierw aktualizacja scenariusza i akceptacja PO), potem strony stałe z bilansem randek. Paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone i scalone z `main`; pilot z randką 6 zakończony: GO (D-052).
+Buduj tylko randki z bieżącego etapu i tylko tę, o którą prosi PO. **Randek 10, 11 i 12 nie budujemy przed końcem MVP**, dopóki `docs/decisions.md` nie zmieni etapu. Strona startowa i lista randek pokazują niezbudowane randki jako nieklikalne: randka 7 „Wkrótce”, randki 10–12 „W przygotowaniu” ze zdaniem „Ally ustala termin, prawdopodobnie dopiero po Nowym Roku.” (D-093).
 
 ## Zawsze, przy każdym zadaniu
 
