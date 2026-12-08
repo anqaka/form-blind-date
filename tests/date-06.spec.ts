@@ -90,5 +90,6 @@ test('„Jak sprawdzić?” (D-091): no radio buttons, custom components or focu
   await expect(section.locator('li', { hasText: 'fokus wraca do pola' })).toHaveCount(0);
   const box = section.locator('aside, section, div').filter({ has: page.getByRole('heading', { name: 'Z życia audytora', level: 3 }) }).last();
   await expect(box).toContainText('W formularzach spotkasz też przyciski opcji i komponenty niestandardowe');
+  await expect(box).toContainText('To też może działać dobrze, ale trzeba je sprawdzić z czytnikiem ekranu i klawiaturą.');
   await expect(box).toContainText('fokus wraca do pola, które wypełniasz, a czytnik ekranu ogłasza zmianę');
 });

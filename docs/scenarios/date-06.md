@@ -73,7 +73,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
 
 Ramka „Z życia audytora” pod krokami (D-091):
 
-> W formularzach spotkasz też przyciski opcji i komponenty niestandardowe, np. przełączniki albo wybór daty i godziny. Sprawdzaj je tak samo: interakcja zmienia tylko stan kontrolki. Jeśli zmiana kontekstu jest konieczna, spotkasz też rozwiązanie, w którym fokus wraca do pola, które wypełniasz, a czytnik ekranu ogłasza zmianę. To też może działać dobrze, ale trzeba je sprawdzić z czytnikiem ekranu.
+> W formularzach spotkasz też przyciski opcji i komponenty niestandardowe, np. przełączniki albo wybór daty i godziny. Sprawdzaj je tak samo: interakcja zmienia tylko stan kontrolki. Jeśli zmiana kontekstu jest konieczna, spotkasz też rozwiązanie, w którym fokus wraca do pola, które wypełniasz, a czytnik ekranu ogłasza zmianę. To też może działać dobrze, ale trzeba je sprawdzić z czytnikiem ekranu i klawiaturą.
 
 🔧 Notatka dla zespołu: przyciski opcji, komponenty niestandardowe i powrót fokusu do pola przeniesione z kroków do ramki, bo nie ma ich w testach (decyzja PO, 2026-12-07, D-091).
 
