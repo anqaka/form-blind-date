@@ -80,7 +80,7 @@ Nagłówek karty: „Test 5A: Nic nie pamięta” (tak samo 5B–5F). Pytanie: �
    6. hasło: `current-password` albo `new-password`,
    7. karta płatnicza: `cc-number`, `cc-exp`, `cc-csc`.
 3. **Sprawdź autouzupełnianie w przeglądarce.** Zapisz w przeglądarce adres, może być fikcyjny, z ramki „Twoja notatka” na widoku testu, kliknij pole i sprawdź, czy przeglądarka proponuje właściwe dane we właściwych polach. Przeglądarka może proponować dane także w polach bez `autocomplete`, zgadując po etykietach, dlatego zawsze sprawdź atrybut w DevTools.
-4. **Sprawdź typ pola (dobra praktyka):** `type="email"`, `type="tel"`, `type="password"`, `type="number"`, `type="date"` powinny pasować do przeznaczenia pola. `type="number"` jest tylko dla liczb, którymi się liczy (ilość, wiek, kwota), a nie dla ciągów cyfr, takich jak numer telefonu, kod pocztowy czy numer karty. Zły typ utrudnia obsługę pola i może przekazać złą rolę do technologii asystującej, więc dotyczy kryterium 4.1.2 (Nazwa, rola, wartość).
+4. **Sprawdź typ pola (dobra praktyka):** `type="email"`, `type="tel"`, `type="password"`, `type="number"`, `type="date"` powinny pasować do przeznaczenia pola. `type="number"` jest tylko dla liczb, którymi się liczy (ilość, wiek, kwota), a nie dla ciągów cyfr, takich jak numer telefonu, kod pocztowy czy numer karty. Zły typ utrudnia obsługę pola i może przekazać złą rolę do technologii wspomagającej, więc dotyczy kryterium 4.1.2 (Nazwa, rola, wartość).
 5. **`autocomplete="off"`:** oznacz każde pole z danymi osobowymi, w którym autouzupełnianie jest wyłączone. To dopuszczalne tylko z udokumentowanego powodu bezpieczeństwa, np. przy kodach jednorazowych.
 
 ### 2.6 Jak ocenić? (skala dla obszaru)
@@ -192,7 +192,7 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pole „Imię” z zapisanym adresem | przeglądarka może i tak proponować zapisany adres, bo zgaduje po etykietach. To zależy od przeglądarki. Bez `autocomplete` nie ma jednak pewności, że dane trafią we właściwe pola. | przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola |
+| Pole „Imię” z zapisanym adresem | Przeglądarka może i tak proponować zapisany adres, bo zgaduje po etykietach. To zależy od przeglądarki. Bez `autocomplete` nie ma jednak pewności, że dane trafią we właściwe pola. | Przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola. |
 | Odczyt pola | NVDA i TalkBack: „Imię, pole edycji”. VoiceOver: „Imię, edycja tekstu” | NVDA: „Imię, pole edycji, z autouzupełnieniem”. VoiceOver: „Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”. TalkBack: „Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia. |
 | Po autouzupełnieniu | – | Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić: „do potwierdzenia”. |
 
@@ -246,7 +246,7 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pole „Imię” z zapisanym adresem | przeglądarka proponuje zapisany adres i wypełnia pola według `autocomplete`, więc przy pomylonych wartościach wpisuje dane w złe pola | przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola |
+| Pole „Imię” z zapisanym adresem | Przeglądarka proponuje zapisany adres i wypełnia pola według `autocomplete`, więc przy pomylonych wartościach wpisuje dane w złe pola. | Przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola. |
 | Odczyt pola (obie wersje) | NVDA: „Imię, pole edycji, z autouzupełnieniem”. VoiceOver: „Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”. TalkBack: „Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia. | NVDA: „Imię, pole edycji, z autouzupełnieniem”. VoiceOver: „Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”. TalkBack: „Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia. |
 | Po autouzupełnieniu | „Imię, pole edycji, Testowa”, „Nazwisko, pole edycji, Ola”. Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić: „do potwierdzenia”. | „Imię, pole edycji, Ola”, „Nazwisko, pole edycji, Testowa”. Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić: „do potwierdzenia”. |
 
@@ -297,7 +297,7 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pole „Imię” z zapisanym adresem | propozycji nie ma albo Chrome je pokazuje, mimo wyłączenia (zależnie od przeglądarki) | przeglądarka proponuje zapisany adres |
+| Pole „Imię” z zapisanym adresem | Propozycji nie ma albo przeglądarka je pokazuje, mimo wyłączenia (zależnie od przeglądarki). | Przeglądarka proponuje zapisany adres. |
 | Odczyt pola | NVDA i TalkBack: „Imię, pole edycji”. VoiceOver: „Imię, edycja tekstu” | NVDA: „Imię, pole edycji, z autouzupełnieniem”. VoiceOver: „Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”. TalkBack: „Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia. |
 | Po autouzupełnieniu | – | Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić: „do potwierdzenia”. |
 

@@ -21,9 +21,9 @@ test('only one bug: autocomplete="off" is the only difference (6.7)', async ({ p
 
 test('readings (D-063, D-078, D-092, D-094): per version, readers first, then the browser behaviour and the note', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Pole „Imię” z zapisanym adresem', readers: PLAIN_READERS, after: 'propozycji nie ma albo Chrome je pokazuje, mimo wyłączenia (zależnie od przeglądarki)' },
+    { situation: 'Pole „Imię” z zapisanym adresem', readers: PLAIN_READERS, after: 'Propozycji nie ma albo przeglądarka je pokazuje, mimo wyłączenia (zależnie od przeglądarki).' },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Pole „Imię” z zapisanym adresem', readers: AUTOFILL_READERS, after: `przeglądarka proponuje zapisany adres ${AUTOFILL_NOTE}` },
+    { situation: 'Pole „Imię” z zapisanym adresem', readers: AUTOFILL_READERS, after: `Przeglądarka proponuje zapisany adres. ${AUTOFILL_NOTE}` },
   ]);
 });

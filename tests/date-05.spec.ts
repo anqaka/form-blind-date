@@ -109,7 +109,7 @@ test('D-094: „Jak sprawdzić?” points 3 and 4, the 5A verdict', async ({ pag
   await page.goto('/dates/05');
   const main = page.locator('main');
   await expect(main).toContainText('Sprawdź autouzupełnianie w przeglądarce. Zapisz w przeglądarce adres, może być fikcyjny, z ramki „Twoja notatka” na widoku testu, kliknij pole');
-  await expect(main).toContainText('Zły typ utrudnia obsługę pola i może przekazać złą rolę do technologii asystującej, więc dotyczy kryterium 4.1.2 (Nazwa, rola, wartość).');
+  await expect(main).toContainText('Zły typ utrudnia obsługę pola i może przekazać złą rolę do technologii wspomagającej, więc dotyczy kryterium 4.1.2 (Nazwa, rola, wartość).');
   const a = page.locator('#ally-5a');
   await a.locator('summary').click();
   await expect(a.locator('li')).toContainText('Żółta flaga (Znaczący): pola z danymi osobowymi nie mają atrybutu autocomplete, więc przeglądarka nie wie, jakie dane podpowiedzieć, może zgadywać po etykietach i podpowiedzieć źle.');

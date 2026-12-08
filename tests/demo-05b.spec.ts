@@ -25,7 +25,7 @@ test('readings (D-063, D-078, D-092, D-094): per version, readers first, then th
     {
       situation: 'Pole „Imię” z zapisanym adresem',
       readers: AUTOFILL_READERS,
-      after: `przeglądarka proponuje zapisany adres i wypełnia pola według autocomplete, więc przy pomylonych wartościach wpisuje dane w złe pola ${AUTOFILL_NOTE}`,
+      after: `Przeglądarka proponuje zapisany adres i wypełnia pola według autocomplete, więc przy pomylonych wartościach wpisuje dane w złe pola. ${AUTOFILL_NOTE}`,
     },
     {
       situation: 'Po autouzupełnieniu',
@@ -39,7 +39,7 @@ test('readings (D-063, D-078, D-092, D-094): per version, readers first, then th
     {
       situation: 'Pole „Imię” z zapisanym adresem',
       readers: AUTOFILL_READERS,
-      after: `przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola ${AUTOFILL_NOTE}`,
+      after: `Przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola. ${AUTOFILL_NOTE}`,
     },
     {
       situation: 'Po autouzupełnieniu',
