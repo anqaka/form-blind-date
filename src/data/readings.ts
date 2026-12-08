@@ -42,8 +42,8 @@ export interface DemoReadingRow {
   /** Text for every screen reader, before the readers. */
   text?: string;
   readers?: DemoReader[];
-  /** Closing comment for every screen reader, after the readers. */
-  after?: string;
+  /** Closing comments for every screen reader, after the readers, one paragraph each (D-094). */
+  after?: string[];
 }
 
 const COLUMN: Record<DemoKind, string> = { test: 'Zła wersja', fixed: 'Dobra wersja' };
@@ -57,6 +57,16 @@ const pick = (readings: SourceReading[] | undefined, kind: DemoKind, where: stri
   const reading = readings.length === 1 ? readings[0] : readings.find((r) => r.label === COLUMN[kind]);
   if (!reading) throw new Error(`Reading "${where}" has no „${COLUMN[kind]}” column.`);
   return NOT_APPLICABLE.test(reading.text.trim()) ? undefined : reading.text;
+};
+
+/**
+ * This version's closing comments (D-094: several paragraphs, e.g. the browser's behaviour, then a note).
+ * One reading applies to every version; otherwise the readings with this version's label, in order.
+ */
+const pickAll = (readings: SourceReading[] | undefined, kind: DemoKind): string[] => {
+  if (!readings?.length) return [];
+  const own = readings.length === 1 ? readings : readings.filter((r) => !r.label || r.label === COLUMN[kind]);
+  return own.map((r) => r.text).filter((t) => !NOT_APPLICABLE.test(t.trim()));
 };
 
 /** Position of the first screen reader named in a reader heading (unknown names go last). */
@@ -78,7 +88,7 @@ export const readingsForVersion = (rows: SourceRow[], kind: DemoKind, linkId?: s
         return readerText ? [{ situation: r.situation, text: readerText }] : [];
       })
       .sort((a, b) => readerRank(a.situation) - readerRank(b.situation));
-    const after = pick(row.after, kind, `${where} › after`);
-    if (!text && readers.length === 0 && !after) return [];
-    return [{ situation: row.situation, text, readers: readers.length ? readers : undefined, after }];
+    const after = pickAll(row.after, kind);
+    if (!text && readers.length === 0 && after.length === 0) return [];
+    return [{ situation: row.situation, text, readers: readers.length ? readers : undefined, after: after.length ? after : undefined }];
   });

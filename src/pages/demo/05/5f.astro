@@ -1,0 +1,29 @@
+---
+/** Test 5F „Liścik do bukietu”, the only version: a test page (docs/scenarios/date-05.md, section 9). */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import DeliveryNote from '../../../components/demos/05/DeliveryNote.astro';
+import CardNoteForm from '../../../components/demos/05/CardNoteForm.astro';
+import { cardNote } from '../../../data/demos/05-delivery';
+import { steps } from '../../../data/demos/05f';
+import { demoPageData } from '../../../data/demos/demoPage';
+
+const page = await demoPageData('05', '5F', 'test');
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId="5F"
+  testTitle={page.testTitle}
+  sceneTitle={cardNote.h1}
+  context={cardNote.context}
+  kind="test"
+  steps={steps}
+  otherHref={page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description="Test 5F „Liścik do bukietu”: wersja do testu."
+>
+  <DeliveryNote />
+  <CardNoteForm />
+</DemoLayout>

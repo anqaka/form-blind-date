@@ -9,7 +9,7 @@ Statyczna strona edukacyjna zbudowana w Astro. Uczy ręcznego testowania dostęp
 - Scenariusze randek (specyfikacja do budowy): `docs/scenarios/`
 - Wytyczne źródłowe: `docs/guidelines/forms-audit.md` + `docs/guidelines/proposed-corrections.md`
 
-**Obecny etap: PACZKA B, randki 3, 4 i 9** (D-069). Paczka A (randki 1, 2, 8) zakończona i scalona z `main`; pilot z randką 6 zakończony: GO (D-052).
+**Obecny etap: PACZKA C, randki 5, 10 i 11** (D-090). Paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone i scalone z `main`; pilot z randką 6 zakończony: GO (D-052).
 Buduj tylko randki z bieżącej paczki i tylko tę, o którą prosi PO. Kolejną paczkę zaczynamy, gdy `docs/decisions.md` zmieni etap. Strona startowa i lista randek mogą pokazywać pozostałe randki jako nieklikalne „wkrótce”.
 
 ## Zawsze, przy każdym zadaniu

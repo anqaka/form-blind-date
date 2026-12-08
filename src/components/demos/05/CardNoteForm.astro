@@ -1,0 +1,49 @@
+---
+/**
+ * Date 5, test 5F „Liścik do bukietu” (docs/scenarios/date-05.md, 9.1): a green flag. The fields do not
+ * ask about the person filling in the form, so they have no autocomplete, and that is right.
+ * Plain DOM, no validation. Sending is intercepted: the status region under the button (present from
+ * page load) says „Liścik dodany. Wstążka: …”, focus stays on the button. Nothing leaves the browser.
+ */
+import { buttonClass } from '../../buttonStyle';
+import { cardNote as t } from '../../../data/demos/05-delivery';
+
+const fieldClass = 'w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+---
+
+<div data-demo-05-card class="flex flex-col gap-6">
+  <form data-form novalidate class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <label for="liscik">{t.textLabel}</label>
+      <textarea id="liscik" name="liscik" rows="3" class={`${fieldClass} py-2`}></textarea>
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="wstazka">{t.ribbonLabel}</label>
+      <select id="wstazka" name="wstazka" class={`${fieldClass} min-h-11`}>
+        {t.ribbons.map((r) => <option value={r}>{r}</option>)}
+      </select>
+    </div>
+    <p>
+      <button type="submit" class={buttonClass}>{t.button}</button>
+    </p>
+  </form>
+
+  {/* Present from page load, empty at first. Never display:none. */}
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { cardNote } from '../../../data/demos/05-delivery';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-05-card]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const ribbon = form.querySelector<HTMLSelectElement>('#wstazka')!;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      announce(status, [cardNote.sent(ribbon.value)]);
+    });
+  }
+</script>

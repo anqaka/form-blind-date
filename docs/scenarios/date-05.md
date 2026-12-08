@@ -1,7 +1,7 @@
 # Scenariusz: Randka 5, „Pamięta, co lubisz”
 
-Status: **PACZKA C, do akceptacji PO** · Odczyty: **przewidywane, do zastąpienia odczytami z testów PO (D-063)**
-Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-049, D-050, D-055, D-057, D-058, D-060, D-063, D-067, D-068, D-074 · Proponowana poprawka wytycznych: P-02 (w przeglądzie PO)
+Status: **PACZKA C (bieżąca, D-090), zaakceptowany przez PO do budowy (2026-12-07)** · Odczyty: **przewidywane, do zastąpienia odczytami z testów PO (D-063)**
+Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-049, D-050, D-055, D-057, D-058, D-060, D-063, D-067, D-068, D-074, D-078, D-090, D-092, D-094 · Poprawki wytycznych: P-18 (przyjęta, D-078), P-02 (przyjęta, D-090)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -36,7 +36,6 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-037, D-038, D-039, D-040, D
 - **Kontekst:** kwiaty po randce
 - **Obszar:** Określenie pożądanej wartości
 - **Kryterium sukcesu:** 1.3.5 Określenie pożądanej wartości (AA)
-- **Powiązane:** Randka 11 (Pani Kreator). Poprawne `autocomplete` oszczędza też ponownego wpisywania danych.
 
 ### 2.2 Scena
 
@@ -48,7 +47,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-037, D-038, D-039, D-040, D
 
 ### 2.3 A w formularzu to znaczy…
 
-Gdy formularz prosi o dane o Tobie (imię, nazwisko, adres, telefon, e-mail), każde takie pole musi mieć w kodzie **określone przeznaczenie**: atrybut `autocomplete` z właściwą wartością, np. `given-name` dla imienia czy `postal-code` dla kodu pocztowego. Dzięki temu przeglądarka i technologie wspomagające mogą same podpowiedzieć dane, a niektóre narzędzia mogą pokazać przy polu znajomą ikonę. Ważny jest też właściwy typ pola (`type="email"`, `type="tel"`): wpływa na klawiaturę na telefonie i na to, jak czytnik przedstawia pole. Wyłączanie autouzupełniania (`autocomplete="off"`) przy danych osobowych jest dopuszczalne tylko z ważnego powodu, np. przy kodach jednorazowych. Kryterium nie dotyczy pól, które nie zbierają danych o użytkowniku.
+Gdy formularz prosi o dane o Tobie (imię, nazwisko, adres, telefon, e-mail), każde takie pole musi mieć w kodzie **określone przeznaczenie**: atrybut `autocomplete` z właściwą wartością, np. `given-name` dla imienia czy `postal-code` dla kodu pocztowego. Dzięki temu przeglądarka i technologie wspomagające mogą same podpowiedzieć dane, a niektóre narzędzia mogą pokazać przy polu znajomą ikonę. Sam właściwy typ pola (`type="email"`, `type="tel"`) nie wystarczy, żeby spełnić to kryterium, ponieważ szczegółowe przeznaczenie pola określa atrybut `autocomplete`. Właściwy typ to dobry początek i też należy o nim pamiętać: wpływa na klawiaturę na telefonie i na to, jak czytnik przedstawia pole. Wyłączanie autouzupełniania (`autocomplete="off"`) przy danych osobowych jest dopuszczalne tylko z ważnego powodu, np. przy kodach jednorazowych. Kryterium nie dotyczy pól, które nie zbierają danych o użytkowniku.
 
 ### 2.4 Mikro-sceny (lista na stronie randki)
 
@@ -63,7 +62,7 @@ Nagłówek karty: „Test 5A: Nic nie pamięta” (tak samo 5B–5F). Pytanie: �
 | 5E | Prawie wszystko | Jedno pole bez `autocomplete`. | `/demo/05/5e` | `/demo/05/5e-fixed` |
 | 5F | Liścik do bukietu | Pola, których kryterium nie dotyczy. | `/demo/05/5f` | brak |
 
-🔧 Notatka dla zespołu: tytuł 5D mówi „na pokrętło”, bo pole liczbowe ma w niektórych czytnikach rolę zbliżoną do pokrętła. Jeśli po testach PO okaże się, że żaden czytnik tak tego nie nazywa, zmienić tytuł na „Telefon w polu liczbowym”. Nie myli się to z pokrętłem VoiceOvera (D-071), bo tu chodzi o samo pole.
+🔧 Notatka dla zespołu: tytuł 5D mówi „na pokrętło”, bo pole liczbowe ma w niektórych czytnikach rolę zbliżoną do pokrętła. Po testach PO (2026-12-07, D-092): NVDA mówi „pokrętło edytowalne”, tytuł zostaje. Nie myli się to z pokrętłem VoiceOvera (D-071), bo tu chodzi o samo pole.
 
 ### 2.5 Jak sprawdzić?
 
@@ -80,17 +79,17 @@ Nagłówek karty: „Test 5A: Nic nie pamięta” (tak samo 5B–5F). Pytanie: �
    5. nazwa użytkownika: `username`,
    6. hasło: `current-password` albo `new-password`,
    7. karta płatnicza: `cc-number`, `cc-exp`, `cc-csc`.
-3. **Sprawdź autouzupełnianie w przeglądarce.** Zapisz w przeglądarce fikcyjny adres z ramki „Twoja notatka”, kliknij pole i sprawdź, czy przeglądarka proponuje właściwe dane we właściwych polach.
-4. **Sprawdź typ pola:** `type="email"`, `type="tel"`, `type="password"`, `type="number"`, `type="date"` muszą pasować do przeznaczenia pola. Zły typ utrudnia autouzupełnianie i może zmylić technologie wspomagające.
+3. **Sprawdź autouzupełnianie w przeglądarce.** Zapisz w przeglądarce adres, może być fikcyjny, z ramki „Twoja notatka” na widoku testu, kliknij pole i sprawdź, czy przeglądarka proponuje właściwe dane we właściwych polach. Przeglądarka może proponować dane także w polach bez `autocomplete`, zgadując po etykietach, dlatego zawsze sprawdź atrybut w DevTools.
+4. **Sprawdź typ pola (dobra praktyka):** `type="email"`, `type="tel"`, `type="password"`, `type="number"`, `type="date"` powinny pasować do przeznaczenia pola. `type="number"` jest tylko dla liczb, którymi się liczy (ilość, wiek, kwota), a nie dla ciągów cyfr, takich jak numer telefonu, kod pocztowy czy numer karty. Zły typ utrudnia obsługę pola i może przekazać złą rolę do technologii wspomagającej, więc dotyczy kryterium 4.1.2 (Nazwa, rola, wartość).
 5. **`autocomplete="off"`:** oznacz każde pole z danymi osobowymi, w którym autouzupełnianie jest wyłączone. To dopuszczalne tylko z udokumentowanego powodu bezpieczeństwa, np. przy kodach jednorazowych.
 
 ### 2.6 Jak ocenić? (skala dla obszaru)
 
-- 🚩 **Czerwona flaga:** zły typ pola, który wpływa na obsługę pola albo wprowadza w błąd.
-- 🟡 **Żółta flaga:** brak atrybutu `autocomplete` albo nieprawidłowa wartość.
+- 🚩 **Czerwona flaga (Krytyczny):** raczej nie przyznawany, nawet zły atrybut `autocomplete` nie blokuje użytkownika, a jedynie może znacznie utrudnić wprowadzanie danych.
+- 🟡 **Żółta flaga:** brak atrybutu `autocomplete` albo nieprawidłowa wartość. Albo typ pola nie pasuje do danych i wprowadza w błąd (np. numer telefonu w polu liczbowym).
 - 💬 **Do przegadania:** wartości `autocomplete` są poprawne, ale niekompletne, np. brakuje ich w polu mniej ważnym dla użytkownika.
 
-🔧 Notatka dla zespołu: „Do przegadania” to proponowana poprawka P-02 (w wytycznych jest „– (??)”). Do potwierdzenia przez PO przed budową. Jeśli PO jej nie przyjmie, test 5E trzeba przenieść na 🟡 albo usunąć.
+🔧 Notatka dla zespołu: zmiana skali względem wytycznych. W wytycznych zły typ pola był Krytyczny. Decyzja PO z 2026-12-06: zły typ pola to dobra praktyka spoza 1.3.5, więc 💬 (Marginalny). Zapisane jako poprawka wytycznych P-18 (przyjęta, D-078). Osobno P-02 (niekompletne wartości, w wytycznych „– (??)”), przyjęta przez PO 2026-12-07 (D-090): 💬, test 5E zostaje. Czerwona flaga w tym obszarze zostaje pusta. Zmiana po testach PO (2026-12-07, D-092): typ pola, który wprowadza w błąd (telefon w polu liczbowym), to 🟡, nie 💬.
 
 ### 2.7 Ściąga
 
@@ -101,6 +100,10 @@ Nagłówek karty: „Test 5A: Nic nie pamięta” (tak samo 5B–5F). Pytanie: �
 - **Techniki:**
   - H98: atrybut `autocomplete` w HTML
   - F107 (typowy błąd): wartość `autocomplete` niezgodna z przeznaczeniem pola
+- **Typ pola telefonu (do testu 5D):**
+  - MDN, `<input type="tel">`: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/tel
+  - GOV.UK Design System, numery telefonów: https://design-system.service.gov.uk/patterns/telephone-numbers/
+  - GOV.UK, dlaczego zrezygnowano z `type="number"`: https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/
 - **Zestawy testowe:** NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android)
 
 ---
@@ -129,7 +132,7 @@ Komponent `NoteBox`: „Dane do demo, fikcyjne. Zapisz je w przeglądarce jako a
 | E-mail | ola.test@example.com |
 
 Pod tabelą, zwinięte `<details>` „Jak zapisać adres w przeglądarce?”:
-„Chrome na komputerze i Androidzie: Ustawienia → Autouzupełnianie i hasła → Adresy i inne → Dodaj. Możesz też wypełnić formularz w wersji poprawionej i zgodzić się, gdy Chrome zaproponuje zapisanie adresu. Więcej na stronie »Narzędzia«.” (link do `/tools#autouzupelnianie`)
+„Chrome na komputerze i Androidzie: Ustawienia → Autouzupełnianie i hasła → Dane kontaktowe, Adresy → Dodaj. W polu adresu wpisz „ul. Kwiatowa 12”, a numer mieszkania „3” w drugiej linii wewnątrz pola adresu. Możesz też wypełnić formularz w wersji poprawionej i zgodzić się, gdy Chrome zaproponuje zapisanie adresu. Więcej na stronie »Narzędzia«.” (link do `/tools#autouzupelnianie`)
 
 🔧 Notatka dla zespołu: na stronie `/tools` brakuje sekcji o autouzupełnianiu adresów. Dodać krótką sekcję `#autouzupelnianie` (gdzie zapisać adres w Chrome, jak go usunąć po testach). Nazwy menu do potwierdzenia przez PO.
 
@@ -189,13 +192,18 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pole „Imię” z zapisanym adresem | brak propozycji, wszystko trzeba wpisać ręcznie | przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola |
-| Odczyt pola | „Imię, pole edycji” | „Imię, pole edycji”, czasem z informacją o propozycjach |
+| Pole „Imię” z zapisanym adresem | Przeglądarka może i tak proponować zapisany adres, bo zgaduje po etykietach. To zależy od przeglądarki. Bez `autocomplete` nie ma jednak pewności, że dane trafią we właściwe pola. | Przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola. |
+| Odczyt pola | NVDA i TalkBack: „Imię, pole edycji”. VoiceOver: „Imię, edycja tekstu” | NVDA: „Imię, pole edycji, z autouzupełnieniem”. VoiceOver: „Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”. TalkBack: „Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia. |
+| Po autouzupełnieniu | – | Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić: „do potwierdzenia”. |
 
-🔧 Notatka dla zespołu: wynik DevTools (brak atrybutu / właściwe wartości) tylko tutaj, nie na stronie (D-055). Odczyty przewidywane: po testach PO zastąpić i podzielić na czytniki według D-068 (np. NVDA może mówić o autouzupełnianiu, VoiceOver i TalkBack mogą nie mówić nic).
+🔧 Notatka dla zespołu: na stronie demo wiersz „Pole „Imię” z zapisanym adresem” to jedno pole: najpierw odczyty czytników, potem informacja o przeglądarce, na końcu uwaga o danych „do potwierdzenia” (decyzja PO, D-094).
+
+🔧 Notatka dla zespołu: odczyty wersji poprawionej i uwaga o danych „do potwierdzenia” z testów PO (2026-12-07, D-092). W Chrome z NVDA przeglądarka proponowała adres także bez `autocomplete` (zgaduje po etykietach).
+
+🔧 Notatka dla zespołu: wynik DevTools (brak atrybutu / właściwe wartości) tylko tutaj, nie na stronie (D-055). Wiersze o zachowaniu przeglądarki (propozycje autouzupełniania, strzałki, spacje, klawiatura ekranowa) trafiają do „Co mówi czytnik ekranu” (decyzja PO, wyjątek od D-055 dla randki 5, D-078). Odczyty przewidywane: po testach PO zastąpić i podzielić na czytniki według D-068 (np. NVDA może mówić o autouzupełnianiu, VoiceOver i TalkBack mogą nie mówić nic).
 
 ### 4.6 Werdykt
-- 🟡 **Żółta flaga (Znaczący):** pola z danymi osobowymi nie mają atrybutu `autocomplete`, więc przeglądarka i technologie wspomagające nie wiedzą, jakich danych oczekują.
+- 🟡 **Żółta flaga (Znaczący):** pola z danymi osobowymi nie mają atrybutu `autocomplete`, więc przeglądarka nie wie, jakie dane podpowiedzieć, może zgadywać po etykietach i podpowiedzieć źle.
 
 **Komentarz Ally:** „Udaje, że widzi Cię pierwszy raz, choć adres zna na pamięć Twoja własna przeglądarka. Wypisywanie wszystkiego od nowa to nie jest romantyczne.”
 
@@ -238,7 +246,11 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po autouzupełnieniu | „Imię, pole edycji, Testowa”, „Nazwisko, pole edycji, Ola” | „Imię, pole edycji, Ola”, „Nazwisko, pole edycji, Testowa” |
+| Pole „Imię” z zapisanym adresem | Przeglądarka proponuje zapisany adres i wypełnia pola według `autocomplete`, więc przy pomylonych wartościach wpisuje dane w złe pola. | Przeglądarka proponuje zapisany adres. Po wyborze wypełniają się wszystkie pola. |
+| Odczyt pola (obie wersje) | NVDA: „Imię, pole edycji, z autouzupełnieniem”. VoiceOver: „Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”. TalkBack: „Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia. | NVDA: „Imię, pole edycji, z autouzupełnieniem”. VoiceOver: „Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”. TalkBack: „Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia. |
+| Po autouzupełnieniu | „Imię, pole edycji, Testowa”, „Nazwisko, pole edycji, Ola”. Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić: „do potwierdzenia”. | „Imię, pole edycji, Ola”, „Nazwisko, pole edycji, Testowa”. Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić: „do potwierdzenia”. |
+
+🔧 Notatka dla zespołu: na stronie demo wiersz „Pole „Imię” z zapisanym adresem” to jedno pole: najpierw odczyty czytników, potem informacja o przeglądarce, na końcu uwaga o danych „do potwierdzenia” (decyzja PO, D-094).
 
 ### 5.6 Werdykt
 - 🟡 **Żółta flaga (Znaczący):** wartości `autocomplete` nie pasują do pól, więc przeglądarka wpisuje dane w złe miejsca.
@@ -285,8 +297,11 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Pole „Imię” z zapisanym adresem | propozycji nie ma albo Chrome je pokazuje, mimo wyłączenia (zależnie od przeglądarki) | przeglądarka proponuje zapisany adres |
-| Odczyt pola | „Imię, pole edycji” | „Imię, pole edycji”, czasem z informacją o propozycjach |
+| Pole „Imię” z zapisanym adresem | Propozycji nie ma albo przeglądarka je pokazuje, mimo wyłączenia (zależnie od przeglądarki). | Przeglądarka proponuje zapisany adres. |
+| Odczyt pola | NVDA i TalkBack: „Imię, pole edycji”. VoiceOver: „Imię, edycja tekstu” | NVDA: „Imię, pole edycji, z autouzupełnieniem”. VoiceOver: „Imię, pole edycji, menu wyskakujące, edycja tekstu z menu formularzy”. TalkBack: „Imię, pole edycji”, nad klawiaturą pokazują się alternatywne opcje wypełnienia. |
+| Po autouzupełnieniu | – | Gdy pola zostaną wypełnione automatycznie, niektóre czytniki informują, że dane trzeba sprawdzić: „do potwierdzenia”. |
+
+🔧 Notatka dla zespołu: na stronie demo wiersz „Pole „Imię” z zapisanym adresem” to jedno pole: najpierw odczyty czytników, potem informacja o przeglądarce, na końcu uwaga o danych „do potwierdzenia” (decyzja PO, D-094).
 
 ### 6.6 Werdykt
 - 🟡 **Żółta flaga (Znaczący):** autouzupełnianie jest wyłączone przy danych osobowych bez uzasadnienia. Pola nie mają określonego przeznaczenia, nawet jeśli Chrome i tak coś podpowie.
@@ -300,7 +315,7 @@ Ta sama lista na obu stronach.
 
 ## 7. Test 5D: „Telefon na pokrętło”
 
-**Cel:** numer telefonu w polu liczbowym (`type="number"`).
+**Cel:** numer telefonu w polu liczbowym (`type="number"`). Dobra praktyka spoza 1.3.5: przeznaczenie pola jest poprawnie określone przez `autocomplete`, problemem jest sam typ pola.
 
 ### 7.1 Wspólne elementy
 - Kontekst (obie wersje): „Pani Dostawa potrzebuje numeru dla kuriera.”
@@ -308,20 +323,26 @@ Ta sama lista na obu stronach.
 
 ### 7.2 Zła wersja (`/demo/05/5d`)
 - **Błąd:** pole „Telefon do kuriera” ma `type="number"`.
-- Skutki, które tester ma zauważyć: strzałki w górę i w dół zmieniają numer o 1, przewijanie kółkiem myszy nad polem też go zmienia, nie da się wpisać spacji ani znaku „+”, a w niektórych przeglądarkach zero na początku znika po wysłaniu. Czytnik przedstawia pole jako liczbowe.
+- Skutki, które tester ma zauważyć:
+  - strzałka w górę i w dół zmienia numer o 1,
+  - przeglądarka po cichu odrzuca to, co nie jest liczbą, np. spacje w „600 100 200”, i nikt o tym nie informuje,
+  - zero na początku numeru może zniknąć (ważne przy numerach zagranicznych),
+  - pole ma przyciski do zwiększania i zmniejszania wartości, a czytnik przedstawia je jako pole liczbowe.
+
+🔧 Notatka dla zespołu: zachowanie spacji, „+” i kółka myszy w Chrome sprawdzić w teście PO i opisać tylko to, co się potwierdzi. Nie twierdzić, że „+” jest blokowany (Chrome go przyjmuje).
 
 ### 7.3 Dobra wersja (`/demo/05/5d-fixed`)
-- Pole „Telefon do kuriera” ma `type="tel"`.
+- Pole „Telefon do kuriera” ma `type="tel"`. Na telefonie nadal pojawia się klawiatura numeryczna (telefoniczna).
 
 ### 7.4 Kroki testera
 
 Ta sama lista na obu stronach.
 
 1. **Narzędzia:**
-   1. W DevTools sprawdź atrybut `type` pola „Telefon do kuriera”.
+   1. W DevTools sprawdź atrybuty `type` i `autocomplete` pola „Telefon do kuriera”.
 2. **Mysz:**
-   1. Wpisz „600 100 200”. Zanotuj, czy spacje się wpisują.
-   2. Najedź na pole i przewiń kółkiem myszy. Zanotuj, czy numer się zmienił.
+   1. Wpisz „600 100 200”. Zanotuj, co widać w polu.
+   2. Kliknij „Wyślij kwiaty” i sprawdź, czy numer dotarł w całości (komunikat pod przyciskiem pokazuje wysłany numer).
 3. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz numer, a potem naciśnij strzałkę w górę. Zanotuj, co stało się z numerem.
 4. **Czytnik ekranu:**
@@ -329,24 +350,30 @@ Ta sama lista na obu stronach.
    2. **VoiceOver:** to samo.
    3. **TalkBack:** stuknij dwukrotnie w pole. Zanotuj, jak TalkBack je przedstawia i jaka klawiatura ekranowa się pojawia.
 
+🔧 Notatka dla zespołu: w 5D komunikat sukcesu w obu wersjach dopisuje numer: „Kwiaty w drodze do: [imię], [miasto]. Kurier zadzwoni pod: [telefon].” (pusty numer: „Kurier zadzwoni pod: brak numeru.”). To jedyny test randki 5 z tym dopiskiem, bo bez niego nie widać, że numer się zgubił. Ten sam tekst w obu wersjach (D-006).
+
 ### 7.5 Oczekiwany wynik
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Wejście w pole | czytnik przedstawia pole jako liczbowe (np. „pole numeryczne” albo podobnie, zależnie od czytnika) | „Telefon do kuriera, pole edycji” |
-| Strzałka w górę po wpisaniu numeru | numer zwiększa się o 1, np. z 600100200 na 600100201 | nic się nie zmienia, kursor przesuwa się w tekście |
-| Klawiatura ekranowa (TalkBack) | klawiatura liczbowa, często bez spacji i „+” | klawiatura telefoniczna z „+” |
+| Wejście w pole | czytnik przedstawia pole jako liczbowe. NVDA: „pokrętło edytowalne”. VoiceOver: „element kroczący”. TalkBack: „przycisk przewijany” | „Telefon do kuriera, pole edycji” |
+| Strzałka w górę po wpisaniu numeru | numer zwiększa się o 1, np. z 600100200 na 600100201 | nic się nie zmienia, kursor zostaje w tekście |
+| Numer ze spacjami | odrzucony albo okrojony, bez żadnego komunikatu | zapisany tak, jak go wpisano |
 
-🔧 Notatka dla zespołu: nazwa roli pola liczbowego zależy od czytnika (np. „pokrętło”, „pole przewijane”, „pole numeryczne”). Po teście PO wpisać dokładne odczyty według D-068 i ewentualnie zmienić tytuł testu (2.4).
+🔧 Notatka dla zespołu: odczyty pola liczbowego z testów PO (2026-12-07, D-092). Zachowanie w Chrome (Playwright): spacje z „600 100 200” znikają bez komunikatu, po strzałce w górę „0048600100200” zmienia się w „48600100201”.
 
 ### 7.6 Werdykt
-- 🚩 **Czerwona flaga (Krytyczny):** zły typ pola zmienia jego obsługę (strzałki i kółko myszy zmieniają numer, nie da się wpisać spacji ani „+”) i wprowadza w błąd, bo czytnik przedstawia numer telefonu jako liczbę.
+- 🟡 **Żółta flaga (Znaczący):** `autocomplete` jest poprawny, ale typ pola wprowadza w błąd: pole liczbowe zmienia numer strzałkami, po cichu usuwa spacje i zera na początku, a czytnik przedstawia je jako pokrętło. Numer telefonu powinien mieć `type="tel"`.
+- Ramka **„Z życia audytora”** przy werdykcie: **„Kryterium 1.3.5 dotyczy atrybutu autocomplete, a ten jest tu poprawny, jednak jest zastosowany na złym typie pola (type="number") i dlatego dajemy żółtą flagę. Argument o klawiaturze numerycznej na telefonie nas nie przekonuje: wersja poprawiona używa type="tel" i na telefonie nadal pokazuje klawiaturę numeryczną.”**
 
-**Komentarz Ally:** „Numer telefonu to nie liczba do podkręcania. Jedno przypadkowe przewinięcie i kurier dzwoni do kogoś zupełnie innego.”
+🔧 Notatka dla zespołu: w ramce `autocomplete`, `type="number"` i `type="tel"` w znacznikach kodu. Wiersz „Klawiatura ekranowa (TalkBack)” usunięty z odczytów obu wersji (D-094).
+
+**Komentarz Ally:** „Numer telefonu to nie liczba do podkręcania. Jedno przypadkowe naciśnięcie strzałki i kurier dzwoni do kogoś zupełnie innego.”
 
 ### 7.7 Kryteria akceptacji testu
 - [ ] Zła wersja: jedyną różnicą jest `type="number"` w polu telefonu.
-- [ ] Zła wersja: strzałki i kółko myszy rzeczywiście zmieniają wartość w Chrome.
+- [ ] Obie wersje: ten sam komunikat sukcesu z numerem.
+- [ ] Opisane skutki potwierdzone w Chrome (patrz notatka w 7.2).
 
 ---
 
@@ -420,7 +447,7 @@ Ta sama lista na obu stronach.
 
 ### 9.3 Oczekiwany wynik
 - „Treść liściku, pole edycji, wielowierszowe”, „Kolor wstążki, lista rozwijana, Czerwona” (nazwy ról zależą od czytnika).
-- Przeglądarka nie proponuje danych osobowych i nie powinna.
+- Przeglądarka nie proponuje danych osobowych.
 
 ### 9.4 Werdykt
 - ✅ **Zielona flaga:** pola nie zbierają danych o użytkowniku, więc 1.3.5 ich nie dotyczy. Brak `autocomplete` nie jest tu błędem.
@@ -428,7 +455,7 @@ Ta sama lista na obu stronach.
 
 🔧 Notatka dla zespołu: w porównaniu „Porównaj z Ally” odpowiedzią Ally jest ✅ Zielona flaga. W ramce słowo `autocomplete` w znaczniku kodu.
 
-**Komentarz Ally:** „Nie wszystko trzeba pamiętać. Treść liściku zawsze warto napisać od nowa.”
+**Komentarz Ally:** „Nie wszystko trzeba pamiętać. Treść liściku zawsze warto napisać od serca.”
 
 ### 9.5 Kryteria akceptacji testu
 - [ ] Pola bez `autocomplete`, poprawnie podpisane i zgrupowane jak w bazie.
@@ -437,8 +464,8 @@ Ta sama lista na obu stronach.
 
 ## 10. Do uzupełnienia
 
-- [ ] decyzja PO o P-02 (skala „Do przegadania” i test 5E),
+- [x] decyzja PO o P-02: przyjęta, 💬 dla 5E (D-090); P-18 (zły typ pola) przyjęta, D-078,
 - [ ] odczyty z testów PO dla 5A–5F (D-063), zwłaszcza czy czytniki informują o propozycjach autouzupełniania,
-- [ ] dokładna rola pola liczbowego w 5D na każdym czytniku i ewentualna zmiana tytułu 5D,
+- [ ] dokładna rola pola liczbowego w 5D na każdym czytniku, zachowanie spacji i kółka myszy w Chrome, ewentualna zmiana tytułu 5D,
 - [ ] zachowanie Chrome przy `autocomplete="off"` (5C) i przy neutralnych nazwach pól (5A),
-- [ ] sekcja `#autouzupelnianie` na stronie „Narzędzia” (nazwy menu do potwierdzenia przez PO).
+- [ ] sekcja `#autouzupelnianie` na stronie „Narzędzia” (nazwy menu do potwierdzenia przez PO): na liście `docs/backlog.md`, decyzja PO z 2026-12-06 (D-078).

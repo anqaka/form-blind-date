@@ -1,6 +1,6 @@
 # Randka w ciemno z formularzem: opis produktu
 
-Wersja: 2026-12-03 · Status: **zaakceptowany kierunek, etap PACZKA B (randki 3, 4, 9), D-069**; paczka A (randki 1, 2, 8) zakończona; pilot (randka 6) zaakceptowany: GO (D-052)
+Wersja: 2026-12-07 · Status: **zaakceptowany kierunek, etap PACZKA C (randki 5, 10, 11), D-090**; paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone; pilot (randka 6) zaakceptowany: GO (D-052)
 Decyzje szczegółowe: `decisions.md`
 
 ---
@@ -48,7 +48,7 @@ Pod tekstem jest siatka 12 randek. Nagłówek karty nie jest linkiem; na końcu 
 | 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | zbudowana i scalona: `scenarios/date-02.md` (paczka A, pull request #2) |
 | 3 | Mówi ogólnikami | Pan Ankieta, ankieta po randce | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | zbudowana i scalona: `scenarios/date-03.md` (paczka B, pull request #4) |
 | 4 | Catfishing | Pan Profil, profil w aplikacji randkowej | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | zbudowana i scalona: `scenarios/date-04.md` (paczka B, pull request #5) |
-| 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | scenariusz do akceptacji PO: `scenarios/date-05.md` (paczka C) |
+| 5 | Pamięta, co lubisz | Pani Dostawa, kwiaty po randce | Określenie pożądanej wartości | 1.3.5 | scenariusz: `scenarios/date-05.md` (paczka C, bieżąca, zaakceptowany do budowy, D-078, D-090) |
 | **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **zbudowana: `scenarios/date-06.md` (pilot, GO)** |
 | 7 | Nie mówi, co się zmieniło | Pani Wyszukiwarka, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
 | 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | zbudowana i scalona: `scenarios/date-08.md` (paczka A, wariant B, D-065, pull request #3) |
