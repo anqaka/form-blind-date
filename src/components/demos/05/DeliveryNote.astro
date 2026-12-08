@@ -1,0 +1,16 @@
+---
+/**
+ * Date 5, „Twoja notatka” (docs/scenarios/date-05.md, 3.2): the same box in every test, with the
+ * collapsed „Jak zapisać adres w przeglądarce?” under the data. The link goes to the top of
+ * „Narzędzia” until its section #autouzupelnianie exists (D-078, docs/backlog.md).
+ */
+import NoteBox from '../../NoteBox.astro';
+import { noteIntro, noteItems, noteHow } from '../../../data/demos/05-delivery';
+---
+
+<NoteBox intro={noteIntro} items={noteItems}>
+  <details data-note-how class="mt-3">
+    <summary class="min-h-6 cursor-pointer font-semibold">{noteHow.summary}</summary>
+    <p class="mt-2">{noteHow.text} <a href={noteHow.href} class="inline-block min-h-6">{noteHow.linkText}</a>.</p>
+  </details>
+</NoteBox>

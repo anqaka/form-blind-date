@@ -1,6 +1,6 @@
 # Randka w ciemno z formularzem: opis produktu
 
-Wersja: 2026-12-03 · Status: **zaakceptowany kierunek, etap PACZKA B (randki 3, 4, 9), D-069**; paczka A (randki 1, 2, 8) zakończona; pilot (randka 6) zaakceptowany: GO (D-052)
+Wersja: 2026-12-08 · Status: **zaakceptowany kierunek, etap MVP (randki 1–9 i strony stałe), D-093**; randki 10, 11 i 12 po MVP; paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone; pilot (randka 6) zaakceptowany: GO (D-052)
 Decyzje szczegółowe: `decisions.md`
 
 ---
@@ -36,7 +36,7 @@ Narratorka całej serii. Imię to gra słów: *a11y* czyta się jak „ally”, 
 > Weź ze sobą klawiaturę, czytnik ekranu i DevTools. Zdrowy sceptycyzm też się przyda.
 
 Pod tekstem jest siatka 12 randek. Nagłówek karty nie jest linkiem; na końcu karty aktywnej randki jest link wyglądający jak przycisk, „Przejdź do randki 1” (z numerem tej karty, D-056). Pod siatką przyciski „Zacznij od pierwszej randki” i „Przejdź do bilansu randek”.
-**W pilocie:** aktywna jest tylko randka 6, pozostałe karty pokazujemy jako „Wkrótce” (bez linku).
+Karty randek jeszcze niezbudowanych nie mają linku: randka 7 do czasu zbudowania ma etykietę „Wkrótce”, a randki 10, 11 i 12, budowane po MVP, etykietę „W przygotowaniu” i zdanie „Ally ustala termin, prawdopodobnie dopiero po Nowym Roku.” (D-093). Tak samo w nawigacji „Poprzednia / Następna randka”.
 
 ---
 
@@ -48,16 +48,16 @@ Pod tekstem jest siatka 12 randek. Nagłówek karty nie jest linkiem; na końcu 
 | 2 | Nie wiem, czego ode mnie oczekujesz | Pani Rezerwacja, rezerwacja stolika na randkę | Pole posiada instrukcje | 3.3.2 | zbudowana i scalona: `scenarios/date-02.md` (paczka A, pull request #2) |
 | 3 | Mówi ogólnikami | Pan Ankieta, ankieta po randce | Etykiety i instrukcje są zrozumiałe | 3.3.2, 2.4.6 | zbudowana i scalona: `scenarios/date-03.md` (paczka B, pull request #4) |
 | 4 | Catfishing | Pan Profil, profil w aplikacji randkowej | Etykieta i instrukcje zdefiniowane programistycznie | 1.3.1, 3.3.2, 4.1.2 | zbudowana i scalona: `scenarios/date-04.md` (paczka B, pull request #5) |
-| 5 | Pamięta, co lubisz | Pani Dostawa, adres wysyłki | Określenie pożądanej wartości | 1.3.5 | scenariusz do akceptacji PO: `scenarios/date-05.md` (paczka C) |
+| 5 | Pamięta, co lubisz | Pani Dostawa, kwiaty po randce | Określenie pożądanej wartości | 1.3.5 | zbudowana i scalona: `scenarios/date-05.md` (pull request #8, D-078, D-090, D-092, D-094) |
 | **6** | **Wychodzi z restauracji w połowie zdania** | **Pan Filtr, planowanie wspólnego weekendu** | **Podczas wprowadzania danych** | **3.2.2** | **zbudowana: `scenarios/date-06.md` (pilot, GO)** |
-| 7 | Nie mówi, co się zmieniło | Pani Wyszukiwarka, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (paczka D, do akceptacji) |
+| 7 | Nie mówi, co się zmieniło | Pani Wyszukiwarka, wspólne gotowanie | Walidacja dynamiczna i powiadomienie o zmianach | 4.1.2, 4.1.3 | scenariusz: `scenarios/date-07.md` (MVP, D-093; do aktualizacji według obowiązujących zasad i akceptacji PO) |
 | 8 | Ma focha i nie mówi o co | Pan Rejestracja, zapis na kurs tańca dla par | Identyfikacja błędów | 3.3.1 | zbudowana i scalona: `scenarios/date-08.md` (paczka A, wariant B, D-065, pull request #3) |
 | 9 | Mówi, co możesz poprawić | Pani Hasło, wspólne konto w aplikacji „Kalendarz randek” | Sugestie korekty błędów | 3.3.3 | zbudowana i scalona: `scenarios/date-09.md` (paczka B, pull request #6) |
-| 10 | Oświadczyny na pierwszej randce | Pan Zamówienie, koszyk i płatność | Zapobieganie błędom prawnym i finansowym | 3.3.4 | scenariusz do akceptacji PO: `scenarios/date-10.md` (paczka C, D-076) |
-| 11 | Trzeci raz pyta, jak masz na imię | Pani Kreator, wieloetapowy wniosek | Ponowne wprowadzanie danych | 3.3.7 | scenariusz do akceptacji PO: `scenarios/date-11.md` (paczka C, D-077, P-17) |
-| 12 | Quiz z pamięci na drugiej randce | Pan Logowanie, album „Nasze zdjęcia” | Dostępne uwierzytelnianie (minimum) | 3.3.8 | scenariusz: `scenarios/date-12.md` (paczka D, do akceptacji) |
+| 10 | Oświadczyny na pierwszej randce | Pan Zamówienie, koszyk i płatność | Zapobieganie błędom prawnym i finansowym | 3.3.4 | po MVP (D-093), scenariusz do akceptacji PO: `scenarios/date-10.md` (D-076) |
+| 11 | Trzeci raz pyta, jak masz na imię | Pani Kreator, wieloetapowy wniosek | Ponowne wprowadzanie danych | 3.3.7 | po MVP (D-093), scenariusz do akceptacji PO: `scenarios/date-11.md` (D-077, P-17) |
+| 12 | Quiz z pamięci na drugiej randce | Pan Logowanie, album „Nasze zdjęcia” | Dostępne uwierzytelnianie (minimum) | 3.3.8 | po MVP (D-093), scenariusz do akceptacji PO: `scenarios/date-12.md` |
 
-**Finał:** „Ten jedyny”, czyli formularz idealny, oraz **bilans randek** (checklista wszystkich obszarów).
+**Finał:** „Ten jedyny”, czyli formularz idealny (do decyzji: w MVP czy po MVP, O-010), oraz **bilans randek** (checklista wszystkich obszarów, w MVP, D-093).
 
 ---
 
@@ -223,8 +223,8 @@ Typy scen:
 ### Funkcjonalne
 - strona startowa, lista randek, strony randek, strony dem,
 - sekcja „Twoja kolej” z werdyktami testera i porównaniem z Ally (sekcja 5),
-- (później) bilans randek: werdykty testera z wszystkich randek i checklista, z zapisem w przeglądarce (`localStorage`), przycisk „Wyczyść wszystkie moje werdykty”, wersja do druku,
-- (później) finał „Ten jedyny”,
+- bilans randek (w MVP, D-093): werdykty testera z wszystkich randek i checklista, z zapisem w przeglądarce (`localStorage`), przycisk „Wyczyść wszystkie moje werdykty”, wersja do druku,
+- finał „Ten jedyny” (do decyzji: w MVP czy po MVP, O-010),
 - stałe adresy URL oparte na numerach.
 
 ### Technologia (skrót, szczegóły w `CLAUDE.md`)

@@ -139,7 +139,7 @@ const scene = z
  * Readings (D-063, D-068). One row = one box for one situation. Inside, in this order: `readings`
  * (for every screen reader), `readers` (what differs: one line per screen reader or group, headed
  * with names only, „NVDA”, „VoiceOver i TalkBack”; the page sorts them NVDA, VoiceOver, TalkBack),
- * `after` (a closing comment for every screen reader). A label („Zła wersja”) is optional (8A stages
+ * `after` (closing comments for every screen reader, one paragraph each, D-094; with labels: this version's, in order). A label („Zła wersja”) is optional (8A stages
  * have one column). `link`: the row belongs to one stage page only (staged tests, 8A: "8a-2").
  */
 const reading = z.object({ label: text.optional(), text });

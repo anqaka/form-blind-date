@@ -5,7 +5,7 @@
  * without version labels. No „(Twoja platforma)”: the site does not know the tester's platform (D-058).
  * Under the heading, always the same line about approximate readings (D-061, D-063, CLAUDE.md,
  * "Zasady dem" 11). No „≈” in the readings. One box per situation: text for every screen reader,
- * then the screen readers that differ (names only, NVDA, VoiceOver, TalkBack), then a closing comment (D-068).
+ * then the screen readers that differ (names only, NVDA, VoiceOver, TalkBack), then closing comments (D-068, D-094).
  */
 import InlineText from './InlineText.astro';
 import type { DemoReadingRow } from '../data/readings';
@@ -50,11 +50,11 @@ const { rows } = Astro.props;
                   ))}
                 </ul>
               )}
-              {row.after && (
+              {row.after?.map((paragraph) => (
                 <p data-reading-after class="mt-2">
-                  <InlineText text={row.after} />
+                  <InlineText text={paragraph} />
                 </p>
-              )}
+              ))}
             </li>
           ))}
         </ul>

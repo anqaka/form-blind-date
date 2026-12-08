@@ -128,12 +128,11 @@ test('cheat sheet: WebAIM link in English, related 2.5.3', async ({ page }) => {
   await expect(page.locator('main')).toContainText('2.5.3 Etykieta w nazwie');
 });
 
-test('navigation: previous date 3, next date 5 „Wkrótce”; date 4 card has „Przejdź do randki 4” on / and /dates (D-056)', async ({ page }) => {
+test('navigation: previous date 3, next date 5 (a link since date 5 is built); date 4 card has „Przejdź do randki 4” on / and /dates (D-056)', async ({ page }) => {
   await page.goto('/dates/04');
   const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
   await expect(nav.getByRole('link', { name: /Poprzednia randka/ })).toHaveAttribute('href', '/dates/03');
-  await expect(nav).toContainText('Wkrótce');
-  await expect(nav.locator('a[href="/dates/05"]')).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: /Następna randka/ })).toHaveAttribute('href', '/dates/05');
   for (const path of ['/', '/dates']) {
     await page.goto(path);
     await expect(page.getByRole('link', { name: 'Przejdź do randki 4', exact: true })).toHaveAttribute('href', '/dates/04');

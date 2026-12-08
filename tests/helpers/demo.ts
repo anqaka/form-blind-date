@@ -85,7 +85,10 @@ export const readingBoxes = async (page: Page, path: string): Promise<ReadingBox
       const result: Record<string, unknown> = {};
       const situation = text(':scope > [data-reading-situation]');
       const own = text(':scope > [data-reading-text]');
-      const after = text(':scope > [data-reading-after]');
+      // Closing comments (D-094): one or more paragraphs, joined with a space.
+      const after = [...box.querySelectorAll(':scope > [data-reading-after]')]
+        .map((p) => p.textContent!.replace(/\s+/g, ' ').trim())
+        .join(' ');
       if (situation) result.situation = situation;
       if (own) result.text = own;
       if (readers.length) result.readers = readers;

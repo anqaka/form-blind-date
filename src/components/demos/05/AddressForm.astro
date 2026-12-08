@@ -1,0 +1,76 @@
+---
+/**
+ * Date 5, form „Gdzie wysłać kwiaty?” (docs/scenarios/date-05.md, 3.3), shared by tests 5A–5E, so the
+ * two versions of a test cannot drift apart. Plain DOM, no framework, no validation (3.3).
+ *
+ * The test and the version decide the one difference (05-delivery.ts): the autocomplete values
+ * (5A, 5B, 5C, 5E) or the phone field's type (5D). Labels, ids, names and everything else are the same.
+ *
+ * Sending is intercepted: the status region under the button (present from page load) says where the
+ * flowers go („Kwiaty w drodze do: …”); 5D adds the phone number, so a lost number shows. Focus stays
+ * on the button. Nothing leaves the browser.
+ */
+import { buttonClass } from '../../buttonStyle';
+import { addressFields, addressTests, addressTexts as t, type AddressTestId, type Version } from '../../../data/demos/05-delivery';
+
+interface Props {
+  test: AddressTestId;
+  version: Version;
+}
+
+const { test, version } = Astro.props;
+const config = addressTests[test];
+const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+const typeOf = (key: string, type: string) => (key === 'telefon' && config.phoneType ? config.phoneType(version) : type);
+---
+
+<div data-demo-05-address data-say-phone={config.sayPhone ? '' : undefined} class="flex flex-col gap-6">
+  <form data-form novalidate autocomplete={config.formOff?.(version) ? 'off' : undefined} class="flex flex-col gap-4">
+    {
+      addressFields.map((f) => (
+        <div class="flex flex-col gap-1">
+          <label for={f.name}>{f.label}</label>
+          <input
+            id={f.name}
+            name={f.name}
+            type={typeOf(f.key, f.type)}
+            autocomplete={config.autocomplete(f, version)}
+            data-key={f.key}
+            class={inputClass}
+          />
+        </div>
+      ))
+    }
+    <p>
+      <button type="submit" class={buttonClass}>{t.button}</button>
+    </p>
+  </form>
+
+  {/* Present from page load, empty at first. Never display:none. */}
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
+</div>
+
+<script>
+  import { addressTexts } from '../../../data/demos/05-delivery';
+  import { announce } from '../../../scripts/announce';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-05-address]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const value = (key: string) => form.querySelector<HTMLInputElement>(`[data-key="${key}"]`)!.value.trim();
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = value('imie');
+      const city = value('miasto');
+      const parts = [name && city ? addressTexts.sent(name, city) : addressTexts.sentEmpty];
+      if (root.dataset.sayPhone !== undefined) {
+        // 5D: an input of type="number" gives '' for „600 100 200”, so the number is lost.
+        const phone = value('telefon');
+        parts.push(phone ? addressTexts.phone(phone) : addressTexts.phoneEmpty);
+      }
+      announce(status, [parts.join(' ')]);
+    });
+  }
+</script>

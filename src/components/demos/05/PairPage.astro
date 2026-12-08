@@ -1,0 +1,41 @@
+---
+/**
+ * A demo page of tests 5A–5E (docs/scenarios/date-05.md, sections 4–8): „Twoja notatka” and the address
+ * form; the version decides the one difference (05-delivery.ts).
+ */
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import AddressForm from './AddressForm.astro';
+import DeliveryNote from './DeliveryNote.astro';
+import type { TestStep } from '../../TestSteps.astro';
+import { addressTests, addressTexts, type AddressTestId } from '../../../data/demos/05-delivery';
+import { demoPageData } from '../../../data/demos/demoPage';
+import type { DemoKind } from '../../../data/scenes';
+
+interface Props {
+  sceneId: AddressTestId;
+  kind: DemoKind;
+  steps: TestStep[];
+}
+
+const { sceneId, kind, steps } = Astro.props;
+const page = await demoPageData('05', sceneId, kind);
+const versionText = kind === 'test' ? 'wersja do testu' : 'wersja poprawiona';
+---
+
+<DemoLayout
+  date={page.date}
+  sceneId={sceneId}
+  testTitle={page.testTitle}
+  sceneTitle={addressTexts.h1}
+  context={addressTests[sceneId].context}
+  kind={kind}
+  steps={steps}
+  otherHref={kind === 'fixed' ? page.testHref : page.fixedHref}
+  rateHref={page.rateHref}
+  candidateLabel={page.candidateLabel}
+  readings={page.readings}
+  description={`Test ${sceneId} „${page.testTitle}”: ${versionText}.`}
+>
+  <DeliveryNote />
+  <AddressForm test={sceneId} version={kind} />
+</DemoLayout>
