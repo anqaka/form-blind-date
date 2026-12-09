@@ -39,12 +39,19 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem do pola i wpisz pierwszą cyfrę. Zanotuj, czy wymagania są nadal widoczne.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.',
-      '**{en:VoiceOver}:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.',
-      '**{en:TalkBack}:** przesuń palcem do pustego pola i posłuchaj. Stuknij dwukrotnie, wpisz cyfrę na klawiaturze ekranowej, zamknij ją i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.',
+      'Przejdź Tabem do pustego pola i posłuchaj.',
+      'Wpisz cyfrę, wyjdź z pola i wróć do niego. Zanotuj, czy wymagania słychać w obu przypadkach.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do pustego pola i posłuchaj.',
+      'Wpisz cyfrę, zamknij klawiaturę ekranową i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.',
     ],
   },
 ];

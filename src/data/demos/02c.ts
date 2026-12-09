@@ -50,12 +50,17 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem do pola i zanotuj, czy zasada jest odczytywana razem z nim.',
-      '**{en:VoiceOver}:** przejdź Tabem do pola i zanotuj, czy zasada jest odczytywana razem z nim.',
-      '**{en:TalkBack}:** przesuń palcem do pola i zanotuj, czy zasada jest odczytywana razem z nim.',
+      'Przejdź Tabem do pola. Zanotuj, czy zasada jest odczytywana razem z nim.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do pola. Zanotuj, czy zasada jest odczytywana razem z nim.',
     ],
   },
 ];
