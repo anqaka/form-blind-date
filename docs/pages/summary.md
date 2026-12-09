@@ -4,7 +4,7 @@ Status: **zaakceptowane przez PO (2026-12-10)**, zbudowane · Treść na stronę
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” nie trafiają na stronę.
 
-🔧 Notatka dla zespołu: decyzje D-107 (bilans), D-108 (bez Vue), D-109 („Rozmowa ze swatką”). Bilans obejmuje randki 1–9 (D-093). Kolejność na stronie: `h1`, wstęp, „Rozmowa ze swatką”, „Twoje werdykty”, „Checklista do audytu”.
+🔧 Notatka dla zespołu: decyzje D-107 (bilans), D-108 (bez Vue), D-109 („Co na to swatka Ally?”, dawniej „Rozmowa ze swatką”). Bilans obejmuje randki 1–9 (D-093). Kolejność na stronie: `h1`, wstęp, „Co na to swatka Ally?”, „Twoje werdykty”, „Checklista do audytu”.
 
 ---
 
@@ -20,7 +20,9 @@ Bilans obejmuje randki 1–9. Randki 10, 11 i 12 są w przygotowaniu: Ally ustal
 
 ---
 
-## Rozmowa ze swatką
+## Co na to swatka Ally?
+
+🔧 Notatka dla zespołu: zmiana nazwy (PO, 2026-12-10): wcześniej „Rozmowa ze swatką”. Ally mówi sama, to nie rozmowa. Identyfikator nagłówka `ally-says-heading`.
 
 🔧 Notatka dla zespołu: zasady w D-109. Kwestie to zwykłe akapity, każdy zaczyna się od pogrubionego „Ally:”. Teksty w `src/data/summaryTexts.ts`. Sekcja ukryta na wydruku. Bez ogłaszania zmian (nie jest regionem na żywo).
 
@@ -75,7 +77,7 @@ Odmiana: 1 → „Został Ci jeszcze 1 test.”; 2–4, 22–24, 32–34, 42–4
 
 > **Ally:** Mam jeszcze trzech kandydatów. Ustalam terminy, pewnie po Nowym Roku. A potem? Kto wie, może poznasz tego jedynego.
 
-**Pod rozmową, gdy są różnice:** link „Zobacz różnice w werdyktach” (do sekcji „Twoje werdykty”, `#twoje-werdykty`).
+**Pod kwestiami Ally, gdy są różnice:** link „Zobacz różnice w werdyktach” (do sekcji „Twoje werdykty”, `#twoje-werdykty`).
 
 ### Kolejność kwestii
 
@@ -155,13 +157,11 @@ Przyciski: „Wyczyść wszystko”, „Anuluj”.
 
 - **Strona startowa**, pod siatką randek: linki wyglądające jak przyciski „Zacznij od pierwszej randki” i „Przejdź do bilansu randek”.
 - **Nagłówek strony**, nawigacja „Główna”: „Start”, „Randki”, „Bilans randek”.
-- **„Twoja kolej” na stronie każdej randki**, na końcu sekcji, po „Wyczyść moje werdykty z tej randki”: link „Zobacz bilans randek”.
-- **Randka 9, nawigacja „Poprzednia i następna randka”:** zamiast „Następna randka” (randka 10 jest w przygotowaniu) etykieta „Na koniec” i link „Bilans randek →”.
-
-🔧 Notatka dla zespołu: gdy randka 10 będzie gotowa, link „Na koniec” przechodzi na ostatnią zbudowaną randkę.
+- **Strona każdej randki, nawigacja „Poprzednia i następna randka” na dole:** pod kartami poprzedniej i następnej randki zwykłe linki „Wszystkie randki” i „Bilans randek”, na każdej randce w tym samym miejscu (PO, 2026-12-10). Na randce 9 karta następnej randki pokazuje randkę 10 „W przygotowaniu” (D-093), więc link do bilansu jest tylko jeden. Na wydruku nawigacja jest ukryta.
+- „Twoja kolej” nie ma linku do bilansu: „Wyczyść moje werdykty z tej randki” zostaje pod kartami testów.
 
 ---
 
 ## Wydruk
 
-🔧 Notatka dla zespołu: zaakceptowane przez PO (2026-12-10): na wydruku tylko `h1`, wstęp i „Checklista do audytu”. „Rozmowa ze swatką”, „Twoje werdykty”, przyciski, okna i komunikaty są ukryte. Zaznaczone punkty drukują się jako zaznaczone, puste jako puste kwadraty. Dlaczego bez tabel werdyktów: wydruk służy do audytu (odhaczanie długopisem), a werdykty to Twoja nauka na demach, nie część audytu; tabele zajęłyby kilka stron.
+🔧 Notatka dla zespołu: zaakceptowane przez PO (2026-12-10): na wydruku tylko `h1`, wstęp i „Checklista do audytu”. „Co na to swatka Ally?”, „Twoje werdykty”, przyciski, okna i komunikaty są ukryte. Zaznaczone punkty drukują się jako zaznaczone, puste jako puste kwadraty. Dlaczego bez tabel werdyktów: wydruk służy do audytu (odhaczanie długopisem), a werdykty to Twoja nauka na demach, nie część audytu; tabele zajęłyby kilka stron.

@@ -79,7 +79,7 @@ src/
   data/demos/                    # teksty i dane dem (06a.ts…), demoPage.ts
   scripts/testerStore.ts         # werdykty testera w localStorage (bez platformy, D-058)
   scripts/checklistStore.ts      # zaznaczenia checklisty bilansu (stałe id kroków, D-107)
-  data/summaryTexts.ts           # teksty bilansu i „Rozmowa ze swatką” (progi, D-109)
+  data/summaryTexts.ts           # teksty bilansu i „Co na to swatka Ally?” (progi, D-109)
   pages/
     index.astro
     dates/index.astro
