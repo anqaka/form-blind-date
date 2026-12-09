@@ -1,7 +1,7 @@
 # Scenariusz: Randka 7, „Nie mówi, co się zmieniło”
 
 Status: **MVP (D-093), zaktualizowany do obowiązujących zasad i zaakceptowany przez PO do budowy (2026-12-09, D-095)** · Odczyty: **niezweryfikowane**, ułożone według odczytów z testów PO w randkach 1, 4, 8 i 9 (D-063, D-068)
-Decyzje: D-011, D-051, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-063, D-065, D-066, D-067, D-068, D-082, D-084–D-087, D-089, D-091, D-093, D-095 · Poprawka wytycznych: P-01 (objęta decyzją D-013)
+Decyzje: D-011, D-051, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-063, D-065, D-066, D-067, D-068, D-082, D-084–D-087, D-089, D-091, D-093, D-095, D-096 · Poprawka wytycznych: P-01 (objęta decyzją D-013)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
 >
@@ -57,7 +57,7 @@ Decyzje: D-011, D-051, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D
 
 ### 2.3 A w formularzu to znaczy…
 
-Gdy formularz coś zmienia na stronie (pokazuje wyniki wyszukiwania, dodaje pole, wyświetla błąd albo potwierdzenie), użytkownik czytnika ekranu musi się o tym dowiedzieć. Jeśli fokus zostaje na miejscu, informację przekazuje komunikat o stanie (4.1.3): spokojnie, raz i we właściwym momencie. Jeśli zmiana jest na tyle ważna, że przenosimy fokus, musi trafić we właściwe miejsce. Zmiana stanu samej kontrolki, np. „pole nieprawidłowe”, musi być zapisana w kodzie (4.1.2). Za mało komunikatów to cisza, za dużo to hałas, a jedno i drugie przeszkadza.
+Gdy formularz coś zmienia na stronie (pokazuje wyniki wyszukiwania, dodaje pole, wyświetla błąd albo potwierdzenie), użytkownik musi się o tym dowiedzieć, także jeśli korzysta z czytnika ekranu. Jeśli fokus zostaje na miejscu, informację przekazuje komunikat o stanie (4.1.3): spokojnie, raz i we właściwym momencie. Jeśli zmiana jest na tyle ważna, że przenosimy fokus, musi trafić we właściwe miejsce. Zmiana stanu samej kontrolki, np. „pole nieprawidłowe”, musi być zapisana w kodzie (4.1.2). Za mało komunikatów to cisza, za dużo to hałas, a jedno i drugie przeszkadza.
 
 ### 2.4 Mikro-sceny (lista na stronie randki)
 
@@ -65,7 +65,7 @@ Nagłówek karty: „Test 7A: Co ugotujemy?” (tak samo 7B–7E). Pytanie: „T
 
 | Test | Tytuł | Jedno zdanie | „Wersja do testu” (pod opisem) | „Wersja poprawiona” (na końcu karty, pod „Werdykt swatki Ally”) |
 |---|---|---|---|---|
-| 7A | Co ugotujemy? | Wyszukiwanie przepisu w czterech etapach przemiany Pani Wyszukiwarki. | „Wersja do testu: Etap 1, Milczy” `/demo/07/7a-1` · „Wersja do testu: Etap 2, Megafon” `/demo/07/7a-2` · „Wersja do testu: Etap 3, Roztargniona” `/demo/07/7a-3` | `/demo/07/7a-fixed` (etap 4) |
+| 7A | Co ugotujemy? | Wyszukiwanie przepisu w trzech etapach przemiany Pani Wyszukiwarki, a w wersji poprawionej czwarty, udany. | „Wersja do testu: Etap 1, Milczy” `/demo/07/7a-1` · „Wersja do testu: Etap 2, Megafon” `/demo/07/7a-2` · „Wersja do testu: Etap 3, Roztargniona” `/demo/07/7a-3` | `/demo/07/7a-fixed` (etap 4) |
 | 7B | Masz jakieś alergie? | Pole, które pojawia się po wyborze opcji. | `/demo/07/7b` | `/demo/07/7b-fixed` |
 | 7C | Gdzie wysłać listę zakupów? | Komunikat o błędzie: cichy, natrętny i w sam raz. | „Wersja do testu: Etap 1, Milczy” `/demo/07/7c-1` · „Wersja do testu: Etap 2, Megafon” `/demo/07/7c-2` | `/demo/07/7c-fixed` (etap 3) |
 | 7D | Umówmy się | Podsumowanie błędów po wysłaniu formularza. | `/demo/07/7d` | `/demo/07/7d-fixed` |
@@ -86,7 +86,7 @@ Na podstawie wytycznych, sekcja „Walidacja dynamiczna i powiadomienie o zmiana
    1. Wybierz opcję, która pokazuje dodatkowe pola. Pojawienie się nowych pól musi zostać ogłoszone.
    2. Opuść pole, żeby uruchomić walidację. Komunikat o błędzie musi zostać odczytany.
    3. Wpisz tekst w pole wyszukiwania na żywo. Liczba wyników musi zostać ogłoszona, ale nie przy każdej literze.
-3. **Regiony komunikatów:** w DevTools sprawdź kontenery zmieniającej się treści. Powinny mieć `role="status"` lub `aria-live="polite"`, a `role="alert"` tylko przy pilnych sprawach. **Region musi istnieć na stronie, zanim pojawi się w nim treść.**
+3. **Regiony komunikatów:** w DevTools sprawdź kontenery zmieniającej się treści. Powinny mieć `role="status"` lub `aria-live="polite"`, a `role="alert"` tylko przy pilnych sprawach. **Region musi istnieć na stronie, zanim pojawi się w nim treść** (najlepiej kiedy jest od momentu załadowania strony).
 4. **Zarządzanie fokusem:** gdy pojawia się nowa, istotna sekcja, fokus przechodzi do niej albo jej pojawienie się jest ogłaszane.
 5. **Podsumowanie błędów:** jeśli po wysłaniu formularza z błędami pojawia się podsumowanie z linkami do pól z błędami, fokus trafia na podsumowanie, a każdy błąd jest powiązany z polem (`aria-describedby`).
 6. **Sukces:** po wysłaniu poprawnego formularza potwierdzenie jest ogłaszane (`role="status"`) albo fokus trafia na komunikat.
@@ -104,11 +104,11 @@ Ramka „Z życia audytora” pod krokami (D-091, teksty zaakceptowane przez PO 
 
 ### 2.6 Werdykt Ally (ogólny, dla obszaru)
 
-- 🚩 **Czerwona flaga:** zmiany treści wywołane przez formularz nie docierają do technologii wspomagających albo fokus jest przenoszony nieprawidłowo. Komunikaty walidacji nie są odczytywane albo są odczytywane tak, że walidacja jest niezrozumiała.
+- 🚩 **Czerwona flaga:** zmiany treści wywołane przez formularz nie docierają do technologii wspomagających albo fokus jest przenoszony nieprawidłowo, użytkownik nie wie, co się dzieje i jak poprawnie przejść przez cały proces. Komunikaty walidacji nie są odczytywane albo są odczytywane tak, że walidacja jest niezrozumiała.
 - 🟡 **Żółta flaga:** komunikaty są odczytywane zbyt często albo w niewłaściwy sposób. Walidacja dociera tylko częściowo albo fokus w trakcie walidacji nie jest dobrze obsłużony.
 - 💬 **Do przegadania:** są drobne problemy z komunikatami potwierdzającymi, ale całość jest jasna i dostępna.
 
-**Reguła raportu (D-023):** gdy krytyczność zależy od platformy, w raporcie zgłaszamy najwyższą i podajemy platformę.
+🔧 Notatka dla zespołu: zdanie „Reguła raportu” usunięte ze strony (decyzja PO 2026-12-09, D-096).
 
 ### 2.7 Ramka „Z życia audytora” (przy etapie 2 testu 7A)
 
@@ -140,7 +140,7 @@ Jak w randce 6 (`docs/scenarios/date-06.md`, 3.1), z numerem 7:
 - zwinięte „Co sprawdzić” (ta sama lista na wszystkich wersjach i etapach testu, D-044) i „Co mówi czytnik ekranu” z odczytem tylko tej wersji lub etapu (D-036),
 - na dole, tylko na wersji do testu, najpierw „Wróć do randki i oceń kandydatkę” (D-042, D-060), pod nim „Zobacz wersję poprawioną” / „Zobacz wersję do testu” (D-040).
 
-**7E (dwie wersje poprawione):** na dole wersji do testu dwa linki: „Zobacz wersję poprawioną: fokus” i „Zobacz wersję poprawioną: komunikat”. Obie wersje poprawione mają „Zobacz wersję do testu” (do `/demo/07/7e`).
+**7E (dwie wersje poprawione):** na dole wersji do testu dwa linki: „Zobacz wersję poprawioną: fokus” i „Zobacz wersję poprawioną: komunikat”. Obie wersje poprawione mają „Zobacz wersję do testu” (do `/demo/07/7e`), a pod nim link do drugiej wersji poprawionej: „Zobacz wersję poprawioną: komunikat” albo „Zobacz wersję poprawioną: fokus” (D-096).
 
 ### 3.2 Strony etapów (7A, 7C, D-050)
 - **Tytuł strony:** „Test 7A: Co ugotujemy? · Wersja do testu: Etap 2, Megafon · Randka w ciemno z formularzem”. Końcowy, dobry etap: „Test 7A: Co ugotujemy? · Wersja poprawiona · Randka w ciemno z formularzem”.
@@ -200,7 +200,7 @@ Pierogi ruskie · Placki ziemniaczane · Bigos domowy · Żurek na zakwasie · G
 ### 5.1 Wspólne elementy (wszystkie etapy)
 - Nagłówek `h1`: „Co ugotujemy?”
 - Kontekst etapu (pod `h1`), patrz tabela 5.2.
-- Pole wyszukiwania: etykieta **„Szukaj przepisu”**, `type="search"`.
+- Pole wyszukiwania: etykieta **„Szukaj przepisu”**, `type="search"`. Pod etykietą instrukcja powiązana przez `aria-describedby`: **„Lista dostępnych przepisów wyświetla się poniżej pola.”** (D-096).
 - Pod polem lista `ul` z przepisami z tabeli 4.1, filtrowana na żywo przy każdej zmianie wartości pola (porównanie bez względu na wielkość liter, z polskimi znakami).
 - Przy pustym polu widać wszystkie 30 przepisów.
 
@@ -211,7 +211,7 @@ Pierogi ruskie · Placki ziemniaczane · Bigos domowy · Żurek na zakwasie · G
 | Etap | URL | Kontekst | Zachowanie komunikatu | Werdykt |
 |---|---|---|---|---|
 | 1. Milczy | `/demo/07/7a-1` | „Pani Wyszukiwarka szuka w milczeniu.” | **brak** regionu komunikatów. Lista się zmienia, czytnik nie dostaje żadnej informacji | 🚩 Czerwona flaga |
-| 2. Megafon | `/demo/07/7a-2` | „Po prośbie, żeby mówiła, co się dzieje.” | region `aria-live="assertive"` z `aria-atomic="true"`, obecny od początku. Treść aktualizowana **przy każdym** zdarzeniu `input`, bez przerwy w pisaniu: „N przepisów” | 🟡 Żółta flaga |
+| 2. Megafon | `/demo/07/7a-2` | „Po prośbie, żeby mówiła, co się dzieje.” | region `aria-live="assertive"` z `aria-atomic="true"`, obecny od początku, obejmuje liczbę wyników i **całą listę przepisów** (D-096: częsty błąd, czytnik czyta wszystko). Treść aktualizowana **przy każdym** zdarzeniu `input`, bez przerwy w pisaniu: „N przepisów” i lista | 🟡 Żółta flaga |
 | 3. Roztargniona | `/demo/07/7a-3` | „Po prośbie, żeby się uspokoiła.” | element z `role="status"` i `aria-atomic="true"` **tworzony i wstawiany do strony dopiero przy pierwszej zmianie** (wcześniej go nie ma), a kolejne aktualizacje podmieniają go na nowy element. Komunikat po przerwie w pisaniu, jak w etapie 4 | 🟡 Żółta flaga |
 | 4. Idealnie | `/demo/07/7a-fixed` | „Za czwartym razem: czeka, aż skończysz.” | region `role="status"` z `aria-atomic="true"`, **obecny od załadowania strony**, pusty. Komunikat **po przerwie w pisaniu** (około 1 sekundy po ostatnim znaku, `typingPause.ts`, D-087) | ✅ Zielona flaga |
 
@@ -224,15 +224,17 @@ Pierogi ruskie · Placki ziemniaczane · Bigos domowy · Żurek na zakwasie · G
 
 ### 5.4 Kroki testera
 
-Ta sama lista na wszystkich czterech etapach.
+Ta sama lista na wszystkich czterech etapach (D-044, także w etapie 1).
 
-1. **Mysz:**
+1. **Narzędzia:**
+   1. W {en:DevTools} (panel {en:Elements}) znajdź element, w którym pojawia się komunikat o wynikach. Sprawdź, czy jest na stronie od załadowania, czy pojawia się dopiero po wpisaniu tekstu, i czy ma `role="status"`, `role="alert"` albo `aria-live`.
+2. **Mysz:**
    1. Kliknij pole „Szukaj przepisu” i wpisz „pomidor”. Zanotuj, co zmienia się na stronie.
    2. Wymaż wpis i wpisz „xyz”.
-2. **Klawiatura (bez czytnika ekranu):**
+3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola „Szukaj przepisu” i wpisz powoli „pomidor”.
    2. Wymaż i wpisz „xyz”. Zanotuj, czy fokus cały czas zostaje w polu.
-3. **Czytnik ekranu:**
+4. **Czytnik ekranu:**
    1. **NVDA:** przejdź Tabem do pola i wpisz powoli „pomidor”. Zanotuj, co słychać i kiedy. Wymaż i wpisz „xyz”.
    2. **VoiceOver:** przejdź Tabem do pola i wpisz powoli „pomidor”. Zanotuj, co słychać i kiedy. Wymaż i wpisz „xyz”.
    3. **TalkBack:** stuknij dwukrotnie w pole, wpisuj „pomidor” na klawiaturze ekranowej i nie zamykaj jej. Zanotuj, czy komunikaty nie zagłuszają echa klawiatury.
@@ -245,7 +247,7 @@ Każda strona etapu pokazuje tylko swoje pola. Wszystkie czytniki mówią to sam
 | Etap | Sytuacja | Co słychać |
 |---|---|---|
 | 1. Milczy | Wpisywanie „pomidor” | Tylko echo wpisywanych liter. Lista się zmienia, ale nic nie jest ogłaszane. |
-| 2. Megafon | Wpisywanie „pomidor” | „p… 11 przepisów… o… 4 przepisy… m… 4 przepisy…” i tak przy każdej literze. Komunikaty przerywają echo liter. |
+| 2. Megafon | Wpisywanie „pomidor” | „p… 11 przepisów, Zupa pomidorowa… (i dalej wszystkie dostępne przepisy z listy). o… 4 przepisy, Zupa pomidorowa… (i dalej wszystkie dostępne przepisy z listy). m… 4 przepisy, Zupa pomidorowa… (i dalej wszystkie dostępne przepisy z listy).” i tak przy każdej literze. Komunikaty przerywają echo liter. (PO, D-096, do potwierdzenia w testach) |
 | 2. Megafon | Wpisanie „xyz” | „x… 0 przepisów… y… 0 przepisów… z… 0 przepisów” |
 | 3. Roztargniona | Wpisywanie „pomidor” | Niestabilnie: część czytników odczyta pierwszy komunikat, część nie. Kolejne komunikaty też mogą przepaść. |
 | 4. Idealnie | Wpisywanie „pomidor” | Echo liter, a po przerwie w pisaniu: „Znaleźliśmy 4 przepisy”. |
@@ -285,10 +287,11 @@ Każda strona etapu pokazuje tylko swoje pola. Wszystkie czytniki mówią to sam
 - Kontekst: „Zanim ugotujecie coś razem, Pani Wyszukiwarka pyta o alergie.”
 - Formularz z `novalidate` (wysyłka przechwytywana w JS):
   - `fieldset` z `legend` **„Masz jakieś alergie pokarmowe?”**, opcje radio: **Nie** (domyślnie zaznaczona), **Tak**,
-  - opcja „Tak” ma opis powiązany przez `aria-describedby`: **„Zapytamy, na co.”** (w obu wersjach, decyzja PO 2026-12-09),
+  - opcja „Tak” ma opis powiązany przez `aria-describedby`: **„Zapytam: na co?”** (w obu wersjach, decyzje PO 2026-12-09, D-095, D-096),
   - pole warunkowe (widoczne tylko po wyborze „Tak”): etykieta **„Na co masz alergię?”**, pole tekstowe, `aria-required="true"`,
   - przycisk **„Gotujemy!”**.
 - Wybór „Nie” po „Tak” usuwa pole warunkowe.
+- Region komunikatu o błędzie stoi pod polem, ale **poza ukrytą częścią** (ukryte są tylko etykieta i pole), więc istnieje od załadowania strony i nigdy nie ma `display:none` (D-096: w testach PO komunikat wewnątrz ukrytego kontenera nie był ogłaszany).
 - Po wysłaniu (obie wersje identycznie, formularz z jednym sprawdzanym polem, wzór z randki 2, D-066): jeśli „Tak” i puste pole, pod polem komunikat **„Napisz, na co masz alergię.”** w regionie na żywo powiązanym z polem przez `aria-describedby`, pole dostaje `aria-invalid="true"`, fokus zostaje na przycisku. Gdy pole przestaje być puste, komunikat i `aria-invalid` znikają. W przeciwnym razie region statusu pod przyciskiem (obecny od początku) pokazuje: „Zapisane. Gotujemy bez: [wpis]” albo „Zapisane. Gotujemy bez ograniczeń.” Fokus zostaje na przycisku.
 
 🔧 Notatka dla zespołu: wcześniej walidacja przeglądarki (`required`, dymek). Zamieniona na wzór komunikatów z całej strony (D-066, D-089), decyzja PO 2026-12-09.
@@ -324,7 +327,7 @@ Ta sama lista na obu stronach.
 
 | Sytuacja | Zła wersja | Dobra wersja |
 |---|---|---|
-| **Wybór „Tak”** | „Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytamy, na co.” Nic więcej nie jest ogłaszane. Nie wiadomo, że pojawiło się nowe pole. | „Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytamy, na co.”, potem komunikat: „Dodano pole: Na co masz alergię?” |
+| **Wybór „Tak”** | „Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytam: na co?” Nic więcej nie jest ogłaszane. Nie wiadomo, że pojawiło się nowe pole. | „Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytam: na co?”, potem komunikat: „Dodano pole: Na co masz alergię?” |
 | **Następny element po „Tak”** (Tab albo przesunięcie palcem w prawo) | „Gotujemy!, przycisk”. Pole o alergii jest dopiero za przyciskiem. | |
 | NVDA | | „Na co masz alergię?, pole edycji, wymagane” |
 | VoiceOver | | „Na co masz alergię?, wymagane, edycja tekstu” |
@@ -337,12 +340,12 @@ Ta sama lista na obu stronach.
 
 **Komentarz Ally:** „O orzechy w deserze pyta się przed gotowaniem. Tu pytanie było, tylko schowane za drzwiami.”
 
-🔧 Notatka dla zespołu (decyzje PO 2026-12-09, D-095): opis „Zapytamy, na co.” przy „Tak” w obu wersjach (wcześniej tylko w dobrej, czyli drugi błąd), więc wersje różnią się tylko miejscem pola w kodzie i komunikatem o jego pojawieniu się. Puste pole po „Gotujemy!”: komunikat „Napisz, na co masz alergię.” według wzoru z całej strony (6.1).
+🔧 Notatka dla zespołu (decyzje PO 2026-12-09, D-095): opis „Zapytam: na co?” przy „Tak” w obu wersjach (wcześniej tylko w dobrej, czyli drugi błąd), więc wersje różnią się tylko miejscem pola w kodzie i komunikatem o jego pojawieniu się. Puste pole po „Gotujemy!”: komunikat „Napisz, na co masz alergię.” według wzoru z całej strony (6.1).
 
 ### 6.7 Kryteria akceptacji testu
 - [ ] W złej wersji pole jest za przyciskiem w DOM, a wizualnie pod pytaniem.
 - [ ] Dobra wersja ogłasza dodanie i usunięcie pola bez ruszania fokusa.
-- [ ] Poza tym obie wersje są identyczne (także opis „Zapytamy, na co.” i komunikat o pustym polu).
+- [ ] Poza tym obie wersje są identyczne (także opis „Zapytam: na co?” i komunikat o pustym polu).
 
 ---
 
@@ -358,7 +361,7 @@ Ta sama lista na obu stronach.
   - **„Twój telefon (gdybym się spóźniła)”**: `type="tel"`, `autocomplete="tel"`, bez walidacji,
   - przycisk **„Wyślij mi listę”**.
 - Nad formularzem zdanie: **„E-mail jest obowiązkowy, telefon nie.”** (decyzja PO 2026-12-09).
-- Reguła poprawności e-maila: zawiera znak „@”. Tekst błędu: **„Adres musi zawierać znak @, np. ola@example.com”**. Puste pole po „Wyślij mi listę”: **„Podaj adres e-mail.”** (decyzja PO 2026-12-09), pokazywane w każdym etapie jego sposobem. Przed tekstem błędu ikona i ukryte „Błąd:” (D-065).
+- Reguła poprawności e-maila: zawiera znak „@”. Tekst błędu: **„Adres e-mail musi zawierać znak @, np. ola@example.com”**. Puste pole po „Wyślij mi listę”: **„Podaj adres e-mail.”** (decyzja PO 2026-12-09), pokazywane w każdym etapie jego sposobem. Przed tekstem błędu ikona i ukryte „Błąd:” (D-065).
 - Puste pole po wyjściu z niego nie dostaje błędu (D-066).
 - Po poprawieniu (gdy wartość staje się poprawna) błąd znika od razu we wszystkich etapach.
 - „Wyślij mi listę” z poprawnym e-mailem: region statusu pod przyciskiem „Lista zakupów poleci na: [e-mail]”. W każdym etapie identycznie, to nie jest przedmiot testu. Fokus zostaje na przycisku.
@@ -400,13 +403,13 @@ Każda strona etapu pokazuje tylko swoje pola.
 | 1. Milczy | VoiceOver | „ola, Twój e-mail (wyślę listę zakupów), wymagane, e-mail” |
 | 1. Milczy | TalkBack | „Wymagany, Twój e-mail (wyślę listę zakupów), pole edycji, ola” |
 | 1. Milczy | (na końcu, dla wszystkich czytników) | Nic nie wskazuje na błąd, choć widać go na ekranie. |
-| 2. Megafon | Wpisywanie „ola” | Już po „o”: „Błąd: Adres musi zawierać znak @, na przykład ola@example.com” i tak przy każdej literze. Komunikat przerywa echo liter. |
+| 2. Megafon | Wpisywanie „ola” | Już po „o”: „Błąd: Adres e-mail musi zawierać znak @, na przykład ola@example.com” i tak przy każdej literze. Komunikat przerywa echo liter. |
 | 3. Idealnie | Wpisywanie „ola” | Tylko echo liter. |
-| 3. Idealnie | Wyjście z pola | „Błąd: Adres musi zawierać znak @, na przykład ola@example.com” |
+| 3. Idealnie | Wyjście z pola | „Błąd: Adres e-mail musi zawierać znak @, na przykład ola@example.com” |
 | 3. Idealnie | Po powrocie do pola e-mail | |
-| 3. Idealnie | NVDA | „Twój e-mail (wyślę listę zakupów), pole edycji, wymagane, nieprawidłowy wpis, ola. Błąd: Adres musi zawierać znak @, na przykład ola@example.com” |
-| 3. Idealnie | VoiceOver | „ola, Twój e-mail (wyślę listę zakupów) Błąd: Adres musi zawierać znak @, na przykład ola@example.com. wymagane, nieprawidłowe dane, e-mail” |
-| 3. Idealnie | TalkBack | „Błąd, nieprawidłowy wpis. Wymagany. Twój e-mail (wyślę listę zakupów), pole edycji. Błąd: adres musi zawierać znak @, na przykład ola@example.com” |
+| 3. Idealnie | NVDA | „Twój e-mail (wyślę listę zakupów), pole edycji, wymagane, nieprawidłowy wpis, ola. Błąd: Adres e-mail musi zawierać znak @, na przykład ola@example.com” |
+| 3. Idealnie | VoiceOver | „ola, Twój e-mail (wyślę listę zakupów) Błąd: Adres e-mail musi zawierać znak @, na przykład ola@example.com. wymagane, nieprawidłowe dane, e-mail” |
+| 3. Idealnie | TalkBack | „Błąd, nieprawidłowy wpis. Wymagany. Twój e-mail (wyślę listę zakupów), pole edycji. Błąd: adres e-mail musi zawierać znak @, na przykład ola@example.com” |
 
 🔧 Notatka dla zespołu: odczyty ułożone według testów PO w randkach 8 i 9 (D-063): „nieprawidłowy wpis” w NVDA i {en:TalkBack}, „nieprawidłowe dane” w {en:VoiceOver}, „np.” czytane jako „na przykład” (D-083), wartość na początku w {en:VoiceOver}, końcowe „e-mail” w {en:VoiceOver} to typ pola. Jak czytniki czytają znak „@” i czy ogłoszenie po wyjściu z pola nie ginie pod odczytem pola telefonu: do sprawdzenia w testach PO.
 
@@ -447,11 +450,11 @@ Każda strona etapu pokazuje tylko swoje pola.
   - **„Twój e-mail”**: `type="email"`, `autocomplete="email"`, `aria-required="true"`,
   - przycisk **„Umówmy się”**.
 - Po wysłaniu z błędami (obie wersje):
-  - nad formularzem pojawia się podsumowanie z nagłówkiem `h2` **„Brakuje jeszcze 3 rzeczy”** (odmiana: „jednej rzeczy” / „2 rzeczy” / „3 rzeczy”) i listą linków:
+  - nad formularzem pojawia się podsumowanie z nagłówkiem `h2` **„Brakuje jeszcze 3 rzeczy, uzupełnij pola”** (odmiana: „Brakuje jeszcze jednej rzeczy, uzupełnij pole” / „… 2 rzeczy, uzupełnij pola” / „… 3 rzeczy, uzupełnij pola”, D-096) i listą linków:
     - „Twoje imię: jak się do Ciebie zwracać?” → pole imienia,
     - „Kiedy?: wybierz termin” → pierwsza opcja radio,
     - „Twój e-mail: gdzie wysłać listę zakupów?” → pole e-mail,
-  - przy każdym polu z błędem: ten sam tekst błędu (z ikoną i ukrytym „Błąd:”, D-065), `aria-invalid="true"`, `aria-describedby`; teksty pod polami **nie są** regionami na żywo (D-085).
+  - przy każdym polu z błędem tekst błędu bez powtarzania etykiety (D-096): **„Podaj imię, jak się do Ciebie zwracać?”**, **„Wybierz termin”**, **„Podaj adres e-mail, na który wyślę listę zakupów.”** (z ikoną i ukrytym „Błąd:”, D-065), `aria-invalid="true"`, `aria-describedby`; teksty pod polami **nie są** regionami na żywo (D-085).
 - Aktywacja linku w podsumowaniu przenosi fokus do pola.
 - Gdy pole staje się poprawne, błąd przy nim i `aria-invalid` znikają od razu. Podsumowanie zmienia się dopiero po kolejnym „Umówmy się” (decyzja PO 2026-12-09).
 - Poprawne wysłanie: podsumowanie znika, region statusu pod przyciskiem „Umówione!” (szczegóły sukcesu to test 7E). Fokus zostaje na przycisku.
@@ -483,11 +486,11 @@ Ta sama lista na obu stronach.
 
 | Sytuacja | Zła wersja | Dobra wersja |
 |---|---|---|
-| **Po „Umówmy się” z pustym formularzem** | Nic nie jest ogłaszane. Fokus zostaje na „Umówmy się, przycisk”. Nie wiadomo, że formularz nie został wysłany. | „Brakuje jeszcze 3 rzeczy, nagłówek poziom 2. Lista, 3 elementy. Twoje imię: jak się do Ciebie zwracać?, link…” |
+| **Po „Umówmy się” z pustym formularzem** | Nic nie jest ogłaszane. Fokus zostaje na „Umówmy się, przycisk”. Nie wiadomo, że formularz nie został wysłany. | „Brakuje jeszcze 3 rzeczy, uzupełnij pola, nagłówek poziom 2. Lista, 3 elementy. Twoje imię: jak się do Ciebie zwracać?, link…” |
 | **Po pierwszym linku w podsumowaniu** | | |
-| NVDA | „Twoje imię, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Twoje imię: jak się do Ciebie zwracać?” | to samo |
-| VoiceOver | „Twoje imię. Błąd, Twoje imię: jak się do Ciebie zwracać?, wymagane, nieprawidłowe dane, edycja tekstu” | to samo |
-| TalkBack | „Błąd, nieprawidłowy wpis. Wymagany. Twoje imię, pole edycji. Błąd: Twoje imię: jak się do Ciebie zwracać?” | to samo |
+| NVDA | „Twoje imię, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Podaj imię, jak się do Ciebie zwracać?” | to samo |
+| VoiceOver | „Twoje imię. Błąd, Podaj imię, jak się do Ciebie zwracać?, wymagane, nieprawidłowe dane, edycja tekstu” | to samo |
+| TalkBack | „Błąd, nieprawidłowy wpis. Wymagany. Twoje imię, pole edycji. Błąd: Podaj imię, jak się do Ciebie zwracać?” | to samo |
 
 🔧 Notatka dla zespołu: odczyty pola z błędem ułożone według testów PO w randce 8 (8A, etap 3). Odczyt podsumowania w dobrej wersji i to, gdzie po wysłaniu jest kursor VoiceOver i fokus TalkBack: do sprawdzenia w testach PO.
 
