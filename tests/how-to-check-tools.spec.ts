@@ -72,7 +72,7 @@ test('demo pages: the readers line at the top of „Co sprawdzić”, no test se
 });
 
 /** Words that name a reader, its keys or gestures: none of them in the device groups (D-100 (2)). */
-const READER_SPECIFIC = /NVDA|VoiceOver|TalkBack|JAWS|Narrator|VO \+|Insert|CapsLock|stuknij|stuknięci|przesuń palcem|przesuwaj palcem|palcem w|pokrętł|kursor|F7|VO\+U/;
+const READER_SPECIFIC = /słychać|posłuchaj|spójrz na ekran|co czytnik ogłasza|zamknij klawiaturę|NVDA|VoiceOver|TalkBack|JAWS|Narrator|VO \+|Insert|CapsLock|stuknij|stuknięci|przesuń palcem|przesuwaj palcem|palcem w|pokrętł|kursor|F7|VO\+U/;
 
 test('step data: the device groups are general, without reader names, keys or gestures (D-100)', () => {
   let groups = 0;
