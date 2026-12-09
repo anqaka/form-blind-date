@@ -11,7 +11,7 @@ const S2 = '/demo/07/7c-2';
 const FIXED = '/demo/07/7c-fixed';
 const TITLE = 'Test 7C: Gdzie wysłać listę zakupów?';
 const SITE = 'Randka w ciemno z formularzem';
-const NO_AT = 'Błąd: Adres musi zawierać znak @, np. ola@example.com';
+const NO_AT = 'Błąd: Adres e-mail musi zawierać znak @, np. ola@example.com';
 
 const PAGES = [
   [S1, `${TITLE} · Wersja do testu: Etap 1, Milczy · ${SITE}`, 'Test 7C, Etap 1', 'Etap 1 z 3: Milczy'],
@@ -174,7 +174,7 @@ test('bottom links in the D-060 order', async ({ page }) => {
 
 test('readings (D-068): each stage only its own boxes', async ({ page }) => {
   expect(await readingBoxes(page, S1)).toEqual([
-    { situation: 'Wpisywanie »ola« i wyjście z pola', text: 'Echo liter, potem odczyt pola telefonu. O błędzie nic nie słychać.' },
+    { situation: 'Wpisywanie „ola” i wyjście z pola', text: 'Echo liter, potem odczyt pola telefonu. O błędzie nic nie słychać.' },
     {
       situation: 'Po powrocie do pola e-mail',
       readers: [
@@ -187,12 +187,12 @@ test('readings (D-068): each stage only its own boxes', async ({ page }) => {
   ]);
   expect(await readingBoxes(page, S2)).toEqual([
     {
-      situation: 'Wpisywanie »ola«',
-      text: 'Już po „o”: „Błąd: Adres musi zawierać znak @, na przykład ola@example.com” i tak przy każdej literze. Komunikat przerywa echo liter.',
+      situation: 'Wpisywanie „ola”',
+      text: 'Już po „o”: „Błąd: Adres e-mail musi zawierać znak @, na przykład ola@example.com” i tak przy każdej literze. Komunikat przerywa echo liter.',
     },
   ]);
   const fixed = await readingBoxes(page, FIXED);
-  expect(fixed.map((b) => b.situation)).toEqual(['Wpisywanie »ola«', 'Wyjście z pola', 'Po powrocie do pola e-mail']);
+  expect(fixed.map((b) => b.situation)).toEqual(['Wpisywanie „ola”', 'Wyjście z pola', 'Po powrocie do pola e-mail']);
   expect(fixed[2].readers!.map((r) => r[0])).toEqual(['NVDA', 'VoiceOver', 'TalkBack']);
 });
 

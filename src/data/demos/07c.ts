@@ -16,7 +16,7 @@ export const shoppingTexts = {
   phoneLabel: 'Twój telefon (gdybym się spóźniła)',
   button: 'Wyślij mi listę',
   empty: 'Podaj adres e-mail.',
-  noAt: 'Adres musi zawierać znak @, np. ola@example.com',
+  noAt: 'Adres e-mail musi zawierać znak @, np. ola@example.com',
   sent: (email: string) => `Lista zakupów poleci na: ${email}`,
 };
 
