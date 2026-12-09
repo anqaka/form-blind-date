@@ -20,7 +20,7 @@ test('„Jak sprawdzić?” (D-091): seven steps, the auditor box with two parag
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Jak sprawdzić?', level: 2 }) }).first();
   await expect(section).toContainText('Wybierz opcję, która pokazuje dodatkowe pola. Pojawienie się nowych pól musi zostać ogłoszone.');
   await expect(section).toContainText('fokus trafia na podsumowanie, a każdy błąd jest powiązany z polem (aria-describedby).');
-  await expect(section).toContainText('Region musi istnieć na stronie, zanim pojawi się w nim treść.');
+  await expect(section).toContainText('Region musi istnieć na stronie, zanim pojawi się w nim treść (najlepiej kiedy jest od momentu załadowania strony).');
   const box = section.locator('div').filter({ has: page.getByRole('heading', { name: 'Z życia audytora', level: 3 }) }).last();
   await expect(box.locator('p')).toHaveCount(2);
   await expect(box.locator('p').first()).toContainText('Zamiast ogłaszać nowe pole, formularz może też przenieść na nie fokus.');
@@ -30,12 +30,19 @@ test('„Jak sprawdzić?” (D-091): seven steps, the auditor box with two parag
   await expect(section).toContainText('Dlaczego te zestawy?');
 });
 
-test('„Jak ocenić?”: three flags and the report rule without a decision number', async ({ page }) => {
+test('„Jak ocenić?”: three flags, the red one with the sentence from the PO; no report rule (PO, 2026-12-09)', async ({ page }) => {
   await page.goto('/dates/07');
   const section = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak ocenić?', level: 2 }) });
   await expect(section.locator('li')).toHaveCount(3);
-  await expect(section).toContainText('Reguła raportu: gdy krytyczność zależy od platformy, w raporcie zgłaszamy najwyższą i podajemy platformę.');
-  await expect(section).not.toContainText('D-023');
+  await expect(section.locator('li').first()).toContainText('albo fokus jest przenoszony nieprawidłowo, użytkownik nie wie, co się dzieje i jak poprawnie przejść przez cały proces.');
+  await expect(section).not.toContainText('Reguła raportu');
+});
+
+test('„A w formularzu to znaczy…” and the regions step (PO, 2026-12-09); the 7A card says three stages', async ({ page }) => {
+  await page.goto('/dates/07');
+  await expect(page.locator('main')).toContainText('użytkownik musi się o tym dowiedzieć, także jeśli korzysta z czytnika ekranu.');
+  await expect(page.locator('main')).toContainText('Region musi istnieć na stronie, zanim pojawi się w nim treść (najlepiej kiedy jest od momentu załadowania strony).');
+  await expect(page.locator('#test-7a')).toContainText('Wyszukiwanie przepisu w trzech etapach przemiany Pani Wyszukiwarki, a w wersji poprawionej czwarty, udany.');
 });
 
 test('five test cards: stage links with their own verdict groups (7A, 7C), pairs (7B, 7D), two corrected versions (7E)', async ({ page }) => {
