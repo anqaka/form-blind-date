@@ -1,0 +1,10 @@
+---
+/** Test 7E, wersja do testu (docs/scenarios/date-07.md, section 9). */
+import DemoPage07 from '../../../components/demos/07/DemoPage07.astro';
+import MeetingForm from '../../../components/demos/07/MeetingForm.astro';
+import { texts, steps } from '../../../data/demos/07e';
+---
+
+<DemoPage07 sceneId="7E" linkId="7e" kind="test" h1={texts.h1} context={texts.context} steps={steps}>
+  <MeetingForm summaryFocus success="vanish" filled />
+</DemoPage07>
