@@ -1,8 +1,8 @@
 /**
  * D-100 (6), D-101, D-102:
  * - date pages, „Jak sprawdzić?”: „Narzędzia: […], czytnik ekranu na komputerze i na telefonie (zalecane oba,
- *   minimum jeden) · Jak obsługiwać czytnik ekranu” and „Ally sprawdziła te testy na: [sets from platforms.ts].
- *   Na innym zestawie wynik może być inny. · Na czym testować?”; no screen readers in the date's own tools,
+ *   minimum jeden). Jak obsługiwać czytnik ekranu” and „Ally sprawdziła te testy na: [sets from platforms.ts].
+ *   Na innym zestawie wynik może być inny. Na czym testować?”; no screen readers in the date's own tools,
  * - demo pages: „Kroki mówią, co sprawdzić, a nie którymi klawiszami. Jak obsługiwać czytnik ekranu” at the top
  *   of „Co sprawdzić” when the steps have a screen reader group (`group` in the data); no test sets there,
  * - /tools: the section „Czytniki ekranu” (#czytniki-ekranu) word for word from docs/pages/tools.md,
@@ -14,13 +14,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { platformOrder, formatTestSet } from '../src/data/platforms';
 
 const plain = (t: string) => t.replace(/\{en:([^}]+)\}/g, '$1');
-const READERS = 'czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden) · Jak obsługiwać czytnik ekranu';
-const SETS = `Ally sprawdziła te testy na: ${platformOrder.map((id) => plain(formatTestSet(id))).join(', ')}. Na innym zestawie wynik może być inny. · Na czym testować?`;
+const READERS = 'czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden). Jak obsługiwać czytnik ekranu';
+const SETS = `Ally sprawdziła te testy na: ${platformOrder.map((id) => plain(formatTestSet(id))).join(', ')}. Na innym zestawie wynik może być inny. Na czym testować?`;
 const DATES = readdirSync('src/content/dates').map((f) => f.replace(/\.md$/, ''));
 
 test('the sets line is built from platforms.ts: NVDA, VoiceOver, TalkBack with Chrome', () => {
   expect(SETS).toBe(
-    'Ally sprawdziła te testy na: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android). Na innym zestawie wynik może być inny. · Na czym testować?',
+    'Ally sprawdziła te testy na: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android). Na innym zestawie wynik może być inny. Na czym testować?',
   );
 });
 

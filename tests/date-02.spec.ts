@@ -21,7 +21,7 @@ test('h1, candidate card with one criterion', async ({ page }) => {
 test('„Jak sprawdzić?”: only the screen reader part as tools, the test sets line with „Na czym testować?” (D-102); no „Pola obowiązkowe” step (D-091)', async ({ page }) => {
   await page.goto('/dates/02');
   const section = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak sprawdzić?', level: 2 }) });
-  await expect(section.locator('[data-steps-tools]')).toHaveText('Narzędzia: czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden) · Jak obsługiwać czytnik ekranu');
+  await expect(section.locator('[data-steps-tools]')).toHaveText('Narzędzia: czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden). Jak obsługiwać czytnik ekranu');
   await expect(section.getByRole('link', { name: 'Na czym testować?' })).toHaveAttribute('href', '/test-setups');
   await expect(section).not.toContainText('Pola obowiązkowe:');
 });

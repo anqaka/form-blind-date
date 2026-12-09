@@ -4,7 +4,7 @@
  * - On the date page: a section "Jak sprawdzić?" with a heading and two lines above the steps (D-102):
  *   „Narzędzia: [the date's tools], czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum
  *   jeden) · Jak obsługiwać czytnik ekranu” and „Ally sprawdziła te testy na: [test sets from
- *   platforms.ts]. Na innym zestawie wynik może być inny. · Na czym testować?”. The sets are not on demo pages.
+ *   platforms.ts]. Na innym zestawie wynik może być inny. Na czym testować?”. The sets are not on demo pages.
  * - On demo pages: collapsed in <details> "Co sprawdzić" (docs/product.md, section 6). When the steps
  *   have a screen reader group (`group` in the data, never rendered, D-100), a line at the top:
  *   „Kroki mówią, co sprawdzić, a nie którymi klawiszami. Jak obsługiwać czytnik ekranu”.
@@ -91,10 +91,10 @@ const testSets = platformOrder.map(formatTestSet).join(', ');
     <section class="flex flex-col gap-3">
       <Heading class="text-2xl">{heading}</Heading>
       <p data-steps-tools>
-        <strong>Narzędzia:</strong> {tools && <InlineText text={`${tools}, `} />}czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden) · <a href={READERS_HREF}>{READERS_LABEL}</a>
+        <strong>Narzędzia:</strong> {tools && <InlineText text={`${tools}, `} />}czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden). <a href={READERS_HREF}>{READERS_LABEL}</a>
       </p>
       <p data-steps-sets>
-        Ally sprawdziła te testy na: <InlineText text={testSets} />. Na innym zestawie wynik może być inny. · <a href="/test-setups">Na czym testować?</a>
+        Ally sprawdziła te testy na: <InlineText text={testSets} />. Na innym zestawie wynik może być inny. <a href="/test-setups">Na czym testować?</a>
       </p>
       <StepList steps={steps} />
       <slot />
