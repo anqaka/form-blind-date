@@ -129,7 +129,7 @@ export const testerStore = {
     return verdicts.find((r) => sameSlot(r, date, link));
   },
 
-  /** All verdicts (for the dates summary later). */
+  /** All verdicts (dates summary, D-107). */
   getAllVerdicts(): readonly VerdictRecord[] {
     ensureLoaded();
     return verdicts;
@@ -153,6 +153,14 @@ export const testerStore = {
     refreshBeforeWrite();
     verdicts = verdicts.filter((r) => r.date !== date);
     write(VERDICTS_KEY, verdicts.length > 0 ? JSON.stringify(verdicts) : null);
+    emit('verdicts');
+  },
+
+  /** Removes every verdict from every date (dates summary, D-107; after a confirmation). */
+  clearAll(): void {
+    ensureLoaded();
+    verdicts = [];
+    write(VERDICTS_KEY, null);
     emit('verdicts');
   },
 

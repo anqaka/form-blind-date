@@ -1,0 +1,31 @@
+---
+/**
+ * Confirmation before clearing on the dates summary (D-107 (4)): a native <dialog> opened with
+ * showModal(), so the browser keeps focus inside, Esc closes it and the page behind is inert.
+ * - The question is the dialog's name (aria-labelledby).
+ * - „Anuluj” gets the focus first: the safe choice when Enter is pressed by habit.
+ * - Buttons close the dialog with a value („confirm” / „cancel”) through <form method="dialog">.
+ * - The script that opens it (summary page) returns the focus to the opening button and reads
+ *   `returnValue`.
+ * Hidden in print (print:hidden).
+ */
+import { buttonClasses } from './buttonStyle';
+import { summaryTexts as t } from '../data/summaryTexts';
+
+interface Props {
+  id: string;
+  question: string;
+}
+
+const { id, question } = Astro.props;
+---
+
+<dialog id={id} aria-labelledby={`${id}-question`} class="confirm-dialog print:hidden">
+  <form method="dialog" class="flex flex-col gap-4">
+    <p id={`${id}-question`} class="font-semibold">{question}</p>
+    <div class="flex flex-wrap gap-3">
+      <button type="submit" value="confirm" class={buttonClasses.filled}>{t.confirm}</button>
+      <button type="submit" value="cancel" class={buttonClasses.outline} autofocus>{t.cancel}</button>
+    </div>
+  </form>
+</dialog>

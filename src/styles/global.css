@@ -321,6 +321,43 @@
     overflow-x: auto;
     max-width: 100%;
   }
+
+  /* Verdict tables on the dates summary (D-107 (2)): same look as the table on „Na czym testować?”. */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .summary-table caption {
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+  }
+
+  .summary-table th,
+  .summary-table td {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem 0.75rem;
+    vertical-align: top;
+  }
+}
+
+/* Confirmation dialog on the dates summary (D-107 (4)): a box on the page colours, dimmed page behind. */
+@layer components {
+  .confirm-dialog {
+    max-width: min(32rem, calc(100% - 2rem));
+    margin: auto;
+    padding: 1.25rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .confirm-dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
 }
 
 /* A value the PO still has to give (e.g. a link on /about): visible, never a link. */
