@@ -9,8 +9,6 @@
  * - external-link: any link that leaves the site (ExternalLink, D-049),
  * - flag: the link to rating, i.e. to a test's „Twój werdykt” group („Wróć do randki i oceń…”, D-105).
  * - moon: dark mode, the „Tryb ciemny” button in the header (D-106).
- * - toggle-left / toggle-right: the button's state, off / on (knob on the left / on the right, filled when on),
- *   shown next to the text of a toggle button with aria-pressed (D-106). The state is in the knob's position, not only in colour.
  * Decorative icons inside demo forms (not links), always next to or instead of nothing but an
  * aria-hidden mark: phone, mail, message-circle (date 1, test 1C: Telefon, E-mail, SMS).
  * Error messages in demo forms (date 8, D-065), never on a link: circle-alert, always next to the
@@ -22,7 +20,7 @@ an error text, inside a role="img" wrapper that carries the name and the title t
  * whole label of a field and its name is the useless „ikona”. Never anywhere else.
  * Size (1.25em) and alignment come from .icon-link in global.css.
  *
- * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left, external-link, phone, mail, message-circle, circle-alert, info, flag, moon, toggle-left, toggle-right; the knob of toggle-right is filled),
+ * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left, external-link, phone, mail, message-circle, circle-alert, info, flag, moon),
  * https://lucide.dev. Licence:
  *
  * ISC License
@@ -42,7 +40,7 @@ an error text, inside a role="img" wrapper that carries the name and the title t
  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
-export type IconName = 'search' | 'circle-check' | 'arrow-left' | 'external-link' | 'phone' | 'mail' | 'message-circle' | 'circle-alert' | 'info' | 'flag' | 'moon' | 'toggle-left' | 'toggle-right';
+export type IconName = 'search' | 'circle-check' | 'arrow-left' | 'external-link' | 'phone' | 'mail' | 'message-circle' | 'circle-alert' | 'info' | 'flag' | 'moon';
 
 interface Props {
   name: IconName;
@@ -131,22 +129,6 @@ const { name, imgLabel } = Astro.props;
       <>
         <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
         <line x1="4" x2="4" y1="22" y2="15" />
-      </>
-    )
-  }
-  {
-    name === 'toggle-left' && (
-      <>
-        <rect width="20" height="12" x="2" y="6" rx="6" ry="6" />
-        <circle cx="8" cy="12" r="2" />
-      </>
-    )
-  }
-  {
-    name === 'toggle-right' && (
-      <>
-        <rect width="20" height="12" x="2" y="6" rx="6" ry="6" />
-        <circle cx="16" cy="12" r="2" fill="currentColor" />
       </>
     )
   }

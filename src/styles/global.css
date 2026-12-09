@@ -150,9 +150,30 @@
   }
 
   /* „Tryb ciemny” (D-106): the switch drawing follows aria-pressed, so the state is visible, not only announced. */
-  [data-toggle-off],
-  [data-toggle-on] {
+  .switch-icon {
     display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .switch-icon svg {
+    width: 2.5em;
+    height: 1.375em;
+  }
+
+  /* The knob of the „on” switch: the button's background colour (also on hover), Canvas in forced colours. */
+  .switch-knob-on {
+    fill: var(--color-bg);
+  }
+
+  [data-theme-toggle]:hover .switch-knob-on {
+    fill: var(--color-surface);
+  }
+
+  @media (forced-colors: active) {
+    .switch-knob-on,
+    [data-theme-toggle]:hover .switch-knob-on {
+      fill: Canvas;
+    }
   }
 
   [data-theme-toggle][aria-pressed='true'] [data-toggle-off],

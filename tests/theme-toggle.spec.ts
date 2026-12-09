@@ -45,19 +45,23 @@ test('the button: real <button type="button"> in the header, visible text, moon 
   expect(outline).toBe('solid');
 });
 
-test('the state is visible: switch off (knob left) / on (knob right, filled), icons hidden from readers', async ({ page }) => {
+test('the state is visible: switch off (empty, knob left) / on (filled, knob right), larger than an icon, hidden from readers', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const off = toggle(page).locator('[data-toggle-off] svg');
   const on = toggle(page).locator('[data-toggle-on] svg');
   await expect(off).toBeVisible();
   await expect(on).toBeHidden();
-  await expect(off.locator('circle')).toHaveAttribute('cx', '8');
+  await expect(off.locator('circle')).toHaveAttribute('cx', '11');
+  await expect(off.locator('rect')).toHaveAttribute('fill', 'none');
+  // About twice the size of a 1.25em icon: 2.5em wide.
+  const fontSize = await toggle(page).evaluate((b) => parseFloat(getComputedStyle(b).fontSize));
+  expect((await off.boundingBox())!.width).toBeCloseTo(fontSize * 2.5, 0);
   await toggle(page).click();
   await expect(on).toBeVisible();
   await expect(off).toBeHidden();
-  await expect(on.locator('circle')).toHaveAttribute('cx', '16');
-  await expect(on.locator('circle')).toHaveAttribute('fill', 'currentColor');
+  await expect(on.locator('circle')).toHaveAttribute('cx', '29');
+  await expect(on.locator('rect')).toHaveAttribute('fill', 'currentColor');
   for (const icon of await toggle(page).locator('svg').all()) await expect(icon).toHaveAttribute('aria-hidden', 'true');
   // The name stays the same: the drawing adds no text.
   await expect(toggle(page)).toHaveAccessibleName('Tryb ciemny');
