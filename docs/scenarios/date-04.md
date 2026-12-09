@@ -100,7 +100,7 @@ Nagłówek karty: „Test 4A: Podpis tylko na zdjęciu” (tak samo 4B–4G). Py
 5. **Grupy:** grupy przycisków opcji i pól wyboru mają nazwę (`legend` w `fieldset` albo `role="group"` z `aria-labelledby` lub `aria-label`).
 6. **Formularze w tabeli:** komórki z polami są powiązane z nagłówkami kolumn i wierszy (`scope="col"` i `scope="row"` albo `id` i `headers`).
 7. **Instrukcje:** dodatkowe podpowiedzi są powiązane z polem przez `aria-describedby` i odczytywane po przejściu do pola Tabem.
-8. **Czytnik ekranu:** przejdź Tabem do każdego pola (na {en:TalkBack} przesuwaj palcem). Czytnik musi odczytać etykietę, gdy pole dostaje fokus.
+8. **Czytnik ekranu:** przejdź do każdego pola (na komputerze Tabem). Czytnik musi odczytać etykietę, gdy pole dostaje fokus.
 9. **Pola obowiązkowe:** są oznaczone wizualnie (z wyjaśnieniem oznaczenia) i w kodzie (`aria-required`).
 
 Ramka „Z życia audytora” pod krokami (D-091):
@@ -203,10 +203,10 @@ Ta sama lista na obu stronach.
    1. Kliknij w tekst etykiety „Miasto”. Zanotuj, czy kursor trafił do pola.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola. Zanotuj, czy wizualnie widać różnicę między wersjami.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem przez pola i zanotuj, co słychać.
-   2. **VoiceOver:** przejdź Tabem przez pola i zanotuj, co słychać.
-   3. **TalkBack:** przesuwaj palcem przez stronę. Zanotuj, czy etykieta jest odczytywana razem z polem, czy osobno.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem przez pola. Zanotuj, co słychać.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź kolejno przez elementy strony. Zanotuj, czy etykieta jest odczytywana razem z polem, czy osobno.
 
 🔧 Notatka dla zespołu: grupa „Narzędzia” przeniesiona na początek (D-055), krok ze skanerem w brzmieniu z D-059, przy „skaner dostępności” przycisk „?”. „panel Accessibility” bez `lang="en"`, jak w randkach 1 i 3.
 
@@ -260,10 +260,10 @@ Ta sama lista na obu stronach.
    1. Spójrz na formularz. Czy coś zdradza różnicę między wersjami?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola. Zanotuj, czy wizualnie widać różnicę.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola „E-mail” i zanotuj, co słychać.
-   2. **VoiceOver:** przejdź do pola „E-mail” i zanotuj, co słychać.
-   3. **TalkBack:** przesuń palcem do pola „E-mail” i zanotuj, co {en:TalkBack} ogłasza.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „E-mail”. Zanotuj, co słychać.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „E-mail”. Zanotuj, co czytnik ogłasza.
 
 🔧 Notatka dla zespołu: skaner dostępności zwykle **nie zgłosi** tego błędu (reguła axe o zgodności etykiety z nazwą jest eksperymentalna i domyślnie wyłączona), więc krok ze skanerem pomijamy (propozycja). Przy poleceniu głosowym w macOS polska nazwa może brzmieć inaczej („kliknij”, „stuknij”); do sprawdzenia przez PO.
 
@@ -318,10 +318,10 @@ Ta sama lista na obu stronach.
    1. Przeczytaj instrukcję. Czy wizualnie widać różnicę między wersjami?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola. Zanotuj, czy instrukcja jest widoczna obok.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola „O mnie”. Zanotuj, czy instrukcja jest odczytywana razem z polem.
-   2. **VoiceOver:** przejdź do pola i zanotuj, czy instrukcja jest odczytywana (może pojawić się po krótkiej pauzie).
-   3. **TalkBack:** przesuń palcem do pola. Zanotuj, czy instrukcja jest odczytywana razem z polem.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „O mnie”. Zanotuj, czy instrukcja jest odczytywana razem z polem (może pojawić się po krótkiej pauzie).
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „O mnie”. Zanotuj, czy instrukcja jest odczytywana razem z polem.
 
 ### 6.5 Oczekiwany wynik
 
@@ -369,10 +369,10 @@ Ta sama lista na obu stronach.
    1. Spójrz na pytanie i opcje. Czy wizualnie widać różnicę między wersjami?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do opcji i poruszaj się strzałkami. Zanotuj, czy obie wersje działają tak samo.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pierwszej opcji. Zanotuj, czy przed nią słychać pytanie.
-   2. **VoiceOver:** przejdź do pierwszej opcji. Zanotuj, czy słychać pytanie.
-   3. **TalkBack:** przesuń palcem do pierwszej opcji. Zanotuj, czy {en:TalkBack} ogłasza pytanie albo nazwę grupy.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pierwszej opcji. Zanotuj, czy przed nią słychać pytanie.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pierwszej opcji. Zanotuj, czy czytnik ogłasza pytanie albo nazwę grupy.
 
 ### 7.5 Oczekiwany wynik
 
@@ -436,10 +436,10 @@ Ta sama lista na obu stronach.
    1. Spójrz na formularz. Czy wiesz, które pola są obowiązkowe?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola. Zanotuj, czy obie wersje wyglądają tak samo.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola „E-mail” i zanotuj, czy słychać „wymagane”.
-   2. **VoiceOver:** przejdź do pola „E-mail” i zanotuj, czy słychać „wymagane”.
-   3. **TalkBack:** przesuń palcem do pola „E-mail” i zanotuj, czy {en:TalkBack} ogłasza, że pole jest wymagane.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „E-mail”. Zanotuj, czy słychać „wymagane”.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „E-mail”. Zanotuj, czy czytnik ogłasza, że pole jest wymagane.
 
 ### 8.5 Oczekiwany wynik
 
@@ -494,10 +494,11 @@ Ta sama lista na obu stronach.
    1. Zaznacz „Piątek, Wieczorem”. Czy wizualnie widać różnicę między wersjami?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola wyboru. Zanotuj, czy widać, który termin zaznaczasz.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem przez pola wyboru i zanotuj, co słychać. Potem wejdź w tabelę i poruszaj się Ctrl + Alt + strzałki. Zanotuj, czy czytnik ogłasza nagłówki wierszy i kolumn.
-   2. **VoiceOver:** przejdź Tabem przez pola wyboru i zanotuj, co słychać. Potem poruszaj się po tabeli VO + strzałki i zanotuj, czy słychać nagłówki.
-   3. **TalkBack:** przesuwaj palcem przez tabelę. Zanotuj, co {en:TalkBack} ogłasza przy każdym polu.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem przez pola wyboru. Zanotuj, co słychać.
+   2. Poruszaj się po tabeli komórka po komórce. Zanotuj, czy czytnik ogłasza nagłówki wierszy i kolumn.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź kolejno przez tabelę. Zanotuj, co czytnik ogłasza przy każdym polu.
 
 🔧 Notatka dla zespołu: krok ze skanerem w brzmieniu z D-059, przy „skaner dostępności” przycisk „?”.
 
@@ -552,10 +553,10 @@ Ta sama lista na obu stronach.
    1. Spójrz na formularz. Czy wizualnie widać różnicę między wersjami?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola. Zanotuj, czy widać różnicę.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola „E-mail” i zanotuj, co słychać.
-   2. **VoiceOver:** przejdź do pola „E-mail” i zanotuj, co słychać (opis może pojawić się po krótkiej pauzie).
-   3. **TalkBack:** przesuń palcem do pola „E-mail” i zanotuj, co {en:TalkBack} ogłasza.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „E-mail”. Zanotuj, co słychać (opis może pojawić się po krótkiej pauzie).
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „E-mail”. Zanotuj, co czytnik ogłasza.
 
 ### 10.5 Oczekiwany wynik
 

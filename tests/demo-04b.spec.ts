@@ -88,7 +88,7 @@ test('readings (PO tests, 2026-12-03, D-068): NVDA and TalkBack together, VoiceO
 
 test('„Co sprawdzić”: tools first (DevTools, voice control), no scanner step; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:'].map((t) => steps.indexOf(t));
   expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
   expect(steps).toContain('spróbuj aktywować pole głosem: powiedz „kliknij E-mail” i zanotuj, co się stało.');
   expect(steps).not.toContain('skaner');

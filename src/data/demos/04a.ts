@@ -28,12 +28,17 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem przez pola. Zanotuj, czy wizualnie widać różnicę między wersjami.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem przez pola i zanotuj, co słychać.',
-      '**{en:VoiceOver}:** przejdź Tabem przez pola i zanotuj, co słychać.',
-      '**{en:TalkBack}:** przesuwaj palcem przez stronę. Zanotuj, czy etykieta jest odczytywana razem z polem, czy osobno.',
+      'Przejdź Tabem przez pola. Zanotuj, co słychać.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź kolejno przez elementy strony. Zanotuj, czy etykieta jest odczytywana razem z polem, czy osobno.',
     ],
   },
 ];
