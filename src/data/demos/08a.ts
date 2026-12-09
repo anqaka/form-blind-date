@@ -61,16 +61,18 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus.',
+      'Zostaw imię puste, wpisz e-mail bez „@” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.',
       'Przejdź do pola „Twoje imię”. Zanotuj, czy wiesz, co poprawić.',
+      'Wpisz imię, wyczyść e-mail, wpisz telefon „600 100” i aktywuj „Zapisz nas” jeszcze raz. Zanotuj, czy wiesz, które pole jest złe i dlaczego.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu.',
+      'Zostaw imię puste, wpisz e-mail bez „@” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.',
       'Przejdź kolejno przez pola. Zanotuj, czy czytnik informuje o błędzie przy polu.',
+      'Wpisz imię, wyczyść e-mail, wpisz telefon „600 100” i aktywuj „Zapisz nas” jeszcze raz. Zanotuj, czy wiesz, które pole jest złe i dlaczego.',
     ],
   },
 ];

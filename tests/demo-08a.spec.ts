@@ -243,7 +243,7 @@ test('„Co sprawdzić”: tools first, grayscale ways with links, the same list
   const steps = await stepsText(page, S1);
   const groups = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:'].map((g) => steps.indexOf(g));
   // D-067: in stages 1 and 2 focus stays on the button, so the steps do not assume it is on a field.
-  expect(steps).toContain('Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus.');
+  expect(steps).toContain('Zostaw imię puste, wpisz e-mail bez „@” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.');
   expect(steps).toContain('Przejdź do pola „Twoje imię”. Zanotuj, czy wiesz, co poprawić.');
   expect(steps).not.toContain('na polu, na którym jest');
   expect(groups.every((at, i) => at >= 0 && (i === 0 || at > groups[i - 1]))).toBe(true);

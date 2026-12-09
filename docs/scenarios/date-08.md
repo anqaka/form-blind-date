@@ -234,11 +234,13 @@ Ta sama lista na wszystkich trzech etapach (połączone kroki dawnych testów 8A
    1. Zostaw imię puste, wpisz e-mail bez „@”, przejdź Tabem do „Zapisz nas” i naciśnij Enter.
    2. Zanotuj, gdzie jest fokus i czy przy polu widać, co jest nie tak.
 4. **Czytnik ekranu: komputer:**
-   1. Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus.
+   1. Zostaw imię puste, wpisz e-mail bez „@” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.
    2. Przejdź do pola „Twoje imię”. Zanotuj, czy wiesz, co poprawić.
+   3. Wpisz imię, wyczyść e-mail, wpisz telefon „600 100” i aktywuj „Zapisz nas” jeszcze raz. Zanotuj, czy wiesz, które pole jest złe i dlaczego.
 5. **Czytnik ekranu: telefon:**
-   1. Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu.
+   1. Zostaw imię puste, wpisz e-mail bez „@” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.
    2. Przejdź kolejno przez pola. Zanotuj, czy czytnik informuje o błędzie przy polu.
+   3. Wpisz imię, wyczyść e-mail, wpisz telefon „600 100” i aktywuj „Zapisz nas” jeszcze raz. Zanotuj, czy wiesz, które pole jest złe i dlaczego.
 
 🔧 Notatka dla zespołu: w „Co sprawdzić” linki do dokumentacji przez `ExternalLink` (D-049), link „Narzędzia” to zwykły link wewnętrzny. Teksty linków: „Instrukcja: {en:Emulate vision deficiencies}”, „Windows: filtry kolorów”, „macOS: filtry kolorów”, „{en:Pour}”, „Android: korekcja kolorów, opcja Skala szarości”, „iPhone: filtry kolorów”, „Narzędzia”.
 
@@ -303,11 +305,11 @@ Ta sama lista na obu stronach.
    1. Zostaw wszystkie pola puste i naciśnij Enter na „Zapisz nas”. Wróć do pola „Twoje imię” (Shift + Tab).
    2. Naciśnij Tab, nic nie wpisując. Spójrz na pole „Twoje imię”.
 3. **Czytnik ekranu: komputer:**
-   1. Wyślij pusty formularz i wróć do pola „Twoje imię”.
-   2. Przejdź Tabem do następnego pola, a potem wróć. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
+   1. Zostaw wszystkie pola puste i aktywuj „Zapisz nas”. Wróć do pola „Twoje imię”.
+   2. Przejdź Tabem do następnego pola, nic nie wpisując, a potem wróć. Zanotuj, czy przy „Twoje imię” czytnik nadal ogłasza błąd.
 4. **Czytnik ekranu: telefon:**
-   1. Wyślij pusty formularz i wróć do pola „Twoje imię”.
-   2. Przejdź do następnego elementu, a potem wróć. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
+   1. Zostaw wszystkie pola puste i aktywuj „Zapisz nas”. Wróć do pola „Twoje imię”.
+   2. Przejdź do następnego pola, nic nie wpisując, a potem wróć. Zanotuj, czy przy „Twoje imię” czytnik nadal ogłasza błąd.
 
 ### 5.2 Oczekiwany wynik
 
@@ -341,9 +343,11 @@ Ta sama lista na obu stronach.
    1. Wpisz e-mail „ola” i naciśnij Enter na „Zapisz nas”.
    2. Przejdź do pola „E-mail” i popraw na „ola@example.com”. Zanotuj, czy błąd zniknął.
 3. **Czytnik ekranu: komputer:**
-   1. Po poprawieniu e-maila wyjdź z pola i wróć do niego. Zanotuj, czy nadal słychać błąd.
+   1. Wpisz e-mail „ola” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik.
+   2. Przejdź do pola „E-mail” i popraw na „ola@example.com”. Wyjdź z pola i wróć do niego. Zanotuj, czy czytnik nadal ogłasza błąd.
 4. **Czytnik ekranu: telefon:**
-   1. Po poprawieniu e-maila zamknij klawiaturę ekranową, przejdź do innego pola i wróć. Zanotuj, czy nadal słychać błąd.
+   1. Wpisz e-mail „ola” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik.
+   2. Przejdź do pola „E-mail” i popraw na „ola@example.com”. Przejdź do innego pola i wróć. Zanotuj, czy czytnik nadal ogłasza błąd.
 
 ### 6.2 Oczekiwany wynik
 
@@ -377,9 +381,9 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola, nic nie wpisując. Zanotuj, czy coś wskazuje na błąd.
 4. **Czytnik ekranu: komputer:**
-   1. Zaraz po wejściu na stronę przejdź Tabem do pierwszego pola. Zanotuj, co słychać.
+   1. Zaraz po wejściu na stronę przejdź Tabem do pierwszego pola. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
-   1. Zaraz po wejściu na stronę przejdź do pierwszego pola. Zanotuj, co słychać.
+   1. Zaraz po wejściu na stronę przejdź do pierwszego pola. Zanotuj, co ogłasza czytnik.
 
 ### 7.2 Oczekiwany wynik
 

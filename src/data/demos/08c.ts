@@ -22,14 +22,16 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Po poprawieniu e-maila wyjdź z pola i wróć do niego. Zanotuj, czy nadal słychać błąd.',
+      'Wpisz e-mail „ola” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik.',
+      'Przejdź do pola „E-mail” i popraw na „ola@example.com”. Wyjdź z pola i wróć do niego. Zanotuj, czy czytnik nadal ogłasza błąd.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Po poprawieniu e-maila zamknij klawiaturę ekranową, przejdź do innego pola i wróć. Zanotuj, czy nadal słychać błąd.',
+      'Wpisz e-mail „ola” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik.',
+      'Przejdź do pola „E-mail” i popraw na „ola@example.com”. Przejdź do innego pola i wróć. Zanotuj, czy czytnik nadal ogłasza błąd.',
     ],
   },
 ];

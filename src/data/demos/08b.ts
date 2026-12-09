@@ -25,16 +25,16 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Wyślij pusty formularz i wróć do pola „Twoje imię”.',
-      'Przejdź Tabem do następnego pola, a potem wróć. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
+      'Zostaw wszystkie pola puste i aktywuj „Zapisz nas”. Wróć do pola „Twoje imię”.',
+      'Przejdź Tabem do następnego pola, nic nie wpisując, a potem wróć. Zanotuj, czy przy „Twoje imię” czytnik nadal ogłasza błąd.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Wyślij pusty formularz i wróć do pola „Twoje imię”.',
-      'Przejdź do następnego elementu, a potem wróć. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
+      'Zostaw wszystkie pola puste i aktywuj „Zapisz nas”. Wróć do pola „Twoje imię”.',
+      'Przejdź do następnego pola, nic nie wpisując, a potem wróć. Zanotuj, czy przy „Twoje imię” czytnik nadal ogłasza błąd.',
     ],
   },
 ];
