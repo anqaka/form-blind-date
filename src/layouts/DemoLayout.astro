@@ -16,6 +16,8 @@
  * the next stage (magnifier to a bad stage, check mark to the final one), then „Zobacz wersję
  * poprawioną” only if the next stage is not already the final one. The final stage has „Zobacz
  * wersję do testu” (to stage 1).
+ * Several corrected versions (7E): the test page ends with one link per variant, „Zobacz wersję
+ * poprawioną: fokus”…; a variant page has „Wersja poprawiona: fokus” in its title.
  * Always noindex. The form and any <script> come from the page via the default slot.
  */
 import BaseLayout from './BaseLayout.astro';
@@ -46,6 +48,10 @@ interface Props {
    * on a corrected page the test version. Omitted for a single test without a corrected version (6D).
    */
   otherHref?: string;
+  /** Test page of a test with several corrected versions (7E): one bottom link per variant, instead of otherHref. */
+  fixedVariants?: { href: string; name: string }[];
+  /** A corrected variant page (7E): „fokus”, shown in the page title after „Wersja poprawiona: ”. */
+  variantName?: string;
   /** Test pages: address of the test's „Twój werdykt” group on the date page (D-042). */
   rateHref?: string;
   /** From src/data/dates.ts: „Wróć do randki i oceń kandydata” / „…kandydatkę”. */
@@ -75,7 +81,7 @@ const BANNERS: Record<DemoKind, { title: string; text: string; inTitle: string; 
   },
 };
 
-const { date, sceneId, testTitle, sceneTitle, context, kind, steps, otherHref, rateHref, candidateLabel, readings, description, stage, next } =
+const { date, sceneId, testTitle, sceneTitle, context, kind, steps, otherHref, fixedVariants, variantName, rateHref, candidateLabel, readings, description, stage, next } =
   Astro.props;
 
 if (stage && kind === 'test' && !next) throw new Error(`DemoLayout: stage ${stage.number} of ${sceneId} needs the link to the next stage.`);
@@ -94,7 +100,12 @@ if (kind === 'fixed' && !otherHref) {
 const banner = BANNERS[kind];
 const slug = String(date).padStart(2, '0');
 // BaseLayout appends „· Randka w ciemno z formularzem”.
-const versionInTitle = stage && kind === 'test' ? `${banner.inTitle}: Etap ${stage.number}, ${stage.name}` : banner.inTitle;
+const versionInTitle =
+  stage && kind === 'test'
+    ? `${banner.inTitle}: Etap ${stage.number}, ${stage.name}`
+    : variantName
+      ? `${banner.inTitle}: ${variantName}`
+      : banner.inTitle;
 const pageTitle = `Test ${sceneId}: ${plainText(testTitle)} · ${versionInTitle}`;
 const breadcrumbs = [
   { label: `Randka ${date}`, href: `/dates/${slug}` },
@@ -157,6 +168,21 @@ const breadcrumbs = [
           )}
         </p>
       )
+    }
+
+    {
+      kind === 'test' &&
+        fixedVariants?.map((v) => (
+          <p data-demo-other-link>
+            <IconLink
+              href={v.href}
+              icon="circle-check"
+              class="inline-flex min-h-11 items-center font-semibold text-link-fixed hover:text-link-fixed-hover"
+            >
+              Zobacz wersję poprawioną: {v.name}
+            </IconLink>
+          </p>
+        ))
     }
 
     {

@@ -103,10 +103,11 @@ test('„Ściąga”: 3.3.1, related 1.4.1, techniques linked to W3C', async ({ 
   }
 });
 
-test('navigation: date 7 „Wkrótce” without a link, next date 9; date 8 card has „Przejdź do randki 8”', async ({ page }) => {
+test('navigation: previous date 7, next date 9; date 8 card has „Przejdź do randki 8”', async ({ page }) => {
   await page.goto('/dates/08');
   const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
-  await expect(nav.locator('a[href="/dates/07"]')).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: /Poprzednia randka/ })).toHaveAttribute('href', '/dates/07');
+  await expect(nav).not.toContainText('Wkrótce');
   await expect(nav.getByRole('link', { name: /Następna randka/ })).toHaveAttribute('href', '/dates/09');
   await page.goto('/dates');
   await expect(page.getByRole('link', { name: 'Przejdź do randki 8', exact: true })).toHaveAttribute('href', '/dates/08');

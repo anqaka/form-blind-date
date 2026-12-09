@@ -5,6 +5,7 @@
  * - auditor: „Z życia audytora”
  * - note: a box with its own title, or a plain box without one (date 9, 9F)
  * - ally: "Ally: „…”" as a paragraph, no box (text includes the quotation marks)
+ * A box's text may hold several paragraphs, separated by an empty line (date 7, „Jak sprawdzić?”).
  */
 import InlineText from './InlineText.astro';
 
@@ -29,6 +30,7 @@ const DEFAULT_TITLES: Partial<Record<CalloutData['kind'], string>> = {
 const { callout, headingLevel } = Astro.props;
 const Heading = `h${headingLevel}` as 'h3' | 'h4' | 'h5';
 const title = callout.title ?? DEFAULT_TITLES[callout.kind];
+const paragraphs = callout.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 if (callout.kind !== 'ally' && callout.kind !== 'note' && !title) {
   throw new Error(`Callout "${callout.kind}" needs a title: ${callout.text}`);
 }
@@ -42,9 +44,11 @@ if (callout.kind !== 'ally' && callout.kind !== 'note' && !title) {
   ) : (
     <div class="rounded-lg border border-border p-4">
       {title && <Heading class="mb-1 text-lg">{title}</Heading>}
-      <p>
-        <InlineText text={callout.text} />
-      </p>
+      {paragraphs.map((p, i) => (
+        <p class:list={[i > 0 && 'mt-2']}>
+          <InlineText text={p} />
+        </p>
+      ))}
     </div>
   )
 }

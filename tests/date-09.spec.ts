@@ -142,14 +142,13 @@ test('„Jak sprawdzić?” (D-091): the screen reader step describes what the t
   await expect(section).not.toContainText('podsumowanie błędów');
 });
 
-test('date cards: date 7 „Wkrótce” without a note, dates 10–12 „W przygotowaniu” with Ally\'s note, no links (D-093)', async ({ page }) => {
+test('date cards: date 7 built (D-095), dates 10–12 „W przygotowaniu” with Ally\'s note, no links (D-093); nothing „Wkrótce”', async ({ page }) => {
   for (const path of ['/', '/dates']) {
     await page.goto(path);
     const card = (n: number) => page.locator('main li').filter({ has: page.getByRole('heading', { name: new RegExp(`^Randka ${n}:`) }) });
-    await expect(card(7)).toContainText('Wkrótce');
+    await expect(card(7).getByRole('link', { name: 'Przejdź do randki 7', exact: true })).toHaveAttribute('href', '/dates/07');
     await expect(card(7)).not.toContainText('W przygotowaniu');
-    await expect(card(7)).not.toContainText(allyNote);
-    await expect(card(7).getByRole('link')).toHaveCount(0);
+    await expect(page.locator('main')).not.toContainText('Wkrótce');
     for (const n of [10, 11, 12]) {
       await expect(card(n)).toContainText('W przygotowaniu');
       await expect(card(n)).toContainText(allyNote);
