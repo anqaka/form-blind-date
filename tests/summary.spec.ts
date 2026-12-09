@@ -1,13 +1,13 @@
 /**
  * Dates summary /summary (D-107, D-108, D-109; texts: docs/pages/summary.md).
- * - „Rozmowa ze swatką”: every state (general, none, few, high, medium, low), every direction,
+ * - „Co na to swatka Ally?”: every state (general, none, few, high, medium, low), every direction,
  *   the 6A rule, plural forms, after clearing, without storage, without JavaScript, hidden in print.
  * - „Twoje werdykty”: tables, Ally's verdict only after a rating, counter, clearing with a dialog.
  * - „Checklista do audytu”: labels, descriptions, stable ids, saving, other tabs, clearing.
  * - Ways in: home page, header, „Twoja kolej”, date 9 navigation.
  */
 import { test, expect, type Page } from '@playwright/test';
-import { talkTexts, TALK_THRESHOLDS, checklistPoint } from '../src/data/summaryTexts';
+import { allySaysTexts, ALLY_SAYS_THRESHOLDS, checklistPoint } from '../src/data/summaryTexts';
 
 const VERDICTS_KEY = 'form-blind-date:v2:verdicts';
 const CHECKLIST_KEY = 'form-blind-date:v2:checklist';
@@ -21,8 +21,8 @@ interface Slot {
   flags: Flag[];
 }
 
-const talkBox = (page: Page) => page.locator('[data-talk]');
-const talkLines = (page: Page) => talkBox(page).locator('p');
+const allySaysBox = (page: Page) => page.locator('[data-ally-says]');
+const allySaysLines = (page: Page) => allySaysBox(page).locator('p');
 
 /** All rows of the tables, with Ally's flags (read from the page). */
 const slots = async (page: Page): Promise<Slot[]> => {
@@ -76,12 +76,12 @@ const take = (pool: Slot[], count: number, pick: (s: Slot) => Flag | undefined) 
   return chosen;
 };
 
-test.describe('Rozmowa ze swatką (D-109)', () => {
+test.describe('Co na to swatka Ally? (D-109)', () => {
   test('no verdicts: the „none” line and „Zacznij od pierwszej randki”', async ({ page }) => {
     await page.goto('/summary');
-    await expect(talkBox(page)).toHaveAttribute('data-state', 'none');
-    await expect(talkLines(page)).toHaveText([`Ally: ${talkTexts.none}`]);
-    await expect(talkLines(page).first().locator('strong')).toHaveText('Ally:');
+    await expect(allySaysBox(page)).toHaveAttribute('data-state', 'none');
+    await expect(allySaysLines(page)).toHaveText([`Ally: ${allySaysTexts.none}`]);
+    await expect(allySaysLines(page).first().locator('strong')).toHaveText('Ally:');
     const start = page.getByRole('link', { name: 'Zacznij od pierwszej randki' });
     await expect(start).toBeVisible();
     await expect(start).toHaveAttribute('href', '/dates/01');
@@ -91,12 +91,12 @@ test.describe('Rozmowa ze swatką (D-109)', () => {
   test('fewer than 5 ratings: „Po 1 ocenie”, „Po 4 ocenach”', async ({ page }) => {
     const pool = await slots(page);
     await seed(page, take(pool, 1, agreeing));
-    await expect(talkBox(page)).toHaveAttribute('data-state', 'few');
-    await expect(talkLines(page)).toHaveText([`Ally: ${talkTexts.few(1)}`]);
-    expect(talkTexts.few(1)).toMatch(/^Po 1 ocenie nawet/);
-    await seed(page, take(pool, TALK_THRESHOLDS.minRated - 1, lenient));
-    await expect(talkLines(page)).toHaveText([`Ally: ${talkTexts.few(4)}`]);
-    expect(talkTexts.few(4)).toMatch(/^Po 4 ocenach nawet/);
+    await expect(allySaysBox(page)).toHaveAttribute('data-state', 'few');
+    await expect(allySaysLines(page)).toHaveText([`Ally: ${allySaysTexts.few(1)}`]);
+    expect(allySaysTexts.few(1)).toMatch(/^Po 1 ocenie nawet/);
+    await seed(page, take(pool, ALLY_SAYS_THRESHOLDS.minRated - 1, lenient));
+    await expect(allySaysLines(page)).toHaveText([`Ally: ${allySaysTexts.few(4)}`]);
+    expect(allySaysTexts.few(4)).toMatch(/^Po 4 ocenach nawet/);
     await expect(page.getByRole('link', { name: 'Zacznij od pierwszej randki' })).toBeHidden();
   });
 
@@ -104,11 +104,11 @@ test.describe('Rozmowa ze swatką (D-109)', () => {
     const pool = await slots(page);
     const total = pool.length;
     await seed(page, take(pool, 10, agreeing));
-    await expect(talkBox(page)).toHaveAttribute('data-state', 'high');
-    await expect(talkLines(page)).toHaveText([
-      `Ally: ${talkTexts.high(10, 10)}`,
-      `Ally: ${talkTexts.remaining(total - 10)}`,
-      `Ally: ${talkTexts.closing}`,
+    await expect(allySaysBox(page)).toHaveAttribute('data-state', 'high');
+    await expect(allySaysLines(page)).toHaveText([
+      `Ally: ${allySaysTexts.high(10, 10)}`,
+      `Ally: ${allySaysTexts.remaining(total - 10)}`,
+      `Ally: ${allySaysTexts.closing}`,
     ]);
     await expect(page.getByRole('link', { name: 'Zobacz różnice w werdyktach' })).toBeHidden();
   });
@@ -116,8 +116,8 @@ test.describe('Rozmowa ze swatką (D-109)', () => {
   test('high agreement with a difference: still no direction line, but the differences link', async ({ page }) => {
     const pool = await slots(page);
     await seed(page, [...take(pool, 8, agreeing), ...take(pool, 1, stricter)]);
-    await expect(talkBox(page)).toHaveAttribute('data-state', 'high');
-    await expect(talkLines(page)).toHaveCount(3);
+    await expect(allySaysBox(page)).toHaveAttribute('data-state', 'high');
+    await expect(allySaysLines(page)).toHaveCount(3);
     const link = page.getByRole('link', { name: 'Zobacz różnice w werdyktach' });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', '#twoje-werdykty');
@@ -126,41 +126,41 @@ test.describe('Rozmowa ze swatką (D-109)', () => {
   test('medium agreement, stricter', async ({ page }) => {
     const pool = await slots(page);
     await seed(page, [...take(pool, 6, agreeing), ...take(pool, 4, stricter)]);
-    await expect(talkBox(page)).toHaveAttribute('data-state', 'medium');
-    await expect(talkBox(page)).toHaveAttribute('data-direction', 'stricter');
-    await expect(talkLines(page).nth(0)).toHaveText(`Ally: ${talkTexts.medium(6, 10)}`);
-    await expect(talkLines(page).nth(1)).toHaveText(`Ally: ${talkTexts.stricter}`);
+    await expect(allySaysBox(page)).toHaveAttribute('data-state', 'medium');
+    await expect(allySaysBox(page)).toHaveAttribute('data-direction', 'stricter');
+    await expect(allySaysLines(page).nth(0)).toHaveText(`Ally: ${allySaysTexts.medium(6, 10)}`);
+    await expect(allySaysLines(page).nth(1)).toHaveText(`Ally: ${allySaysTexts.stricter}`);
     await expect(page.getByRole('link', { name: 'Zobacz różnice w werdyktach' })).toBeVisible();
   });
 
   test('low agreement, lenient', async ({ page }) => {
     const pool = await slots(page);
     await seed(page, [...take(pool, 2, agreeing), ...take(pool, 4, lenient)]);
-    await expect(talkBox(page)).toHaveAttribute('data-state', 'low');
-    await expect(talkBox(page)).toHaveAttribute('data-direction', 'lenient');
-    await expect(talkLines(page).nth(0)).toHaveText(`Ally: ${talkTexts.low(2, 6)}`);
-    await expect(talkLines(page).nth(1)).toHaveText(`Ally: ${talkTexts.lenient}`);
+    await expect(allySaysBox(page)).toHaveAttribute('data-state', 'low');
+    await expect(allySaysBox(page)).toHaveAttribute('data-direction', 'lenient');
+    await expect(allySaysLines(page).nth(0)).toHaveText(`Ally: ${allySaysTexts.low(2, 6)}`);
+    await expect(allySaysLines(page).nth(1)).toHaveText(`Ally: ${allySaysTexts.lenient}`);
   });
 
   test('both directions: „raz tak, raz tak” below the 65% threshold', async ({ page }) => {
     const pool = await slots(page);
     // 3 stricter, 2 lenient: 60% < 65%.
     await seed(page, [...take(pool, 5, agreeing), ...take(pool, 3, stricter), ...take(pool, 2, lenient)]);
-    await expect(talkBox(page)).toHaveAttribute('data-state', 'medium');
-    await expect(talkBox(page)).toHaveAttribute('data-direction', 'mixed');
-    await expect(talkLines(page).nth(1)).toHaveText(`Ally: ${talkTexts.mixed}`);
+    await expect(allySaysBox(page)).toHaveAttribute('data-state', 'medium');
+    await expect(allySaysBox(page)).toHaveAttribute('data-direction', 'mixed');
+    await expect(allySaysLines(page).nth(1)).toHaveText(`Ally: ${allySaysTexts.mixed}`);
   });
 
   test('direction from 65%: 1 stricter of 2 differences is not enough, 2 of 3 (67%) is', async ({ page }) => {
-    expect(TALK_THRESHOLDS.direction).toBe(0.65);
+    expect(ALLY_SAYS_THRESHOLDS.direction).toBe(0.65);
     const pool = await slots(page);
     const base = take(pool, 5, agreeing);
     const s = take(pool, 2, stricter);
     const l = take(pool, 1, lenient);
     await seed(page, [...base, ...s.slice(0, 1), ...l]);
-    await expect(talkBox(page)).toHaveAttribute('data-direction', 'mixed');
+    await expect(allySaysBox(page)).toHaveAttribute('data-direction', 'mixed');
     await seed(page, [...base, ...s, ...l]);
-    await expect(talkBox(page)).toHaveAttribute('data-direction', 'stricter');
+    await expect(allySaysBox(page)).toHaveAttribute('data-direction', 'stricter');
   });
 
   test('6A: agrees with at least one platform; direction against Ally’s most serious flag', async ({ page }) => {
@@ -173,29 +173,29 @@ test.describe('Rozmowa ze swatką (D-109)', () => {
     const row = page.locator('[data-slot][data-link="6a"]');
     await expect(row.locator('[data-match]')).toHaveText('Zgadza się dla: macOS i Android');
     await expect(row.locator('[data-ally] .block')).toHaveText(['Windows: 🚩 Czerwona flaga', 'macOS i Android: 🟡 Żółta flaga']);
-    await expect(talkBox(page)).toHaveAttribute('data-state', 'high');
-    await expect(talkLines(page).first()).toHaveText(`Ally: ${talkTexts.high(5, 5)}`);
+    await expect(allySaysBox(page)).toHaveAttribute('data-state', 'high');
+    await expect(allySaysLines(page).first()).toHaveText(`Ally: ${allySaysTexts.high(5, 5)}`);
 
     await seed(page, [...others, { slot: slot6a, flag: 'red' }]);
     await expect(row.locator('[data-match]')).toHaveText('Zgadza się dla: Windows');
 
-    // Talk: lighter than both of Ally's flags = lenient. Against the most serious one (red).
+    // Lighter than both of Ally's flags = lenient. Against the most serious one (red).
     const more = take(pool, 4, stricter);
     await seed(page, [...others.slice(0, 3), ...more.slice(0, 1), { slot: slot6a, flag: 'talk' }]);
     await expect(row.locator('[data-match]')).toHaveText('Różni się');
-    await expect(talkBox(page)).toHaveAttribute('data-direction', 'mixed');
+    await expect(allySaysBox(page)).toHaveAttribute('data-direction', 'mixed');
   });
 
   test('plural forms of the remaining tests', () => {
-    expect(talkTexts.remaining(1)).toMatch(/^Został Ci jeszcze 1 test\. /);
-    for (const n of [2, 3, 4, 22, 24, 32, 44]) expect(talkTexts.remaining(n)).toMatch(new RegExp(`^Zostały Ci jeszcze ${n} testy\\. `));
-    for (const n of [5, 11, 12, 13, 14, 21, 25, 31, 45]) expect(talkTexts.remaining(n)).toMatch(new RegExp(`^Zostało Ci jeszcze ${n} testów\\. `));
+    expect(allySaysTexts.remaining(1)).toMatch(/^Został Ci jeszcze 1 test\. /);
+    for (const n of [2, 3, 4, 22, 24, 32, 44]) expect(allySaysTexts.remaining(n)).toMatch(new RegExp(`^Zostały Ci jeszcze ${n} testy\\. `));
+    for (const n of [5, 11, 12, 13, 14, 21, 25, 31, 45]) expect(allySaysTexts.remaining(n)).toMatch(new RegExp(`^Zostało Ci jeszcze ${n} testów\\. `));
   });
 
   test('all tests rated: no remaining line', async ({ page }) => {
     const pool = await slots(page);
     await seed(page, pool.map((slot) => ({ slot, flag: agreeing(slot) })));
-    await expect(talkLines(page)).toHaveText([`Ally: ${talkTexts.high(pool.length, pool.length)}`, `Ally: ${talkTexts.closing}`]);
+    await expect(allySaysLines(page)).toHaveText([`Ally: ${allySaysTexts.high(pool.length, pool.length)}`, `Ally: ${allySaysTexts.closing}`]);
     await expect(page.locator('[data-counter]')).toHaveText(`Oceniono ${pool.length} z ${pool.length} testów.`);
   });
 
@@ -204,12 +204,12 @@ test.describe('Rozmowa ze swatką (D-109)', () => {
     await seed(page, take(pool, 6, agreeing));
     await page.getByRole('button', { name: 'Wyczyść wszystkie moje werdykty' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Wyczyść wszystko' }).click();
-    await expect(talkBox(page)).toHaveAttribute('data-state', 'none');
-    await expect(talkLines(page)).toHaveText([`Ally: ${talkTexts.none}`]);
-    // The talk is not a live region.
-    await expect(talkBox(page)).not.toHaveAttribute('role', /.*/);
-    await expect(talkBox(page)).not.toHaveAttribute('aria-live', /.*/);
-    expect(await talkBox(page).evaluate((el) => Boolean(el.closest('[role="status"], [aria-live], [role="log"]')))).toBe(false);
+    await expect(allySaysBox(page)).toHaveAttribute('data-state', 'none');
+    await expect(allySaysLines(page)).toHaveText([`Ally: ${allySaysTexts.none}`]);
+    // Ally's lines are not a live region.
+    await expect(allySaysBox(page)).not.toHaveAttribute('role', /.*/);
+    await expect(allySaysBox(page)).not.toHaveAttribute('aria-live', /.*/);
+    expect(await allySaysBox(page).evaluate((el) => Boolean(el.closest('[role="status"], [aria-live], [role="log"]')))).toBe(false);
     await expect(page.locator('[data-clear-verdicts-status]')).toHaveText('Wyczyszczono wszystkie Twoje werdykty.');
   });
 
@@ -217,14 +217,14 @@ test.describe('Rozmowa ze swatką (D-109)', () => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto('/summary');
-    await expect(talkLines(page)).toHaveText([`Ally: ${talkTexts.general}`]);
+    await expect(allySaysLines(page)).toHaveText([`Ally: ${allySaysTexts.general}`]);
     await context.close();
   });
 
   test('hidden in print, with the verdict tables; the checklist prints', async ({ page }) => {
     await page.goto('/summary');
     await page.emulateMedia({ media: 'print' });
-    await expect(page.getByRole('heading', { name: 'Rozmowa ze swatką' })).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'Co na to swatka Ally?' })).toBeHidden();
     await expect(page.getByRole('heading', { name: 'Twoje werdykty' })).toBeHidden();
     await expect(page.getByRole('heading', { name: 'Checklista do audytu' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Bilans randek' })).toBeVisible();
@@ -250,7 +250,7 @@ test.describe('blocked storage', () => {
     await expect(page.locator('[data-storage-notice]')).toHaveText(
       'Ta przeglądarka nie pozwala zapisywać danych, więc bilans nie widzi Twoich werdyktów z innych stron. Checklistę możesz odhaczać dalej, ale po zamknięciu strony zaznaczenia znikną.',
     );
-    await expect(talkLines(page)).toHaveText([`Ally: ${talkTexts.general}`]);
+    await expect(allySaysLines(page)).toHaveText([`Ally: ${allySaysTexts.general}`]);
     const box = page.locator('#check-06-mouse');
     await box.check();
     await expect(box).toBeChecked();
@@ -400,20 +400,33 @@ test.describe('ways in (D-107 (6))', () => {
     await expect(page.getByRole('navigation', { name: 'Główna' }).getByRole('link', { name: 'Bilans randek' })).toHaveAttribute('aria-current', 'page');
   });
 
-  test('„Zobacz bilans randek” after the clear button on every date', async ({ page }) => {
+  test('„Bilans randek” in the navigation between dates on every date, not in „Twoja kolej” (PO 2026-12-10)', async ({ page }) => {
     for (let n = 1; n <= 9; n++) {
       await page.goto(`/dates/0${n}`);
-      await expect(page.locator('[data-your-turn]').getByRole('link', { name: 'Zobacz bilans randek' })).toHaveAttribute('href', '/summary');
+      const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
+      const link = nav.getByRole('link', { name: 'Bilans randek', exact: true });
+      await expect(link).toHaveAttribute('href', '/summary');
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await expect(page.locator('[data-your-turn] a[href="/summary"]')).toHaveCount(0);
+      await expect(page.locator('[data-your-turn]').getByRole('button', { name: 'Wyczyść moje werdykty z tej randki' })).toBeVisible();
     }
   });
 
-  test('date 9: „Na koniec” and „Bilans randek →” instead of date 10; date 8 still has „Następna randka”', async ({ page }) => {
+  test('date 9: one link to the summary, date 10 „W przygotowaniu” as the next date', async ({ page }) => {
     await page.goto('/dates/09');
     const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
-    const link = nav.getByRole('link', { name: 'Na koniec Bilans randek' });
-    await expect(link).toHaveAttribute('href', '/summary');
-    await expect(nav).not.toContainText('Następna randka');
-    await page.goto('/dates/08');
-    await expect(page.getByRole('navigation', { name: 'Poprzednia i następna randka' })).toContainText('Następna randka');
+    await expect(nav.locator('a[href="/summary"]')).toHaveCount(1);
+    await expect(page.locator('main a[href="/summary"]')).toHaveCount(1);
+    await expect(nav).toContainText('Następna randka');
+    await expect(nav).toContainText('W przygotowaniu');
+    await expect(nav).not.toContainText('Na koniec');
+  });
+
+  test('320 px: the navigation links fit, no sideways scrolling; hidden in print', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/dates/09');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.getByRole('navigation', { name: 'Poprzednia i następna randka' })).toBeHidden();
   });
 });

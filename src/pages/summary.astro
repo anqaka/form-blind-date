@@ -3,7 +3,7 @@
  * „Bilans randek” (D-107, D-108, D-109). Texts verbatim from docs/pages/summary.md, kept in
  * src/data/summaryTexts.ts. No Vue (D-108): Astro builds the tables and the checklist from the
  * date files (dates 1–9, D-093); the script fills in the tester's verdicts, the ticks and Ally's lines.
- * Order: h1 → intro → storage notice → „Rozmowa ze swatką” → „Twoje werdykty” → „Checklista do audytu”.
+ * Order: h1 → intro → storage notice → „Co na to swatka Ally?” → „Twoje werdykty” → „Checklista do audytu”.
  * - Without JavaScript or storage: Ally's general line; tables show no verdicts.
  * - Ally's verdict is shown only for rated tests, so the summary never gives the answer away.
  * - Print: only h1, intro and the checklist (D-107 (7)).
@@ -22,7 +22,7 @@ import { parseStageLabel, testCardId } from '../data/scenes';
 import { resolveAllyAnswers, type AllyAnswers } from '../data/allyAnswers';
 import {
   summaryTexts as t,
-  talkTexts,
+  allySaysTexts,
   counterText,
   tableCaption,
   checklistPoint,
@@ -70,14 +70,14 @@ const breadcrumbs = [{ label: 'Start', href: '/' }, { label: t.title }];
       <p role="status" aria-atomic="true" data-storage-notice class="font-semibold print:hidden"></p>
     </div>
 
-    <section aria-labelledby="talk-heading" class="flex flex-col gap-4 print:hidden">
-      <h2 id="talk-heading" class="text-2xl">{t.talkHeading}</h2>
+    <section aria-labelledby="ally-says-heading" class="flex flex-col gap-4 print:hidden">
+      <h2 id="ally-says-heading" class="text-2xl">{t.allySaysHeading}</h2>
       {/* Not a live region (D-109 (6)): the lines change quietly. */}
-      <div data-talk data-state="general" class="flex flex-col gap-3">
-        <p><strong>Ally:</strong> {talkTexts.general}</p>
+      <div data-ally-says data-state="general" class="flex flex-col gap-3">
+        <p><strong>Ally:</strong> {allySaysTexts.general}</p>
       </div>
-      <p data-talk-start hidden><ButtonLink href="/dates/01">{t.startFirstDate}</ButtonLink></p>
-      <p data-talk-differences hidden>
+      <p data-ally-says-start hidden><ButtonLink href="/dates/01">{t.startFirstDate}</ButtonLink></p>
+      <p data-ally-says-differences hidden>
         <a href="#twoje-werdykty" class="inline-flex min-h-11 items-center">{t.seeDifferences}</a>
       </p>
     </section>
@@ -211,8 +211,8 @@ const breadcrumbs = [{ label: 'Start', href: '/' }, { label: t.title }];
   import type { AllyAnswers } from '../data/allyAnswers';
   import {
     summaryTexts as t,
-    talk,
-    talkTexts,
+    allySays,
+    allySaysTexts,
     tally,
     matchResult,
     matchForText,
@@ -225,9 +225,9 @@ const breadcrumbs = [{ label: 'Start', href: '/' }, { label: t.title }];
   if (root) {
     const total = Number(root.dataset.total);
     const notice = root.querySelector<HTMLElement>('[data-storage-notice]')!;
-    const talkBox = root.querySelector<HTMLElement>('[data-talk]')!;
-    const talkStart = root.querySelector<HTMLElement>('[data-talk-start]')!;
-    const talkDifferences = root.querySelector<HTMLElement>('[data-talk-differences]')!;
+    const allySaysBox = root.querySelector<HTMLElement>('[data-ally-says]')!;
+    const allySaysStart = root.querySelector<HTMLElement>('[data-ally-says-start]')!;
+    const allySaysDifferences = root.querySelector<HTMLElement>('[data-ally-says-differences]')!;
     const counter = root.querySelector<HTMLElement>('[data-counter]')!;
     const rows = [...root.querySelectorAll<HTMLTableRowElement>('[data-slot]')].map((row) => ({
       row,
@@ -284,21 +284,21 @@ const breadcrumbs = [{ label: 'Start', href: '/' }, { label: t.title }];
       counter.textContent = counterText(rated, total);
     };
 
-    const renderTalk = () => {
+    const renderAllySays = () => {
       if (!persistent()) {
-        talkBox.dataset.state = 'general';
-        talkBox.replaceChildren(allyLine(talkTexts.general));
-        talkStart.hidden = true;
-        talkDifferences.hidden = true;
+        allySaysBox.dataset.state = 'general';
+        allySaysBox.replaceChildren(allyLine(allySaysTexts.general));
+        allySaysStart.hidden = true;
+        allySaysDifferences.hidden = true;
         return;
       }
-      const result = talk(tally(rows.map((r) => r.slot), verdictOf));
-      talkBox.dataset.state = result.state;
-      if (result.direction) talkBox.dataset.direction = result.direction;
-      else delete talkBox.dataset.direction;
-      talkBox.replaceChildren(...result.lines.map(allyLine));
-      talkStart.hidden = !result.startButton;
-      talkDifferences.hidden = !result.differencesLink;
+      const result = allySays(tally(rows.map((r) => r.slot), verdictOf));
+      allySaysBox.dataset.state = result.state;
+      if (result.direction) allySaysBox.dataset.direction = result.direction;
+      else delete allySaysBox.dataset.direction;
+      allySaysBox.replaceChildren(...result.lines.map(allyLine));
+      allySaysStart.hidden = !result.startButton;
+      allySaysDifferences.hidden = !result.differencesLink;
     };
 
     const renderChecklist = () => {
@@ -307,7 +307,7 @@ const breadcrumbs = [{ label: 'Start', href: '/' }, { label: t.title }];
 
     const renderAll = () => {
       renderTables();
-      renderTalk();
+      renderAllySays();
     };
 
     /** Confirmation dialog (D-107 (4)): focus back on the opening button, then the action. */
@@ -339,7 +339,7 @@ const breadcrumbs = [{ label: 'Start', href: '/' }, { label: t.title }];
 
     const onPersistence = () => {
       announce(notice, [t.storageBlocked]);
-      renderTalk();
+      renderAllySays();
     };
     testerStore.subscribe((change) => (change === 'persistence' ? onPersistence() : renderAll()));
     checklistStore.subscribe((change) => (change === 'persistence' ? onPersistence() : renderChecklist()));

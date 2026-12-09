@@ -1,7 +1,7 @@
 /**
  * Texts and rules of the dates summary (`/summary`, D-107, D-109), verbatim from
  * docs/pages/summary.md. Single source: the page and its script take them from here.
- * The functions are pure (no page code), so tests can check every state of „Rozmowa ze swatką”.
+ * The functions are pure (no page code), so tests can check every state of „Co na to swatka Ally?”.
  */
 import { flags, type FlagType } from './flags';
 import { platformOrder, platforms, type PlatformId } from './platforms';
@@ -13,7 +13,7 @@ export const summaryTexts = {
   scope: 'Bilans obejmuje randki 1–9. Randki 10, 11 i 12 są w przygotowaniu: Ally ustala termin, prawdopodobnie dopiero po Nowym Roku.',
   storageBlocked:
     'Ta przeglądarka nie pozwala zapisywać danych, więc bilans nie widzi Twoich werdyktów z innych stron. Checklistę możesz odhaczać dalej, ale po zamknięciu strony zaznaczenia znikną.',
-  talkHeading: 'Rozmowa ze swatką',
+  allySaysHeading: 'Co na to swatka Ally?',
   verdictsHeading: 'Twoje werdykty',
   checklistHeading: 'Checklista do audytu',
   checklistIntro: 'Kroki z „Jak sprawdzić?” wszystkich randek. Odhaczaj je w trakcie audytu albo wydrukuj.',
@@ -60,10 +60,10 @@ export const allyFlagGroups = (answers: AllyAnswers): { label: string; flag: Fla
 /** „🚩 Czerwona flaga” as plain text (tests). */
 export const flagText = (flag: FlagType): string => `${flags[flag].emoji} ${flags[flag].label}`;
 
-/* ---------- „Rozmowa ze swatką” (D-109) ---------- */
+/* ---------- „Co na to swatka Ally?” (D-109) ---------- */
 
 /** Thresholds in one place (D-109 (4)). */
-export const TALK_THRESHOLDS = {
+export const ALLY_SAYS_THRESHOLDS = {
   /** Fewer ratings than this: „za mało”. */
   minRated: 5,
   /** Agreement from 80%: high. */
@@ -135,7 +135,7 @@ const isFew = (n: number): boolean => n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >=
 const remainingTests = (n: number): string =>
   n === 1 ? 'Został Ci jeszcze 1 test.' : isFew(n) ? `Zostały Ci jeszcze ${n} testy.` : `Zostało Ci jeszcze ${n} testów.`;
 
-export const talkTexts = {
+export const allySaysTexts = {
   general: 'Pokaż mi swoje werdykty, a powiem Ci, czy do siebie pasujemy.',
   none: 'Zaglądasz na koniec przed pierwszą randką? Rozumiem, też czytam ostatnią stronę najpierw. Ale tu zakończenie piszesz Ty.',
   few: (n: number) => `${afterRatings(n)} nawet ja nie wiem, czy do siebie pasujemy. Wróć, jak poznasz więcej kandydatów.`,
@@ -155,7 +155,7 @@ export const talkTexts = {
 export type Agreement = 'high' | 'medium' | 'low';
 export type Direction = 'stricter' | 'lenient' | 'mixed';
 
-export interface Talk {
+export interface AllySays {
   /** Ally's lines, in order; the page adds the bold „Ally:” in front. */
   lines: string[];
   /** „Zacznij od pierwszej randki” under the lines (no verdicts yet). */
@@ -169,33 +169,33 @@ export interface Talk {
 
 export const agreementLevel = (t: Tally): Agreement => {
   const share = t.agree / t.rated;
-  return share >= TALK_THRESHOLDS.high ? 'high' : share >= TALK_THRESHOLDS.medium ? 'medium' : 'low';
+  return share >= ALLY_SAYS_THRESHOLDS.high ? 'high' : share >= ALLY_SAYS_THRESHOLDS.medium ? 'medium' : 'low';
 };
 
 export const directionOf = (t: Tally): Direction => {
   const differences = t.stricter + t.lenient;
-  if (t.stricter / differences >= TALK_THRESHOLDS.direction) return 'stricter';
-  if (t.lenient / differences >= TALK_THRESHOLDS.direction) return 'lenient';
+  if (t.stricter / differences >= ALLY_SAYS_THRESHOLDS.direction) return 'stricter';
+  if (t.lenient / differences >= ALLY_SAYS_THRESHOLDS.direction) return 'lenient';
   return 'mixed';
 };
 
 /** Ally's lines for this tally (D-109 (2)–(6), order in docs/pages/summary.md). */
-export const talk = (t: Tally): Talk => {
-  if (t.rated === 0) return { lines: [talkTexts.none], startButton: true, differencesLink: false, state: 'none' };
-  if (t.rated < TALK_THRESHOLDS.minRated) {
-    return { lines: [talkTexts.few(t.rated)], startButton: false, differencesLink: false, state: 'few' };
+export const allySays = (t: Tally): AllySays => {
+  if (t.rated === 0) return { lines: [allySaysTexts.none], startButton: true, differencesLink: false, state: 'none' };
+  if (t.rated < ALLY_SAYS_THRESHOLDS.minRated) {
+    return { lines: [allySaysTexts.few(t.rated)], startButton: false, differencesLink: false, state: 'few' };
   }
   const level = agreementLevel(t);
-  const lines: string[] = [talkTexts[level](t.agree, t.rated)];
+  const lines: string[] = [allySaysTexts[level](t.agree, t.rated)];
   const differences = t.rated - t.agree;
   let direction: Direction | undefined;
   if (level !== 'high' && differences > 0) {
     direction = directionOf(t);
-    lines.push(talkTexts[direction]);
+    lines.push(allySaysTexts[direction]);
   }
   const remaining = t.total - t.rated;
-  if (remaining > 0) lines.push(talkTexts.remaining(remaining));
-  lines.push(talkTexts.closing);
+  if (remaining > 0) lines.push(allySaysTexts.remaining(remaining));
+  lines.push(allySaysTexts.closing);
   return { lines, startButton: false, differencesLink: differences > 0, state: level, direction };
 };
 
