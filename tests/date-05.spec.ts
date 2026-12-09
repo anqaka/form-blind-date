@@ -24,7 +24,7 @@ test('h1 and the candidate card: „kwiaty po randce”, only 1.3.5 (no „Powi�
 
 test('„Narzędzia”: DevTools and the Elements panel in English, autofill, the three test sets', async ({ page }) => {
   await page.goto('/dates/05');
-  await expect(page.locator('main')).toContainText('Narzędzia: DevTools (panel Elements), autouzupełnianie w przeglądarce, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome');
+  await expect(page.locator('main')).toContainText('Narzędzia: DevTools (panel Elements), autouzupełnianie w przeglądarce, czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden). Jak obsługiwać czytnik ekranu');
   await expect(page.locator('main [lang="en"]', { hasText: 'Elements' }).first()).toBeVisible();
 });
 

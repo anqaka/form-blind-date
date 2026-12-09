@@ -75,6 +75,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** przejdź Tabem do „Sauna” i naciśnij spację. Zanotuj, co słychać i gdzie jest fokus.',
       '**{en:VoiceOver}:** przejdź do „Sauna” i zaznacz pole **VO + spacja**. Zanotuj, co słychać i gdzie jest kursor {en:VoiceOver}.',

@@ -43,6 +43,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** otwórz listę przycisków (NVDA + F7, „Przyciski”). Zanotuj, czy da się je odróżnić.',
       '**{en:VoiceOver} (macOS):** przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać przycisków.',

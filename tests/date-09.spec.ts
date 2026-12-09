@@ -27,7 +27,7 @@ test('h1, candidate card with the new context and „Powiązane: 3.3.1, 1.4.13�
 
 test('„Narzędzia” names the accessibility tree in DevTools (in English) and the three test sets', async ({ page }) => {
   await page.goto('/dates/09');
-  await expect(page.locator('main')).toContainText('Narzędzia: drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome');
+  await expect(page.locator('main')).toContainText('Narzędzia: drzewo dostępności w DevTools, czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden). Jak obsługiwać czytnik ekranu');
   await expect(page.locator('main [lang="en"]', { hasText: 'DevTools' }).first()).toBeVisible();
 });
 

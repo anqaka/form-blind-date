@@ -9,8 +9,15 @@ import InlineText from './InlineText.astro';
 /** A sub-step: text, or text with bullets (ways to do it) and an optional line after them. */
 export type TestSubstep = string | { text: string; bullets: string[]; after?: string };
 
+/**
+ * What a group of steps is about, for components (never rendered): the screen reader groups get
+ * „Kroki mówią, co sprawdzić…” above „Co sprawdzić” (D-100). `screen-reader` is the old single group
+ * „Czytnik ekranu:”; `screen-reader-desktop` and `screen-reader-phone` are „Czytnik ekranu: komputer/telefon:”.
+ */
+export type StepGroup = 'screen-reader' | 'screen-reader-desktop' | 'screen-reader-phone';
+
 /** A step is scenario text (**bold** allowed), optionally with numbered sub-steps. */
-export type TestStep = string | { text: string; substeps: TestSubstep[] };
+export type TestStep = string | { text: string; substeps: TestSubstep[]; group?: StepGroup };
 
 interface Props {
   steps: TestStep[];

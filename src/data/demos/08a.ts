@@ -59,6 +59,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.',
       '**{en:VoiceOver}:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest kursor {en:VoiceOver}. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.',

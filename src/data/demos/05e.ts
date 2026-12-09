@@ -26,6 +26,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA, {en:VoiceOver}, {en:TalkBack}:** po autouzupełnieniu przejdź przez pola i zanotuj, które zostały puste.',
     ],

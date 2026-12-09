@@ -21,6 +21,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus. Naciśnij Tab i zanotuj, dokąd prowadzi.',
       '**{en:VoiceOver}:** naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest kursor {en:VoiceOver}. Naciśnij Tab i zanotuj, dokąd prowadzi.',

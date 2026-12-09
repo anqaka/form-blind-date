@@ -23,6 +23,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
       '**{en:VoiceOver}:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',

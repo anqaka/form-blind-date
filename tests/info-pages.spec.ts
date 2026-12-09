@@ -1,5 +1,5 @@
 /**
- * „O stronie” (/about) and „Na czym testować?” (/test-setups), footer links, „Dlaczego te zestawy?”
+ * „O stronie” (/about) and „Na czym testować?” (/test-setups), footer links, „Na czym testować?” in „Jak sprawdzić?” (D-102)
  * and external links (D-048, D-049).
  */
 import { test, expect } from '@playwright/test';
@@ -80,10 +80,11 @@ test('footer: „O stronie · Na czym testować? · Narzędzia · Kontakt” on 
   await expect(page.locator('#kontakt')).toBeInViewport();
 });
 
-test('date page: „Dlaczego te zestawy?” next to „Narzędzia”', async ({ page }) => {
+test('date page: „Na czym testować?” in the test sets line, no „Dlaczego te zestawy?” (D-102)', async ({ page }) => {
   await page.goto('/dates/06');
-  const line = page.locator('p').filter({ hasText: 'Narzędzia:' });
-  await expect(line.getByRole('link', { name: 'Dlaczego te zestawy?' })).toHaveAttribute('href', '/test-setups');
+  const line = page.locator('[data-steps-sets]');
+  await expect(line.getByRole('link', { name: 'Na czym testować?' })).toHaveAttribute('href', '/test-setups');
+  await expect(page.getByRole('link', { name: 'Dlaczego te zestawy?' })).toHaveCount(0);
 });
 
 test('tables: column headers scope="col", row headers scope="row", captions', async ({ page }) => {

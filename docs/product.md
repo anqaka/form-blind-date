@@ -95,8 +95,8 @@ Od góry do dołu:
 4. **Scena:** narracja (ok. 80–150 słów) i komentarz Ally
 5. **A w formularzu to znaczy…:** przełożenie na język techniczny (2–4 zdania)
 6. **Jak sprawdzić?:** numerowane kroki z wytycznych. Przy krokach dwie linie (D-102):
-   - „Narzędzia: [narzędzia tej randki], czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden) · Jak obsługiwać czytnik ekranu” (link do `/tools#czytniki-ekranu`),
-   - „Ally sprawdziła te testy na: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android). Na innym zestawie wynik może być inny. · Na czym testować?” (link do `/test-setups`; zestawy z `src/data/platforms.ts`). Informacja o zestawach jest tylko na stronie randki, nie na stronach dem.
+   - „Narzędzia: [narzędzia tej randki], czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden). Jak obsługiwać czytnik ekranu” (link do `/tools#czytniki-ekranu`),
+   - „Ally sprawdziła te testy na: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android). Na innym zestawie wynik może być inny. Na czym testować?” (link do `/test-setups`; zestawy z `src/data/platforms.ts`). Informacja o zestawach jest tylko na stronie randki, nie na stronach dem.
 7. **Jak ocenić?:** skala flag dla tego obszaru (dawny „werdykt ogólny”): co jest czerwoną flagą, żółtą flagą i co jest „do przegadania”
 8. **Twoja kolej:** nagłówek „Twoja kolej”, pod nim „Przetestuj kandydata samodzielnie” albo „Przetestuj kandydatkę samodzielnie” (z pola `candidateLabel`). Zawiera:
    - **karty mikro-scen** (patrz 5.1),
