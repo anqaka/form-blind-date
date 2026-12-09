@@ -96,7 +96,7 @@ Ramka „Z życia audytora” pod krokami (D-091, teksty zaakceptowane przez PO 
 
 > Zamiast ogłaszać nowe pole, formularz może też przenieść na nie fokus. Zmianą, o której trzeba poinformować, jest też przejście do kolejnego kroku w formularzu wieloetapowym (np. „Krok 2 z 3”). To też może działać dobrze, ale trzeba je sprawdzić z czytnikiem ekranu i klawiaturą.
 >
-> Regiony komunikatów spotkasz w dwóch zapisach, które można stosować wymiennie, z jedną różnicą: `role="status"` działa jak `aria-live="polite"`, a `role="alert"` jak `aria-live="assertive"`, ale role same ustawiają `aria-atomic="true"`, więc czytnik odczytuje cały komunikat, a nie tylko zmieniony fragment. Przy samym `aria-live` trzeba dopisać `aria-atomic="true"` w kodzie.
+> Regiony komunikatów spotkasz w dwóch zapisach, które można stosować wymiennie: `role="status"` działa jak `aria-live="polite"`, a `role="alert"` jak `aria-live="assertive"`. Według specyfikacji role mają też domyślnie `aria-atomic="true"`, więc czytnik powinien odczytać cały komunikat, a nie tylko zmieniony fragment. W praktyce nie wszystkie przeglądarki i czytniki tak je traktują, dlatego warto dopisać `aria-atomic="true"` w kodzie przy obu zapisach ([technika ARIA22](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22)).
 
 🔧 Notatka dla zespołu: kroki 1, 2.1 i 5 oraz ramka według D-091 (decyzje PO 2026-12-09); krok 3 bez zmian.
 
