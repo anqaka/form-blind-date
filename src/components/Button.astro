@@ -4,17 +4,17 @@
  * Any other attribute (data-*, aria-*) is passed through.
  */
 import type { HTMLAttributes } from 'astro/types';
-import { buttonClass } from './buttonStyle';
+import { buttonClasses, type ButtonVariant } from './buttonStyle';
 
-type Props = Omit<HTMLAttributes<'button'>, 'type'>;
+type Props = Omit<HTMLAttributes<'button'>, 'type'> & { variant?: ButtonVariant };
 
-const { class: extraClass, ...attributes } = Astro.props;
+const { class: extraClass, variant = 'outline', ...attributes } = Astro.props;
 ---
 
 <button
   type="button"
   class:list={[
-    buttonClass,
+    buttonClasses[variant],
     'print:hidden',
     extraClass,
   ]}
