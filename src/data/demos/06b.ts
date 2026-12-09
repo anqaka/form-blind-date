@@ -74,13 +74,22 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem do „Sauna” i naciśnij spację. Zanotuj, co słychać i gdzie jest fokus.',
-      '**{en:VoiceOver}:** przejdź do „Sauna” i zaznacz pole **VO + spacja**. Zanotuj, co słychać i gdzie jest kursor {en:VoiceOver}.',
-      '**{en:TalkBack}:** przesuń palcem do „Sauna”, stuknij dwukrotnie, a potem spróbuj dojść przesunięciem w prawo do „Dobre jedzenie”.',
-      'Naciśnij „Zapisz wybory” i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.',
+      'Przejdź Tabem do pola wyboru „Sauna” i posłuchaj, co czytnik ogłasza.',
+      'Aktywuj „Sauna”. Zanotuj, co słychać, czy coś się zmienia na stronie i gdzie jest fokus.',
+      'Przejdź do „Dobre jedzenie” i spróbuj je aktywować.',
+      'Aktywuj „Zapisz wybory” i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do „Sauna” i aktywuj je. Zanotuj, co słychać i gdzie jest fokus.',
+      'Spróbuj przejść dalej do „Dobre jedzenie” i je aktywować.',
+      'Aktywuj „Zapisz wybory” i zanotuj, co słychać.',
     ],
   },
 ];

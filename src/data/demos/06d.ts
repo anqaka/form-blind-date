@@ -52,12 +52,21 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem do listy i posłuchaj, czy uprzedzenie zostało odczytane. Zmień wybór strzałką i sprawdź, czy komunikat został odczytany, a fokus został na liście.',
-      '**{en:VoiceOver}:** przejdź do listy i posłuchaj uprzedzenia. Otwórz listę **VO + spacja**, wybierz „Pizza” i zatwierdź. Sprawdź, czy komunikat został odczytany i gdzie jest kursor {en:VoiceOver}.',
-      '**{en:TalkBack}:** przesuń palcem do listy i posłuchaj uprzedzenia. Stuknij dwukrotnie, wybierz „Pizza” i stuknij dwukrotnie. Sprawdź, czy komunikat został odczytany i gdzie jest fokus {en:TalkBack}.',
+      'Przejdź Tabem do listy „Co zjemy po drodze?” i posłuchaj, czy czytnik odczytuje uprzedzenie.',
+      'Otwórz listę, wybierz „Pizza” i zatwierdź.',
+      'Sprawdź, czy czytnik odczytał komunikat i czy fokus został na liście.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do listy „Co zjemy po drodze?” i posłuchaj, czy czytnik odczytuje uprzedzenie.',
+      'Otwórz listę, wybierz „Pizza” i zatwierdź.',
+      'Sprawdź, czy czytnik odczytał komunikat i gdzie jest fokus.',
     ],
   },
 ];

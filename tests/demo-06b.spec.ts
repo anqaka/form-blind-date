@@ -161,7 +161,7 @@ test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both page
     return details.innerText();
   };
   const testSteps = await steps(TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', 'Zapisz wybory']) {
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:', 'Zapisz wybory']) {
     expect(testSteps).toContain(text);
   }
   expect(await steps(FIXED)).toBe(testSteps);

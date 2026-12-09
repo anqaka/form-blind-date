@@ -269,7 +269,7 @@ test('„Co sprawdzić”: mouse, keyboard and screen reader steps, the same on 
     return details.innerText();
   };
   const test = await steps(TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:']) {
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:']) {
     expect(test).toContain(text);
   }
   expect(test).not.toContain('Wybieram, gdzie chcę jechać');

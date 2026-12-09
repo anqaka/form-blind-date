@@ -91,13 +91,22 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem do listy, posłuchaj, co czytnik ogłasza, i naciśnij strzałkę w dół. Zanotuj, co słychać i gdzie jest fokus.',
-      '**{en:VoiceOver}:** przejdź do listy, otwórz ją **VO + spacja**, wybierz „Do Pragi” i zatwierdź. Zanotuj, co słychać i gdzie jest kursor {en:VoiceOver}.',
-      '**{en:TalkBack}:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus {en:TalkBack}.',
-      'Jeśli formularz ma przycisk, naciśnij go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.',
+      'Przejdź Tabem do listy „Dokąd jedziemy?” i posłuchaj, co czytnik ogłasza.',
+      'Przeglądaj opcje, nie zatwierdzając wyboru. Zanotuj, co słychać, czy coś się zmienia na stronie i gdzie jest fokus.',
+      'Otwórz listę, wybierz „Do Pragi” i zatwierdź.',
+      'Jeśli formularz ma przycisk, aktywuj go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do listy „Dokąd jedziemy?” i otwórz ją.',
+      'Wybierz „Do Pragi” i zatwierdź. Zanotuj, co się stało i gdzie jest fokus.',
+      'Jeśli formularz ma przycisk, aktywuj go i zanotuj, co słychać.',
     ],
   },
 ];

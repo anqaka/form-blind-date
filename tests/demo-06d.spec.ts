@@ -89,7 +89,7 @@ test('„Co sprawdzić”: three groups, no button named', async ({ page }) => {
   const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
   await details.locator('summary').click();
   const text = await details.innerText();
-  for (const part of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', 'czy ta zmiana była zapowiedziana']) {
+  for (const part of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:', 'czy ta zmiana była zapowiedziana']) {
     expect(text).toContain(part);
   }
 });

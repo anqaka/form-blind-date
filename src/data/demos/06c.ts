@@ -54,13 +54,22 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem do „Dzień”, posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”, i wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.',
-      '**{en:VoiceOver}:** przejdź do „Dzień”, posłuchaj podpowiedzi i wpisz „13”. Zanotuj, w którym polu jest kursor {en:VoiceOver}.',
-      '**{en:TalkBack}:** stuknij dwukrotnie w pole „Dzień”, wpisz „13” na klawiaturze ekranowej i spróbuj poprawić. Zwróć uwagę, czy klawiatura ekranowa się nie zamyka i czy {en:TalkBack} informuje o zmianie pola.',
-      'Naciśnij „Zapisz termin” i sprawdź, czy czytnik ogłasza komunikat, a fokus zostaje na przycisku.',
+      'Przejdź Tabem do pola „Dzień” i posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”.',
+      'Wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.',
+      'Spróbuj poprawić dzień na „12”. Zanotuj, gdzie jest fokus.',
+      'Aktywuj „Zapisz termin” i sprawdź, czy czytnik ogłasza komunikat, a fokus zostaje na przycisku.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do pola „Dzień”, posłuchaj podpowiedzi i wpisz „13”.',
+      'Spróbuj poprawić dzień na „12”. Zanotuj, czy klawiatura ekranowa się nie zamyka i czy czytnik informuje o zmianie pola.',
+      'Aktywuj „Zapisz termin” i zanotuj, co słychać.',
     ],
   },
 ];
