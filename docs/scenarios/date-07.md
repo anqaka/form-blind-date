@@ -1,6 +1,6 @@
 # Scenariusz: Randka 7, „Nie mówi, co się zmieniło”
 
-Status: **MVP (D-093), zaktualizowany do obowiązujących zasad i zaakceptowany przez PO do budowy (2026-12-09, D-095)** · Odczyty: **niezweryfikowane**, ułożone według odczytów z testów PO w randkach 1, 4, 8 i 9 (D-063, D-068)
+Status: **MVP (D-093), zaktualizowany do obowiązujących zasad (D-095, D-096), randka zaakceptowana przez PO (2026-12-09, D-097)** · Odczyty: **niezweryfikowane**, ułożone według odczytów z testów PO w randkach 1, 4, 8 i 9 (D-063, D-068)
 Decyzje: D-011, D-051, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-063, D-065, D-066, D-067, D-068, D-082, D-084–D-087, D-089, D-091, D-093, D-095, D-096 · Poprawka wytycznych: P-01 (objęta decyzją D-013)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -266,7 +266,7 @@ Każda strona etapu pokazuje tylko swoje pola. Wszystkie czytniki mówią to sam
   **Komentarz Ally:** „Czasem powie, czasem nie. Na kimś takim trudno polegać, nawet przy krojeniu cebuli.”
 - Etap 4 to wersja poprawiona (✅ Zielona flaga), bez pytania „Twój werdykt”.
 
-🔧 Notatka dla zespołu: zdania uzasadnienia przy werdyktach etapów 1–3 to **propozycje Claude Code**, do sprawdzenia przez PO przy testach ręcznych (decyzja PO 2026-12-09, sekcja 10).
+🔧 Notatka dla zespołu: zdania uzasadnienia przy werdyktach etapów 1–3 zaproponował Claude Code; zaakceptowane przez PO (D-097).
 
 ### 5.7 Kryteria akceptacji testu
 - [ ] Wszystkie 4 etapy mają identyczne pole, listę i filtrowanie. Różni się tylko komunikat.
@@ -420,7 +420,7 @@ Każda strona etapu pokazuje tylko swoje pola.
   **Komentarz Ally:** „Poprawianie w połowie każdego słowa to nie troska, to presja.”
 - Etap 3 to wersja poprawiona (✅ Zielona flaga), bez pytania „Twój werdykt”.
 
-🔧 Notatka dla zespołu: zdania uzasadnienia przy werdyktach etapów 1 i 2 to **propozycje Claude Code**, do sprawdzenia przez PO przy testach ręcznych (sekcja 10).
+🔧 Notatka dla zespołu: zdania uzasadnienia przy werdyktach etapów 1 i 2 zaproponował Claude Code; zaakceptowane przez PO (D-097).
 
 🔧 Notatka dla zespołu (decyzje PO 2026-12-09, D-095): e-mail jest wymagany, więc jest oznaczony (inaczej demo miałoby drugi błąd, z obszaru randek 1 i 4): `aria-required="true"` i zdanie nad formularzem „E-mail jest obowiązkowy, telefon nie.”, identycznie we wszystkich etapach. Puste pole po „Wyślij mi listę”: „Podaj adres e-mail.” (jak „Podaj …” w randce 9, D-075), w każdym etapie jego sposobem (etap 1 cicho, etap 2 przez `role="alert"`, etap 3 przez region pod polem).
 
@@ -557,7 +557,7 @@ Każda strona pokazuje tylko swoje pole.
 
 **Komentarz Ally:** „Zgodziła się na randkę, tylko o tym nie powiedziała. Trudno przyjść, jeśli nie wiesz, że randka się odbędzie.”
 
-Ramka bez tytułu przy werdykcie (zdanie o regule z D-013, **propozycja Claude Code**, do sprawdzenia przez PO przy testach ręcznych):
+Ramka bez tytułu przy werdykcie (zdanie o regule z D-013, zaakceptowane przez PO, D-097):
 
 > Obie wersje poprawione działają dobrze, choć inaczej. Gdy fokus zostaje na przycisku, sukces musi ogłosić komunikat o stanie (kryterium 4.1.3). Gdy fokus przechodzi na komunikat o sukcesie, to zarządzanie fokusem, a nie komunikat o stanie.
 
@@ -572,7 +572,7 @@ Ramka bez tytułu przy werdykcie (zdanie o regule z D-013, **propozycja Claude C
 
 ## 10. Do sprawdzenia w testach PO
 
-- [ ] **Teksty do sprawdzenia przez PO** (propozycje Claude Code, decyzja PO 2026-12-09: przypomnieć przy testach ręcznych): zdania uzasadnienia przy werdyktach etapów 7A (1–3) i 7C (1–2), ramka o regule przy 7E.
+- [x] **Teksty do sprawdzenia przez PO** (zaakceptowane, D-097): zdania uzasadnienia przy werdyktach etapów 7A (1–3) i 7C (1–2), ramka o regule przy 7E.
 - [ ] odczyty na 3 zestawach (wszystkie są ułożone według odczytów z innych randek i niezweryfikowane),
 - [ ] wynik etapu „Roztargniona” na każdym zestawie (który odczytuje, który nie),
 - [ ] czy echo klawiatury ekranowej w {en:TalkBack} nie zagłusza komunikatów w 7A (etapy 2 i 4),
