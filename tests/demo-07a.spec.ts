@@ -47,6 +47,7 @@ for (const [path, title, breadcrumb, stageLine, context] of PAGES) {
     await expect(page.locator('[data-demo-stage]')).toHaveText(stageLine);
     await expect(page.getByText(context, { exact: true })).toBeVisible();
     await expect(visibleRecipes(page)).toHaveCount(30);
+    await expect(field(page)).toHaveAccessibleDescription('Lista dostępnych przepisów wyświetla się poniżej pola.');
     await field(page).pressSequentially('pomidor');
     await expect(visibleRecipes(page)).toHaveText(['Zupa pomidorowa', 'Makaron z pomidorami i bazylią', 'Sałatka z pomidorów i mozzarelli', 'Pomidory faszerowane kaszą']);
     await field(page).fill('XYZ');
@@ -66,19 +67,26 @@ test('stage 1 „Milczy”: no live region at all, nothing shown or said', async
   await expect(page.locator('[data-results-message]')).toHaveCount(0);
 });
 
-test('stage 2 „Megafon”: an assertive region from page load, the count at every character, without a pause', async ({ page }) => {
+test('stage 2 „Megafon”: an assertive region from page load around the count and the whole list; the count at every character, without a pause', async ({ page }) => {
   await page.goto(S2);
-  const region = page.locator('[data-results-message]');
+  const live = page.locator('[data-results-region]');
+  await expect(live).toHaveAttribute('aria-live', 'assertive');
+  await expect(live).toHaveAttribute('aria-atomic', 'true');
+  await expect(live.locator('[data-recipes]')).toHaveCount(1);
+  await expect(live.locator('[data-results-message]')).toHaveCount(1);
+  const region = live;
+  const count = page.locator('[data-results-message]');
   await expect(region).toHaveAttribute('aria-live', 'assertive');
   await expect(region).toHaveAttribute('aria-atomic', 'true');
   await expect(region).not.toHaveAttribute('aria-relevant');
-  await expect(region).toBeEmpty();
+  await expect(count).toBeEmpty();
   await expect(liveRegions(page)).toHaveCount(1);
   // Each character changes the text at once (well under the 1 s pause).
   await field(page).press('p');
-  await expect(region).toHaveText('11 przepisów', { timeout: 300 });
+  await expect(count).toHaveText('11 przepisów', { timeout: 300 });
+  await expect(visibleRecipes(page)).toHaveCount(11);
   await field(page).press('o');
-  await expect(region).toHaveText('4 przepisy', { timeout: 300 });
+  await expect(count).toHaveText('4 przepisy', { timeout: 300 });
   // The same count is written again at the next character.
   const writes = await page.evaluate(() => {
     const el = document.querySelector('[data-results-message]')!;
@@ -90,7 +98,7 @@ test('stage 2 „Megafon”: an assertive region from page load, the count at ev
   expect(writes).toBe(0);
   await field(page).press('m');
   await expect.poll(() => page.evaluate(() => (window as unknown as { writes: () => number }).writes())).toBeGreaterThan(0);
-  await expect(region).toHaveText('4 przepisy');
+  await expect(count).toHaveText('4 przepisy');
 });
 
 test('stage 3 „Roztargniona”: no region on page load; after the pause a new status element, replaced at every message', async ({ page }) => {
@@ -144,6 +152,9 @@ test('stage 4 „Idealnie” (D-087): a status region from page load; the messag
 test('only one difference: every stage has the same field and list („Zasady dem” 1 and 2)', async ({ page }) => {
   const normalize = (main: HTMLElement) => {
     main.querySelector('[data-mode]')?.removeAttribute('data-mode');
+    // Stage 2: the live region around the count and the list goes; its content stays in place.
+    const live = main.querySelector('[data-results-region]');
+    if (live) live.replaceWith(...live.childNodes);
     main.querySelector('[data-results-message]')?.remove();
     main.querySelector('p.text-lg')?.remove();
     main.querySelector('nav [aria-current="page"]')?.remove();
@@ -155,6 +166,8 @@ test('only one difference: every stage has the same field and list („Zasady de
 test('the same „Co sprawdzić” on every stage', async ({ page }) => {
   const fixed = await stepsText(page, FIXED);
   expect(fixed).toContain('Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie.');
+  expect(fixed).toContain('Sprawdź, czy jest na stronie od załadowania, czy pojawia się dopiero po wpisaniu tekstu');
+  expect(fixed.indexOf('Narzędzia')).toBeLessThan(fixed.indexOf('Mysz'));
   for (const path of [S1, S2, S3]) expect(await stepsText(page, path)).toBe(fixed);
 });
 
@@ -183,18 +196,18 @@ test('bottom links in the D-060 order: rating, the next stage, „Zobacz wersję
 
 test('readings (D-068): each stage only its own boxes, without screen reader names', async ({ page }) => {
   expect(await readingBoxes(page, S1)).toEqual([
-    { situation: 'Wpisywanie »pomidor«', text: 'Tylko echo wpisywanych liter. Lista się zmienia, ale nic nie jest ogłaszane.' },
+    { situation: 'Wpisywanie „pomidor”', text: 'Tylko echo wpisywanych liter. Lista się zmienia, ale nic nie jest ogłaszane.' },
   ]);
   expect(await readingBoxes(page, S2)).toEqual([
-    { situation: 'Wpisywanie »pomidor«', text: '„p… 11 przepisów… o… 4 przepisy… m… 4 przepisy…” i tak przy każdej literze. Komunikaty przerywają echo liter.' },
-    { situation: 'Wpisanie »xyz«', text: '„x… 0 przepisów… y… 0 przepisów… z… 0 przepisów”' },
+    { situation: 'Wpisywanie „pomidor”', text: '„p… 11 przepisów, Zupa pomidorowa… (i dalej wszystkie dostępne przepisy z listy). o… 4 przepisy, Zupa pomidorowa… (i dalej wszystkie dostępne przepisy z listy). m… 4 przepisy, Zupa pomidorowa… (i dalej wszystkie dostępne przepisy z listy).” i tak przy każdej literze. Komunikaty przerywają echo liter.' },
+    { situation: 'Wpisanie „xyz”', text: '„x… 0 przepisów… y… 0 przepisów… z… 0 przepisów”' },
   ]);
   expect(await readingBoxes(page, S3)).toEqual([
-    { situation: 'Wpisywanie »pomidor«', text: 'Niestabilnie: część czytników odczyta pierwszy komunikat, część nie. Kolejne komunikaty też mogą przepaść.' },
+    { situation: 'Wpisywanie „pomidor”', text: 'Niestabilnie: część czytników odczyta pierwszy komunikat, część nie. Kolejne komunikaty też mogą przepaść.' },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Wpisywanie »pomidor«', text: 'Echo liter, a po przerwie w pisaniu: „Znaleźliśmy 4 przepisy”.' },
-    { situation: 'Wpisanie »xyz«', text: 'Po przerwie w pisaniu: „Nie mamy przepisu na: xyz”.' },
+    { situation: 'Wpisywanie „pomidor”', text: 'Echo liter, a po przerwie w pisaniu: „Znaleźliśmy 4 przepisy”.' },
+    { situation: 'Wpisanie „xyz”', text: 'Po przerwie w pisaniu: „Nie mamy przepisu na: xyz”.' },
     { situation: 'Wymazanie wpisu', text: 'Po przerwie w pisaniu: „Pokazujemy wszystkie przepisy (30)”.' },
   ]);
 });

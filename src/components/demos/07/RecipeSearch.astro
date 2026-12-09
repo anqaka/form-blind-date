@@ -6,8 +6,9 @@
  *
  * The stages differ only in how they tell about the results (`mode`, 5.2):
  * - silent (stage 1): no message and no live region at all,
- * - megaphone (stage 2): an aria-live="assertive" region (aria-atomic) present from page load; at every
- *   `input` event, without a pause, „N przepisów”,
+ * - megaphone (stage 2): an aria-live="assertive" region (aria-atomic) present from page load around the
+ *   count and the whole list (PO, 2026-12-09: screen readers read everything); at every `input` event,
+ *   without a pause, the count „N przepisów” changes with the list, so the whole region is read again,
  * - scattered (stage 3): no region on page load; after the pause in typing a new element with
  *   role="status" (aria-atomic) is created with the message already in it, and every next message
  *   replaces it with another new element,
@@ -16,7 +17,8 @@
  *   announced again.
  * Messages of stages 3 and 4: 07-recipes.ts (5.3). The message is visible too (D-084).
  */
-import { recipes, recipeTexts as t, type RecipeMode } from '../../../data/demos/07-recipes';
+import RecipeList from './RecipeList.astro';
+import { recipeTexts as t, type RecipeMode } from '../../../data/demos/07-recipes';
 
 interface Props {
   mode: RecipeMode;
@@ -29,14 +31,30 @@ const messageClass = 'font-semibold';
 <div data-demo-07-recipes data-mode={mode} class="flex flex-col gap-4">
   <div class="flex flex-col gap-1" data-field>
     <label for="szukaj">{t.label}</label>
-    <input id="szukaj" name="szukaj" type="search" autocomplete="off" class="min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text" />
+    <p id="szukaj-instrukcja" class="text-muted">{t.hint}</p>
+    <input
+      id="szukaj"
+      name="szukaj"
+      type="search"
+      autocomplete="off"
+      aria-describedby="szukaj-instrukcja"
+      class="min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text"
+    />
   </div>
-  {/* Present from page load, empty at first. Never display:none. No aria-relevant (D-086). */}
-  {mode === 'megaphone' && <p aria-live="assertive" aria-atomic="true" data-results-message class={messageClass}></p>}
-  {mode === 'fixed' && <p role="status" aria-atomic="true" data-results-message class={messageClass}></p>}
-  <ul data-recipes class="flex list-disc flex-col gap-1 pl-6">
-    {recipes.map((name) => <li>{name}</li>)}
-  </ul>
+  {/* Live regions: present from page load, empty at first. Never display:none. No aria-relevant (D-086). */}
+  {
+    mode === 'megaphone' ? (
+      <div aria-live="assertive" aria-atomic="true" data-results-region class="flex flex-col gap-4">
+        <p data-results-message class={messageClass} />
+        <RecipeList />
+      </div>
+    ) : (
+      <>
+        {mode === 'fixed' && <p role="status" aria-atomic="true" data-results-message class={messageClass} />}
+        <RecipeList />
+      </>
+    )
+  }
 </div>
 
 <script>

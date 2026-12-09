@@ -1,0 +1,8 @@
+---
+/** Test 7A: the list of 30 recipes (4.1), the same on every stage; RecipeSearch filters it. */
+import { recipes } from '../../../data/demos/07-recipes';
+---
+
+<ul data-recipes class="flex list-disc flex-col gap-1 pl-6">
+  {recipes.map((name) => <li>{name}</li>)}
+</ul>

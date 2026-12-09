@@ -27,6 +27,12 @@ export const stages = {
 /** 5.4 Kroki testera („Co sprawdzić”): the same list on all four stages. */
 export const steps: TestStep[] = [
   {
+    text: '**Narzędzia:**',
+    substeps: [
+      'W {en:DevTools} (panel {en:Elements}) znajdź element, w którym pojawia się komunikat o wynikach. Sprawdź, czy jest na stronie od załadowania, czy pojawia się dopiero po wpisaniu tekstu, i czy ma `role="status"`, `role="alert"` albo `aria-live`.',
+    ],
+  },
+  {
     text: '**Mysz:**',
     substeps: ['Kliknij pole „Szukaj przepisu” i wpisz „pomidor”. Zanotuj, co zmienia się na stronie.', 'Wymaż wpis i wpisz „xyz”.'],
   },

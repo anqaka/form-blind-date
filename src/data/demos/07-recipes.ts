@@ -40,6 +40,8 @@ export const recipes = [
 export const recipeTexts = {
   h1: 'Co ugotujemy?',
   label: 'Szukaj przepisu',
+  /** Under the label, linked with aria-describedby, on every stage (PO, 2026-12-09). */
+  hint: 'Lista dostępnych przepisów wyświetla się poniżej pola.',
 };
 
 /** 4.2: „1 przepis”, „2 przepisy” (2–4, 22–24…, not 12–14), „5 przepisów” (the rest, also 0). */
@@ -60,7 +62,7 @@ export const matchingRecipes = (raw: string): string[] => {
   return recipes.filter((name) => name.toLocaleLowerCase('pl').includes(query));
 };
 
-/** 5.2, stage 2 „Megafon”: only the count, „11 przepisów”. */
+/** 5.2, stage 2 „Megafon”: the count, „11 przepisów”, read together with the whole list (PO, 2026-12-09). */
 export const megaphoneMessage = (raw: string): string => recipeCount(matchingRecipes(raw).length);
 
 /** 5.3, stages 3 and 4. */
