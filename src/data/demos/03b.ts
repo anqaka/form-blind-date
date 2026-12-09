@@ -38,7 +38,7 @@ export const steps: TestStep[] = [
     substeps: [
       '**NVDA:** otwórz listę pól formularza (NVDA + F7, „Pola formularza”). Zanotuj, czy pola da się odróżnić na liście.',
       '**{en:VoiceOver} (macOS):** przejdź Tabem przez pola formularza i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać pól formularza.',
-      '**{en:VoiceOver} (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Pola formularza«, a potem przesuwaj palcem w górę lub w dół.',
+      '**{en:VoiceOver} (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję „Pola formularza”, a potem przesuwaj palcem w górę lub w dół.',
       '**{en:TalkBack}:** przesuwaj palcem przez pola. Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.',
     ],
   },

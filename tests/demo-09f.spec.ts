@@ -147,7 +147,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
       text: '„Błąd: Nieprawidłowy e-mail lub hasło.” Fokus zostaje na przycisku.',
     },
     {
-      situation: 'Po powrocie do pola »E-mail«',
+      situation: 'Po powrocie do pola „E-mail”',
       readers: [
         ['NVDA i TalkBack', '„Błąd, nieprawidłowy wpis. E-mail, pole edycji. Błąd: nieprawidłowy e-mail lub hasło.”'],
         ['VoiceOver', '„ola.test@example.com, E-mail Błąd: Nieprawidłowy e-mail lub hasło. nieprawidłowe dane, e-mail.”'],

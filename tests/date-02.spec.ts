@@ -62,7 +62,7 @@ test('2A: „Z życia audytora” box inside „Werdykt swatki Ally”, after Al
   await details.locator('summary').click();
   const box = details.getByRole('heading', { name: 'Z życia audytora' });
   await expect(box).toBeVisible();
-  await expect(details).toContainText('VoiceOver i TalkBack pomijają kropki i czytają »DDMMRRRR«');
+  await expect(details).toContainText('VoiceOver i TalkBack pomijają kropki i czytają „DDMMRRRR”');
   await expect(details).toContainText('Dlatego format najlepiej opisać słowami, a zapis symbolami dodać jako uzupełnienie.');
   for (const word of ['VoiceOver', 'TalkBack']) await expect(details.locator('[lang="en"]', { hasText: word })).toHaveCount(1);
   const text = await details.innerText();

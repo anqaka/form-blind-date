@@ -246,20 +246,20 @@ Każda strona etapu pokazuje tylko swoje wiersze.
 
 | Etap | Sytuacja | Co słychać |
 |---|---|---|
-| 1. Foch | Po »Zapisz nas« | Nic nie jest ogłaszane. Fokus zostaje na przycisku. |
+| 1. Foch | Po „Zapisz nas” | Nic nie jest ogłaszane. Fokus zostaje na przycisku. |
 | 1. Foch | Po powrocie do pola | |
 | 1. Foch | NVDA | Twoje imię gwiazdka, pole edycji, wymagane |
 | 1. Foch | VoiceOver | Twoje imię gwiazdka, wymagane, edycja tekstu |
 | 1. Foch | TalkBack | Wymagany, Twoje imię gwiazdka, pole edycji |
 | 1. Foch | (na końcu, dla wszystkich czytników) | Nic nie wskazuje na błąd. |
-| 2. Po prośbie | Po »Zapisz nas« z nieprawidłowymi danymi | „Błąd: Nieprawidłowe dane. Popraw formularz.” Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku. |
-| 3. Idealnie | Po »Zapisz nas« z pustym formularzem | „Błąd: Popraw pola: Twoje imię, E-mail, Telefon.” Fokus zostaje na przycisku. |
-| 3. Idealnie | Po powrocie do pola »Twoje imię« | |
+| 2. Po prośbie | Po „Zapisz nas” z nieprawidłowymi danymi | „Błąd: Nieprawidłowe dane. Popraw formularz.” Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku. |
+| 3. Idealnie | Po „Zapisz nas” z pustym formularzem | „Błąd: Popraw pola: Twoje imię, E-mail, Telefon.” Fokus zostaje na przycisku. |
+| 3. Idealnie | Po powrocie do pola „Twoje imię” | |
 | 3. Idealnie | NVDA | Twoje imię gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz swoje imię. |
 | 3. Idealnie | VoiceOver | Twoje imię gwiazdka. Błąd, wpisz swoje imię, wymagane, nieprawidłowe dane, edycja tekstu. |
 | 3. Idealnie | TalkBack | Błąd, nieprawidłowy wpis. Wymagany. Twoje imię gwiazdka, pole edycji. Błąd: wpisz swoje imię. |
 | 3. Idealnie | Po ponownym wysłaniu (imię i telefon uzupełnione, e-mail pusty) | „Błąd: Popraw pole: E-mail.” Fokus zostaje na przycisku. |
-| 3. Idealnie | Po powrocie do pola »E-mail« | |
+| 3. Idealnie | Po powrocie do pola „E-mail” | |
 | 3. Idealnie | NVDA | E-mail gwiazdka, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Wpisz adres e-mail. |
 | 3. Idealnie | VoiceOver | E-mail gwiazdka. Błąd, wpisz adres e-mail, wymagane, nieprawidłowe dane, e-mail. |
 | 3. Idealnie | TalkBack | Błąd, nieprawidłowy wpis. Wymagany. E-mail gwiazdka, pole edycji. Błąd: wpisz adres e-mail. |
@@ -309,7 +309,7 @@ Ta sama lista na obu stronach.
 
 | | Zła wersja | Dobra wersja |
 |---|---|---|
-| Po wyjściu z pola i powrocie | Błąd przy polu znika. Po powrocie: »Twoje imię gwiazdka, pole edycji, wymagane«. Brak informacji o błędzie, mimo że wartość nie została poprawiona. | Błąd zostaje. Po powrocie do pola: »…nieprawidłowy wpis. Błąd: Wpisz swoje imię.« Komunikat znika dopiero wtedy, gdy w polu jest poprawna wartość. |
+| Po wyjściu z pola i powrocie | Błąd przy polu znika. Po powrocie: „Twoje imię gwiazdka, pole edycji, wymagane”. Brak informacji o błędzie, mimo że wartość nie została poprawiona. | Błąd zostaje. Po powrocie do pola: „…nieprawidłowy wpis. Błąd: Wpisz swoje imię.” Komunikat znika dopiero wtedy, gdy w polu jest poprawna wartość. |
 
 ### 5.3 Werdykt
 - 🟡 **Żółta flaga:** komunikat o błędzie znika, zanim dane zostaną poprawione.

@@ -9,7 +9,7 @@ Statyczna strona edukacyjna zbudowana w Astro. Uczy ręcznego testowania dostęp
 - Scenariusze randek (specyfikacja do budowy): `docs/scenarios/`
 - Wytyczne źródłowe: `docs/guidelines/forms-audit.md` + `docs/guidelines/proposed-corrections.md`
 
-**Obecny etap: MVP, randki 1–9 i strony stałe** (D-093). Randki 5 i 7 zaakceptowane i scalone z `main` (pull requesty #8 i #9), `docs/how-to-check` (D-091) też. Teraz dwa zadania z D-096 (`aria-atomic` tylko przy samym `aria-live`, cudzysłowy „…” w odczytach), potem strony stałe z bilansem randek. Paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone i scalone z `main`; pilot z randką 6 zakończony: GO (D-052).
+**Obecny etap: MVP, randki 1–9 i strony stałe** (D-093). Randki 5 i 7 zaakceptowane i scalone z `main` (pull requesty #8 i #9), `docs/how-to-check` (D-091) też. Poprawka ramki o `aria-atomic` w randce 7 (D-098) i cudzysłowy (D-099) scalone (pull request #10). Teraz strony stałe z bilansem randek. Paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone i scalone z `main`; pilot z randką 6 zakończony: GO (D-052).
 Buduj tylko randki z bieżącego etapu i tylko tę, o którą prosi PO. **Randek 10, 11 i 12 nie budujemy przed końcem MVP**, dopóki `docs/decisions.md` nie zmieni etapu. Strona startowa i lista randek pokazują niezbudowane randki jako nieklikalne: randki 10–12 „W przygotowaniu” ze zdaniem „Ally ustala termin, prawdopodobnie dopiero po Nowym Roku.” (D-093).
 
 ## Zawsze, przy każdym zadaniu
@@ -125,7 +125,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 8. **Po przeładowaniu w wersji do testu** komunikat (np. „Jedziemy: W góry!”) jest zwykłą treścią strony tuż przed formularzem, **nie regionem na żywo** (D-044).
 9. **Komunikaty o stanie** mówią też, co zmieniło się na stronie, jeśli ta zmiana nie jest ogłaszana inaczej (KS 4.1.3, D-044).
 10. **„Co sprawdzić”** w trzech grupach: Mysz, Klawiatura (bez czytnika ekranu), Czytnik ekranu („NVDA:”, „VoiceOver:”, „TalkBack:”), ta sama lista na obu wersjach (D-044). W testach, które tego wymagają, grupa „Narzędzia” na początku, przed „Mysz” (D-050, D-055).
-11. **Komunikaty o błędach (D-082, D-084–D-087, D-089):** fokus po wysłaniu zostaje na przycisku. Każdy region na żywo (`role="status"`) istnieje od załadowania strony (pusty, nigdy `display:none`), ma `aria-atomic="true"` i **nie ma** `aria-relevant`. Informacja ogłaszana przez region na żywo jest też widoczna.
+11. **Komunikaty o błędach (D-082, D-084–D-087, D-089):** fokus po wysłaniu zostaje na przycisku. Każdy region na żywo (`role="status"`) istnieje od załadowania strony (pusty, nigdy `display:none`), ma jawny `aria-atomic="true"` (także przy rolach, D-098) i **nie ma** `aria-relevant`. Informacja ogłaszana przez region na żywo jest też widoczna.
     - **Formularz z jednym sprawdzanym polem:** komunikat pod polem, w regionie na żywo powiązanym z polem przez `aria-describedby` (wzór z randki 2).
     - **Więcej pól:** komunikaty pod polami bez regionu na żywo (powiązane przez `aria-describedby`), a pod przyciskiem jeden region na żywo z podsumowaniem: „Popraw pole: [etykieta].”, „Popraw pola: [etykieta], [etykieta].” (do 3 pól), powyżej tylko liczba („Popraw 5 pól w formularzu.”), `src/scripts/errorSummary.ts`. Komunikaty o całym formularzu w tym samym miejscu.
     - **Podsumowanie błędów z linkami do pól** (D-091, D-095): fokus po wysłaniu przechodzi na podsumowanie (test 7D). Bez linków fokus zostaje na przycisku, jak wyżej.
@@ -137,6 +137,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Teksty scen, werdyktów i komunikatów pochodzą ze scenariusza. Nie dopisuj własnych żartów bez prośby.
 - Śmiejemy się z formularzy, nigdy z ludzi ani z niepełnosprawności.
 - Użytkownik to „Ty”, bez założeń o płci. Unikaj form rodzajowych w tekstach skierowanych do „Ty”, chyba że scenariusz podaje je dosłownie.
+- **Cudzysłowy (D-099):** zawsze polskie „…”. »…« tylko wewnątrz „…” (np. w komentarzu Ally, który strona otacza „…”).
 - Narratorka: **Ally**, swatka (gra słów: a11y).
 - W tekstach dla użytkownika ćwiczenie to „test” („Test 6A”). Słowo „scena” tylko w sekcji „Scena”, czyli w opowieści (D-037).
 - Polskie nazwy kryteriów WCAG z tłumaczenia na https://wcag.irdpl.pl/guidelines/22/ (np. 3.2.2 „Podczas wprowadzania danych”), także gdy scenariusz podaje inne brzmienie (D-045).

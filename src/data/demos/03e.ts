@@ -46,7 +46,7 @@ export const steps: TestStep[] = [
     substeps: [
       '**NVDA:** otwórz listę przycisków (NVDA + F7, „Przyciski”). Zanotuj, czy da się je odróżnić.',
       '**{en:VoiceOver} (macOS):** przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać przycisków.',
-      '**{en:VoiceOver} (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Przyciski«, a potem przesuwaj palcem w górę lub w dół.',
+      '**{en:VoiceOver} (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję „Przyciski”, a potem przesuwaj palcem w górę lub w dół.',
       '**{en:TalkBack}:** przesuwaj palcem przez stronę. Zanotuj, co {en:TalkBack} ogłasza przy każdym przycisku.',
     ],
   },

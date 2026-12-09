@@ -24,7 +24,9 @@ test('„Jak sprawdzić?” (D-091): seven steps, the auditor box with two parag
   const box = section.locator('div').filter({ has: page.getByRole('heading', { name: 'Z życia audytora', level: 3 }) }).last();
   await expect(box.locator('p')).toHaveCount(2);
   await expect(box.locator('p').first()).toContainText('Zamiast ogłaszać nowe pole, formularz może też przenieść na nie fokus.');
-  await expect(box.locator('p').last()).toContainText('Przy samym aria-live trzeba dopisać aria-atomic="true" w kodzie.');
+  await expect(box.locator('p').last()).toContainText('W praktyce nie wszystkie przeglądarki i czytniki tak je traktują, dlatego warto dopisać aria-atomic="true" w kodzie przy obu zapisach');
+  await expect(box.getByRole('link', { name: /^technika ARIA22/ })).toHaveAttribute('href', 'https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22');
+  await expect(box.getByRole('link', { name: /^technika ARIA22/ })).toHaveAttribute('target', '_blank');
   const rule = section.locator('div').filter({ has: page.getByRole('heading', { name: 'Reguła do zapamiętania', level: 3 }) }).last();
   await expect(rule).toContainText('Fokus zostaje → 4.1.3. Zmienia się stan kontrolki → 4.1.2. Fokus się przenosi → zarządzanie fokusem.');
   await expect(section).toContainText('Dlaczego te zestawy?');
