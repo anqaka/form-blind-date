@@ -1,6 +1,6 @@
 # Strona „Bilans randek” (`/summary`)
 
-Status: **do akceptacji PO** · Treść na stronę słowo w słowo. W nawiasach kwadratowych `[liczba]` są liczby, które wstawia strona.
+Status: **zaakceptowane przez PO (2026-12-10)**, zbudowane · Treść na stronę słowo w słowo. W nawiasach kwadratowych `[liczba]` są liczby, które wstawia strona.
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” nie trafiają na stronę.
 
@@ -84,7 +84,7 @@ Odmiana: 1 → „Został Ci jeszcze 1 test.”; 2–4, 22–24, 32–34, 42–4
 3. 1–4 oceny: jedna kwestia.
 4. Od 5 ocen: zgodność → (kierunek, przy średniej i niskiej) → (nieocenione testy) → „Mam jeszcze trzech kandydatów…” → (link „Zobacz różnice w werdyktach”).
 
-🔧 Notatka dla zespołu: propozycje Claude Code do tekstów Ally (do decyzji PO, nie wchodzą bez akceptacji): brak. Odmiana liczebników jak wyżej. Przy 1 nieocenionym teście „kandydaci czekają” zostaje w liczbie mnogiej (to ogólne zdanie o kandydatach).
+🔧 Notatka dla zespołu: teksty Ally bez zmian względem szkicu PO. Odmiana liczebników jak wyżej. Przy 1 nieocenionym teście „kandydaci czekają” zostaje w liczbie mnogiej (to ogólne zdanie o kandydatach).
 
 ---
 
@@ -164,4 +164,4 @@ Przyciski: „Wyczyść wszystko”, „Anuluj”.
 
 ## Wydruk
 
-🔧 Notatka dla zespołu: propozycja Claude Code (do decyzji PO): na wydruku tylko `h1`, wstęp i „Checklista do audytu”. „Rozmowa ze swatką”, „Twoje werdykty”, przyciski, okna i komunikaty są ukryte. Zaznaczone punkty drukują się jako zaznaczone, puste jako puste kwadraty. Dlaczego bez tabel werdyktów: wydruk służy do audytu (odhaczanie długopisem), a werdykty to Twoja nauka na demach, nie część audytu; tabele zajęłyby kilka stron.
+🔧 Notatka dla zespołu: zaakceptowane przez PO (2026-12-10): na wydruku tylko `h1`, wstęp i „Checklista do audytu”. „Rozmowa ze swatką”, „Twoje werdykty”, przyciski, okna i komunikaty są ukryte. Zaznaczone punkty drukują się jako zaznaczone, puste jako puste kwadraty. Dlaczego bez tabel werdyktów: wydruk służy do audytu (odhaczanie długopisem), a werdykty to Twoja nauka na demach, nie część audytu; tabele zajęłyby kilka stron.
