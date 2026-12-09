@@ -3,6 +3,11 @@
  * Tester steps.
  * - On the date page: a section "Jak sprawdzić?" with a heading.
  * - On demo pages: collapsed in <details> "Co sprawdzić" (docs/product.md, section 6).
+ *   With `storageKey` (D-104) the open/closed state is kept in sessionStorage under
+ *   „co-sprawdzic:<key>” (key: date and test, e.g. „06-6A”), so all pages of a test share it
+ *   (test and corrected versions, stages, 7E variants). A small inline script right after <details>
+ *   sets the state while the page is parsed, before the first paint (no flicker), and saves every
+ *   toggle. Reading and writing are in try/catch: without sessionStorage it stays collapsed.
  * The slot (section mode only) takes callouts shown after the steps.
  */
 import StepList, { type TestStep } from './StepList.astro';
@@ -19,6 +24,8 @@ interface Props {
   /** Render inside <details> instead of a section with a heading. */
   collapsible?: boolean;
   summary?: string;
+  /** Collapsible mode: remember the state for this test (D-104), e.g. „06-6A”. */
+  storageKey?: string;
 }
 
 const {
@@ -28,24 +35,46 @@ const {
   tools,
   collapsible = false,
   summary = 'Co sprawdzić',
+  storageKey,
 } = Astro.props;
+
+const stateKey = storageKey ? `co-sprawdzic:${storageKey}` : undefined;
 
 const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 ---
 
 {
   collapsible ? (
-    <details class="rounded-lg border border-border bg-surface p-4">
-      <summary class="cursor-pointer py-1 font-bold">{summary}</summary>
-      <div class="mt-3 flex flex-col gap-3">
-        {tools && (
-          <p>
-            <strong>Narzędzia:</strong> <InlineText text={tools} /> · <a href="/test-setups">Dlaczego te zestawy?</a>
-          </p>
-        )}
-        <StepList steps={steps} />
-      </div>
-    </details>
+    <>
+      <details class="rounded-lg border border-border bg-surface p-4" data-test-steps data-state-key={stateKey}>
+        <summary class="cursor-pointer py-1 font-bold">{summary}</summary>
+        <div class="mt-3 flex flex-col gap-3">
+          {tools && (
+            <p>
+              <strong>Narzędzia:</strong> <InlineText text={tools} /> · <a href="/test-setups">Dlaczego te zestawy?</a>
+            </p>
+          )}
+          <StepList steps={steps} />
+        </div>
+      </details>
+      {stateKey && (
+        <script is:inline>
+          (function () {
+            var details = document.currentScript && document.currentScript.previousElementSibling;
+            if (!details) return;
+            var key = details.getAttribute('data-state-key');
+            try {
+              if (sessionStorage.getItem(key) === 'open') details.open = true;
+            } catch (e) {}
+            details.addEventListener('toggle', function () {
+              try {
+                sessionStorage.setItem(key, details.open ? 'open' : 'closed');
+              } catch (e) {}
+            });
+          })();
+        </script>
+      )}
+    </>
   ) : (
     <section class="flex flex-col gap-3">
       <Heading class="text-2xl">{heading}</Heading>

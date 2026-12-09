@@ -52,7 +52,8 @@ export const axeRuleIds = async (page: Page, path: string): Promise<string[]> =>
 export const stepsText = async (page: Page, path: string) => {
   await page.goto(path);
   const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
-  await details.locator('summary').click();
+  // D-104: the state is shared by all pages of a test, so the section may already be open.
+  if (!(await details.evaluate((d) => (d as HTMLDetailsElement).open))) await details.locator('summary').click();
   return details.innerText();
 };
 
@@ -115,7 +116,7 @@ export const expectNarrowOk = async (page: Page, paths: string[]) => {
   }
 };
 
-/** Back link, link to the other version, rating link only on the test page (D-040, D-042). */
+/** Back link, link to the other version, rating link on both pages, first under „Co dalej z …?” (D-040, D-042, D-060, D-105). */
 export const expectDemoLinks = async (page: Page, date: number, id: string, candidate: 'kandydata' | 'kandydatkę') => {
   const slug = String(date).padStart(2, '0');
   const test = `/demo/${slug}/${id}`;
@@ -130,7 +131,10 @@ export const expectDemoLinks = async (page: Page, date: number, id: string, cand
   await page.goto(fixed);
   await expect(page.getByRole('link', { name: `Wróć do randki ${date}`, exact: true })).toHaveAttribute('href', `/dates/${slug}#test-${id}`);
   await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', test);
-  await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
+  // D-105: the corrected version has the rating link too, to the same group.
+  await expect(page.getByRole('link', { name: `Wróć do randki i oceń ${candidate}` })).toHaveAttribute('href', `/dates/${slug}#werdykt-${id}`);
+  const lastTwoFixed = await page.evaluate(() => [...document.querySelectorAll('main a')].slice(-2).map((a) => a.textContent?.trim()));
+  expect(lastTwoFixed).toEqual([`Wróć do randki i oceń ${candidate}`, 'Zobacz wersję do testu']);
 };
 
 /**

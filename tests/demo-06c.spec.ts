@@ -132,21 +132,22 @@ test('readings (D-064): one row for all screen readers on each version, new hint
   await expect(readings).not.toContainText('klawiaturze ekranowej');
 });
 
-test('links: back to the date, other version, rating link only on the test page', async ({ page }) => {
+test('links: back to the date, other version, rating link on both pages (D-105)', async ({ page }) => {
   await page.goto(TEST);
   await expect(page.getByRole('link', { name: 'Wróć do randki 6', exact: true })).toHaveAttribute('href', '/dates/06#test-6c');
   await expect(page.getByRole('link', { name: 'Zobacz wersję poprawioną' })).toHaveAttribute('href', FIXED);
   await expect(page.getByRole('link', { name: 'Wróć do randki i oceń kandydata' })).toHaveAttribute('href', '/dates/06#werdykt-6c');
   await page.goto(FIXED);
   await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', TEST);
-  await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
+  // D-105: the corrected version rates too, to the same group.
+  await expect(page.getByRole('link', { name: 'Wróć do randki i oceń kandydata' })).toHaveAttribute('href', '/dates/06#werdykt-6c');
 });
 
 test('„Co sprawdzić”: three groups, the new hint (D-064), the same on both pages', async ({ page }) => {
   const steps = async (path: string) => {
     await page.goto(path);
     const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
-    await details.locator('summary').click();
+    if (!(await details.evaluate((d) => (d as HTMLDetailsElement).open))) await details.locator('summary').click(); // D-104: may already be open
     return details.innerText();
   };
   const testSteps = await steps(TEST);

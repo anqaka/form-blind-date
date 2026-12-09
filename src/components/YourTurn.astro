@@ -58,7 +58,8 @@ const { date, candidateLabel } = Astro.props;
       announce(clearStatus, [yourTurnTexts.cleared]);
     });
 
-    // Arrival from a test page's „Wróć do randki i oceń kandydata” (#werdykt-6b, D-042): focus the
+    // Arrival from a demo page's „Wróć do randki i oceń kandydata” (#werdykt-6b, D-042; also from
+    // corrected versions, D-105): focus the
     // test's „Twój werdykt” group. Moving focus is fine here: the user chose that link.
     const focusVerdictTarget = () => {
       const id = decodeURIComponent(location.hash.slice(1));

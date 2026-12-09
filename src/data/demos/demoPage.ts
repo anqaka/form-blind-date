@@ -50,8 +50,12 @@ export const demoPageData = async (dateSlug: string, sceneId: string, kind: Demo
   return {
     date: entry.data.number,
     candidateLabel: date.candidateLabel,
-    /** Test pages: „Wróć do randki i oceń kandydata” → this test's (or stage's) „Twój werdykt” group (D-042). */
-    rateHref: testLink ? `/dates/${dateSlug}#${verdictAnchorId(testLink.id)}` : undefined,
+    /**
+     * „Wróć do randki i oceń kandydata” → a „Twój werdykt” group (D-042, D-105), on every page: a test page
+     * goes to its test's (or stage's) group; a corrected page to the same group as the test version, and in
+     * staged tests (7A, 7C, 8A) and with several corrected versions (7E) to the card's first group (stage 1).
+     */
+    rateHref: `/dates/${dateSlug}#${verdictAnchorId((testLink ?? testLinks[0]).id)}`,
     testTitle: scene.title,
     /** The test version; in staged tests stage 1 („Zobacz wersję do testu” on the final stage, D-050). */
     testHref: testLinks[0]?.href,

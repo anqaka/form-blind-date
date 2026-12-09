@@ -22,6 +22,14 @@
   --color-border: #766c7e;
   --color-focus: #0a58b8;
 
+  /* Filled button (ButtonLink variant "filled", D-105): the main action, one per page.
+     Text on fill (light / dark): 8.55 / 9.53; text on hover fill: 13.20 / 12.75.
+     Fill on bg and surface: 8.55 and 7.72 / 9.53 and 8.47. The focus outline is 3px away from the
+     button, so it touches only the page background (6.77 / 12.83 on bg). */
+  --color-button-filled: #8f1d4f;
+  --color-button-filled-text: #ffffff;
+  --color-button-filled-hover: #5e0f32;
+
   /* Flag accents (verdict edges). Decorative only: meaning is always in the text. >= 3:1 on bg and surface. */
   --color-flag-red: #b3261e;
   --color-flag-yellow: #9a6700;
@@ -50,6 +58,9 @@
     --color-link-fixed-hover: #b5f0c6;
     --color-border: #9a8fa2;
     --color-focus: #ffd166;
+    --color-button-filled: #ff9cc6;
+    --color-button-filled-text: #16121a;
+    --color-button-filled-hover: #ffc7de;
     --color-flag-red: #ff8a80;
     --color-flag-yellow: #ffd166;
     --color-flag-talk: #b8a9ff;
@@ -122,6 +133,13 @@
     height: 1.25em;
     margin-top: 0.125em;
     margin-top: calc((1lh - 1.25em) / 2);
+  }
+
+  /* An icon inside a button (ButtonLink with an icon, e.g. the flag, D-105): 1.25em, never shrinks. */
+  .button-icon .icon {
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
   }
 
   .icon-link-text {
@@ -342,6 +360,10 @@
     --color-link: #000000;
     --color-link-hover: #000000;
     --color-border: #000000;
+    /* Filled button: no fill on paper, black text and border. */
+    --color-button-filled: #ffffff;
+    --color-button-filled-text: #000000;
+    --color-button-filled-hover: #ffffff;
   }
 
   main a[href]::after {

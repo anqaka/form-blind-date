@@ -157,7 +157,7 @@ test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both page
   const steps = async (path: string) => {
     await page.goto(path);
     const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
-    await details.locator('summary').click();
+    if (!(await details.evaluate((d) => (d as HTMLDetailsElement).open))) await details.locator('summary').click(); // D-104: may already be open
     return details.innerText();
   };
   const testSteps = await steps(TEST);

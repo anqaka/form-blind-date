@@ -263,7 +263,7 @@ Ta sama lista na obu stronach.
 ### 6.2 Dobra wersja (`/demo/02/2c-fixed`)
 - Ta sama stopka z regulaminem **i** instrukcja przy polu, powiązana przez `aria-describedby`: **„Od 1 do 6 osób. Większą grupę zarezerwuj telefonicznie.”**
 
-🔧 Notatka dla zespołu: „stopka strony” to sekcja regulaminu na końcu treści dema, przed „Co sprawdzić”, a nie wspólna stopka serwisu.
+🔧 Notatka dla zespołu: „stopka strony” to sekcja regulaminu na końcu treści dema, po formularzu i przed „Co mówi czytnik ekranu” (od D-104 „Co sprawdzić” stoi nad kontekstem), a nie wspólna stopka serwisu.
 
 ### 6.3 Kroki testera
 

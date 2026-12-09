@@ -64,7 +64,7 @@ W prawdziwym audycie warto sięgnąć szerzej. Typowe zestawy:
 - korzystają z trybów wysokiego kontrastu (np. motywy kontrastowe w Windows),
 - zwiększają rozmiar tekstu systemowego albo obracają telefon.
 
-Część z tych sytuacji warto sprawdzić w każdym audycie, nawet jeśli czytników ekranu jest mało.
+Część z tych sytuacji warto sprawdzić w każdym audycie, niezależnie od czytnika ekranu.
 
 ## Co mówią badania
 

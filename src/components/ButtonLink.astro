@@ -2,14 +2,14 @@
 /**
  * A link that looks like a button (D-056): it goes to another page, so it stays a link
  * (role "link", opens with Enter, can open in a new tab). Same look as Button.
- * Any other attribute (data-*, aria-*) is passed through.
+ * `variant`: outline (default) or filled (D-105, the main action). Any other attribute (data-*, aria-*) is passed through.
  */
 import type { HTMLAttributes } from 'astro/types';
-import { buttonClass } from './buttonStyle';
+import { buttonClasses, type ButtonVariant } from './buttonStyle';
 
-type Props = HTMLAttributes<'a'> & { href: string };
+type Props = HTMLAttributes<'a'> & { href: string; variant?: ButtonVariant };
 
-const { class: extraClass, ...attributes } = Astro.props;
+const { class: extraClass, variant = 'outline', ...attributes } = Astro.props;
 ---
 
-<a class:list={[buttonClass, extraClass]} {...attributes}><slot /></a>
+<a class:list={[buttonClasses[variant], extraClass]} {...attributes}><slot /></a>

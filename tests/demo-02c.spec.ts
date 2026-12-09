@@ -21,7 +21,7 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     await expect(field).toHaveAttribute('inputmode', 'numeric');
   });
 
-  test(`${path}: „Regulamin rezerwacji” after the form, before „Co sprawdzić”, the rule after three other paragraphs (6.1)`, async ({ page }) => {
+  test(`${path}: „Regulamin rezerwacji” after the form, before „Co mówi czytnik ekranu” (D-104: „Co sprawdzić” is now above the context), the rule after three other paragraphs (6.1)`, async ({ page }) => {
     await page.goto(path);
     const rules = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Regulamin rezerwacji', level: 2 }) });
     const paragraphs = rules.locator('p');
@@ -30,7 +30,7 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     const order = await page.evaluate(() => {
       const form = document.querySelector('[data-demo-02-reservation]')!;
       const rulesEl = document.querySelector('[data-demo-02-rules]')!;
-      const steps = [...document.querySelectorAll('summary')].find((s) => s.textContent?.includes('Co sprawdzić'))!;
+      const steps = document.querySelector('[data-demo-readings]')!;
       return [
         form.compareDocumentPosition(rulesEl) & Node.DOCUMENT_POSITION_FOLLOWING,
         rulesEl.compareDocumentPosition(steps) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -129,7 +129,7 @@ test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both page
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 
-test('links: back to the date, other version, rating link only on the test page', async ({ page }) => {
+test('links: back to the date, other version, rating link on both pages (D-105)', async ({ page }) => {
   await expectDemoLinks(page, 2, '2c', 'kandydatkę');
 });
 
