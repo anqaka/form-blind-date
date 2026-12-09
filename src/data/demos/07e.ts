@@ -23,7 +23,7 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.',
+      'Aktywuj „Umówmy się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.',
       'Naciśnij Tab i zanotuj, dokąd prowadzi.',
     ],
   },
@@ -31,7 +31,7 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Aktywuj „Umówmy się” i przejdź do następnego elementu. Zanotuj, co słychać i gdzie jest fokus.',
+      'Aktywuj „Umówmy się” i przejdź do następnego elementu. Zanotuj, co ogłasza czytnik i gdzie jest fokus.',
     ],
   },
 ];

@@ -235,12 +235,13 @@ Ta sama lista na wszystkich czterech etapach (D-044, także w etapie 1).
    1. Przejdź Tabem do pola „Szukaj przepisu” i wpisz powoli „pomidor”.
    2. Wymaż i wpisz „xyz”. Zanotuj, czy fokus cały czas zostaje w polu.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola i wpisz powoli „pomidor”. Zanotuj, co słychać i kiedy.
-   2. Wymaż i wpisz „xyz”.
+   1. Przejdź Tabem do pola „Szukaj przepisu” i wpisz powoli „pomidor”. Zanotuj, co ogłasza czytnik i kiedy.
+   2. Wymaż wpis i wpisz „xyz”. Zanotuj, co ogłasza czytnik.
    3. Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie. Zanotuj, czy komunikat pada znowu.
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź do pola i wpisuj „pomidor” na klawiaturze ekranowej, nie zamykając jej. Zanotuj, czy komunikaty nie zagłuszają echa klawiatury.
-   2. Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie. Zanotuj, czy komunikat pada znowu.
+   1. Przejdź do pola „Szukaj przepisu” i wpisuj „pomidor” na klawiaturze ekranowej, nie zamykając jej. Zanotuj, czy komunikaty nie zagłuszają echa klawiatury.
+   2. Wymaż wpis i wpisz „xyz”. Zanotuj, co ogłasza czytnik.
+   3. Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie. Zanotuj, czy komunikat pada znowu.
 
 ### 5.5 Oczekiwany wynik (D-068)
 
@@ -321,8 +322,8 @@ Ta sama lista na obu stronach.
    1. Przejdź Tabem do grupy i wybierz strzałką „Tak”.
    2. Naciśnij Tab. Zanotuj, dokąd trafia fokus.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź do grupy opcji, wybierz „Tak” i posłuchaj.
-   2. Przejdź Tabem dalej. Zanotuj, co słychać.
+   1. Przejdź Tabem do grupy opcji i wybierz „Tak”. Zanotuj, co ogłasza czytnik.
+   2. Przejdź Tabem dalej. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
    1. Przejdź do „Tak” i aktywuj je.
    2. Przejdź do następnego elementu. Zanotuj, jaki to element.
@@ -391,11 +392,11 @@ Ta sama lista na wszystkich trzech etapach.
    1. Przejdź Tabem do pola e-mail i wpisz „ola”.
    2. Naciśnij Tab (przejście do telefonu), a potem Shift+Tab z powrotem. Zanotuj, co widać przy polu e-mail.
 3. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola e-mail i wpisz „ola”, słuchając przy każdej literze.
-   2. Przejdź Tabem do następnego pola, a potem wróć do pola e-mail. Zanotuj, czy czytnik informuje o błędzie i kiedy.
+   1. Przejdź Tabem do pola e-mail i wpisz „ola”. Zanotuj, co ogłasza czytnik przy każdej literze.
+   2. Przejdź Tabem do pola telefonu, a potem wróć do pola e-mail. Zanotuj, czy czytnik informuje o błędzie i kiedy.
 4. **Czytnik ekranu: telefon:**
-   1. Przejdź do pola e-mail i wpisz „ola” na klawiaturze ekranowej.
-   2. Zamknij klawiaturę ekranową, przejdź do pola telefonu, a potem wróć do pola e-mail. Zanotuj, czy czytnik informuje o błędzie.
+   1. Przejdź do pola e-mail i wpisz „ola”.
+   2. Przejdź do pola telefonu, a potem wróć do pola e-mail. Zanotuj, czy czytnik informuje o błędzie.
 
 ### 7.4 Oczekiwany wynik (D-068)
 
@@ -484,10 +485,10 @@ Ta sama lista na obu stronach.
    1. Przejdź Tabem do „Umówmy się” i naciśnij Enter. Zanotuj, gdzie jest fokus.
    2. Dojdź do pierwszego linku w podsumowaniu i naciśnij Enter. Zanotuj, gdzie jest fokus.
 4. **Czytnik ekranu: komputer:**
-   1. Bez wypełniania formularza aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.
+   1. Bez wypełniania formularza aktywuj „Umówmy się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
    2. Aktywuj pierwszy link w podsumowaniu.
 5. **Czytnik ekranu: telefon:**
-   1. Bez wypełniania formularza aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.
+   1. Bez wypełniania formularza aktywuj „Umówmy się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
 
 ### 8.5 Oczekiwany wynik (D-068)
 
@@ -543,10 +544,10 @@ Ta sama lista na wszystkich trzech stronach.
    1. Przejdź Tabem do „Umówmy się” i naciśnij Enter. Zanotuj, gdzie jest fokus.
    2. Naciśnij Tab i zanotuj, dokąd prowadzi.
 3. **Czytnik ekranu: komputer:**
-   1. Aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.
+   1. Aktywuj „Umówmy się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
    2. Naciśnij Tab i zanotuj, dokąd prowadzi.
 4. **Czytnik ekranu: telefon:**
-   1. Aktywuj „Umówmy się” i przejdź do następnego elementu. Zanotuj, co słychać i gdzie jest fokus.
+   1. Aktywuj „Umówmy się” i przejdź do następnego elementu. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
 
 ### 9.4 Oczekiwany wynik (D-068)
 

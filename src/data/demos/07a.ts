@@ -47,8 +47,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem do pola i wpisz powoli „pomidor”. Zanotuj, co słychać i kiedy.',
-      'Wymaż i wpisz „xyz”.',
+      'Przejdź Tabem do pola „Szukaj przepisu” i wpisz powoli „pomidor”. Zanotuj, co ogłasza czytnik i kiedy.',
+      'Wymaż wpis i wpisz „xyz”. Zanotuj, co ogłasza czytnik.',
       'Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie. Zanotuj, czy komunikat pada znowu.',
     ],
   },
@@ -56,7 +56,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź do pola i wpisuj „pomidor” na klawiaturze ekranowej, nie zamykając jej. Zanotuj, czy komunikaty nie zagłuszają echa klawiatury.',
+      'Przejdź do pola „Szukaj przepisu” i wpisuj „pomidor” na klawiaturze ekranowej, nie zamykając jej. Zanotuj, czy komunikaty nie zagłuszają echa klawiatury.',
+      'Wymaż wpis i wpisz „xyz”. Zanotuj, co ogłasza czytnik.',
       'Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie. Zanotuj, czy komunikat pada znowu.',
     ],
   },
