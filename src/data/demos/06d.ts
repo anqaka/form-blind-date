@@ -55,7 +55,7 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem do listy „Co zjemy po drodze?” i posłuchaj, czy czytnik odczytuje uprzedzenie.',
+      'Przejdź Tabem do listy „Co zjemy po drodze?” i sprawdź, czy czytnik odczytuje uprzedzenie.',
       'Otwórz listę, wybierz „Pizza” i zatwierdź.',
       'Sprawdź, czy czytnik odczytał komunikat i czy fokus został na liście.',
     ],
@@ -64,7 +64,7 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź do listy „Co zjemy po drodze?” i posłuchaj, czy czytnik odczytuje uprzedzenie.',
+      'Przejdź do listy „Co zjemy po drodze?” i sprawdź, czy czytnik odczytuje uprzedzenie.',
       'Otwórz listę, wybierz „Pizza” i zatwierdź.',
       'Sprawdź, czy czytnik odczytał komunikat i gdzie jest fokus.',
     ],

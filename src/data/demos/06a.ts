@@ -94,8 +94,8 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem do listy „Dokąd jedziemy?” i posłuchaj, co czytnik ogłasza.',
-      'Przeglądaj opcje, nie zatwierdzając wyboru. Zanotuj, co słychać, czy coś się zmienia na stronie i gdzie jest fokus.',
+      'Przejdź Tabem do listy „Dokąd jedziemy?”. Zanotuj, co ogłasza czytnik.',
+      'Przeglądaj opcje, nie zatwierdzając wyboru. Zanotuj, co ogłasza czytnik, czy coś się zmienia na stronie i gdzie jest fokus.',
       'Otwórz listę, wybierz „Do Pragi” i zatwierdź.',
       'Jeśli formularz ma przycisk, aktywuj go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.',
     ],
@@ -106,7 +106,7 @@ export const steps: TestStep[] = [
     substeps: [
       'Przejdź do listy „Dokąd jedziemy?” i otwórz ją.',
       'Wybierz „Do Pragi” i zatwierdź. Zanotuj, co się stało i gdzie jest fokus.',
-      'Jeśli formularz ma przycisk, aktywuj go i zanotuj, co słychać.',
+      'Jeśli formularz ma przycisk, aktywuj go i zanotuj, co ogłasza czytnik.',
     ],
   },
 ];

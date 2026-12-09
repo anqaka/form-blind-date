@@ -182,14 +182,14 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
    4. Powtórz, otwierając listę: **Alt + strzałka w dół** (Windows) albo **strzałka w dół** (macOS). Wybierz „Do Pragi” i zatwierdź Enterem.
    5. Jeśli formularz ma przycisk, przejdź do niego Tabem i naciśnij Enter. Zanotuj, gdzie jest fokus.
 3. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do listy „Dokąd jedziemy?” i posłuchaj, co czytnik ogłasza.
-   2. Przeglądaj opcje, nie zatwierdzając wyboru. Zanotuj, co słychać, czy coś się zmienia na stronie i gdzie jest fokus.
+   1. Przejdź Tabem do listy „Dokąd jedziemy?”. Zanotuj, co ogłasza czytnik.
+   2. Przeglądaj opcje, nie zatwierdzając wyboru. Zanotuj, co ogłasza czytnik, czy coś się zmienia na stronie i gdzie jest fokus.
    3. Otwórz listę, wybierz „Do Pragi” i zatwierdź.
    4. Jeśli formularz ma przycisk, aktywuj go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
 4. **Czytnik ekranu: telefon:**
    1. Przejdź do listy „Dokąd jedziemy?” i otwórz ją.
    2. Wybierz „Do Pragi” i zatwierdź. Zanotuj, co się stało i gdzie jest fokus.
-   3. Jeśli formularz ma przycisk, aktywuj go i zanotuj, co słychać.
+   3. Jeśli formularz ma przycisk, aktywuj go i zanotuj, co ogłasza czytnik.
 
 ### 4.5 Oczekiwany wynik
 
@@ -269,14 +269,14 @@ Ta sama lista na obu stronach. Przycisk „Zapisz wybory” mają obie wersje, w
    3. Spróbuj zaznaczyć jeszcze „Dobre jedzenie”.
    4. Przejdź Tabem do „Zapisz wybory” i naciśnij Enter. Zanotuj, gdzie jest fokus.
 3. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola wyboru „Sauna” i posłuchaj, co czytnik ogłasza.
-   2. Aktywuj „Sauna”. Zanotuj, co słychać, czy coś się zmienia na stronie i gdzie jest fokus.
+   1. Przejdź Tabem do pola wyboru „Sauna”. Zanotuj, co ogłasza czytnik.
+   2. Aktywuj „Sauna”. Zanotuj, co ogłasza czytnik, czy coś się zmienia na stronie i gdzie jest fokus.
    3. Przejdź do „Dobre jedzenie” i spróbuj je aktywować.
    4. Aktywuj „Zapisz wybory” i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
 4. **Czytnik ekranu: telefon:**
-   1. Przejdź do „Sauna” i aktywuj je. Zanotuj, co słychać i gdzie jest fokus.
+   1. Przejdź do „Sauna” i aktywuj je. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
    2. Spróbuj przejść dalej do „Dobre jedzenie” i je aktywować.
-   3. Aktywuj „Zapisz wybory” i zanotuj, co słychać.
+   3. Aktywuj „Zapisz wybory” i zanotuj, co ogłasza czytnik.
 
 ### 5.5 Oczekiwany wynik
 
@@ -341,14 +341,14 @@ Ta sama lista na obu stronach. Przycisk „Zapisz termin” mają obie wersje, w
    2. Zorientuj się, że miało być „12”, i spróbuj to poprawić. Zanotuj, gdzie jest fokus.
    3. Wpisz cały termin, przejdź do „Zapisz termin” i naciśnij Enter. Zanotuj, gdzie jest fokus.
 3. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola „Dzień” i posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”.
+   1. Przejdź Tabem do pola „Dzień”. Sprawdź, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”.
    2. Wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.
    3. Spróbuj poprawić dzień na „12”. Zanotuj, gdzie jest fokus.
    4. Aktywuj „Zapisz termin” i sprawdź, czy czytnik ogłasza komunikat, a fokus zostaje na przycisku.
 4. **Czytnik ekranu: telefon:**
-   1. Przejdź do pola „Dzień”, posłuchaj podpowiedzi i wpisz „13”.
+   1. Przejdź do pola „Dzień”, sprawdź, czy czytnik odczytuje podpowiedź, i wpisz „13”.
    2. Spróbuj poprawić dzień na „12”. Zanotuj, czy klawiatura ekranowa się nie zamyka i czy czytnik informuje o zmianie pola.
-   3. Aktywuj „Zapisz termin” i zanotuj, co słychać.
+   3. Aktywuj „Zapisz termin” i zanotuj, co ogłasza czytnik.
 
 ### 6.5 Oczekiwany wynik
 
@@ -401,11 +401,11 @@ Strona ma jedną wersję (wersja do testu) i nie ma przycisku.
    2. Zmień wybór strzałką (na macOS strzałka otwiera listę: wybierz „Pizza” i zatwierdź Enterem).
    3. Sprawdź, czy fokus został na liście.
 3. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do listy „Co zjemy po drodze?” i posłuchaj, czy czytnik odczytuje uprzedzenie.
+   1. Przejdź Tabem do listy „Co zjemy po drodze?” i sprawdź, czy czytnik odczytuje uprzedzenie.
    2. Otwórz listę, wybierz „Pizza” i zatwierdź.
    3. Sprawdź, czy czytnik odczytał komunikat i czy fokus został na liście.
 4. **Czytnik ekranu: telefon:**
-   1. Przejdź do listy „Co zjemy po drodze?” i posłuchaj, czy czytnik odczytuje uprzedzenie.
+   1. Przejdź do listy „Co zjemy po drodze?” i sprawdź, czy czytnik odczytuje uprzedzenie.
    2. Otwórz listę, wybierz „Pizza” i zatwierdź.
    3. Sprawdź, czy czytnik odczytał komunikat i gdzie jest fokus.
 

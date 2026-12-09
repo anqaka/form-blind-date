@@ -57,7 +57,7 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem do pola „Dzień” i posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”.',
+      'Przejdź Tabem do pola „Dzień”. Sprawdź, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”.',
       'Wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.',
       'Spróbuj poprawić dzień na „12”. Zanotuj, gdzie jest fokus.',
       'Aktywuj „Zapisz termin” i sprawdź, czy czytnik ogłasza komunikat, a fokus zostaje na przycisku.',
@@ -67,9 +67,9 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź do pola „Dzień”, posłuchaj podpowiedzi i wpisz „13”.',
+      'Przejdź do pola „Dzień”, sprawdź, czy czytnik odczytuje podpowiedź, i wpisz „13”.',
       'Spróbuj poprawić dzień na „12”. Zanotuj, czy klawiatura ekranowa się nie zamyka i czy czytnik informuje o zmianie pola.',
-      'Aktywuj „Zapisz termin” i zanotuj, co słychać.',
+      'Aktywuj „Zapisz termin” i zanotuj, co ogłasza czytnik.',
     ],
   },
 ];
