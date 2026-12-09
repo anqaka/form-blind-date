@@ -18,14 +18,14 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Wpisz „20”, wyślij formularz i posłuchaj komunikatu. Zanotuj, jak czytnik odczytuje „[1;12]”.',
+      'Wpisz „20” i aktywuj „Zarezerwuj salę”. Zanotuj, jak czytnik odczytuje „[1;12]” i czy od razu wiesz, co wpisać.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Wpisz „20”, wyślij formularz i posłuchaj komunikatu. Zanotuj, jak czytnik odczytuje „[1;12]”.',
+      'Wpisz „20” i aktywuj „Zarezerwuj salę”. Zanotuj, jak czytnik odczytuje „[1;12]” i czy od razu wiesz, co wpisać.',
     ],
   },
 ];

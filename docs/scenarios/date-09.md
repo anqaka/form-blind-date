@@ -178,10 +178,12 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz „rower1”, przejdź Tabem do „Załóż konto” i naciśnij Enter. Zanotuj, gdzie jest fokus i co mówi komunikat.
 3. **Czytnik ekranu: komputer:**
-   1. Wpisz „rower1” i wyślij formularz. Zanotuj, co słychać po wysłaniu.
-   2. Wróć do pola. Zanotuj, co słychać.
+   1. Wpisz „rower1” i aktywuj „Załóż konto”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
+   2. Wróć do pola. Zanotuj, co ogłasza czytnik.
+   3. Popraw hasło na podstawie komunikatu i spróbuj ponownie. Zanotuj, ile prób było potrzebnych.
 4. **Czytnik ekranu: telefon:**
-   1. Wpisz „rower1” i aktywuj „Załóż konto”. Zanotuj, co czytnik ogłasza.
+   1. Wpisz „rower1” i aktywuj „Załóż konto”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
+   2. Popraw hasło na podstawie komunikatu i spróbuj ponownie. Zanotuj, ile prób było potrzebnych.
 
 ### 4.5 Oczekiwany wynik
 
@@ -246,9 +248,11 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą. Zanotuj, czy komunikat zgadza się z instrukcją nad polem.
 3. **Czytnik ekranu: komputer:**
-   1. Wpisz „14 lutego”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.
+   1. Wpisz „14 lutego” i aktywuj „Zapisz datę”. Zanotuj, co ogłasza czytnik i czy instrukcja i komunikat mówią to samo.
+   2. Popraw datę dokładnie według komunikatu i zapisz ponownie. Zanotuj, co się stało.
 4. **Czytnik ekranu: telefon:**
-   1. Wpisz „14 lutego”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.
+   1. Wpisz „14 lutego” i aktywuj „Zapisz datę”. Zanotuj, co ogłasza czytnik i czy instrukcja i komunikat mówią to samo.
+   2. Popraw datę dokładnie według komunikatu i zapisz ponownie. Zanotuj, co się stało.
 
 ### 5.5 Oczekiwany wynik
 
@@ -325,9 +329,10 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz „123” i wyślij formularz. Spróbuj dotrzeć do wskazówki samą klawiaturą.
 3. **Czytnik ekranu: komputer:**
-   1. Wpisz „123”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.
+   1. Wpisz „123” i aktywuj „Dołącz”. Zanotuj, co ogłasza czytnik i czy wiadomo, jaki kod jest poprawny.
+   2. Spróbuj dotrzeć do wskazówki, jak poprawić kod. Zanotuj, co ogłasza czytnik.
 4. **Czytnik ekranu: telefon:**
-   1. Wpisz „123”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.
+   1. Wpisz „123” i aktywuj „Dołącz”. Zanotuj, co ogłasza czytnik i czy wiadomo, jaki kod jest poprawny.
    2. Jeśli przy komunikacie jest coś jeszcze, spróbuj to aktywować i zanotuj, co się stało.
 
 🔧 Notatka dla zespołu: krok TalkBack nie nazywa ikony „i”, bo lista jest ta sama na obu wersjach, a wersja poprawiona nie ma ikony (D-044; brzmienie zatwierdzone przez PO, 2026-12-04).
@@ -394,10 +399,10 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus.
 4. **Czytnik ekranu: komputer:**
-   1. Wpisz „600 100” i wyślij formularz. Zanotuj, co słychać po wysłaniu.
-   2. Wróć do pola. Zanotuj, co słychać.
+   1. Wpisz „600 100” i aktywuj „Zapisz numer”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.
+   2. Wróć do pola. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
-   1. Wpisz „600 100” i wyślij formularz. Zanotuj, co czytnik ogłasza.
+   1. Wpisz „600 100” i aktywuj „Zapisz numer”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
 
 🔧 Notatka dla zespołu: grupa „Narzędzia” na początku (D-055), krok z nazwą panelu jak w randce 1 (D-059).
 
@@ -458,9 +463,9 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą.
 3. **Czytnik ekranu: komputer:**
-   1. Wpisz „20”, wyślij formularz i posłuchaj komunikatu. Zanotuj, jak czytnik odczytuje „[1;12]”.
+   1. Wpisz „20” i aktywuj „Zarezerwuj salę”. Zanotuj, jak czytnik odczytuje „[1;12]” i czy od razu wiesz, co wpisać.
 4. **Czytnik ekranu: telefon:**
-   1. Wpisz „20”, wyślij formularz i posłuchaj komunikatu. Zanotuj, jak czytnik odczytuje „[1;12]”.
+   1. Wpisz „20” i aktywuj „Zarezerwuj salę”. Zanotuj, jak czytnik odczytuje „[1;12]” i czy od razu wiesz, co wpisać.
 
 ### 8.5 Oczekiwany wynik
 
@@ -516,9 +521,11 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
 2. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus po błędzie.
 3. **Czytnik ekranu: komputer:**
-   1. Zaloguj się z błędnym hasłem, a potem przejdź do pól „E-mail” i „Hasło”. Zanotuj, co słychać przy każdym z nich.
+   1. Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Aktywuj „Zaloguj się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
+   2. Przejdź do pól „E-mail” i „Hasło”. Zanotuj, co ogłasza czytnik przy każdym z nich.
 4. **Czytnik ekranu: telefon:**
-   1. Zaloguj się z błędnym hasłem, a potem przejdź do pól „E-mail” i „Hasło”. Zanotuj, co słychać przy każdym z nich.
+   1. Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Aktywuj „Zaloguj się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
+   2. Przejdź do pól „E-mail” i „Hasło”. Zanotuj, co ogłasza czytnik przy każdym z nich.
 
 ### 9.3 Oczekiwany wynik
 

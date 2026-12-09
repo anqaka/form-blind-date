@@ -21,14 +21,16 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Wpisz „14 lutego”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.',
+      'Wpisz „14 lutego” i aktywuj „Zapisz datę”. Zanotuj, co ogłasza czytnik i czy instrukcja i komunikat mówią to samo.',
+      'Popraw datę dokładnie według komunikatu i zapisz ponownie. Zanotuj, co się stało.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Wpisz „14 lutego”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.',
+      'Wpisz „14 lutego” i aktywuj „Zapisz datę”. Zanotuj, co ogłasza czytnik i czy instrukcja i komunikat mówią to samo.',
+      'Popraw datę dokładnie według komunikatu i zapisz ponownie. Zanotuj, co się stało.',
     ],
   },
 ];

@@ -21,14 +21,16 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Zaloguj się z błędnym hasłem, a potem przejdź do pól „E-mail” i „Hasło”. Zanotuj, co słychać przy każdym z nich.',
+      'Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Aktywuj „Zaloguj się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.',
+      'Przejdź do pól „E-mail” i „Hasło”. Zanotuj, co ogłasza czytnik przy każdym z nich.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Zaloguj się z błędnym hasłem, a potem przejdź do pól „E-mail” i „Hasło”. Zanotuj, co słychać przy każdym z nich.',
+      'Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Aktywuj „Zaloguj się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.',
+      'Przejdź do pól „E-mail” i „Hasło”. Zanotuj, co ogłasza czytnik przy każdym z nich.',
     ],
   },
 ];

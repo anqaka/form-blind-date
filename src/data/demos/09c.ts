@@ -19,14 +19,15 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Wpisz „123”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.',
+      'Wpisz „123” i aktywuj „Dołącz”. Zanotuj, co ogłasza czytnik i czy wiadomo, jaki kod jest poprawny.',
+      'Spróbuj dotrzeć do wskazówki, jak poprawić kod. Zanotuj, co ogłasza czytnik.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Wpisz „123”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.',
+      'Wpisz „123” i aktywuj „Dołącz”. Zanotuj, co ogłasza czytnik i czy wiadomo, jaki kod jest poprawny.',
       'Jeśli przy komunikacie jest coś jeszcze, spróbuj to aktywować i zanotuj, co się stało.',
     ],
   },

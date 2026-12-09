@@ -22,15 +22,15 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Wpisz „600 100” i wyślij formularz. Zanotuj, co słychać po wysłaniu.',
-      'Wróć do pola. Zanotuj, co słychać.',
+      'Wpisz „600 100” i aktywuj „Zapisz numer”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.',
+      'Wróć do pola. Zanotuj, co ogłasza czytnik.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Wpisz „600 100” i wyślij formularz. Zanotuj, co czytnik ogłasza.',
+      'Wpisz „600 100” i aktywuj „Zapisz numer”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.',
     ],
   },
 ];
