@@ -1,0 +1,10 @@
+---
+/** Test 7B „Masz jakieś alergie?”, wersja poprawiona (docs/scenarios/date-07.md, section 6). */
+import DemoPage07 from '../../../components/demos/07/DemoPage07.astro';
+import AllergyForm from '../../../components/demos/07/AllergyForm.astro';
+import { allergyTexts, steps } from '../../../data/demos/07b';
+---
+
+<DemoPage07 sceneId="7B" linkId="7b-fixed" kind="fixed" h1={allergyTexts.h1} context={allergyTexts.context} steps={steps}>
+  <AllergyForm version="fixed" />
+</DemoPage07>

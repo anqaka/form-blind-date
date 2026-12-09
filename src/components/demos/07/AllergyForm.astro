@@ -1,0 +1,120 @@
+---
+/**
+ * Date 7, test 7B „Masz jakieś alergie?” (docs/scenarios/date-07.md, section 6), shared by both
+ * versions, so they cannot drift apart. Plain DOM, own validation. Nothing leaves the browser.
+ *
+ * Both versions (6.1): the group „Masz jakieś alergie pokarmowe?” with „Nie” (checked) and „Tak”
+ * (described by „Zapytamy, na co.”); „Tak” shows the field „Na co masz alergię?” (aria-required),
+ * „Nie” removes it again (the value and any error go too). „Gotujemy!” (one checked field, the date 2
+ * pattern, D-066): „Tak” and an empty field → „Napisz, na co masz alergię.” in the live region under
+ * the field (present from page load, linked with aria-describedby), aria-invalid="true", focus stays on
+ * the button; the error goes as soon as the field is not empty. Otherwise the status region under the
+ * button (present from page load) says „Zapisane. …”; focus stays on the button.
+ *
+ * The one difference (6.2, 6.3):
+ * - test: the field is the last child of the form, after the button, and shown under the question
+ *   with CSS `order`; nothing is said when it appears,
+ * - fixed: the field follows the group in the DOM, before the button; the status region says
+ *   „Dodano pole: …” / „Usunięto pole: …”, focus stays on the option.
+ * The field container uses `hidden` while „Nie” is chosen; its error region exists from page load.
+ */
+import Icon from '../../Icon.astro';
+import AllergyField from './AllergyField.astro';
+import { buttonClass } from '../../buttonStyle';
+import { allergyTexts as t } from '../../../data/demos/07b';
+import type { DemoKind } from '../../../data/scenes';
+
+interface Props {
+  version: DemoKind;
+}
+
+const { version } = Astro.props;
+const fieldFirst = version === 'fixed';
+---
+
+<div data-demo-07-allergy data-version={version} class="flex flex-col gap-6">
+  <form data-form novalidate class="flex flex-col gap-4">
+    <fieldset class="order-1 m-0 min-w-0 border-0 p-0">
+      <legend class="p-0 font-semibold">{t.legend}</legend>
+      <div class="mt-2 flex flex-col gap-2">
+        <div class="flex">
+          <input type="radio" id="alergia-nie" name="alergia" value="nie" checked class="size-6 shrink-0" />
+          <label for="alergia-nie" class="inline-flex min-h-6 items-center pl-2">{t.no}</label>
+        </div>
+        <div class="flex flex-wrap items-center">
+          <input type="radio" id="alergia-tak" name="alergia" value="tak" aria-describedby="alergia-tak-opis" class="size-6 shrink-0" />
+          <label for="alergia-tak" class="inline-flex min-h-6 items-center pl-2">{t.yes}</label>
+          <span id="alergia-tak-opis" class="pl-2 text-muted">{t.yesHint}</span>
+        </div>
+      </div>
+    </fieldset>
+    {fieldFirst && <AllergyField />}
+    <p class="order-3">
+      <button type="submit" class={buttonClass}>{t.button}</button>
+    </p>
+    {!fieldFirst && <AllergyField />}
+  </form>
+
+  {/* Present from page load, empty at first. Never display:none. */}
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
+
+  {/* The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). */}
+  <template data-error-icon><Icon name="circle-alert" /></template>
+</div>
+
+<script>
+  import { allergyTexts } from '../../../data/demos/07b';
+  import { announce, clearRegion } from '../../../scripts/announce';
+  import { showLiveError, clearLiveError } from '../../../scripts/errorText';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-07-allergy]');
+  if (root) {
+    const fixed = root.dataset.version === 'fixed';
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const yes = form.querySelector<HTMLInputElement>('#alergia-tak')!;
+    const box = form.querySelector<HTMLElement>('[data-allergy-field]')!;
+    const input = form.querySelector<HTMLInputElement>('#na-co')!;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const icon = root.querySelector<HTMLTemplateElement>('[data-error-icon]')!;
+
+    const clearError = () => {
+      input.classList.replace('border-error', 'border-border');
+      input.removeAttribute('aria-invalid');
+      clearLiveError(error);
+    };
+
+    form.addEventListener('change', (event) => {
+      if (!(event.target instanceof HTMLInputElement) || event.target.name !== 'alergia') return;
+      const shown = yes.checked;
+      if (shown === !box.hidden) return;
+      box.hidden = !shown;
+      if (!shown) {
+        input.value = '';
+        clearError();
+      }
+      // 6.3: only the corrected version says that the field came or went; focus stays on the option.
+      if (fixed) announce(status, [shown ? allergyTexts.added : allergyTexts.removed]);
+      else clearRegion(status);
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (yes.checked && value === '') {
+        clearRegion(status);
+        input.classList.replace('border-border', 'border-error');
+        input.setAttribute('aria-invalid', 'true');
+        showLiveError(error, allergyTexts.empty, icon);
+        return;
+      }
+      clearError();
+      announce(status, [yes.checked ? allergyTexts.saved(value) : allergyTexts.savedNone]);
+    });
+
+    // The error goes as soon as the field is not empty.
+    input.addEventListener('input', () => {
+      if (input.value.trim() !== '' && input.getAttribute('aria-invalid') === 'true') clearError();
+    });
+  }
+</script>
