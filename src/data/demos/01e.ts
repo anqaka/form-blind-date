@@ -22,12 +22,17 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem od początku strony do pierwszego pola. Zanotuj, czy po drodze widać wyjaśnienie gwiazdki.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** czytaj stronę od początku formularza strzałką w dół. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak czytnik odczytuje „*”.',
-      '**{en:VoiceOver}:** czytaj od początku formularza (VO + strzałka w prawo). Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak {en:VoiceOver} odczytuje „*”.',
-      '**{en:TalkBack}:** przesuwaj palcem w prawo od początku formularza. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki.',
+      'Czytaj formularz po kolei od początku, element po elemencie, nie Tabem. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak czytnik odczytuje „*”.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź po kolei przez elementy od początku formularza. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak czytnik odczytuje „*”.',
     ],
   },
 ];

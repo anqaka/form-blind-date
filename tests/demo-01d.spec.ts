@@ -68,9 +68,9 @@ test('readings: only this version', async ({ page }) => {
 
 test('„Co sprawdzić”: tools first (D-059), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:'].map((t) => steps.indexOf(t));
   expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
-  for (const text of ['NVDA:', 'VoiceOver:', 'TalkBack:', 'W DevTools (panel Accessibility) sprawdź nazwę grupy opcji.']) expect(steps).toContain(text);
+  for (const text of ['W DevTools (panel Accessibility) sprawdź nazwę grupy opcji.']) expect(steps).toContain(text);
   expect(steps).toMatch(/Uruchom skaner dostępności\s*\?\s*i sprawdź, czy zgłasza błędy dotyczące grupy opcji\./);
   expect(steps).not.toContain('Kiedy możemy się spotkać?');
   expect(await stepsText(page, FIXED)).toBe(steps);

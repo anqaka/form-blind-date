@@ -31,12 +31,17 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem przez wszystkie pola.', 'Przy każdym polu zanotuj, czy widać, czego dotyczy.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem przez pola i zanotuj, co czytnik ogłasza przy każdym z nich.',
-      '**{en:VoiceOver}:** przejdź Tabem przez pola i zanotuj, co słychać przy każdym z nich.',
-      '**{en:TalkBack}:** przesuwaj palcem w prawo przez pola i zanotuj, co {en:TalkBack} ogłasza przy każdym z nich.',
+      'Przejdź Tabem przez pola. Zanotuj, co czytnik ogłasza przy każdym z nich.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź kolejno przez pola. Zanotuj, co czytnik ogłasza przy każdym z nich.',
     ],
   },
 ];

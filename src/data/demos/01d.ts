@@ -38,12 +38,17 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem do pierwszej opcji i poruszaj się strzałkami.', 'Zanotuj, czy widać pytanie, na które odpowiadasz.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wejdź Tabem w grupę. Zanotuj, czy czytnik ogłasza nazwę grupy przed pierwszą opcją.',
-      '**{en:VoiceOver}:** wejdź Tabem w grupę. Zanotuj, czy słychać nazwę grupy przed pierwszą opcją.',
-      '**{en:TalkBack}:** przesuń palcem do pierwszej opcji. Zanotuj, czy {en:TalkBack} ogłasza nazwę grupy.',
+      'Przejdź Tabem do grupy opcji. Zanotuj, czy czytnik ogłasza nazwę grupy przed pierwszą opcją.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do pierwszej opcji. Zanotuj, czy czytnik ogłasza nazwę grupy.',
     ],
   },
 ];
