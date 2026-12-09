@@ -412,14 +412,25 @@ test.describe('ways in (D-107 (6))', () => {
     }
   });
 
-  test('date 9: one link to the summary, date 10 „W przygotowaniu” as the next date', async ({ page }) => {
+  test('date 9: card „Na koniec: Bilans randek” instead of the next date, plus the bottom link: two summary links on purpose', async ({ page }) => {
     await page.goto('/dates/09');
     const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
-    await expect(nav.locator('a[href="/summary"]')).toHaveCount(1);
-    await expect(page.locator('main a[href="/summary"]')).toHaveCount(1);
-    await expect(nav).toContainText('Następna randka');
-    await expect(nav).toContainText('W przygotowaniu');
-    await expect(nav).not.toContainText('Na koniec');
+    const links = nav.locator('a[href="/summary"]');
+    await expect(links).toHaveCount(2);
+    for (const link of await links.all()) await expect(link).toHaveAccessibleName(/Bilans randek/);
+    await expect(nav.getByRole('link', { name: 'Na koniec Bilans randek' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Bilans randek', exact: true })).toBeVisible();
+    await expect(nav).not.toContainText('Następna randka');
+    await expect(nav).not.toContainText('W przygotowaniu');
+  });
+
+  test('dates 1–8: only the bottom link to the summary, no „Na koniec” card', async ({ page }) => {
+    for (let n = 1; n <= 8; n++) {
+      await page.goto(`/dates/0${n}`);
+      const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
+      await expect(nav.locator('a[href="/summary"]')).toHaveCount(1);
+      await expect(nav).not.toContainText('Na koniec');
+    }
   });
 
   test('320 px: the navigation links fit, no sideways scrolling; hidden in print', async ({ page }) => {
