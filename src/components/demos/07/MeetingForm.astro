@@ -1,0 +1,201 @@
+---
+/**
+ * Date 7, form „Umówmy się na gotowanie” (docs/scenarios/date-07.md, 8.1 and 9.1), shared by every page
+ * of tests 7D and 7E, so the versions cannot drift apart. Plain DOM, own validation. Nothing leaves the
+ * browser.
+ *
+ * Every version: „Wszystkie pola są obowiązkowe.” above the form, and the fields marked in the code
+ * (D-095): „Twoje imię” and „Twój e-mail” with aria-required="true", every option of „Kiedy?” with
+ * `required` (novalidate: no browser bubbles). „Umówmy się” with missing data:
+ * - above the form, a summary (not a live region; tabindex="-1") with the h2 „Brakuje jeszcze N rzeczy”
+ *   and one link per missing field; a link moves focus to its field (the radio group: its first option),
+ * - under each missing field the same text with a warning icon and a hidden „Błąd:” (D-065), not live
+ *   (D-085), aria-invalid="true" and aria-describedby on the field (on every option of the group),
+ * - once a field is filled in, its error and aria-invalid go at once; the summary changes only after the
+ *   next „Umówmy się” (D-095).
+ *
+ * The differences come from the page:
+ * - `summaryFocus`: focus moves to the summary after „Umówmy się” with errors (7D corrected version and
+ *   every 7E page); without it focus stays on the button (7D test version, the bug of 8.2),
+ * - `success`: what a correct „Umówmy się” does (07-meeting.ts, MeetingSuccess),
+ * - `filled`: 7E starts with the data of 4.3.
+ */
+import Icon from '../../Icon.astro';
+import { buttonClass } from '../../buttonStyle';
+import { meetingTexts as t, slots, prefilled, type MeetingSuccess } from '../../../data/demos/07-meeting';
+
+interface Props {
+  summaryFocus: boolean;
+  success: MeetingSuccess;
+  filled?: boolean;
+}
+
+const { summaryFocus, success, filled = false } = Astro.props;
+const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+const errorClass = 'flex items-start gap-2 font-semibold text-error';
+---
+
+<div data-demo-07-meeting data-summary-focus={summaryFocus ? 'true' : 'false'} data-success={success} class="flex flex-col gap-6">
+  <div data-form-area class="flex flex-col gap-6">
+    {/* Shown after „Umówmy się” with errors. Not a live region. */}
+    <div data-summary tabindex="-1" hidden class="rounded-lg border-2 border-error p-4">
+      <h2 data-summary-heading class="text-xl"></h2>
+      <ul data-summary-list class="mt-2 flex list-disc flex-col gap-1 pl-6"></ul>
+    </div>
+
+    <p>{t.requiredNote}</p>
+
+    <form data-form novalidate class="flex flex-col gap-4">
+      <div class="flex flex-col gap-1">
+        <label for="imie">{t.nameLabel}</label>
+        <input id="imie" name="imie" type="text" autocomplete="given-name" aria-required="true" value={filled ? prefilled.name : undefined} class={inputClass} />
+        <p id="imie-error" data-field-error hidden class={errorClass}></p>
+      </div>
+
+      <fieldset class="m-0 min-w-0 border-0 p-0">
+        <legend class="p-0">{t.whenLegend}</legend>
+        <div class="mt-2 flex flex-col gap-2">
+          {
+            slots.map((s) => (
+              <div class="flex">
+                <input type="radio" id={s.id} name="kiedy" value={s.label} required checked={filled && s.id === prefilled.slot} class="size-6 shrink-0" />
+                <label for={s.id} class="inline-flex min-h-6 items-center pl-2">
+                  {s.label}
+                </label>
+              </div>
+            ))
+          }
+        </div>
+        <p id="kiedy-error" data-field-error hidden class:list={[errorClass, 'mt-1']}></p>
+      </fieldset>
+
+      <div class="flex flex-col gap-1">
+        <label for="email">{t.emailLabel}</label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-required="true" value={filled ? prefilled.email : undefined} class={inputClass} />
+        <p id="email-error" data-field-error hidden class={errorClass}></p>
+      </div>
+
+      <p>
+        <button type="submit" class={buttonClass}>{t.button}</button>
+      </p>
+    </form>
+
+    {/* Present from page load, empty at first. Never display:none. */}
+    <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
+  </div>
+
+  {/* The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). */}
+  <template data-error-icon><Icon name="circle-alert" /></template>
+</div>
+
+<script>
+  import { meetingFields, meetingTexts, summaryHeading, successText, type MeetingField, type MeetingSuccess } from '../../../data/demos/07-meeting';
+  import { announce, clearRegion } from '../../../scripts/announce';
+  import { showFieldError } from '../../../scripts/errorText';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-07-meeting]');
+  if (root) {
+    const summaryFocus = root.dataset.summaryFocus === 'true';
+    const success = root.dataset.success as MeetingSuccess;
+    const area = root.querySelector<HTMLElement>('[data-form-area]')!;
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+    const heading = summary.querySelector<HTMLElement>('[data-summary-heading]')!;
+    const list = summary.querySelector<HTMLElement>('[data-summary-list]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const icon = root.querySelector<HTMLTemplateElement>('[data-error-icon]')!;
+    const name = form.querySelector<HTMLInputElement>('#imie')!;
+    const email = form.querySelector<HTMLInputElement>('#email')!;
+    const radios = [...form.querySelectorAll<HTMLInputElement>('input[name="kiedy"]')];
+
+    const checkedSlot = () => radios.find((r) => r.checked);
+    /** The elements that carry the field's state: the input, or every option of the group. */
+    const controls = (f: MeetingField) => (f === meetingFields.when ? radios : [f === meetingFields.name ? name : email]);
+    const isMissing = (f: MeetingField) => (f === meetingFields.when ? !checkedSlot() : controls(f)[0].value.trim() === '');
+    const errorOf = (f: MeetingField) => root.querySelector<HTMLElement>(`#${f.id}-error`)!;
+    const fields = [meetingFields.name, meetingFields.when, meetingFields.email];
+
+    const showError = (f: MeetingField) => {
+      const error = errorOf(f);
+      showFieldError(error, f.error, icon);
+      error.hidden = false;
+      for (const c of controls(f)) {
+        c.setAttribute('aria-invalid', 'true');
+        c.setAttribute('aria-describedby', error.id);
+        if (c.type !== 'radio') c.classList.replace('border-border', 'border-error');
+      }
+    };
+
+    const clearError = (f: MeetingField) => {
+      const error = errorOf(f);
+      error.replaceChildren();
+      error.hidden = true;
+      for (const c of controls(f)) {
+        c.removeAttribute('aria-invalid');
+        c.removeAttribute('aria-describedby');
+        if (c.type !== 'radio') c.classList.replace('border-error', 'border-border');
+      }
+    };
+
+    /** The summary of the missing fields; a link moves focus to its field (8.1). */
+    const showSummary = (missing: MeetingField[]) => {
+      heading.textContent = summaryHeading(missing.length);
+      list.replaceChildren(
+        ...missing.map((f) => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = `#${controls(f)[0].id}`;
+          link.textContent = f.error;
+          link.className = 'inline-flex min-h-6 items-center';
+          link.addEventListener('click', (event) => {
+            event.preventDefault();
+            controls(f)[0].focus();
+          });
+          item.append(link);
+          return item;
+        }),
+      );
+      summary.hidden = false;
+    };
+
+    const hideSummary = () => {
+      summary.hidden = true;
+      heading.textContent = '';
+      list.replaceChildren();
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const missing = fields.filter(isMissing);
+      fields.forEach((f) => (missing.includes(f) ? showError(f) : clearError(f)));
+      if (missing.length) {
+        clearRegion(status);
+        showSummary(missing);
+        // 7D corrected version and 7E: focus moves to the summary (D-091, D-095). 7D test version: it stays.
+        if (summaryFocus) summary.focus();
+        return;
+      }
+      hideSummary();
+      const text = successText(checkedSlot()!.value, email.value.trim());
+      if (success === 'short') return announce(status, [meetingTexts.sentShort]);
+      if (success === 'status') return announce(status, [text]);
+      // 7E test version and „fokus”: the form goes away, the message takes its place.
+      const message = document.createElement(success === 'focus' ? 'h2' : 'p');
+      message.textContent = text;
+      message.dataset.successMessage = '';
+      if (success === 'focus') {
+        message.tabIndex = -1;
+        message.className = 'text-2xl';
+      } else {
+        message.className = 'font-semibold';
+      }
+      area.replaceWith(message);
+      if (success === 'focus') message.focus();
+    });
+
+    // A field that is filled in loses its error at once; the summary waits for the next „Umówmy się”.
+    name.addEventListener('input', () => !isMissing(meetingFields.name) && clearError(meetingFields.name));
+    email.addEventListener('input', () => !isMissing(meetingFields.email) && clearError(meetingFields.email));
+    for (const r of radios) r.addEventListener('change', () => clearError(meetingFields.when));
+  }
+</script>
