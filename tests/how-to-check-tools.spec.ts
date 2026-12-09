@@ -95,7 +95,7 @@ test('step data: every „Czytnik ekranu” group has its `group` field (D-100)'
     lines.forEach((line, i) => {
       if (/text: '\*\*Czytnik ekranu/.test(line)) {
         groups++;
-        expect(lines[i + 1], `${f}:${i + 1}`).toMatch(/group: 'screen-reader(-desktop|-phone)?'/);
+        expect(lines[i + 1], `${f}:${i + 1}`).toMatch(/group: 'screen-reader-(desktop|phone)'/);
       }
     });
   }

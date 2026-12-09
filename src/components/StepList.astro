@@ -10,11 +10,11 @@ import InlineText from './InlineText.astro';
 export type TestSubstep = string | { text: string; bullets: string[]; after?: string };
 
 /**
- * What a group of steps is about, for components (never rendered): the screen reader groups get
- * „Kroki mówią, co sprawdzić…” above „Co sprawdzić” (D-100). `screen-reader` is the old single group
- * „Czytnik ekranu:”; `screen-reader-desktop` and `screen-reader-phone` are „Czytnik ekranu: komputer/telefon:”.
+ * What a group of steps is about, for components (never rendered): the screen reader groups
+ * „Czytnik ekranu: komputer:” and „Czytnik ekranu: telefon:” get „Kroki mówią, co sprawdzić…”
+ * above „Co sprawdzić” (D-100).
  */
-export type StepGroup = 'screen-reader' | 'screen-reader-desktop' | 'screen-reader-phone';
+export type StepGroup = 'screen-reader-desktop' | 'screen-reader-phone';
 
 /** A step is scenario text (**bold** allowed), optionally with numbered sub-steps. */
 export type TestStep = string | { text: string; substeps: TestSubstep[]; group?: StepGroup };

@@ -49,7 +49,7 @@ const stateKey = storageKey ? `co-sprawdzic:${storageKey}` : undefined;
 const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 const READERS_HREF = '/tools#czytniki-ekranu';
 const READERS_LABEL = 'Jak obsługiwać czytnik ekranu';
-/** D-100 (6): old „Czytnik ekranu:” or new „Czytnik ekranu: komputer/telefon:” groups. */
+/** D-100 (6): „Czytnik ekranu: komputer:” or „Czytnik ekranu: telefon:” groups. */
 const hasReaderGroup = steps.some((s) => typeof s !== 'string' && s.group?.startsWith('screen-reader'));
 /** „NVDA + Chrome (Windows), {en:VoiceOver} + Chrome (macOS), {en:TalkBack} + Chrome (Android)” */
 const testSets = platformOrder.map(formatTestSet).join(', ');
