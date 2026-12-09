@@ -38,6 +38,17 @@ const platformId = z.enum(platformOrder as [string, ...string[]]);
 const step = z.union([text, z.object({ text, substeps: z.array(text).min(1) })]);
 
 /**
+ * A „Jak sprawdzić?” step on the date page. `id` is fixed forever (D-107): the checklist on the
+ * dates summary saves ticks by id, so changing the text or the order never ticks another point.
+ * English, with the date number: "06-keyboard". The text starts with a **bold** label.
+ */
+const checkStep = z.object({
+  id: z.string().regex(/^\d{2}-[a-z0-9-]+$/, 'step id like "06-keyboard"'),
+  text: text.refine((t) => t.startsWith('**') && t.indexOf('**', 2) > 2, { message: 'a „Jak sprawdzić?” step starts with a **bold** label (checklist label, D-107)' }),
+  substeps: z.array(text).min(1).optional(),
+});
+
+/**
  * A box or Ally's line next to a scene, a verdict or "Jak sprawdzić?".
  * - why-different: „Dlaczego różne werdykty?” (D-016)
  * - auditor: „Z życia audytora” (date 7)
@@ -185,7 +196,7 @@ const dateSchema = z
       .refine((t) => !/czytnik/i.test(t), { message: 'tools: screen readers are added by TestSteps (D-102)' })
       .optional(),
     scenes: z.array(scene).min(1),
-    howToCheck: z.object({ steps: z.array(step).min(1), callouts }),
+    howToCheck: z.object({ steps: z.array(checkStep).min(1), callouts }),
     /**
      * „Jak ocenić?”: the flag scale for this area (the former general verdict, D-031).
      * `summary`: an optional sentence after the flags (none on date 1 since D-062).
@@ -232,6 +243,14 @@ const dateSchema = z
     }
     for (const id of d.relatedCriteria) {
       if (d.criteria.includes(id)) issue(`related criterion ${id} is already one of the date's criteria`);
+    }
+
+    // „Jak sprawdzić?” step ids: unique, with this date's number (D-107).
+    const stepIds = new Set<string>();
+    for (const s of d.howToCheck.steps) {
+      if (!s.id.startsWith(`${String(d.number).padStart(2, '0')}-`)) issue(`step id ${s.id} must start with the date number`);
+      if (stepIds.has(s.id)) issue(`step id ${s.id} is used twice`);
+      stepIds.add(s.id);
     }
 
     // Scene ids are unique; scene ids start with the date number.
