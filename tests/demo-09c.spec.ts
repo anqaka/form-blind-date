@@ -110,8 +110,8 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
 
 test('„Co sprawdzić”: three groups, the same on both pages; TalkBack does not name the icon (D-075)', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:']) expect(steps).toContain(text);
-  expect(steps).toContain('TalkBack: to samo. Jeśli przy komunikacie jest coś jeszcze, spróbuj tego dotknąć i zanotuj, co się stało.');
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:']) expect(steps).toContain(text);
+  expect(steps).toContain('Jeśli przy komunikacie jest coś jeszcze, spróbuj to aktywować i zanotuj, co się stało.');
   expect(steps).not.toContain('ikony');
   expect(await stepsText(page, FIXED)).toBe(steps);
 });

@@ -16,12 +16,18 @@ export const steps: TestStep[] = [
     substeps: ['Wpisz „123” i wyślij formularz. Spróbuj dotrzeć do wskazówki samą klawiaturą.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wpisz „123”, wyślij i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.',
-      '**{en:VoiceOver}:** to samo. Zanotuj, czy słychać, jaki kod jest poprawny.',
-      '**{en:TalkBack}:** to samo. Jeśli przy komunikacie jest coś jeszcze, spróbuj tego dotknąć i zanotuj, co się stało.',
+      'Wpisz „123”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Wpisz „123”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.',
+      'Jeśli przy komunikacie jest coś jeszcze, spróbuj to aktywować i zanotuj, co się stało.',
     ],
   },
 ];

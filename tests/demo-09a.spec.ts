@@ -154,7 +154,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
 
 test('„Co sprawdzić”: three groups, the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:']) expect(steps).toContain(text);
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:']) expect(steps).toContain(text);
   expect(steps).toContain('Popraw hasło na podstawie komunikatu. Ile prób było potrzebnych?');
   expect(await stepsText(page, FIXED)).toBe(steps);
 });

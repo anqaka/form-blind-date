@@ -18,12 +18,18 @@ export const steps: TestStep[] = [
     substeps: ['Wpisz „rower1”, przejdź Tabem do „Załóż konto” i naciśnij Enter. Zanotuj, gdzie jest fokus i co mówi komunikat.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać po wysłaniu. Potem wróć do pola (Shift + Tab) i zanotuj, co słychać.',
-      '**{en:VoiceOver}:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać.',
-      '**{en:TalkBack}:** wpisz „rower1” na klawiaturze ekranowej, stuknij dwukrotnie „Załóż konto” i zanotuj, co {en:TalkBack} ogłasza.',
+      'Wpisz „rower1” i wyślij formularz. Zanotuj, co słychać po wysłaniu.',
+      'Wróć do pola. Zanotuj, co słychać.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Wpisz „rower1” i aktywuj „Załóż konto”. Zanotuj, co czytnik ogłasza.',
     ],
   },
 ];

@@ -18,12 +18,17 @@ export const steps: TestStep[] = [
     substeps: ['Zrób to samo klawiaturą. Zanotuj, czy komunikat zgadza się z instrukcją nad polem.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wpisz „14 lutego”, wyślij i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.',
-      '**{en:VoiceOver}:** to samo. Zanotuj, czy instrukcja i komunikat mówią to samo.',
-      '**{en:TalkBack}:** to samo na klawiaturze ekranowej.',
+      'Wpisz „14 lutego”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Wpisz „14 lutego”, wyślij formularz i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.',
     ],
   },
 ];

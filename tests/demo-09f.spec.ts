@@ -159,7 +159,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
 
 test('„Co sprawdzić”: three groups', async ({ page }) => {
   const steps = await stepsText(page, PAGE);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:']) expect(steps).toContain(text);
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:']) expect(steps).toContain(text);
   expect(steps).toContain('Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce).');
 });
 
