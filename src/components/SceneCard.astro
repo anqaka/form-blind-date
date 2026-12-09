@@ -43,13 +43,14 @@ const hasAllySection = verdictItems.length > 0 || callouts.length > 0;
   <DemoLinkList sceneId={scene.id} links={testLinks} />
 
   {
-    testLinks.map((link) => (
+    testLinks.map((link, index) => (
       <TesterVerdict
         date={date}
         sceneId={scene.id}
         link={link}
         answers={answers[link.id]}
         detailsId={detailsId}
+        notLastStage={link.stage !== undefined && index < testLinks.length - 1}
       />
     ))
   }

@@ -155,6 +155,8 @@ Przy druku skrypt rozwija wszystkie sekcje, a po wydruku zwija je z powrotem.
 
 Flaga w komunikatach to przykład: wstawiamy tę, która wynika z porównania.
 
+**Testy etapowe (randki 7 i 8):** przy każdym etapie oprócz ostatniego po komunikacie porównania dochodzi zdanie „Werdykt swatki Ally z uzasadnieniem jest niżej, pod oceną ostatniego etapu tego testu.” (PO, 2026-12-09).
+
 **Emoji w komunikatach:** zostają, z tą samą zasadą co wszędzie: zawsze razem z nazwą flagi i ukryte przed czytnikiem (`aria-hidden="true"`). W pilocie sprawdzamy na 3 zestawach, czy czytnik pomija emoji wewnątrz komunikatu. Jeśli na którymś je odczytuje, usuwamy emoji tylko z komunikatów.
 
 ### Słownik flag

@@ -77,6 +77,10 @@ test('8A „Werdykt swatki Ally”: each stage with its own comment, the auditor
   await expect(details.getByText('Ally:', { exact: true })).toHaveCount(2);
 });
 
+const LATER = ' Werdykt swatki Ally z uzasadnieniem jest niżej, pod oceną ostatniego etapu tego testu.';
+/** Stages before the last one say where the verdict section is (PO, 2026-12-09). */
+const NOT_LAST = new Set(['8a-1']);
+
 for (const [link, group, flag] of [
   ['8a-1', 'Twój werdykt: test 8A, Etap 1, Foch', 'Czerwona flaga'],
   ['8a-2', 'Twój werdykt: test 8A, Etap 2, Po prośbie', 'Czerwona flaga'],
@@ -89,7 +93,7 @@ for (const [link, group, flag] of [
     const verdict = page.locator(`[data-link="${link}"]`);
     await verdict.getByRole('group', { name: group }).getByRole('radio', { name: flag }).check();
     await verdict.locator('[data-compare]').click();
-    await expect(verdict.locator('[data-compare-status]')).toHaveText('Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.');
+    await expect(verdict.locator('[data-compare-status]')).toHaveText(`Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.${NOT_LAST.has(link) ? LATER : ''}`);
   });
 }
 

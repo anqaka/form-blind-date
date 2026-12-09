@@ -24,6 +24,8 @@ export const yourTurnTexts = {
   storageBlocked:
     'Ta przeglądarka nie pozwala zapisywać werdyktów. Możesz oceniać dalej, ale po zamknięciu strony werdykty znikną.',
   noChoice: 'Najpierw wybierz swój werdykt.',
+  /** Staged tests, every stage but the last: where the verdict section is (PO, 2026-12-09). */
+  verdictAfterLastStage: 'Werdykt swatki Ally z uzasadnieniem jest niżej, pod oceną ostatniego etapu tego testu.',
 } as const;
 
 export type MessagePart = string | { flag: FlagType };
