@@ -157,7 +157,8 @@ Przyciski: „Wyczyść wszystko”, „Anuluj”.
 
 - **Strona startowa**, pod siatką randek: linki wyglądające jak przyciski „Zacznij od pierwszej randki” i „Przejdź do bilansu randek”.
 - **Nagłówek strony**, nawigacja „Główna”: „Start”, „Randki”, „Bilans randek”.
-- **Strona każdej randki, nawigacja „Poprzednia i następna randka” na dole:** pod kartami poprzedniej i następnej randki zwykłe linki „Wszystkie randki” i „Bilans randek”, na każdej randce w tym samym miejscu (PO, 2026-12-10). Na randce 9 karta następnej randki pokazuje randkę 10 „W przygotowaniu” (D-093), więc link do bilansu jest tylko jeden. Na wydruku nawigacja jest ukryta.
+- **Strona każdej randki, nawigacja „Poprzednia i następna randka” na dole:** pod kartami poprzedniej i następnej randki zwykłe linki „Wszystkie randki” i „Bilans randek”, na każdej randce w tym samym miejscu (PO, 2026-12-10). Na wydruku nawigacja jest ukryta.
+- **Randka 9 (ostatnia zbudowana):** zamiast karty „Następna randka” karta „Na koniec” z linkiem „Bilans randek →”, żeby po ostatniej randce łatwo było trafić do bilansu. Link „Bilans randek” w dolnym rzędzie zostaje jak na każdej randce, więc na randce 9 są celowo dwa linki do bilansu (PO, 2026-12-10). Karty randki 10 „W przygotowaniu” na randce 9 nie ma.
 - „Twoja kolej” nie ma linku do bilansu: „Wyczyść moje werdykty z tej randki” zostaje pod kartami testów.
 
 ---

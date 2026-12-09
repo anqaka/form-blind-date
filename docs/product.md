@@ -183,7 +183,7 @@ Strona `/summary`, randki 1–9. Teksty słowo w słowo: `docs/pages/summary.md`
 - **Wstęp**, potem **„Co na to swatka Ally?”** (nazwa od 2026-12-10, wcześniej „Rozmowa ze swatką”): Ally komentuje, jak do siebie pasujecie (liczba ocen, zgodność, kierunek różnic), bierze winę na siebie i nigdy nie mówi, że werdykt testera jest zły. Zwykłe akapity z „Ally:”, bez ogłaszania zmian, ukryta na wydruku (D-109).
 - **„Twoje werdykty”**: licznik „Oceniono [X] z [Y] testów.” i tabela dla każdej randki (test, Twój werdykt, werdykt Ally, zgodność). Werdykt Ally tylko przy ocenionych testach, przy pozostałych „Pokaże się po Twojej ocenie”. „Wyczyść wszystkie moje werdykty” z potwierdzeniem w `<dialog>`.
 - **„Checklista do audytu”**: kroki „Jak sprawdzić?” wszystkich randek jako pola wyboru (stałe `id` kroków), ramki „Z życia audytora” jako uwagi. Zaznaczenia w `localStorage` (`form-blind-date:v2:checklist`). „Wyczyść checklistę” z potwierdzeniem.
-- **Dojście:** przyciski pod siatką na stronie startowej, „Bilans randek” w nawigacji w nagłówku i w nawigacji między randkami na dole strony każdej randki (obok „Wszystkie randki”), na randce 9 też tylko raz.
+- **Dojście:** przyciski pod siatką na stronie startowej, „Bilans randek” w nawigacji w nagłówku i w nawigacji między randkami na dole strony każdej randki (obok „Wszystkie randki”); na randce 9 dodatkowo karta „Na koniec: Bilans randek →” zamiast „Następna randka” (dwa linki do bilansu celowo, PO 2026-12-10).
 - **Bez Vue** (D-108): Astro generuje tabele i checklistę, skrypt w TypeScripcie wpisuje stan.
 
 ---
