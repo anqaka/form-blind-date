@@ -26,8 +26,8 @@ Kod strony jest publiczny: [repozytorium na GitHubie](https://github.com/anqaka/
 
 ## Zanim zaczniesz: kilka zastrzeżeń
 
-- Strona może zawierać błędy, zarówno w treści, jak i w demach. Jeśli coś zauważysz, daj znać.
-- Krytyczność błędu (czerwona flaga, żółta flaga, do przegadania) to ocena, a nie wyrok. Zależy od kontekstu, użytkowników i platformy, więc nie wszyscy muszą się z nią zgadzać. Jeśli Twój werdykt różni się od werdyktu Ally, to nie znaczy, że jest zły. Ważne, żeby umieć go uzasadnić.
+- Strona może zawierać błędy, zarówno w treści, jak i w demach. Jeśli coś zauważysz, daj znać (kontakt poniżej, w sekcji „Kontakt”).
+- Krytyczność błędu (czerwona flaga, żółta flaga, do przegadania) to ocena, a nie wyrok. Zależy od kontekstu, użytkowników i platformy, więc nie wszyscy muszą się z nią zgadzać. Jeśli Twój werdykt różni się od werdyktu Ally, to nie zawsze znaczy, że jest zły. Ważne, żeby umieć go uzasadnić. To, jak poważny jest błąd, to ocena subiektywna. Najlepiej potwierdzić ją testami z użytkownikami.
 - Odczyty czytników ekranu są przybliżone i ujednolicone dla osób, które nie korzystają z czytnika ekranu na co dzień. Czytniki zmieniają się zresztą z każdą aktualizacją.
 - Testuję na trzech zestawach, a nie na wszystkich możliwych: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS) i TalkBack + Chrome (Android). Z nich pochodzą odczyty czytników ekranu. Kroki w „Co sprawdzić” są ogólne i nadają się do każdego czytnika. Dlaczego akurat na tych i jak dobrać zestawy do własnego projektu, opisuję na stronie [Na czym testować?](/test-setups).
 - Wersje do testu celowo zawierają błędy. Nie kopiuj z nich kodu.
@@ -43,7 +43,7 @@ W przeglądarce zapisuje się też wybór trybu jasnego lub ciemnego. Jeśli wyc
 
 ## Kontakt {#kontakt}
 
-Widzisz błąd, masz pomysł na nową randkę albo nie zgadzasz się z werdyktem Ally? Odezwij się:
+Widzisz błąd, masz pomysł na nową randkę, nie zgadzasz się z werdyktem Ally? A może chcesz dodać wyniki testów z innych zestawów testowych (technologie wspomagające, przeglądarki)? Czy może chcesz po prostu pogadać o tym projekcie? Odezwij się:
 
 - [LinkedIn: Anna Karoń](https://www.linkedin.com/in/anna-karon/),
 - [zgłoś problem na GitHubie](https://github.com/anqaka/form-blind-date/issues/new) (wymaga konta na GitHubie).
