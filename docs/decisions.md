@@ -2,7 +2,7 @@
 
 Obowiązujące ustalenia produktowe. Nowe decyzje dopisujemy na końcu, a zmienione oznaczamy jako „zastąpiona przez D-xxx”.
 
-**Etap projektu: MVP, randki 1–9 i strony stałe (D-093).** Randki 5 i 7 oraz `docs/how-to-check` scalone. Poprawka ramki w randce 7 (D-098) i cudzysłowy (D-099) scalone. Teraz wdrożenie decyzji D-100–D-106: układ strony demo (D-104, D-105) oraz „Jak sprawdzić?” i sekcja „Czytniki ekranu” na „Narzędziach” (D-100 (6), D-101, D-102) scalone; przełącznik trybu (D-106) i przepisane kroki randek 1–9 (D-100) scalone; dalej: strony stałe z bilansem randek, potem strony stałe z bilansem randek. Randki 10, 11 i 12 po MVP. Paczki A i B zakończone. Pilot (randka 6) zaakceptowany: GO (D-052).
+**Etap projektu: MVP, randki 1–9 i strony stałe (D-093).** Randki 5 i 7 oraz `docs/how-to-check` scalone. Poprawka ramki w randce 7 (D-098) i cudzysłowy (D-099) scalone. Teraz wdrożenie decyzji D-100–D-106: układ strony demo (D-104, D-105) oraz „Jak sprawdzić?” i sekcja „Czytniki ekranu” na „Narzędziach” (D-100 (6), D-101, D-102) scalone; przełącznik trybu (D-106) i przepisane kroki randek 1–9 (D-100) scalone; bilans randek (D-107–D-109) scalony (pull request #11); dalej: pozostałe strony stałe. Randki 10, 11 i 12 po MVP. Paczki A i B zakończone. Pilot (randka 6) zaakceptowany: GO (D-052).
 
 ## Zaakceptowane
 
