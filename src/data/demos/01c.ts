@@ -44,14 +44,16 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem do grupy opcji i przeglądaj opcje. Zanotuj, co czytnik ogłasza przy każdej opcji.',
+      'Przejdź Tabem do grupy opcji i przeglądaj opcje. Zanotuj, co ogłasza czytnik przy każdej opcji.',
+      'Wybierz jedną opcję i aktywuj „Zapisz”. Zanotuj, co ogłasza czytnik.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź kolejno przez opcje. Zanotuj, co czytnik ogłasza przy każdej z nich.',
+      'Przejdź kolejno przez opcje. Zanotuj, co ogłasza czytnik przy każdej z nich.',
+      'Wybierz jedną opcję i aktywuj „Zapisz”. Zanotuj, co ogłasza czytnik.',
     ],
   },
 ];

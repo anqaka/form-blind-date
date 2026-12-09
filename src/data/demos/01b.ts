@@ -39,16 +39,20 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.',
-      'Niezależnie od tego, co słychać, spójrz na ekran: czy przy wypełnionym polu widać, czego dotyczy?',
+      'Przejdź Tabem do pola „Twoje imię”. Zanotuj, co ogłasza czytnik.',
+      'Wpisz coś, przejdź Tabem do następnego pola i wróć do „Twoje imię”. Zanotuj, co ogłasza czytnik.',
+      'Wypełnij wszystkie pola i przejdź przez nie jeszcze raz. Zanotuj, czy przy każdym czytnik ogłasza, czego dotyczy.',
+      'Niezależnie od tego, co ogłasza czytnik, zweryfikuj wizualnie: czy przy wypełnionym polu widać, czego dotyczy?',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź kolejno przez puste pola. Wpisz coś w jedno z nich i wróć do niego. Zanotuj, co słychać w obu przypadkach.',
-      'Niezależnie od tego, co słychać, spójrz na ekran: czy przy wypełnionym polu widać, czego dotyczy?',
+      'Przejdź do pola „Twoje imię”. Zanotuj, co ogłasza czytnik.',
+      'Wpisz coś, przejdź do następnego pola i wróć do „Twoje imię”. Zanotuj, co ogłasza czytnik.',
+      'Wypełnij wszystkie pola i przejdź przez nie jeszcze raz. Zanotuj, czy przy każdym czytnik ogłasza, czego dotyczy.',
+      'Niezależnie od tego, co ogłasza czytnik, zweryfikuj wizualnie: czy przy wypełnionym polu widać, czego dotyczy?',
     ],
   },
 ];

@@ -174,9 +174,9 @@ Ta sama lista na obu stronach.
    1. Przejdź Tabem przez wszystkie pola.
    2. Przy każdym polu zanotuj, czy widać, czego dotyczy.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem przez pola. Zanotuj, co czytnik ogłasza przy każdym z nich.
+   1. Przejdź Tabem przez pola. Zanotuj, co ogłasza czytnik przy każdym z nich.
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź kolejno przez pola. Zanotuj, co czytnik ogłasza przy każdym z nich.
+   1. Przejdź kolejno przez pola. Zanotuj, co ogłasza czytnik przy każdym z nich.
 
 ### 4.5 Oczekiwany wynik
 
@@ -240,11 +240,15 @@ Ta sama lista na obu stronach.
    1. Przejdź Tabem do pierwszego pola, wpisz coś i przejdź Tabem dalej.
    2. Wypełnij wszystkie pola i zanotuj, czy nadal widać, czego dotyczy każde z nich.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.
-   2. Niezależnie od tego, co słychać, spójrz na ekran: czy przy wypełnionym polu widać, czego dotyczy?
+   1. Przejdź Tabem do pola „Twoje imię”. Zanotuj, co ogłasza czytnik.
+   2. Wpisz coś, przejdź Tabem do następnego pola i wróć do „Twoje imię”. Zanotuj, co ogłasza czytnik.
+   3. Wypełnij wszystkie pola i przejdź przez nie jeszcze raz. Zanotuj, czy przy każdym czytnik ogłasza, czego dotyczy.
+   4. Niezależnie od tego, co ogłasza czytnik, zweryfikuj wizualnie: czy przy wypełnionym polu widać, czego dotyczy?
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź kolejno przez puste pola. Wpisz coś w jedno z nich i wróć do niego. Zanotuj, co słychać w obu przypadkach.
-   2. Niezależnie od tego, co słychać, spójrz na ekran: czy przy wypełnionym polu widać, czego dotyczy?
+   1. Przejdź do pola „Twoje imię”. Zanotuj, co ogłasza czytnik.
+   2. Wpisz coś, przejdź do następnego pola i wróć do „Twoje imię”. Zanotuj, co ogłasza czytnik.
+   3. Wypełnij wszystkie pola i przejdź przez nie jeszcze raz. Zanotuj, czy przy każdym czytnik ogłasza, czego dotyczy.
+   4. Niezależnie od tego, co ogłasza czytnik, zweryfikuj wizualnie: czy przy wypełnionym polu widać, czego dotyczy?
 
 ### 5.5 Oczekiwany wynik
 
@@ -304,9 +308,11 @@ Ta sama lista na obu stronach.
    1. Przejdź Tabem do grupy i poruszaj się strzałkami między opcjami.
    2. Zanotuj, czy przy każdej opcji widać, co się wybiera.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do grupy opcji i przeglądaj opcje. Zanotuj, co czytnik ogłasza przy każdej opcji.
+   1. Przejdź Tabem do grupy opcji i przeglądaj opcje. Zanotuj, co ogłasza czytnik przy każdej opcji.
+   2. Wybierz jedną opcję i aktywuj „Zapisz”. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź kolejno przez opcje. Zanotuj, co czytnik ogłasza przy każdej z nich.
+   1. Przejdź kolejno przez opcje. Zanotuj, co ogłasza czytnik przy każdej z nich.
+   2. Wybierz jedną opcję i aktywuj „Zapisz”. Zanotuj, co ogłasza czytnik.
 
 ### 6.5 Oczekiwany wynik
 
