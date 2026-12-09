@@ -1,6 +1,6 @@
 # Strona „Narzędzia” (`/tools`)
 
-Status: **do akceptacji PO** · Treść na stronę słowo w słowo.
+Status: **do akceptacji PO**, z wyjątkiem sekcji „Czytniki ekranu” (wstęp i podsekcje „Kroki w »Co sprawdzić«”, „Jak dojść do pola formularza”, „Dokumentacja czytników ekranu”): **zaakceptowane przez PO 2026-12-09 i opublikowane** (D-101). · Treść na stronę słowo w słowo.
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” nie trafiają na stronę.
 
@@ -84,11 +84,11 @@ Przy nazwie widać też, **skąd pochodzi**: z elementu `label`, z `aria-label`,
 
 ## Czytniki ekranu {#czytniki-ekranu}
 
-Czytnik ekranu odczytuje na głos (albo przekazuje na monitor brajlowski) to, co jest na ekranie i w drzewie dostępności. Na komputerze obsługuje się go klawiaturą, na telefonie gestami.
+Czytnik ekranu odczytuje na głos (albo przekazuje na monitor brajlowski) to, co jest na ekranie i w drzewie dostępności. Na komputerze obsługuje się go klawiaturą, na telefonie gestami (albo klawiaturą zewnętrzną podłączoną do telefonu).
 
-**Dobra rada na start:** zanim zaczniesz testować, poćwicz kilka minut na zwykłej stronie, np. na stronie tej randki. Czytnik na początku mówi dużo i szybko. Tempo mowy możesz zmienić w ustawieniach.
+**Dobra rada na start:** jeśli używasz czytnika ekranu pierwszy raz, zanim zaczniesz testować, poćwicz kilka minut na zwykłej stronie, np. na stronie jednej z randek. Czytnik na początku mówi dużo i szybko. Tempo mowy możesz zmienić w ustawieniach.
 
-🔧 Notatka dla zespołu: trzy podsekcje poniżej („Kroki w »Co sprawdzić«”, „Jak dojść do pola formularza”, „Dokumentacja czytników ekranu”) dopisane według D-101 (PO, 2026-12-09), do akceptacji PO. Do nich prowadzą link „Jak obsługiwać czytnik ekranu” nad krokami „Co sprawdzić” (D-100) i w linii „Narzędzia” na stronie randki (D-102), dlatego stoją na początku sekcji, przed opisami poszczególnych czytników.
+🔧 Notatka dla zespołu: na stronie są na razie tylko wstęp tej sekcji i trzy podsekcje poniżej (zaakceptowane przez PO 2026-12-09). Opisy poszczególnych czytników (NVDA, {en:VoiceOver}, {en:TalkBack}) czekają, aż PO sprawdzi skróty. Trzy podsekcje poniżej („Kroki w »Co sprawdzić«”, „Jak dojść do pola formularza”, „Dokumentacja czytników ekranu”) dopisane według D-101 (PO, 2026-12-09), do akceptacji PO. Do nich prowadzą link „Jak obsługiwać czytnik ekranu” nad krokami „Co sprawdzić” (D-100) i w linii „Narzędzia” na stronie randki (D-102), dlatego stoją na początku sekcji, przed opisami poszczególnych czytników.
 
 ### Kroki w „Co sprawdzić” {#kroki}
 
@@ -105,7 +105,7 @@ Gdy telefon z Androidem i iPhone zachowują się inaczej, krok ma krótki dopise
 
 ### Jak dojść do pola formularza {#jak-dojsc-do-pola}
 
-**Na komputerze:** kroki mówią zwykle „Przejdź Tabem”, bo `Tab` działa tak samo w każdym czytniku. Czytniki mają też skróty, które przenoszą prosto do następnego pola formularza, i listę elementów strony, np. wszystkich pól albo przycisków. Każdy czytnik ma do tego własne klawisze: znajdziesz je niżej, przy opisie czytnika, i w jego dokumentacji.
+**Na komputerze:** kroki mówią zwykle „Przejdź Tabem”, bo `Tab` działa tak samo w każdym czytniku. Czytniki mają też skróty, które przenoszą prosto do następnego pola formularza, i listę elementów strony, np. wszystkich pól albo przycisków. Każdy czytnik ma do tego własne klawisze: znajdziesz je w jego dokumentacji (lista niżej).
 
 **{en:TalkBack} (Android):**
 - przesuwaj jednym palcem w prawo, żeby przechodzić element po elemencie (w lewo: poprzedni element),
