@@ -38,7 +38,7 @@ test('the button: real <button type="button"> in the header, visible text, moon 
   // No live region: aria-pressed announces the change.
   await expect(page.locator('header [role="status"], header [aria-live]')).toHaveCount(0);
   // Reachable with Tab after the main navigation.
-  await page.getByRole('link', { name: 'Randki', exact: true }).focus();
+  await page.getByRole('link', { name: 'Bilans randek', exact: true }).focus();
   await page.keyboard.press('Tab');
   await expect(button).toBeFocused();
   const outline = await button.evaluate((b) => getComputedStyle(b).outlineStyle);
