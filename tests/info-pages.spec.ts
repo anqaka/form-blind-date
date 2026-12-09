@@ -25,7 +25,7 @@ const sourceTexts = (file: string): string[] => {
       .replace(/\s*\{#[\w-]+\}$/, '')
       .replace(/^(\d+\.|-)\s+/, '')
       .replace(/\*\*/g, '')
-      .replace(/\[([^\]]+)\]\((?:\/|https?:\/\/)[^)]*\)/g, '$1')
+      .replace(/\[([^\]]+)\]\((?:\/|#|https?:\/\/)[^)]*\)/g, '$1')
       .replace(/:\s+https?:\/\/\S+$/, '');
     texts.push(line);
   }
@@ -190,4 +190,13 @@ test('/tools: h1 „Narzędzia”, temporary text, breadcrumbs', async ({ page }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Narzędzia');
   await expect(page.locator('main')).toContainText('Treść w przygotowaniu.');
   await expect(page.getByRole('navigation', { name: 'Ścieżka nawigacyjna' })).toContainText('Narzędzia');
+});
+
+test('/about: the link „W sekcji „Kontakt” na dole tej strony” goes to the contact section on the same page', async ({ page }) => {
+  await page.goto('/about');
+  const link = page.getByRole('link', { name: 'W sekcji „Kontakt” na dole tej strony' });
+  await expect(link).toHaveAttribute('href', '#kontakt');
+  await link.click();
+  await expect(page).toHaveURL(/\/about#kontakt$/);
+  await expect(page.getByRole('heading', { name: 'Kontakt', level: 2 })).toBeInViewport();
 });
