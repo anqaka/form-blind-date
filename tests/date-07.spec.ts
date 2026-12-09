@@ -38,11 +38,11 @@ test('„Jak ocenić?”: three flags, the red one with the sentence from the PO
   await expect(section).not.toContainText('Reguła raportu');
 });
 
-test('„A w formularzu to znaczy…” and the regions step (PO, 2026-12-09); the 7A card says three stages', async ({ page }) => {
+test('„A w formularzu to znaczy…” and the regions step (PO, 2026-12-09); the 7A card summary (PO, 2026-12-09)', async ({ page }) => {
   await page.goto('/dates/07');
   await expect(page.locator('main')).toContainText('użytkownik musi się o tym dowiedzieć, także jeśli korzysta z czytnika ekranu.');
   await expect(page.locator('main')).toContainText('Region musi istnieć na stronie, zanim pojawi się w nim treść (najlepiej kiedy jest od momentu załadowania strony).');
-  await expect(page.locator('#test-7a')).toContainText('Wyszukiwanie przepisu w trzech etapach przemiany Pani Wyszukiwarki, a w wersji poprawionej czwarty, udany.');
+  await expect(page.locator('#test-7a')).toContainText('Wyszukiwanie przepisu w czterech etapach przemiany Pani Wyszukiwarki (ostatni, udany w wersji poprawionej).');
 });
 
 test('five test cards: stage links with their own verdict groups (7A, 7C), pairs (7B, 7D), two corrected versions (7E)', async ({ page }) => {

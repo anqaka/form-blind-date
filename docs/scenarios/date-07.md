@@ -65,7 +65,7 @@ Nagłówek karty: „Test 7A: Co ugotujemy?” (tak samo 7B–7E). Pytanie: „T
 
 | Test | Tytuł | Jedno zdanie | „Wersja do testu” (pod opisem) | „Wersja poprawiona” (na końcu karty, pod „Werdykt swatki Ally”) |
 |---|---|---|---|---|
-| 7A | Co ugotujemy? | Wyszukiwanie przepisu w trzech etapach przemiany Pani Wyszukiwarki, a w wersji poprawionej czwarty, udany. | „Wersja do testu: Etap 1, Milczy” `/demo/07/7a-1` · „Wersja do testu: Etap 2, Megafon” `/demo/07/7a-2` · „Wersja do testu: Etap 3, Roztargniona” `/demo/07/7a-3` | `/demo/07/7a-fixed` (etap 4) |
+| 7A | Co ugotujemy? | Wyszukiwanie przepisu w czterech etapach przemiany Pani Wyszukiwarki (ostatni, udany w wersji poprawionej). | „Wersja do testu: Etap 1, Milczy” `/demo/07/7a-1` · „Wersja do testu: Etap 2, Megafon” `/demo/07/7a-2` · „Wersja do testu: Etap 3, Roztargniona” `/demo/07/7a-3` | `/demo/07/7a-fixed` (etap 4) |
 | 7B | Masz jakieś alergie? | Pole, które pojawia się po wyborze opcji. | `/demo/07/7b` | `/demo/07/7b-fixed` |
 | 7C | Gdzie wysłać listę zakupów? | Komunikat o błędzie: cichy, natrętny i w sam raz. | „Wersja do testu: Etap 1, Milczy” `/demo/07/7c-1` · „Wersja do testu: Etap 2, Megafon” `/demo/07/7c-2` | `/demo/07/7c-fixed` (etap 3) |
 | 7D | Umówmy się | Podsumowanie błędów po wysłaniu formularza. | `/demo/07/7d` | `/demo/07/7d-fixed` |
