@@ -90,7 +90,7 @@ test('readings (D-068): one box per situation, screen readers that differ as lin
 
 test('„Co sprawdzić”: tools first, then three groups, the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  const groups = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((g) => steps.indexOf(g));
+  const groups = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:'].map((g) => steps.indexOf(g));
   expect(groups.every((at, i) => at >= 0 && (i === 0 || at > groups[i - 1]))).toBe(true);
   expect(steps).toContain('W DevTools sprawdź atrybut aria-invalid przed jakąkolwiek interakcją.');
   expect(await stepsText(page, FIXED)).toBe(steps);

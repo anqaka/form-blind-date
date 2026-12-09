@@ -233,10 +233,12 @@ Ta sama lista na wszystkich trzech etapach (połączone kroki dawnych testów 8A
 3. **Klawiatura (bez czytnika ekranu):**
    1. Zostaw imię puste, wpisz e-mail bez „@”, przejdź Tabem do „Zapisz nas” i naciśnij Enter.
    2. Zanotuj, gdzie jest fokus i czy przy polu widać, co jest nie tak.
-4. **Czytnik ekranu:**
-   1. **NVDA:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.
-   2. **{en:VoiceOver}:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest kursor {en:VoiceOver}. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.
-   3. **{en:TalkBack}:** wyślij formularz jak wyżej i przesuwaj palcem przez pola. Zanotuj, co słychać po wysłaniu i czy {en:TalkBack} informuje o błędzie przy polu.
+4. **Czytnik ekranu: komputer:**
+   1. Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus.
+   2. Przejdź do pola „Twoje imię”. Zanotuj, czy wiesz, co poprawić.
+5. **Czytnik ekranu: telefon:**
+   1. Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu.
+   2. Przejdź kolejno przez pola. Zanotuj, czy czytnik informuje o błędzie przy polu.
 
 🔧 Notatka dla zespołu: w „Co sprawdzić” linki do dokumentacji przez `ExternalLink` (D-049), link „Narzędzia” to zwykły link wewnętrzny. Teksty linków: „Instrukcja: {en:Emulate vision deficiencies}”, „Windows: filtry kolorów”, „macOS: filtry kolorów”, „{en:Pour}”, „Android: korekcja kolorów, opcja Skala szarości”, „iPhone: filtry kolorów”, „Narzędzia”.
 
@@ -300,10 +302,12 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Zostaw wszystkie pola puste i naciśnij Enter na „Zapisz nas”. Wróć do pola „Twoje imię” (Shift + Tab).
    2. Naciśnij Tab, nic nie wpisując. Spójrz na pole „Twoje imię”.
-3. **Czytnik ekranu:**
-   1. **NVDA:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
-   2. **{en:VoiceOver}:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
-   3. **{en:TalkBack}:** wyślij pusty formularz i wróć do pola „Twoje imię”. Przesuń palcem w prawo, a potem w lewo. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
+3. **Czytnik ekranu: komputer:**
+   1. Wyślij pusty formularz i wróć do pola „Twoje imię”.
+   2. Przejdź Tabem do następnego pola, a potem wróć. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
+4. **Czytnik ekranu: telefon:**
+   1. Wyślij pusty formularz i wróć do pola „Twoje imię”.
+   2. Przejdź do następnego elementu, a potem wróć. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.
 
 ### 5.2 Oczekiwany wynik
 
@@ -336,10 +340,10 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz e-mail „ola” i naciśnij Enter na „Zapisz nas”.
    2. Przejdź do pola „E-mail” i popraw na „ola@example.com”. Zanotuj, czy błąd zniknął.
-3. **Czytnik ekranu:**
-   1. **NVDA:** po poprawieniu e-maila wyjdź z pola i wróć do niego. Zanotuj, czy nadal słychać błąd.
-   2. **{en:VoiceOver}:** po poprawieniu e-maila wyjdź z pola i wróć do niego. Zanotuj, czy nadal słychać błąd.
-   3. **{en:TalkBack}:** po poprawieniu e-maila zamknij klawiaturę ekranową, przesuń palcem do innego pola i wróć. Zanotuj, czy nadal słychać błąd.
+3. **Czytnik ekranu: komputer:**
+   1. Po poprawieniu e-maila wyjdź z pola i wróć do niego. Zanotuj, czy nadal słychać błąd.
+4. **Czytnik ekranu: telefon:**
+   1. Po poprawieniu e-maila zamknij klawiaturę ekranową, przejdź do innego pola i wróć. Zanotuj, czy nadal słychać błąd.
 
 ### 6.2 Oczekiwany wynik
 
@@ -372,10 +376,10 @@ Ta sama lista na obu stronach.
    1. Spójrz na formularz przed wpisaniem czegokolwiek. Czy coś wskazuje na błąd?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola, nic nie wpisując. Zanotuj, czy coś wskazuje na błąd.
-4. **Czytnik ekranu:**
-   1. **NVDA:** zaraz po wejściu na stronę przejdź Tabem do pierwszego pola. Zanotuj, co słychać.
-   2. **{en:VoiceOver}:** zaraz po wejściu na stronę przejdź Tabem do pierwszego pola. Zanotuj, co słychać.
-   3. **{en:TalkBack}:** zaraz po wejściu na stronę przesuń palcem do pierwszego pola. Zanotuj, co słychać.
+4. **Czytnik ekranu: komputer:**
+   1. Zaraz po wejściu na stronę przejdź Tabem do pierwszego pola. Zanotuj, co słychać.
+5. **Czytnik ekranu: telefon:**
+   1. Zaraz po wejściu na stronę przejdź do pierwszego pola. Zanotuj, co słychać.
 
 ### 7.2 Oczekiwany wynik
 

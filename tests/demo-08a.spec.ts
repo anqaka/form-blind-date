@@ -241,10 +241,10 @@ test('readings (D-068): one box per situation, screen readers that differ as lin
 
 test('„Co sprawdzić”: tools first, grayscale ways with links, the same list on every stage', async ({ page }) => {
   const steps = await stepsText(page, S1);
-  const groups = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((g) => steps.indexOf(g));
+  const groups = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:'].map((g) => steps.indexOf(g));
   // D-067: in stages 1 and 2 focus stays on the button, so the steps do not assume it is on a field.
-  expect(steps).toContain('Zanotuj, co słychać po wysłaniu i gdzie jest fokus. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.');
-  expect(steps).toContain('Zanotuj, co słychać po wysłaniu i gdzie jest kursor VoiceOver. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.');
+  expect(steps).toContain('Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus.');
+  expect(steps).toContain('Przejdź do pola „Twoje imię”. Zanotuj, czy wiesz, co poprawić.');
   expect(steps).not.toContain('na polu, na którym jest');
   expect(groups.every((at, i) => at >= 0 && (i === 0 || at > groups[i - 1]))).toBe(true);
   expect(await stepsText(page, S2)).toBe(steps);

@@ -19,12 +19,17 @@ export const steps: TestStep[] = [
     substeps: ['Wpisz e-mail „ola” i naciśnij Enter na „Zapisz nas”.', 'Przejdź do pola „E-mail” i popraw na „ola@example.com”. Zanotuj, czy błąd zniknął.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** po poprawieniu e-maila wyjdź z pola i wróć do niego. Zanotuj, czy nadal słychać błąd.',
-      '**{en:VoiceOver}:** po poprawieniu e-maila wyjdź z pola i wróć do niego. Zanotuj, czy nadal słychać błąd.',
-      '**{en:TalkBack}:** po poprawieniu e-maila zamknij klawiaturę ekranową, przesuń palcem do innego pola i wróć. Zanotuj, czy nadal słychać błąd.',
+      'Po poprawieniu e-maila wyjdź z pola i wróć do niego. Zanotuj, czy nadal słychać błąd.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Po poprawieniu e-maila zamknij klawiaturę ekranową, przejdź do innego pola i wróć. Zanotuj, czy nadal słychać błąd.',
     ],
   },
 ];

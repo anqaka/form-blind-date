@@ -58,12 +58,19 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.',
-      '**{en:VoiceOver}:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest kursor {en:VoiceOver}. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.',
-      '**{en:TalkBack}:** wyślij formularz jak wyżej i przesuwaj palcem przez pola. Zanotuj, co słychać po wysłaniu i czy {en:TalkBack} informuje o błędzie przy polu.',
+      'Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus.',
+      'Przejdź do pola „Twoje imię”. Zanotuj, czy wiesz, co poprawić.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu.',
+      'Przejdź kolejno przez pola. Zanotuj, czy czytnik informuje o błędzie przy polu.',
     ],
   },
 ];
