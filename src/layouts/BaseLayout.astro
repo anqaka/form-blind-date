@@ -94,6 +94,9 @@ const currentPath = normalise(Astro.url.pathname);
         <Button class="gap-2 button-icon" aria-pressed="false" data-theme-toggle>
           <Icon name="moon" />
           Tryb ciemny
+          {/* The state, visible (D-106): off / on, switched by CSS from aria-pressed. */}
+          <span data-toggle-off><Icon name="toggle-left" /></span>
+          <span data-toggle-on><Icon name="toggle-right" /></span>
         </Button>
       </div>
     </header>

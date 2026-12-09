@@ -149,6 +149,17 @@
     height: 1.25em;
   }
 
+  /* „Tryb ciemny” (D-106): the switch drawing follows aria-pressed, so the state is visible, not only announced. */
+  [data-toggle-off],
+  [data-toggle-on] {
+    display: inline-flex;
+  }
+
+  [data-theme-toggle][aria-pressed='true'] [data-toggle-off],
+  [data-theme-toggle]:not([aria-pressed='true']) [data-toggle-on] {
+    display: none;
+  }
+
   .icon-link-text {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;

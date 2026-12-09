@@ -31,7 +31,7 @@ test('the button: real <button type="button"> in the header, visible text, moon 
   await expect(button).toHaveCount(1);
   await expect(button).toHaveAttribute('type', 'button');
   await expect(button).toHaveText('Tryb ciemny');
-  const icon = button.locator('svg');
+  const icon = button.locator('svg').first();
   await expect(icon).toHaveAttribute('aria-hidden', 'true');
   await expect(icon).toHaveAttribute('focusable', 'false');
   expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -43,6 +43,24 @@ test('the button: real <button type="button"> in the header, visible text, moon 
   await expect(button).toBeFocused();
   const outline = await button.evaluate((b) => getComputedStyle(b).outlineStyle);
   expect(outline).toBe('solid');
+});
+
+test('the state is visible: switch off (knob left) / on (knob right, filled), icons hidden from readers', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const off = toggle(page).locator('[data-toggle-off] svg');
+  const on = toggle(page).locator('[data-toggle-on] svg');
+  await expect(off).toBeVisible();
+  await expect(on).toBeHidden();
+  await expect(off.locator('circle')).toHaveAttribute('cx', '8');
+  await toggle(page).click();
+  await expect(on).toBeVisible();
+  await expect(off).toBeHidden();
+  await expect(on.locator('circle')).toHaveAttribute('cx', '16');
+  await expect(on.locator('circle')).toHaveAttribute('fill', 'currentColor');
+  for (const icon of await toggle(page).locator('svg').all()) await expect(icon).toHaveAttribute('aria-hidden', 'true');
+  // The name stays the same: the drawing adds no text.
+  await expect(toggle(page)).toHaveAccessibleName('Tryb ciemny');
 });
 
 test('click: dark mode, saved, kept after reload and on other pages including demos; click again: light', async ({ page }) => {
