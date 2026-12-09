@@ -1,24 +1,28 @@
 ---
 /**
- * Frame for every demo page (CLAUDE.md "Zasady dem", docs/product.md section 6, D-036 to D-039).
+ * Frame for every demo page (CLAUDE.md "Zasady dem", docs/product.md section 6, D-036 to D-042,
+ * order D-104, bottom D-105).
  * Order: breadcrumbs „Randka 6 › Test 6A” → h1 (from the test's scenario) → „Wróć do randki 6”
- * → banner → information → context → form (slot; a test may put its message right before the
- * form) → "Co sprawdzić" → „Co mówi czytnik ekranu” → link to the other version (D-040):
- * „Zobacz wersję poprawioną” on test pages, „Zobacz wersję do testu” on corrected pages
- * → test pages only: „Wróć do randki i oceń kandydata” (D-042), to the test's „Twój werdykt” group.
- * Page title: „Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”.
- * - The link to the corrected version is only at the very bottom, after the test (D-040).
+ * → banner → (stage line) → „Ten formularz niczego nie wysyła…” → „Co sprawdzić” (collapsed; its
+ * state kept in sessionStorage for the test, shared by all its pages) → context → form (slot; a
+ * test may put its message right before the form) → „Co mówi czytnik ekranu” → h2 „Co dalej
+ * z kandydatem?” / „…z kandydatką?” with, in this order (D-060):
+ *   1. „Wróć do randki i oceń kandydata” / „…kandydatkę”: a filled ButtonLink with the flag icon
+ *      (D-105), on every page (test and corrected versions, stages, single tests), to a
+ *      „Twój werdykt” group: the test's (or the stage's); from a corrected page the same group as
+ *      from the test version, in staged tests and 7E the card's first group (demoPageData),
+ *   2. bad stages: the link to the next stage (magnifier to a bad stage, check mark to the final one),
+ *   3. the other version (D-040): „Zobacz wersję poprawioną” on test pages (only if the next stage is
+ *      not already the final one), „Zobacz wersję do testu” on corrected pages (stage 1 in staged tests),
+ *   4. several corrected versions (7E): the test page links each one („Zobacz wersję poprawioną:
+ *      fokus”); a variant page links the others, after „Zobacz wersję do testu”.
+ * Page title: „Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”;
+ * stages „Wersja do testu: Etap 2, Po prośbie”, 7E variants „Wersja poprawiona: fokus”.
+ * - The link to the corrected version is only at the bottom, after the test (D-040).
  *   The banner, the tab title and the address never say "bad".
  * - Single tests (6D) are test pages.
- * Stage pages (8A, later 7A and 7C, D-050, D-060): the banner is the usual one, a neutral line
- * „Etap 2 z 3: Po prośbie” follows it, the title says „Wersja do testu: Etap 2, Po prośbie”, the
- * breadcrumbs „Test 8A, Etap 2”. At the bottom of a bad stage: „Wróć do randki i oceń…”, the link to
- * the next stage (magnifier to a bad stage, check mark to the final one), then „Zobacz wersję
- * poprawioną” only if the next stage is not already the final one. The final stage has „Zobacz
- * wersję do testu” (to stage 1).
- * Several corrected versions (7E): the test page ends with one link per variant, „Zobacz wersję
- * poprawioną: fokus”…; a variant page has „Wersja poprawiona: fokus” in its title and, under „Zobacz
- * wersję do testu”, links to the other variants (PO, 2026-12-09).
+ * - Stage pages (7A, 7C, 8A, D-050): the usual banner, a neutral line „Etap 2 z 3: Po prośbie”,
+ *   breadcrumbs „Test 8A, Etap 2”.
  * Always noindex. The form and any <script> come from the page via the default slot.
  */
 import BaseLayout from './BaseLayout.astro';
@@ -26,6 +30,8 @@ import TestSteps, { type TestStep } from '../components/TestSteps.astro';
 import { plainText } from '../data/lang';
 import InlineText from '../components/InlineText.astro';
 import IconLink from '../components/IconLink.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import Icon from '../components/Icon.astro';
 import DemoReadings from '../components/DemoReadings.astro';
 import type { DemoReadingRow } from '../data/readings';
 import { testCardId, type DemoKind } from '../data/scenes';
@@ -56,8 +62,8 @@ interface Props {
   fixedVariants?: { href: string; name: string }[];
   /** A corrected variant page (7E): „fokus”, shown in the page title after „Wersja poprawiona: ”. */
   variantName?: string;
-  /** Test pages: address of the test's „Twój werdykt” group on the date page (D-042). */
-  rateHref?: string;
+  /** Every page: address of a „Twój werdykt” group on the date page (D-042, D-105; demoPageData). */
+  rateHref: string;
   /** From src/data/dates.ts: „Wróć do randki i oceń kandydata” / „…kandydatkę”. */
   candidateLabel: 'Kandydat' | 'Kandydatka';
   /** This version's readings (readingsForVersion). */
@@ -93,10 +99,12 @@ if (next && !stage) throw new Error(`DemoLayout: ${sceneId}: a next-stage link b
 // D-050: no „Zobacz wersję poprawioną” when the next stage is already the corrected one (both would lead to the same page).
 const showOther = otherHref && !(next && next.kind === 'fixed');
 
-if (kind === 'test' && !rateHref) {
-  throw new Error(`DemoLayout: the test version of ${sceneId} needs rateHref (D-042).`);
+if (!rateHref) {
+  throw new Error(`DemoLayout: ${sceneId} (${kind}) needs rateHref (D-042, D-105).`);
 }
-const rateText = `Wróć do randki i oceń ${candidateLabel === 'Kandydatka' ? 'kandydatkę' : 'kandydata'}`;
+const isFemale = candidateLabel === 'Kandydatka';
+const rateText = `Wróć do randki i oceń ${isFemale ? 'kandydatkę' : 'kandydata'}`;
+const nextHeading = `Co dalej z ${isFemale ? 'kandydatką' : 'kandydatem'}?`;
 if (kind === 'fixed' && !otherHref) {
   throw new Error(`DemoLayout: the corrected version of ${sceneId} needs otherHref (the test version).`);
 }
@@ -135,24 +143,25 @@ const breadcrumbs = [
 
     <p class="text-muted">Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.</p>
 
+    <TestSteps steps={steps} collapsible storageKey={`${slug}-${sceneId}`} />
+
     <p class="text-lg">
       <InlineText text={context} />
     </p>
 
     <slot />
 
-    <TestSteps steps={steps} collapsible />
-
     <DemoReadings rows={readings} />
 
-    {/* D-060: on the test version, „Wróć do randki i oceń…” first, the other version below it. */}
-    {
-      kind === 'test' && rateHref && (
-        <p data-demo-rate-link>
-          <a href={rateHref} class="inline-flex min-h-11 items-center font-semibold">{rateText}</a>
-        </p>
-      )
-    }
+    {/* D-105: „Co dalej z kandydatem?”; D-060: rating first, then the other links. */}
+    <h2 class="text-2xl" data-demo-next-heading>{nextHeading}</h2>
+
+    <p data-demo-rate-link>
+      <ButtonLink href={rateHref} variant="filled" class="button-icon">
+        <Icon name="flag" />
+        {rateText}
+      </ButtonLink>
+    </p>
 
     {
       next && (

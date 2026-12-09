@@ -21,7 +21,7 @@ const readings = readingsForVersion(variant === 'single' ? transcript6D : transc
   sceneTitle={scene.title}
   context={scene.context}
   kind={kind}
-  rateHref={kind === 'test' ? (variant === 'single' ? '/dates/06#werdykt-6d' : '/dates/06#werdykt-6a') : undefined}
+  rateHref={variant === 'single' ? '/dates/06#werdykt-6d' : '/dates/06#werdykt-6a'}
   candidateLabel="Kandydat"
   readings={readings}
   steps={scene.steps}
