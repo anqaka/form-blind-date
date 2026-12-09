@@ -1,0 +1,12 @@
+---
+/** Test 7C „Gdzie wysłać listę zakupów?”, etap 3 (wersja poprawiona), docs/scenarios/date-07.md, section 7. */
+import DemoPage07 from '../../../components/demos/07/DemoPage07.astro';
+import ShoppingListForm from '../../../components/demos/07/ShoppingListForm.astro';
+import { shoppingTexts, stages, steps } from '../../../data/demos/07c';
+
+const s = stages[3];
+---
+
+<DemoPage07 sceneId="7C" linkId={s.linkId} kind="fixed" h1={shoppingTexts.h1} context={shoppingTexts.context} steps={steps} stageName={s.name} nextLabel={'next' in s ? s.next : undefined}>
+  <ShoppingListForm mode={s.mode} />
+</DemoPage07>
