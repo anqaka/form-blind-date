@@ -264,8 +264,8 @@ test('„Co sprawdzić”: mouse, keyboard and screen reader steps, the same on 
   const steps = async (path: string) => {
     await page.goto(path);
     const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
-    await expect(details).not.toHaveAttribute('open', '');
-    await details.locator('summary').click();
+    // Collapsed by default and remembered per test (D-104): tests/demo-layout.spec.ts.
+    if (!(await details.evaluate((d) => (d as HTMLDetailsElement).open))) await details.locator('summary').click(); // D-104: may already be open
     return details.innerText();
   };
   const test = await steps(TEST);

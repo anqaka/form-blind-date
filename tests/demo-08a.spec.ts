@@ -143,7 +143,8 @@ test('bottom links in the D-060 order; „Wróć do randki 8” on every stage',
 
   await page.goto(FIXED);
   await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', S1);
-  await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
+  // D-105: the corrected stage rates too, to the card's first group (stage 1).
+  await expect(page.getByRole('link', { name: 'Wróć do randki i oceń kandydata' })).toHaveAttribute('href', '/dates/08#werdykt-8a-1');
   await expect(page.locator('[data-demo-next-link]')).toHaveCount(0);
 
   for (const path of [S1, S2, FIXED]) {
@@ -251,7 +252,8 @@ test('„Co sprawdzić”: tools first, grayscale ways with links, the same list
 
   await page.goto(S1);
   const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
-  await details.locator('summary').click();
+  // Already open: the state is shared by all stages of the test (D-104).
+  await expect(details).toHaveAttribute('open', '');
   for (const [name, href] of [
     ['Instrukcja: Emulate vision deficiencies', 'https://developer.chrome.com/docs/devtools/rendering/apply-effects?hl=pl'],
     ['Windows: filtry kolorów', 'https://support.microsoft.com/pl-pl/accessibility/windows/use-color-filters-in-windows'],

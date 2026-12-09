@@ -187,7 +187,9 @@ test('bottom links in the D-060 order: rating, the next stage, „Zobacz wersję
   await expect(page.getByRole('link', { name: 'Zobacz wersję poprawioną' })).toHaveCount(0);
   await page.goto(FIXED);
   await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', S1);
-  await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
+  // D-105: the corrected version rates too, to the card's first group (stage 1).
+  expect(await lastLinks(2)).toEqual(['Wróć do randki i oceń kandydatkę', 'Zobacz wersję do testu']);
+  await expect(page.getByRole('link', { name: 'Wróć do randki i oceń kandydatkę' })).toHaveAttribute('href', '/dates/07#werdykt-7a-1');
   for (const path of [S1, S2, S3, FIXED]) {
     await page.goto(path);
     await expect(page.getByRole('link', { name: 'Wróć do randki 7', exact: true })).toHaveAttribute('href', '/dates/07#test-7a');

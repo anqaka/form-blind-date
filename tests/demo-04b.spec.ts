@@ -100,7 +100,7 @@ test('Voice Access is marked as English (D-057)', async ({ page }) => {
   await expect(page.locator('main [lang="en"]').filter({ hasText: 'Voice Access' })).toHaveCount(1);
 });
 
-test('links: back to the date, other version, rating link only on the test page', async ({ page }) => {
+test('links: back to the date, other version, rating link on both pages (D-105)', async ({ page }) => {
   await expectDemoLinks(page, 4, '4b', 'kandydata');
 });
 

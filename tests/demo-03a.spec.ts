@@ -99,7 +99,7 @@ test('„Co sprawdzić”: tools first with the scanner (PO, 2026-12-03), then m
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 
-test('links: back to the date, other version, rating link only on the test page', async ({ page }) => {
+test('links: back to the date, other version, rating link on both pages (D-105)', async ({ page }) => {
   await expectDemoLinks(page, 3, '3a', 'kandydata');
 });
 

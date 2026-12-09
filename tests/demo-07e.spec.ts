@@ -97,14 +97,14 @@ test('bottom links: the test version links both corrected versions; each correct
   await expect(page.getByRole('link', { name: 'Zobacz wersję poprawioną: fokus' })).toHaveAttribute('href', FOCUS);
   await expect(page.getByRole('link', { name: 'Zobacz wersję poprawioną: komunikat' })).toHaveAttribute('href', STATUS);
   await expect(page.locator('[data-demo-other-link] svg path').first()).toHaveAttribute('d', 'm9 12 2 2 4-4');
-  // Each corrected version: „Zobacz wersję do testu”, then the other corrected version (PO, 2026-12-09).
+  // Each corrected version: the rating link (D-105, to the 7E group), „Zobacz wersję do testu”, then the other corrected version (PO, 2026-12-09).
   for (const [path, other, otherName] of [[FOCUS, STATUS, 'komunikat'], [STATUS, FOCUS, 'fokus']] as const) {
     await page.goto(path);
-    const lastTwo = await page.evaluate(() => [...document.querySelectorAll('main a')].slice(-2).map((a) => a.textContent?.replace(/\s+/g, ' ').trim()));
-    expect(lastTwo).toEqual(['Zobacz wersję do testu', `Zobacz wersję poprawioną: ${otherName}`]);
+    const lastThree = await page.evaluate(() => [...document.querySelectorAll('main a')].slice(-3).map((a) => a.textContent?.replace(/\s+/g, ' ').trim()));
+    expect(lastThree).toEqual(['Wróć do randki i oceń kandydatkę', 'Zobacz wersję do testu', `Zobacz wersję poprawioną: ${otherName}`]);
     await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', TEST);
     await expect(page.getByRole('link', { name: `Zobacz wersję poprawioną: ${otherName}` })).toHaveAttribute('href', other);
-    await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Wróć do randki i oceń kandydatkę' })).toHaveAttribute('href', '/dates/07#werdykt-7e');
     await expect(page.getByRole('link', { name: /Zobacz wersję poprawioną/ })).toHaveCount(1);
   }
   for (const path of [TEST, FOCUS, STATUS]) {

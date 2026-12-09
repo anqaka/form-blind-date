@@ -89,7 +89,7 @@ test('1A „Co sprawdzić”: the same button in the „Narzędzia” step on bo
   for (const path of ['/demo/01/1a', '/demo/01/1a-fixed']) {
     await page.goto(path);
     const details = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Co sprawdzić' }) });
-    await details.locator('summary').click();
+    if (!(await details.evaluate((d) => (d as HTMLDetailsElement).open))) await details.locator('summary').click(); // D-104: may already be open
     await expect(details.getByRole('button', { name: NAME })).toHaveAccessibleDescription(TEXT);
   }
 });

@@ -83,7 +83,7 @@ test('„Co sprawdzić”: mouse (with 200% zoom), keyboard, screen reader and a
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 
-test('links: back to the date, other version, rating link only on the test page', async ({ page }) => {
+test('links: back to the date, other version, rating link on both pages (D-105)', async ({ page }) => {
   await expectDemoLinks(page, 3, '3d', 'kandydata');
 });
 
