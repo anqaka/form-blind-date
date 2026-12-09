@@ -11,7 +11,7 @@ export const allergyTexts = {
   legend: 'Masz jakieś alergie pokarmowe?',
   no: 'Nie',
   yes: 'Tak',
-  yesHint: 'Zapytamy, na co.',
+  yesHint: 'Zapytam: na co?',
   fieldLabel: 'Na co masz alergię?',
   button: 'Gotujemy!',
   empty: 'Napisz, na co masz alergię.',

@@ -4,7 +4,7 @@
  * versions, so they cannot drift apart. Plain DOM, own validation. Nothing leaves the browser.
  *
  * Both versions (6.1): the group „Masz jakieś alergie pokarmowe?” with „Nie” (checked) and „Tak”
- * (described by „Zapytamy, na co.”); „Tak” shows the field „Na co masz alergię?” (aria-required),
+ * (described by „Zapytam: na co?”); „Tak” shows the field „Na co masz alergię?” (aria-required),
  * „Nie” removes it again (the value and any error go too). „Gotujemy!” (one checked field, the date 2
  * pattern, D-066): „Tak” and an empty field → „Napisz, na co masz alergię.” in the live region under
  * the field (present from page load, linked with aria-describedby), aria-invalid="true", focus stays on
@@ -16,7 +16,9 @@
  *   with CSS `order`; nothing is said when it appears,
  * - fixed: the field follows the group in the DOM, before the button; the status region says
  *   „Dodano pole: …” / „Usunięto pole: …”, focus stays on the option.
- * The field container uses `hidden` while „Nie” is chosen; its error region exists from page load.
+ * The field uses `hidden` while „Nie” is chosen. Its error region stays outside the hidden part, right under
+ * the field, so it is in the accessibility tree from page load (PO tests 2026-12-09: inside the hidden part
+ * the error was not announced).
  */
 import Icon from '../../Icon.astro';
 import AllergyField from './AllergyField.astro';

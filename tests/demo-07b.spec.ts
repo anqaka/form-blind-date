@@ -18,12 +18,12 @@ const status = (page: Page) => page.locator('[data-demo-07-allergy] [data-status
 const error = (page: Page) => page.locator('#na-co-blad');
 
 for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja poprawiona']] as const) {
-  test(`${path}: frame, group, „Zapytamy, na co.”, the field only after „Tak”`, async ({ page }) => {
+  test(`${path}: frame, group, „Zapytam: na co?”, the field only after „Tak”`, async ({ page }) => {
     await expectFrame(page, path, `${TITLE} · ${version} · ${SITE}`, 'Masz jakieś alergie?', 'Randka 7');
     await expect(page.getByText('Zanim ugotujecie coś razem, Pani Wyszukiwarka pyta o alergie.', { exact: true })).toBeVisible();
     await expect(page.getByRole('group', { name: 'Masz jakieś alergie pokarmowe?' })).toBeVisible();
     await expect(no(page)).toBeChecked();
-    await expect(yes(page)).toHaveAccessibleDescription('Zapytamy, na co.');
+    await expect(yes(page)).toHaveAccessibleDescription('Zapytam: na co?');
     await expect(page.locator('form')).toHaveAttribute('novalidate', '');
     await expect(field(page)).toBeHidden();
     await yes(page).check();
@@ -45,6 +45,9 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     await expect(error(page)).toHaveAttribute('role', 'status');
     await expect(error(page)).toHaveAttribute('aria-atomic', 'true');
     await expect(error(page)).toBeEmpty();
+    // The region is in the accessibility tree from page load, also while the field is hidden.
+    await expect(error(page)).toBeAttached();
+    expect(await error(page).evaluate((el) => el.closest('[hidden]'))).toBeNull();
     await yes(page).check();
     await button(page).focus();
     await page.keyboard.press('Enter');
@@ -92,7 +95,7 @@ test('corrected version (6.3): the field follows the group; „Dodano pole” / 
 test('only one difference: the place of the field in the DOM („Zasady dem” 1 and 2)', async ({ page }) => {
   // The field goes back to its place right after the group; then both versions are the same.
   const normalize = (main: HTMLElement) => {
-    const box = main.querySelector('[data-allergy-field]')!;
+    const box = main.querySelector('[data-allergy-field]')!.parentElement!;
     main.querySelector('fieldset')!.after(box);
   };
   expect(await mainHtml(page, TEST, normalize)).toBe(await mainHtml(page, FIXED, normalize));
@@ -110,13 +113,13 @@ test('links: back, rating, the other version (D-040, D-042, D-060)', async ({ pa
 
 test('readings (D-068)', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Wybór »Tak«', text: '„Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytamy, na co.” Nic więcej nie jest ogłaszane. Nie wiadomo, że pojawiło się nowe pole.' },
-    { situation: 'Następny element po »Tak« (Tab albo przesunięcie palcem w prawo)', text: '„Gotujemy!, przycisk”. Pole o alergii jest dopiero za przyciskiem.' },
+    { situation: 'Wybór „Tak”', text: '„Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytam: na co?” Nic więcej nie jest ogłaszane. Nie wiadomo, że pojawiło się nowe pole.' },
+    { situation: 'Następny element po „Tak” (Tab albo przesunięcie palcem w prawo)', text: '„Gotujemy!, przycisk”. Pole o alergii jest dopiero za przyciskiem.' },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Wybór »Tak«', text: '„Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytamy, na co.”, potem komunikat: „Dodano pole: Na co masz alergię?”' },
+    { situation: 'Wybór „Tak”', text: '„Tak, przycisk opcji, zaznaczony, 2 z 2. Zapytam: na co?”, potem komunikat: „Dodano pole: Na co masz alergię?”' },
     {
-      situation: 'Następny element po »Tak« (Tab albo przesunięcie palcem w prawo)',
+      situation: 'Następny element po „Tak” (Tab albo przesunięcie palcem w prawo)',
       readers: [
         ['NVDA', '„Na co masz alergię?, pole edycji, wymagane”'],
         ['VoiceOver', '„Na co masz alergię?, wymagane, edycja tekstu”'],
