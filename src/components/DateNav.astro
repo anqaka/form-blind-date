@@ -2,8 +2,8 @@
 /**
  * Previous / next date. A neighbour that is not ready yet is shown as text with its status
  * („Wkrótce” or „W przygotowaniu” with Ally's note, D-093), without a link.
- * On the last built date (date 9 in the MVP) the next place is the dates summary instead:
- * „Na koniec” and „Bilans randek →” (D-107 (6)).
+ * Under the cards, on every date in the same place: „Wszystkie randki” and „Bilans randek”
+ * (D-107 (6), PO 2026-12-10), plain links like before, at least 44 px high, wrapping at 320 px.
  */
 import InlineText from './InlineText.astro';
 import DateStatusBadge from './DateStatusBadge.astro';
@@ -19,12 +19,9 @@ const index = dates.findIndex((d) => d.number === current);
 const previous: BlindDate | undefined = dates[index - 1];
 const next: BlindDate | undefined = dates[index + 1];
 
-const lastActive = Math.max(...dates.filter((d) => d.status === 'active').map((d) => d.number));
-const summaryInstead = current === lastActive;
-
 const neighbours = [
   { date: previous, label: 'Poprzednia randka', arrow: '←', rel: 'prev' },
-  ...(summaryInstead ? [] : [{ date: next, label: 'Następna randka', arrow: '→', rel: 'next' }]),
+  { date: next, label: 'Następna randka', arrow: '→', rel: 'next' },
 ].filter((n): n is typeof n & { date: BlindDate } => Boolean(n.date));
 
 const title = (d: BlindDate) => `Randka ${d.number}: „${d.title}”`; // may hold {en:…} (D-057): render with InlineText
@@ -54,20 +51,9 @@ const title = (d: BlindDate) => `Randka ${d.number}: „${d.title}”`; // may h
         </li>
       ))
     }
-    {
-      summaryInstead && (
-        <li class="rounded-lg border border-border p-4 sm:col-start-2 sm:text-right">
-          <a href="/summary" class="flex min-h-11 flex-col">
-            <span class="text-sm text-muted">Na koniec</span>
-            <span class="font-semibold">
-              Bilans randek<span aria-hidden="true"> →</span>
-            </span>
-          </a>
-        </li>
-      )
-    }
   </ul>
-  <p>
-    <a href="/dates" class="inline-flex min-h-11 items-center">Wszystkie randki</a>
-  </p>
+  <ul class="flex flex-wrap gap-x-6">
+    <li><a href="/dates" class="inline-flex min-h-11 items-center">Wszystkie randki</a></li>
+    <li><a href="/summary" class="inline-flex min-h-11 items-center">Bilans randek</a></li>
+  </ul>
 </nav>

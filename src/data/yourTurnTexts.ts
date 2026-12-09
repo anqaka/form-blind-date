@@ -20,8 +20,6 @@ export const yourTurnTexts = {
   compare: 'Porównaj z Ally',
   allySection: 'Werdykt swatki Ally',
   clear: 'Wyczyść moje werdykty z tej randki',
-  /** After the clear button (D-107 (6)). */
-  seeSummary: 'Zobacz bilans randek',
   cleared: 'Wyczyszczono Twoje werdykty z tej randki.',
   storageBlocked:
     'Ta przeglądarka nie pozwala zapisywać werdyktów. Możesz oceniać dalej, ale po zamknięciu strony werdykty znikną.',
