@@ -177,10 +177,10 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola i przy każdym zanotuj, czy etykieta mówi, czego dotyczy.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem przez pola. Zanotuj, co słychać przy każdym z nich.
+   1. Przejdź Tabem przez pola. Zanotuj, co ogłasza czytnik przy każdym z nich.
    2. Zanotuj, czy z samego odczytu wiadomo, co wpisać.
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź kolejno przez pola. Zanotuj, co czytnik ogłasza przy każdym z nich.
+   1. Przejdź kolejno przez pola. Zanotuj, co ogłasza czytnik przy każdym z nich.
    2. Zanotuj, czy z samego odczytu wiadomo, co wpisać.
 
 🔧 Notatka dla zespołu: krok ze skanerem (brzmienie jak w randce 1, D-059, przyjęty przez PO 2026-12-03) pozwala testerowi samodzielnie zobaczyć to, co mówi ramka przy werdykcie: skaner milczy.
@@ -291,9 +291,9 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do listy. Zanotuj, czy etykieta mówi, czego dotyczy wybór.
 3. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do listy. Zanotuj, co słychać.
+   1. Przejdź Tabem do listy. Zanotuj, co ogłasza czytnik.
 4. **Czytnik ekranu: telefon:**
-   1. Przejdź do listy. Zanotuj, co czytnik ogłasza.
+   1. Przejdź do listy. Zanotuj, co ogłasza czytnik.
 
 🔧 Notatka dla zespołu: na macOS w Chrome strzałka w dół otwiera natywną listę (jak w 6A), więc kroki nie każą poruszać się strzałkami po liście.
 
@@ -349,11 +349,11 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do grupy i poruszaj się strzałkami. Zanotuj, czy przy każdej opcji widać, co wybierasz.
 3. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do grupy opcji i przeglądaj opcje. Zanotuj, co słychać przy każdej opcji.
-   2. Niezależnie od tego, co słychać, spójrz na ekran: czy widać pełną treść opcji?
+   1. Przejdź Tabem do grupy opcji i przeglądaj opcje. Zanotuj, co ogłasza czytnik przy każdej opcji.
+   2. Niezależnie od tego, co ogłasza czytnik, zweryfikuj wizualnie: czy widać pełną treść opcji?
 4. **Czytnik ekranu: telefon:**
-   1. Przejdź kolejno przez opcje. Zanotuj, co czytnik ogłasza przy każdej z nich.
-   2. Niezależnie od tego, co słychać, spójrz na ekran: czy widać pełną treść opcji?
+   1. Przejdź kolejno przez opcje. Zanotuj, co ogłasza czytnik przy każdej z nich.
+   2. Niezależnie od tego, co ogłasza czytnik, zweryfikuj wizualnie: czy widać pełną treść opcji?
 
 ### 7.5 Oczekiwany wynik
 
@@ -411,7 +411,7 @@ Ta sama lista na obu stronach.
    1. Otwórz w czytniku listę przycisków. Zanotuj, czy przyciski da się odróżnić.
    2. Jeśli lista nie pokazuje przycisków, przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić.
 4. **Czytnik ekranu: telefon:**
-   1. Przejdź kolejno przez elementy strony. Zanotuj, co czytnik ogłasza przy każdym przycisku.
+   1. Przejdź kolejno przez elementy strony. Zanotuj, co ogłasza czytnik przy każdym przycisku.
 
 ### 8.5 Oczekiwany wynik
 
@@ -461,9 +461,9 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola i zanotuj, co mówi Ci etykieta.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola. Zanotuj, co słychać.
+   1. Przejdź Tabem do pola. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź do pola. Zanotuj, co czytnik ogłasza.
+   1. Przejdź do pola. Zanotuj, co ogłasza czytnik.
 
 🔧 Notatka dla zespołu: grupa „Narzędzia” przeniesiona na początek (D-055). „panel Accessibility” jak w randce 1 (bez `lang="en"`, jak na stronach dem randki 1).
 

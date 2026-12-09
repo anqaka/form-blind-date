@@ -53,7 +53,7 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź kolejno przez elementy strony. Zanotuj, co czytnik ogłasza przy każdym przycisku.',
+      'Przejdź kolejno przez elementy strony. Zanotuj, co ogłasza czytnik przy każdym przycisku.',
     ],
   },
 ];

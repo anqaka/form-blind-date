@@ -79,7 +79,7 @@ test('readings from the PO tests (2026-12-03): one box, a line per screen reader
 
 test('„Co sprawdzić”: mouse (with 200% zoom), keyboard, screen reader and a look at the screen; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  for (const text of ['powiększ stronę do 200%', 'Klawiatura (bez czytnika ekranu):', 'spójrz na ekran']) expect(steps).toContain(text);
+  for (const text of ['powiększ stronę do 200%', 'Klawiatura (bez czytnika ekranu):', 'zweryfikuj wizualnie: czy widać pełną treść opcji?']) expect(steps).toContain(text);
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 
