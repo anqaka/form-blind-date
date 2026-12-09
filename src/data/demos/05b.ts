@@ -25,12 +25,17 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** po autouzupełnieniu przejdź Tabem przez pola „Imię” i „Nazwisko”. Zanotuj, co słychać.',
-      '**{en:VoiceOver}:** to samo.',
-      '**{en:TalkBack}:** wybierz propozycję nad klawiaturą ekranową i przesuwaj palcem przez pola. Zanotuj, co słychać.',
+      'Po autouzupełnieniu przejdź Tabem przez pola „Imię” i „Nazwisko”. Zanotuj, co słychać.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Wybierz propozycję nad klawiaturą ekranową i przejdź kolejno przez pola. Zanotuj, co słychać.',
     ],
   },
 ];

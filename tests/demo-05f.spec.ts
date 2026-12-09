@@ -52,7 +52,7 @@ test('readings (D-063): derived from other dates, not verified, one version', as
 
 test('„Co sprawdzić”: tools first', async ({ page }) => {
   const steps = await stepsText(page, PAGE);
-  for (const text of ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:']) expect(steps).toContain(text);
+  for (const text of ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:']) expect(steps).toContain(text);
   expect(steps).toContain('Zastanów się: czy te pola pytają o dane o Tobie?');
 });
 

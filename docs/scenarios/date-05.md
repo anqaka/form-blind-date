@@ -183,10 +183,10 @@ Ta sama lista na obu stronach.
    2. Wybierz propozycję i sprawdź, które pola się wypełniły i czy właściwymi danymi.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola „Imię” i naciśnij strzałkę w dół. Zanotuj, czy pojawiają się propozycje.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola „Imię”. Zanotuj, czy czytnik informuje o dostępnych propozycjach.
-   2. **VoiceOver:** przejdź do pola „Imię” i zanotuj, co słychać.
-   3. **TalkBack:** stuknij dwukrotnie w pole „Imię”. Zanotuj, czy nad klawiaturą ekranową pojawiają się propozycje z zapisanego adresu.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „Imię”. Zanotuj, co słychać i czy czytnik informuje o dostępnych propozycjach.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „Imię” i otwórz klawiaturę ekranową. Zanotuj, czy nad klawiaturą pojawiają się propozycje z zapisanego adresu.
 
 ### 4.5 Oczekiwany wynik
 
@@ -237,10 +237,10 @@ Ta sama lista na obu stronach.
    1. Kliknij pole „Imię” i wybierz zapisany adres. Sprawdź, co trafiło do pól „Imię” i „Nazwisko”.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola „Imię”, wybierz propozycję strzałkami i Enterem. Sprawdź wypełnione pola.
-4. **Czytnik ekranu:**
-   1. **NVDA:** po autouzupełnieniu przejdź Tabem przez pola „Imię” i „Nazwisko”. Zanotuj, co słychać.
-   2. **VoiceOver:** to samo.
-   3. **TalkBack:** wybierz propozycję nad klawiaturą ekranową i przesuwaj palcem przez pola. Zanotuj, co słychać.
+4. **Czytnik ekranu: komputer:**
+   1. Po autouzupełnieniu przejdź Tabem przez pola „Imię” i „Nazwisko”. Zanotuj, co słychać.
+5. **Czytnik ekranu: telefon:**
+   1. Wybierz propozycję nad klawiaturą ekranową i przejdź kolejno przez pola. Zanotuj, co słychać.
 
 ### 5.5 Oczekiwany wynik
 
@@ -288,10 +288,10 @@ Ta sama lista na obu stronach.
    1. Kliknij pole „Imię” i zanotuj, czy przeglądarka proponuje zapisane dane.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola „Imię”, naciśnij strzałkę w dół i zanotuj, czy pojawiają się propozycje.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola „Imię” i zanotuj, co słychać.
-   2. **VoiceOver:** to samo.
-   3. **TalkBack:** stuknij dwukrotnie w pole „Imię” i sprawdź, czy nad klawiaturą ekranową są propozycje.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „Imię”. Zanotuj, co słychać.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „Imię”, otwórz klawiaturę ekranową i sprawdź, czy nad nią są propozycje.
 
 ### 6.5 Oczekiwany wynik
 
@@ -345,10 +345,10 @@ Ta sama lista na obu stronach.
    2. Kliknij „Wyślij kwiaty” i sprawdź, czy numer dotarł w całości (komunikat pod przyciskiem pokazuje wysłany numer).
 3. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz numer, a potem naciśnij strzałkę w górę. Zanotuj, co stało się z numerem.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola i zanotuj, jak czytnik je przedstawia.
-   2. **VoiceOver:** to samo.
-   3. **TalkBack:** stuknij dwukrotnie w pole. Zanotuj, jak TalkBack je przedstawia i jaka klawiatura ekranowa się pojawia.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola. Zanotuj, jak czytnik je przedstawia.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola i otwórz klawiaturę ekranową. Zanotuj, jak czytnik przedstawia pole i jaka klawiatura ekranowa się pojawia.
 
 🔧 Notatka dla zespołu: w 5D komunikat sukcesu w obu wersjach dopisuje numer: „Kwiaty w drodze do: [imię], [miasto]. Kurier zadzwoni pod: [telefon].” (pusty numer: „Kurier zadzwoni pod: brak numeru.”). To jedyny test randki 5 z tym dopiskiem, bo bez niego nie widać, że numer się zgubił. Ten sam tekst w obu wersjach (D-006).
 
@@ -401,8 +401,10 @@ Ta sama lista na obu stronach.
    1. Kliknij pole „Imię” i wybierz zapisany adres. Sprawdź, czy wypełniły się wszystkie pola, także „Numer mieszkania”.
 3. **Klawiatura (bez czytnika ekranu):**
    1. To samo klawiaturą.
-4. **Czytnik ekranu:**
-   1. **NVDA, VoiceOver, TalkBack:** po autouzupełnieniu przejdź przez pola i zanotuj, które zostały puste.
+4. **Czytnik ekranu: komputer:**
+   1. Po autouzupełnieniu przejdź Tabem przez pola. Zanotuj, które zostały puste.
+5. **Czytnik ekranu: telefon:**
+   1. Po autouzupełnieniu przejdź kolejno przez pola. Zanotuj, które zostały puste.
 
 ### 8.5 Oczekiwany wynik
 
@@ -442,8 +444,10 @@ Ta sama lista na obu stronach.
    1. Zastanów się: czy te pola pytają o dane o Tobie?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola i wyślij formularz.
-4. **Czytnik ekranu:**
-   1. **NVDA, VoiceOver, TalkBack:** przejdź przez pola i zanotuj, co słychać.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem przez pola. Zanotuj, co słychać.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź kolejno przez pola. Zanotuj, co słychać.
 
 ### 9.3 Oczekiwany wynik
 - „Treść liściku, pole edycji, wielowierszowe”, „Kolor wstążki, lista rozwijana, Czerwona” (nazwy ról zależą od czytnika).
