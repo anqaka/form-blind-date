@@ -9,7 +9,7 @@ Statyczna strona edukacyjna zbudowana w Astro. Uczy ręcznego testowania dostęp
 - Scenariusze randek (specyfikacja do budowy): `docs/scenarios/`
 - Wytyczne źródłowe: `docs/guidelines/forms-audit.md` + `docs/guidelines/proposed-corrections.md`
 
-**Obecny etap: MVP, randki 1–9 i strony stałe** (D-093). Randki 5 i 7 zaakceptowane i scalone z `main` (pull requesty #8 i #9), `docs/how-to-check` (D-091) też. Teraz poprawka ramki o `aria-atomic` w randce 7 (D-098) i cudzysłowy „…” w odczytach (D-096), potem strony stałe z bilansem randek. Paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone i scalone z `main`; pilot z randką 6 zakończony: GO (D-052).
+**Obecny etap: MVP, randki 1–9 i strony stałe** (D-093). Randki 5 i 7 zaakceptowane i scalone z `main` (pull requesty #8 i #9), `docs/how-to-check` (D-091) też. Poprawka ramki o `aria-atomic` w randce 7 (D-098) i cudzysłowy (D-099) na gałęzi `fix/live-regions-quotes` (pull request #10), potem strony stałe z bilansem randek. Paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone i scalone z `main`; pilot z randką 6 zakończony: GO (D-052).
 Buduj tylko randki z bieżącego etapu i tylko tę, o którą prosi PO. **Randek 10, 11 i 12 nie budujemy przed końcem MVP**, dopóki `docs/decisions.md` nie zmieni etapu. Strona startowa i lista randek pokazują niezbudowane randki jako nieklikalne: randki 10–12 „W przygotowaniu” ze zdaniem „Ally ustala termin, prawdopodobnie dopiero po Nowym Roku.” (D-093).
 
 ## Zawsze, przy każdym zadaniu
@@ -137,6 +137,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Teksty scen, werdyktów i komunikatów pochodzą ze scenariusza. Nie dopisuj własnych żartów bez prośby.
 - Śmiejemy się z formularzy, nigdy z ludzi ani z niepełnosprawności.
 - Użytkownik to „Ty”, bez założeń o płci. Unikaj form rodzajowych w tekstach skierowanych do „Ty”, chyba że scenariusz podaje je dosłownie.
+- **Cudzysłowy (D-099):** zawsze polskie „…”. »…« tylko wewnątrz „…” (np. w komentarzu Ally, który strona otacza „…”).
 - Narratorka: **Ally**, swatka (gra słów: a11y).
 - W tekstach dla użytkownika ćwiczenie to „test” („Test 6A”). Słowo „scena” tylko w sekcji „Scena”, czyli w opowieści (D-037).
 - Polskie nazwy kryteriów WCAG z tłumaczenia na https://wcag.irdpl.pl/guidelines/22/ (np. 3.2.2 „Podczas wprowadzania danych”), także gdy scenariusz podaje inne brzmienie (D-045).
