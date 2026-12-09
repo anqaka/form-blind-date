@@ -81,7 +81,7 @@ test('only one bug: the pages are the same until the first error, apart from the
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »123« i wysłaniu formularza',
+      situation: 'Po wpisaniu wartości „123” i wysłaniu formularza',
       text: '„Błąd: Nieprawidłowy kod. Więcej informacji.” Fokus zostaje na przycisku.',
     },
     {
@@ -95,7 +95,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »123« i wysłaniu formularza',
+      situation: 'Po wpisaniu wartości „123” i wysłaniu formularza',
       text: '„Błąd: Nieprawidłowy kod. Kod ma 6 znaków: litery i cyfry, na przykład AB12CD.” Fokus zostaje na przycisku.',
     },
     {

@@ -60,7 +60,7 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »20« i wysłaniu formularza',
+      situation: 'Po wpisaniu wartości „20” i wysłaniu formularza',
       text: '„Błąd: Błąd walidacji: wartość spoza zakresu, lewy nawias kwadratowy, 1, średnik, 12, prawy nawias kwadratowy.” Fokus zostaje na przycisku.',
     },
     {
@@ -74,7 +74,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »20« i wysłaniu formularza',
+      situation: 'Po wpisaniu wartości „20” i wysłaniu formularza',
       text: '„Błąd: Wpisz liczbę od 1 do 12. Na większe przyjęcie sala jest za mała.” Fokus zostaje na przycisku.',
     },
     {

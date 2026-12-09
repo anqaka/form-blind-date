@@ -239,7 +239,7 @@ Ta sama lista na obu stronach.
 3. **Czytnik ekranu:**
    1. **NVDA:** otwórz listę pól formularza (NVDA + F7, „Pola formularza”). Zanotuj, czy pola da się odróżnić na liście.
    2. **VoiceOver (macOS):** przejdź Tabem przez pola formularza i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać pól formularza.
-   3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Pola formularza«, a potem przesuwaj palcem w górę lub w dół.
+   3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję „Pola formularza”, a potem przesuwaj palcem w górę lub w dół.
    4. **TalkBack:** przesuwaj palcem przez pola. Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.
 
 ### 5.5 Oczekiwany wynik
@@ -408,7 +408,7 @@ Ta sama lista na obu stronach.
 3. **Czytnik ekranu:**
    1. **NVDA:** otwórz listę przycisków (NVDA + F7, „Przyciski”). Zanotuj, czy da się je odróżnić.
    2. **VoiceOver (macOS):** przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać przycisków.
-   3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję »Przyciski«, a potem przesuwaj palcem w górę lub w dół.
+   3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję „Przyciski”, a potem przesuwaj palcem w górę lub w dół.
    4. **TalkBack:** przesuwaj palcem przez stronę. Zanotuj, co TalkBack ogłasza przy każdym przycisku.
 
 ### 8.5 Oczekiwany wynik

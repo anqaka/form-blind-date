@@ -123,7 +123,7 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »rower1« i wysłaniu formularza',
+      situation: 'Po wpisaniu wartości „rower1” i wysłaniu formularza',
       text: '„Błąd: Hasło jest zbyt słabe.” Fokus zostaje na przycisku.',
     },
     {
@@ -138,7 +138,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »rower1« i wysłaniu formularza',
+      situation: 'Po wpisaniu wartości „rower1” i wysłaniu formularza',
       text: '„Błąd: Hasło jest zbyt słabe. Hasło musi zawierać co najmniej 8 znaków, 1 cyfrę i jedną wielką literę.” Fokus zostaje na przycisku.',
     },
     {

@@ -161,7 +161,7 @@ test('rating link of stage 2 lands on its own verdict group with focus', async (
 test('readings (D-068): one box per situation, screen readers that differ as lines with names only, NVDA, VoiceOver, TalkBack', async ({ page }) => {
   expect(await readingBoxes(page, S1)).toEqual([
     {
-      "situation": "Po »Zapisz nas«",
+      "situation": "Po „Zapisz nas”",
       "text": "Nic nie jest ogłaszane. Fokus zostaje na przycisku."
     },
     {
@@ -185,17 +185,17 @@ test('readings (D-068): one box per situation, screen readers that differ as lin
   ]);
   expect(await readingBoxes(page, S2)).toEqual([
     {
-      "situation": "Po »Zapisz nas« z nieprawidłowymi danymi",
+      "situation": "Po „Zapisz nas” z nieprawidłowymi danymi",
       "text": "„Błąd: Nieprawidłowe dane. Popraw formularz.” Nie wiadomo, które pole ani co poprawić. Fokus zostaje na przycisku."
     }
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      "situation": "Po »Zapisz nas« z pustym formularzem",
+      "situation": "Po „Zapisz nas” z pustym formularzem",
       "text": "„Błąd: Popraw pola: Twoje imię, E-mail, Telefon.” Fokus zostaje na przycisku."
     },
     {
-      "situation": "Po powrocie do pola »Twoje imię«",
+      "situation": "Po powrocie do pola „Twoje imię”",
       "readers": [
         [
           "NVDA",
@@ -216,7 +216,7 @@ test('readings (D-068): one box per situation, screen readers that differ as lin
       "text": "„Błąd: Popraw pole: E-mail.” Fokus zostaje na przycisku."
     },
     {
-      "situation": "Po powrocie do pola »E-mail«",
+      "situation": "Po powrocie do pola „E-mail”",
       "readers": [
         [
           "NVDA",

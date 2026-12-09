@@ -278,7 +278,7 @@ Ta sama lista na obu stronach.
 🔧 Notatka dla zespołu: odczyty z testów PO na 3 zestawach (2026-12-03), słowo w słowo. Układ D-068: wiersze czytników tylko tam, gdzie się różnią, z samą nazwą czytnika. Oczekiwany wynik narzędzi (nie trafia do „Co mówi czytnik ekranu”, D-055): wersja do testu: „Nazwa”: „input_23”, źródło: `aria-label`; wersja poprawiona: „Nazwa”: „E-mail”, źródło: `label`. Sterowanie głosem: w wersji do testu „kliknij E-mail” nie znajduje pola, w wersji poprawionej przenosi do pola. Wcześniej były to wiersze „DevTools” i „Sterowanie głosem” w tabeli odczytów.
 
 ### 5.6 Werdykt
-- 🚩 **Czerwona flaga:** etykieta w kodzie różni się od widocznej. Użytkownik czytnika słyszy co innego, niż widać, a osoba sterująca głosem nie może wywołać pola po nazwie. Narusza też KS 2.5.3 Etykieta w nazwie: nazwa w kodzie nie zawiera widocznej etykiety »E-mail«.
+- 🚩 **Czerwona flaga:** etykieta w kodzie różni się od widocznej. Użytkownik czytnika słyszy co innego, niż widać, a osoba sterująca głosem nie może wywołać pola po nazwie. Narusza też KS 2.5.3 Etykieta w nazwie: nazwa w kodzie nie zawiera widocznej etykiety „E-mail”.
 
 **Komentarz Ally:** „Na zdjęciu »E-mail«, na żywo »input_23«. To nie jest drobna różnica, to klasyczny {en:catfishing}.”
 
@@ -572,7 +572,7 @@ Ta sama lista na obu stronach.
 Werdykty osobno dla platform (testy PO, 2026-12-03):
 
 - ✅ **Zielona flaga: NVDA + Chrome (Windows).** NVDA nie powtarza opisu, który brzmi tak samo jak nazwa pola, więc etykieta jest odczytywana tylko raz.
-- 💬 **Do przegadania (Marginalny): {en:VoiceOver} + Chrome (macOS) i {en:TalkBack} + Chrome (Android).** Etykieta jest odczytywana kilka razy: {en:VoiceOver} mówi »e-mail« trzy razy, {en:TalkBack} dwa.
+- 💬 **Do przegadania (Marginalny): {en:VoiceOver} + Chrome (macOS) i {en:TalkBack} + Chrome (Android).** Etykieta jest odczytywana kilka razy: {en:VoiceOver} mówi „e-mail” trzy razy, {en:TalkBack} dwa.
 
 **Ramka „Dlaczego różne werdykty?”:** „Zielona flaga dla NVDA nie znaczy, że kod jest w porządku. Pole nadal ma zbędne powiązanie opisu z etykietą, tylko NVDA je pomija. Dlatego nie oceniamy kodu po jednym czytniku.”
 

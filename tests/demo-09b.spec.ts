@@ -66,7 +66,7 @@ test('only one bug: the pages are the same until the first error („Zasady dem�
 test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBack in separate lines', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »14 lutego« i wysłaniu formularza',
+      situation: 'Po wpisaniu wartości „14 lutego” i wysłaniu formularza',
       readers: [
         ['NVDA', '„Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM slash DD slash RRRR, na przykład 02 slash 14 slash 2027.”'],
         ['VoiceOver', '„Błąd: Wpisz miesiąc, dzień i rok, oddzielone ukośnikami MM ukośnik DD ukośnik RRRR, na przykład 02 ukośnik 14 ukośnik 2027.”'],
@@ -90,7 +90,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
     {
-      situation: 'Po wpisaniu wartości »14 lutego« i wysłaniu formularza',
+      situation: 'Po wpisaniu wartości „14 lutego” i wysłaniu formularza',
       readers: [
         ['NVDA', '„Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DD kropka MM kropka RRRR, na przykład 14 lutego 2027 roku.”'],
         ['VoiceOver', '„Błąd: Wpisz dzień, miesiąc i rok, oddzielone kropkami DDMMRRRR, na przykład 14 lutego 2027 roku.”'],

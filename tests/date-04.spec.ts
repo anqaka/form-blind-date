@@ -90,7 +90,7 @@ test('4B verdict names KS 2.5.3 (PO, after the tests)', async ({ page }) => {
   await page.goto('/dates/04');
   await page.locator('#ally-4b summary').click();
   await expect(page.locator('#ally-4b li')).toContainText(
-    'osoba sterująca głosem nie może wywołać pola po nazwie. Narusza też KS 2.5.3 Etykieta w nazwie: nazwa w kodzie nie zawiera widocznej etykiety »E-mail«.',
+    'osoba sterująca głosem nie może wywołać pola po nazwie. Narusza też KS 2.5.3 Etykieta w nazwie: nazwa w kodzie nie zawiera widocznej etykiety „E-mail”.',
   );
 });
 
@@ -109,7 +109,7 @@ test('4G verdicts per platform: Windows green, one „Do przegadania” for macO
   await expect(items).toHaveCount(2);
   await expect(items.nth(0)).toContainText('Zielona flaga: NVDA + Chrome (Windows)NVDA nie powtarza opisu, który brzmi tak samo jak nazwa pola, więc etykieta jest odczytywana tylko raz.');
   await expect(items.nth(1)).toContainText(
-    'Do przegadania (Marginalny): VoiceOver + Chrome (macOS) i TalkBack + Chrome (Android)Etykieta jest odczytywana kilka razy: VoiceOver mówi »e-mail« trzy razy, TalkBack dwa.',
+    'Do przegadania (Marginalny): VoiceOver + Chrome (macOS) i TalkBack + Chrome (Android)Etykieta jest odczytywana kilka razy: VoiceOver mówi „e-mail” trzy razy, TalkBack dwa.',
   );
   await expect(page.locator('#ally-4g')).toContainText(
     'Zielona flaga dla NVDA nie znaczy, że kod jest w porządku. Pole nadal ma zbędne powiązanie opisu z etykietą, tylko NVDA je pomija. Dlatego nie oceniamy kodu po jednym czytniku.',
