@@ -38,7 +38,7 @@ for (const [path, version] of [
     await page.getByRole('textbox', { name: 'Twoje imię' }).fill('');
     await button(page).click();
     await expect(page.locator('[data-summary]')).toBeFocused();
-    await expect(page.locator('[data-summary] h2')).toHaveText('Brakuje jeszcze jednej rzeczy');
+    await expect(page.locator('[data-summary] h2')).toHaveText('Brakuje jeszcze jednej rzeczy, uzupełnij pole');
   });
 }
 
@@ -97,11 +97,15 @@ test('bottom links: the test version links both corrected versions; each correct
   await expect(page.getByRole('link', { name: 'Zobacz wersję poprawioną: fokus' })).toHaveAttribute('href', FOCUS);
   await expect(page.getByRole('link', { name: 'Zobacz wersję poprawioną: komunikat' })).toHaveAttribute('href', STATUS);
   await expect(page.locator('[data-demo-other-link] svg path').first()).toHaveAttribute('d', 'm9 12 2 2 4-4');
-  for (const path of [FOCUS, STATUS]) {
+  // Each corrected version: „Zobacz wersję do testu”, then the other corrected version (PO, 2026-12-09).
+  for (const [path, other, otherName] of [[FOCUS, STATUS, 'komunikat'], [STATUS, FOCUS, 'fokus']] as const) {
     await page.goto(path);
+    const lastTwo = await page.evaluate(() => [...document.querySelectorAll('main a')].slice(-2).map((a) => a.textContent?.replace(/\s+/g, ' ').trim()));
+    expect(lastTwo).toEqual(['Zobacz wersję do testu', `Zobacz wersję poprawioną: ${otherName}`]);
     await expect(page.getByRole('link', { name: 'Zobacz wersję do testu' })).toHaveAttribute('href', TEST);
+    await expect(page.getByRole('link', { name: `Zobacz wersję poprawioną: ${otherName}` })).toHaveAttribute('href', other);
     await expect(page.getByRole('link', { name: /oceń/ })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: /Zobacz wersję poprawioną/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Zobacz wersję poprawioną/ })).toHaveCount(1);
   }
   for (const path of [TEST, FOCUS, STATUS]) {
     await page.goto(path);
@@ -111,13 +115,13 @@ test('bottom links: the test version links both corrected versions; each correct
 
 test('readings (D-068): each page only its own box', async ({ page }) => {
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Po »Umówmy się«', text: 'Cisza albo odczyt od początku strony. Kolejny Tab prowadzi w nieprzewidywalne miejsce, zależnie od zestawu.' },
+    { situation: 'Po „Umówmy się”', text: 'Cisza albo odczyt od początku strony. Kolejny Tab prowadzi w nieprzewidywalne miejsce, zależnie od zestawu.' },
   ]);
   expect(await readingBoxes(page, FOCUS)).toEqual([
-    { situation: 'Po »Umówmy się«', text: '„Umówione! Sobota, 18:00. Listę zakupów wyślę na ola.test@example.com, nagłówek poziom 2”' },
+    { situation: 'Po „Umówmy się”', text: '„Umówione! Sobota, 18:00. Listę zakupów wyślę na ola.test@example.com, nagłówek poziom 2”' },
   ]);
   expect(await readingBoxes(page, STATUS)).toEqual([
-    { situation: 'Po »Umówmy się«', text: '„Umówione! Sobota, 18:00. Listę zakupów wyślę na ola.test@example.com”. Fokus zostaje na „Umówmy się, przycisk”.' },
+    { situation: 'Po „Umówmy się”', text: '„Umówione! Sobota, 18:00. Listę zakupów wyślę na ola.test@example.com”. Fokus zostaje na „Umówmy się, przycisk”.' },
   ]);
 });
 

@@ -17,7 +17,8 @@
  * poprawioną” only if the next stage is not already the final one. The final stage has „Zobacz
  * wersję do testu” (to stage 1).
  * Several corrected versions (7E): the test page ends with one link per variant, „Zobacz wersję
- * poprawioną: fokus”…; a variant page has „Wersja poprawiona: fokus” in its title.
+ * poprawioną: fokus”…; a variant page has „Wersja poprawiona: fokus” in its title and, under „Zobacz
+ * wersję do testu”, links to the other variants (PO, 2026-12-09).
  * Always noindex. The form and any <script> come from the page via the default slot.
  */
 import BaseLayout from './BaseLayout.astro';
@@ -48,7 +49,10 @@ interface Props {
    * on a corrected page the test version. Omitted for a single test without a corrected version (6D).
    */
   otherHref?: string;
-  /** Test page of a test with several corrected versions (7E): one bottom link per variant, instead of otherHref. */
+  /**
+   * A test with several corrected versions (7E): every variant. The test page links each of them instead of
+   * otherHref; a variant page links the others, after „Zobacz wersję do testu”.
+   */
   fixedVariants?: { href: string; name: string }[];
   /** A corrected variant page (7E): „fokus”, shown in the page title after „Wersja poprawiona: ”. */
   variantName?: string;
@@ -203,6 +207,23 @@ const breadcrumbs = [
           )}
         </p>
       )
+    }
+
+    {
+      kind === 'fixed' &&
+        fixedVariants
+          ?.filter((v) => v.name !== variantName)
+          .map((v) => (
+            <p data-demo-other-link>
+              <IconLink
+                href={v.href}
+                icon="circle-check"
+                class="inline-flex min-h-11 items-center font-semibold text-link-fixed hover:text-link-fixed-hover"
+              >
+                Zobacz wersję poprawioną: {v.name}
+              </IconLink>
+            </p>
+          ))
     }
 
   </div>
