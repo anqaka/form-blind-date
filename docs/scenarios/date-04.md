@@ -100,7 +100,7 @@ Nagłówek karty: „Test 4A: Podpis tylko na zdjęciu” (tak samo 4B–4G). Py
 5. **Grupy:** grupy przycisków opcji i pól wyboru mają nazwę (`legend` w `fieldset` albo `role="group"` z `aria-labelledby` lub `aria-label`).
 6. **Formularze w tabeli:** komórki z polami są powiązane z nagłówkami kolumn i wierszy (`scope="col"` i `scope="row"` albo `id` i `headers`).
 7. **Instrukcje:** dodatkowe podpowiedzi są powiązane z polem przez `aria-describedby` i odczytywane po przejściu do pola Tabem.
-8. **Czytnik ekranu:** przejdź do każdego pola (na komputerze Tabem). Czytnik musi odczytać etykietę, gdy pole dostaje fokus.
+8. **Czytnik ekranu:** przejdź do każdego pola (na komputerze Tabem). Czytnik musi odczytać etykietę, gdy pole dostaje fokus. Jeśli pole ma instrukcje lub dodatkowe informacje, to czytnik również powinien je ogłosić. Dla przycisków opcji czytnik czyta etykietę grupy na pierwszym polu w grupie.
 9. **Pola obowiązkowe:** są oznaczone wizualnie (z wyjaśnieniem oznaczenia) i w kodzie (`aria-required`).
 
 Ramka „Z życia audytora” pod krokami (D-091):
@@ -204,7 +204,7 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola. Zanotuj, czy wizualnie widać różnicę między wersjami.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem przez pola. Zanotuj, co słychać.
+   1. Przejdź Tabem przez pola. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
    1. Przejdź kolejno przez elementy strony. Zanotuj, czy etykieta jest odczytywana razem z polem, czy osobno.
 
@@ -261,9 +261,9 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola. Zanotuj, czy wizualnie widać różnicę.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola „E-mail”. Zanotuj, co słychać.
+   1. Przejdź Tabem do pola „E-mail”. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź do pola „E-mail”. Zanotuj, co czytnik ogłasza.
+   1. Przejdź do pola „E-mail”. Zanotuj, co ogłasza czytnik.
 
 🔧 Notatka dla zespołu: skaner dostępności zwykle **nie zgłosi** tego błędu (reguła axe o zgodności etykiety z nazwą jest eksperymentalna i domyślnie wyłączona), więc krok ze skanerem pomijamy (propozycja). Przy poleceniu głosowym w macOS polska nazwa może brzmieć inaczej („kliknij”, „stuknij”); do sprawdzenia przez PO.
 
@@ -370,7 +370,7 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do opcji i poruszaj się strzałkami. Zanotuj, czy obie wersje działają tak samo.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pierwszej opcji. Zanotuj, czy przed nią słychać pytanie.
+   1. Przejdź Tabem do pierwszej opcji. Zanotuj, czy przed nią czytnik ogłasza pytanie.
 5. **Czytnik ekranu: telefon:**
    1. Przejdź do pierwszej opcji. Zanotuj, czy czytnik ogłasza pytanie albo nazwę grupy.
 
@@ -437,7 +437,7 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola. Zanotuj, czy obie wersje wyglądają tak samo.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola „E-mail”. Zanotuj, czy słychać „wymagane”.
+   1. Przejdź Tabem do pola „E-mail”. Zanotuj, czy czytnik ogłasza „wymagane”.
 5. **Czytnik ekranu: telefon:**
    1. Przejdź do pola „E-mail”. Zanotuj, czy czytnik ogłasza, że pole jest wymagane.
 
@@ -495,10 +495,12 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola wyboru. Zanotuj, czy widać, który termin zaznaczasz.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem przez pola wyboru. Zanotuj, co słychać.
+   1. Przejdź Tabem przez pola wyboru. Zanotuj, co ogłasza czytnik.
    2. Poruszaj się po tabeli komórka po komórce. Zanotuj, czy czytnik ogłasza nagłówki wierszy i kolumn.
+   3. Aktywuj pole wyboru „Piątek, Wieczorem”. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź kolejno przez tabelę. Zanotuj, co czytnik ogłasza przy każdym polu.
+   1. Przejdź kolejno przez tabelę. Zanotuj, co ogłasza czytnik przy każdym polu.
+   2. Aktywuj pole wyboru „Piątek, Wieczorem”. Zanotuj, co ogłasza czytnik.
 
 🔧 Notatka dla zespołu: krok ze skanerem w brzmieniu z D-059, przy „skaner dostępności” przycisk „?”.
 
@@ -554,9 +556,9 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola. Zanotuj, czy widać różnicę.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola „E-mail”. Zanotuj, co słychać (opis może pojawić się po krótkiej pauzie).
+   1. Przejdź Tabem do pola „E-mail”. Zanotuj, co ogłasza czytnik (opis może pojawić się po krótkiej pauzie).
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź do pola „E-mail”. Zanotuj, co czytnik ogłasza.
+   1. Przejdź do pola „E-mail”. Zanotuj, co ogłasza czytnik.
 
 ### 10.5 Oczekiwany wynik
 

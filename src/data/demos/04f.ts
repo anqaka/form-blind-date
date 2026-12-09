@@ -34,15 +34,17 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem przez pola wyboru. Zanotuj, co słychać.',
+      'Przejdź Tabem przez pola wyboru. Zanotuj, co ogłasza czytnik.',
       'Poruszaj się po tabeli komórka po komórce. Zanotuj, czy czytnik ogłasza nagłówki wierszy i kolumn.',
+      'Aktywuj pole wyboru „Piątek, Wieczorem”. Zanotuj, co ogłasza czytnik.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź kolejno przez tabelę. Zanotuj, co czytnik ogłasza przy każdym polu.',
+      'Przejdź kolejno przez tabelę. Zanotuj, co ogłasza czytnik przy każdym polu.',
+      'Aktywuj pole wyboru „Piątek, Wieczorem”. Zanotuj, co ogłasza czytnik.',
     ],
   },
 ];
