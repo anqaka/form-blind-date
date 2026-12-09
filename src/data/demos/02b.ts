@@ -42,16 +42,16 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem do pustego pola i posłuchaj.',
-      'Wpisz cyfrę, wyjdź z pola i wróć do niego. Zanotuj, czy wymagania słychać w obu przypadkach.',
+      'Przejdź Tabem do pustego pola. Zanotuj, co ogłasza czytnik.',
+      'Wpisz pierwszą cyfrę numeru „600 100 200”, wyjdź z pola i wróć do niego. Zanotuj, czy czytnik ogłasza wymagania w obu przypadkach.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź do pustego pola i posłuchaj.',
-      'Wpisz cyfrę, zamknij klawiaturę ekranową i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.',
+      'Przejdź do pustego pola. Zanotuj, co ogłasza czytnik.',
+      'Wpisz pierwszą cyfrę numeru „600 100 200”, przejdź do innego elementu i wróć do pola. Zanotuj, czy czytnik ogłasza wymagania w obu przypadkach.',
     ],
   },
 ];

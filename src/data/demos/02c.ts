@@ -53,14 +53,16 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem do pola. Zanotuj, czy zasada jest odczytywana razem z nim.',
+      'Przejdź Tabem do pola „Liczba osób”. Zanotuj, czy zasada jest odczytywana razem z nim.',
+      'Wpisz „8” i aktywuj „Zarezerwuj”. Zanotuj, co ogłasza czytnik.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź do pola. Zanotuj, czy zasada jest odczytywana razem z nim.',
+      'Przejdź do pola „Liczba osób”. Zanotuj, czy zasada jest odczytywana razem z nim.',
+      'Wpisz „8” i aktywuj „Zarezerwuj”. Zanotuj, co ogłasza czytnik.',
     ],
   },
 ];

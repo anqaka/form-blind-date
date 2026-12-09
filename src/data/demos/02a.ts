@@ -43,14 +43,16 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem do pola. Zanotuj, czy czytnik odczytuje informację o formacie razem z etykietą.',
+      'Przejdź Tabem do pola „Data rezerwacji”. Zanotuj, czy czytnik odczytuje informację o formacie razem z etykietą.',
+      'Wpisz „27 listopada” i aktywuj „Zarezerwuj”. Zanotuj, co ogłasza czytnik i kiedy dowiadujesz się o formacie.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź do pola. Zanotuj, czy czytnik odczytuje informację o formacie razem z etykietą.',
+      'Przejdź do pola „Data rezerwacji”. Zanotuj, czy czytnik odczytuje informację o formacie razem z etykietą.',
+      'Wpisz „27 listopada” i aktywuj „Zarezerwuj”. Zanotuj, co ogłasza czytnik i kiedy dowiadujesz się o formacie.',
     ],
   },
 ];
