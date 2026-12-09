@@ -138,10 +138,10 @@ Przy druku skrypt rozwija wszystkie sekcje, a po wydruku zwija je z powrotem.
 - Werdykty zapisują się **od razu** po wyborze, w przeglądarce testera (`localStorage`). Bez konta, bez bazy danych i bez wysyłania gdziekolwiek.
 - Zapis: randka, scena, wersja lub etap, werdykt, data (bez platformy, D-058; wcześniej zapisane dane pomijamy).
 - Każdy wybór nadpisuje poprzedni dla tej samej randki i wersji.
-- **„Wyczyść moje werdykty z tej randki”** usuwa werdykty tej randki, bez okna potwierdzenia. Fokus zostaje na przycisku. W bilansie randek będzie „Wyczyść wszystkie moje werdykty”.
+- **„Wyczyść moje werdykty z tej randki”** usuwa werdykty tej randki, bez okna potwierdzenia. Fokus zostaje na przycisku. W bilansie randek jest „Wyczyść wszystkie moje werdykty”, z oknem potwierdzenia, bo usuwa werdykty ze wszystkich randek (D-107).
 - Gdy przeglądarka blokuje zapis (np. w trybie prywatnym), ocenianie działa dalej bez zapisu, z komunikatem z 5.4.
-- Kod zapisu to osobny moduł w zwykłym TypeScripcie (`testerStore`), żeby bilans randek mógł go później użyć bez zmian. Vue dopiero w bilansie (D-030).
-- Te same dane zasilą później **bilans randek**.
+- Kod zapisu to osobny moduł w zwykłym TypeScripcie (`testerStore`), żeby bilans randek mógł go użyć bez zmian. Bilans też jest bez Vue (D-108).
+- Te same dane zasila **bilans randek** (5.5).
 
 ### 5.4 Teksty komunikatów w „Twoja kolej” (D-035)
 
@@ -174,6 +174,17 @@ Flagi zawsze mają tekst. Emoji jest tylko dodatkiem.
 
 ### Podwójny werdykt (D-016)
 Gdy ten sam kod daje różne skutki na różnych platformach, pokazujemy werdykt dla każdej z nich z podaniem zestawu testowego oraz ramkę **„Dlaczego różne werdykty?”**: „Ten sam kod może działać inaczej w różnych systemach, przeglądarkach i czytnikach. Dlatego testujemy na więcej niż jednym zestawie”.
+
+
+### 5.5 Bilans randek (D-107, D-108, D-109)
+
+Strona `/summary`, randki 1–9. Teksty słowo w słowo: `docs/pages/summary.md`.
+
+- **Wstęp**, potem **„Co na to swatka Ally?”** (nazwa od 2026-12-10, wcześniej „Rozmowa ze swatką”): Ally komentuje, jak do siebie pasujecie (liczba ocen, zgodność, kierunek różnic), bierze winę na siebie i nigdy nie mówi, że werdykt testera jest zły. Zwykłe akapity z „Ally:”, bez ogłaszania zmian, ukryta na wydruku (D-109).
+- **„Twoje werdykty”**: licznik „Oceniono [X] z [Y] testów.” i tabela dla każdej randki (test, Twój werdykt, werdykt Ally, zgodność). Werdykt Ally tylko przy ocenionych testach, przy pozostałych „Pokaże się po Twojej ocenie”. „Wyczyść wszystkie moje werdykty” z potwierdzeniem w `<dialog>`.
+- **„Checklista do audytu”**: kroki „Jak sprawdzić?” wszystkich randek jako pola wyboru (stałe `id` kroków), ramki „Z życia audytora” jako uwagi. Zaznaczenia w `localStorage` (`form-blind-date:v2:checklist`). „Wyczyść checklistę” z potwierdzeniem.
+- **Dojście:** przyciski pod siatką na stronie startowej, „Bilans randek” w nawigacji w nagłówku i w nawigacji między randkami na dole strony każdej randki (obok „Wszystkie randki”); na randce 9 dodatkowo karta „Na koniec: Bilans randek →” zamiast „Następna randka” (dwa linki do bilansu celowo, PO 2026-12-10).
+- **Bez Vue** (D-108): Astro generuje tabele i checklistę, skrypt w TypeScripcie wpisuje stan.
 
 ---
 
@@ -246,7 +257,7 @@ Typy scen:
 ### Funkcjonalne
 - strona startowa, lista randek, strony randek, strony dem,
 - sekcja „Twoja kolej” z werdyktami testera i porównaniem z Ally (sekcja 5),
-- bilans randek (w MVP, D-093): werdykty testera z wszystkich randek i checklista, z zapisem w przeglądarce (`localStorage`), przycisk „Wyczyść wszystkie moje werdykty”, wersja do druku,
+- bilans randek (w MVP, D-093, D-107): „Co na to swatka Ally?” (D-109), werdykty testera z wszystkich randek i checklista do audytu, z zapisem w przeglądarce (`localStorage`), przyciski „Wyczyść wszystkie moje werdykty” i „Wyczyść checklistę” z potwierdzeniem, wersja do druku (5.5),
 - finał „Ten jedyny” (do decyzji: w MVP czy po MVP, O-010),
 - stałe adresy URL oparte na numerach,
 - przełącznik „Tryb ciemny” w nagłówku (`aria-pressed`, ikona księżyca): domyślnie jak w systemie, wybór zapisany w `localStorage` na wszystkich stronach, także na stronach dem; druk zawsze czarno na białym (D-106).

@@ -1,0 +1,352 @@
+---
+/**
+ * „Bilans randek” (D-107, D-108, D-109). Texts verbatim from docs/pages/summary.md, kept in
+ * src/data/summaryTexts.ts. No Vue (D-108): Astro builds the tables and the checklist from the
+ * date files (dates 1–9, D-093); the script fills in the tester's verdicts, the ticks and Ally's lines.
+ * Order: h1 → intro → storage notice → „Co na to swatka Ally?” → „Twoje werdykty” → „Checklista do audytu”.
+ * - Without JavaScript or storage: Ally's general line; tables show no verdicts.
+ * - Ally's verdict is shown only for rated tests, so the summary never gives the answer away.
+ * - Print: only h1, intro and the checklist (D-107 (7)).
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InlineText from '../components/InlineText.astro';
+import Button from '../components/Button.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import Callout from '../components/Callout.astro';
+import ConfirmDialog from '../components/ConfirmDialog.astro';
+import { dates } from '../data/dates';
+import { wcag, formatCriterion } from '../data/wcag';
+import { parseStageLabel, testCardId } from '../data/scenes';
+import { resolveAllyAnswers, type AllyAnswers } from '../data/allyAnswers';
+import {
+  summaryTexts as t,
+  allySaysTexts,
+  counterText,
+  tableCaption,
+  checklistPoint,
+  testRowLabel,
+  withoutTermTips,
+} from '../data/summaryTexts';
+
+const entries = (await getCollection('dates'))
+  .filter((entry) => dates.find((d) => d.slug === entry.id)?.status === 'active')
+  .sort((a, b) => a.data.number - b.data.number);
+
+/** One row per test link (stages separately, D-109 (3)), with Ally's answers for the script. */
+const sections = entries.map((entry) => {
+  const data = entry.data;
+  const date = dates.find((d) => d.slug === entry.id)!;
+  const rows = data.scenes.flatMap((scene) => {
+    const sceneVerdict = data.sceneVerdicts.find((v) => v.scene === scene.id);
+    const testLinks = scene.links.filter((l) => l.kind === 'test');
+    return testLinks.map((link) => {
+      const answers = resolveAllyAnswers(link.id, testLinks.length, sceneVerdict?.items ?? []);
+      if (typeof answers === 'string') throw new Error(`Scene ${scene.id}: ${answers}`);
+      const stage = link.stage === undefined ? undefined : parseStageLabel(link.label);
+      return {
+        link: link.id,
+        label: testRowLabel(scene.id, scene.title, stage),
+        href: `/dates/${entry.id}#${testCardId(scene.id)}`,
+        answers: answers as AllyAnswers,
+      };
+    });
+  });
+  return { slug: entry.id, number: data.number, title: date.title, area: date.area, criteria: data.criteria, rows, howToCheck: data.howToCheck };
+});
+
+const total = sections.reduce((sum, s) => sum + s.rows.length, 0);
+const breadcrumbs = [{ label: 'Start', href: '/' }, { label: t.title }];
+---
+
+<BaseLayout title={t.title} description="Twoje werdykty ze wszystkich randek i checklista do audytu formularzy." breadcrumbs={breadcrumbs}>
+  <article class="flex max-w-4xl flex-col gap-12" data-summary data-total={total}>
+    <div class="flex flex-col gap-3">
+      <h1 class="text-3xl sm:text-4xl">{t.title}</h1>
+      <p class="text-lg">{t.intro}</p>
+      <p>{t.scope}</p>
+      {/* Present from page load; filled when the browser blocks saving. */}
+      <p role="status" aria-atomic="true" data-storage-notice class="font-semibold print:hidden"></p>
+    </div>
+
+    <section aria-labelledby="ally-says-heading" class="flex flex-col gap-4 print:hidden">
+      <h2 id="ally-says-heading" class="text-2xl">{t.allySaysHeading}</h2>
+      {/* Not a live region (D-109 (6)): the lines change quietly. */}
+      <div data-ally-says data-state="general" class="flex flex-col gap-3">
+        <p><strong>Ally:</strong> {allySaysTexts.general}</p>
+      </div>
+      <p data-ally-says-start hidden><ButtonLink href="/dates/01">{t.startFirstDate}</ButtonLink></p>
+      <p data-ally-says-differences hidden>
+        <a href="#twoje-werdykty" class="inline-flex min-h-11 items-center">{t.seeDifferences}</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="twoje-werdykty" class="flex flex-col gap-6 print:hidden">
+      <div class="flex flex-col gap-2">
+        <h2 id="twoje-werdykty" tabindex="-1" class="scroll-mt-4 text-2xl">{t.verdictsHeading}</h2>
+        <p data-counter>{counterText(0, total)}</p>
+      </div>
+
+      {
+        sections.map((section) => (
+          <div class="flex flex-col gap-3">
+            <h3 class="text-xl">
+              <InlineText text={`Randka ${section.number}: ${section.title}`} />
+            </h3>
+            <div class="table-scroll" role="region" aria-labelledby={`verdicts-caption-${section.slug}`} tabindex="0">
+              <table class="summary-table">
+                <caption id={`verdicts-caption-${section.slug}`}>{tableCaption(section.number)}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{t.columns.test}</th>
+                    <th scope="col">{t.columns.yours}</th>
+                    <th scope="col">{t.columns.ally}</th>
+                    <th scope="col">{t.columns.match}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.rows.map((row) => (
+                    <tr data-slot data-date={section.slug} data-link={row.link} data-answers={JSON.stringify(row.answers)}>
+                      <th scope="row">
+                        <a href={row.href} class="inline-flex min-h-6 items-center">
+                          <InlineText text={row.label} />
+                        </a>
+                      </th>
+                      <td data-yours>{t.noVerdict}</td>
+                      <td data-ally>{t.allyHidden}</td>
+                      <td data-match>{t.noVerdict}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))
+      }
+
+      <div class="flex flex-col gap-2">
+        <p><Button data-open-dialog="clear-verdicts-dialog">{t.clearVerdicts}</Button></p>
+        <p role="status" aria-atomic="true" data-clear-verdicts-status class="font-semibold"></p>
+      </div>
+      <ConfirmDialog id="clear-verdicts-dialog" question={t.clearVerdictsQuestion} />
+    </section>
+
+    <section aria-labelledby="checklist-heading" class="flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <h2 id="checklist-heading" class="text-2xl">{t.checklistHeading}</h2>
+        <p>{t.checklistIntro}</p>
+      </div>
+
+      {
+        sections.map((section) => (
+          <div class="checklist-area flex flex-col gap-3">
+            <h3 class="text-xl">{`${section.area} (randka ${section.number})`}</h3>
+            <div class="flex flex-col gap-1">
+              <p class="font-semibold">{section.criteria.length > 1 ? 'Kryteria sukcesu WCAG:' : 'Kryterium sukcesu WCAG:'}</p>
+              <ul class="flex flex-col">
+                {section.criteria.map((id) => (
+                  <li>
+                    <ExternalLink href={wcag[id].translationUrl} class="inline-flex min-h-6 items-center">
+                      {formatCriterion(id)}
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ul class="flex flex-col gap-3">
+              {section.howToCheck.steps.map((step) => {
+                const point = checklistPoint(step.text);
+                const inputId = `check-${step.id}`;
+                return (
+                  <li class="flex flex-col gap-1">
+                    <label class="choice-option -ml-2 items-start self-start py-2">
+                      <input
+                        type="checkbox"
+                        id={inputId}
+                        value={step.id}
+                        data-check-step
+                        aria-describedby={point.description ? `${inputId}-description` : undefined}
+                        class="mt-0.5 size-5 shrink-0 accent-link"
+                      />
+                      <span class="font-semibold"><InlineText text={point.label} /></span>
+                    </label>
+                    {point.description && (
+                      <p id={`${inputId}-description`} class="pl-7">
+                        <InlineText text={point.description} />
+                      </p>
+                    )}
+                    {step.substeps && (
+                      <ul class="list-disc pl-12">
+                        {step.substeps.map((substep) => (
+                          <li><InlineText text={withoutTermTips(substep)} /></li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            {section.howToCheck.callouts.map((callout) => (
+              <Callout callout={{ ...callout, text: withoutTermTips(callout.text) }} headingLevel={4} />
+            ))}
+          </div>
+        ))
+      }
+
+      <div class="flex flex-col gap-2">
+        <p><Button data-open-dialog="clear-checklist-dialog">{t.clearChecklist}</Button></p>
+        <p role="status" aria-atomic="true" data-clear-checklist-status class="font-semibold print:hidden"></p>
+      </div>
+      <ConfirmDialog id="clear-checklist-dialog" question={t.clearChecklistQuestion} />
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  import { testerStore } from '../scripts/testerStore';
+  import { checklistStore } from '../scripts/checklistStore';
+  import { announce } from '../scripts/announce';
+  import { flags, type FlagType } from '../data/flags';
+  import type { AllyAnswers } from '../data/allyAnswers';
+  import {
+    summaryTexts as t,
+    allySays,
+    allySaysTexts,
+    tally,
+    matchResult,
+    matchForText,
+    allyFlagGroups,
+    counterText,
+    type TallySlot,
+  } from '../data/summaryTexts';
+
+  const root = document.querySelector<HTMLElement>('[data-summary]');
+  if (root) {
+    const total = Number(root.dataset.total);
+    const notice = root.querySelector<HTMLElement>('[data-storage-notice]')!;
+    const allySaysBox = root.querySelector<HTMLElement>('[data-ally-says]')!;
+    const allySaysStart = root.querySelector<HTMLElement>('[data-ally-says-start]')!;
+    const allySaysDifferences = root.querySelector<HTMLElement>('[data-ally-says-differences]')!;
+    const counter = root.querySelector<HTMLElement>('[data-counter]')!;
+    const rows = [...root.querySelectorAll<HTMLTableRowElement>('[data-slot]')].map((row) => ({
+      row,
+      slot: { date: row.dataset.date!, link: row.dataset.link!, answers: JSON.parse(row.dataset.answers!) as AllyAnswers },
+      yours: row.querySelector<HTMLElement>('[data-yours]')!,
+      ally: row.querySelector<HTMLElement>('[data-ally]')!,
+      match: row.querySelector<HTMLElement>('[data-match]')!,
+    }));
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('[data-check-step]')];
+
+    const persistent = () => testerStore.isPersistent() && checklistStore.isPersistent();
+    const verdictOf = (slot: TallySlot): FlagType | undefined => testerStore.getVerdict(slot.date, slot.link)?.flag;
+
+    /** Emoji (hidden from screen readers) + flag name, optionally after „macOS i Android: ”. */
+    const flagNodes = (flag: FlagType, prefix = ''): Node[] => {
+      const emoji = document.createElement('span');
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = flags[flag].emoji;
+      return [document.createTextNode(prefix), emoji, document.createTextNode(` ${flags[flag].label}`)];
+    };
+
+    const allyLine = (text: string): HTMLParagraphElement => {
+      const p = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = 'Ally:';
+      p.append(strong, ` ${text}`);
+      return p;
+    };
+
+    const renderTables = () => {
+      let rated = 0;
+      for (const { slot, yours, ally, match } of rows) {
+        const chosen = verdictOf(slot);
+        if (!chosen) {
+          yours.textContent = t.noVerdict;
+          ally.textContent = t.allyHidden;
+          match.textContent = t.noVerdict;
+          continue;
+        }
+        rated++;
+        yours.replaceChildren(...flagNodes(chosen));
+        ally.replaceChildren(
+          ...allyFlagGroups(slot.answers).map((group) => {
+            const line = document.createElement('span');
+            line.className = 'block';
+            line.append(...flagNodes(group.flag, group.label ? `${group.label}: ` : ''));
+            return line;
+          }),
+        );
+        const result = matchResult(chosen, slot.answers);
+        match.textContent =
+          result.kind === 'match' ? t.match : result.kind === 'mismatch' ? t.mismatch : matchForText(result.platforms);
+      }
+      counter.textContent = counterText(rated, total);
+    };
+
+    const renderAllySays = () => {
+      if (!persistent()) {
+        allySaysBox.dataset.state = 'general';
+        allySaysBox.replaceChildren(allyLine(allySaysTexts.general));
+        allySaysStart.hidden = true;
+        allySaysDifferences.hidden = true;
+        return;
+      }
+      const result = allySays(tally(rows.map((r) => r.slot), verdictOf));
+      allySaysBox.dataset.state = result.state;
+      if (result.direction) allySaysBox.dataset.direction = result.direction;
+      else delete allySaysBox.dataset.direction;
+      allySaysBox.replaceChildren(...result.lines.map(allyLine));
+      allySaysStart.hidden = !result.startButton;
+      allySaysDifferences.hidden = !result.differencesLink;
+    };
+
+    const renderChecklist = () => {
+      for (const box of boxes) box.checked = checklistStore.isTicked(box.value);
+    };
+
+    const renderAll = () => {
+      renderTables();
+      renderAllySays();
+    };
+
+    /** Confirmation dialog (D-107 (4)): focus back on the opening button, then the action. */
+    const wireDialog = (dialogId: string, onConfirm: () => void) => {
+      const opener = root.querySelector<HTMLButtonElement>(`[data-open-dialog="${dialogId}"]`)!;
+      const dialog = document.getElementById(dialogId) as HTMLDialogElement;
+      opener.addEventListener('click', () => {
+        dialog.returnValue = '';
+        dialog.showModal();
+      });
+      dialog.addEventListener('close', () => {
+        opener.focus();
+        if (dialog.returnValue === 'confirm') onConfirm();
+      });
+    };
+
+    wireDialog('clear-verdicts-dialog', () => {
+      testerStore.clearAll();
+      announce(root.querySelector<HTMLElement>('[data-clear-verdicts-status]')!, [t.verdictsCleared]);
+    });
+    wireDialog('clear-checklist-dialog', () => {
+      checklistStore.clear();
+      announce(root.querySelector<HTMLElement>('[data-clear-checklist-status]')!, [t.checklistCleared]);
+    });
+
+    for (const box of boxes) {
+      box.addEventListener('change', () => checklistStore.setTicked(box.value, box.checked));
+    }
+
+    const onPersistence = () => {
+      announce(notice, [t.storageBlocked]);
+      renderAllySays();
+    };
+    testerStore.subscribe((change) => (change === 'persistence' ? onPersistence() : renderAll()));
+    checklistStore.subscribe((change) => (change === 'persistence' ? onPersistence() : renderChecklist()));
+
+    // Already blocked on load: the message is plain text, there from the start.
+    if (!persistent()) notice.textContent = t.storageBlocked;
+    renderAll();
+    renderChecklist();
+  }
+</script>

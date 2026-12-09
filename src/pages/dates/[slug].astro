@@ -118,7 +118,11 @@ const criteriaLabel = date.criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryt
       <Content />
     </div>
 
-    <TestSteps steps={data.howToCheck.steps} tools={data.tools} headingLevel={2}>
+    <TestSteps
+      steps={data.howToCheck.steps.map((s) => (s.substeps ? { text: s.text, substeps: s.substeps } : s.text))}
+      tools={data.tools}
+      headingLevel={2}
+    >
       {data.howToCheck.callouts.map((callout) => <Callout callout={callout} headingLevel={3} />)}
     </TestSteps>
 

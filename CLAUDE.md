@@ -9,7 +9,7 @@ Statyczna strona edukacyjna zbudowana w Astro. Uczy ręcznego testowania dostęp
 - Scenariusze randek (specyfikacja do budowy): `docs/scenarios/`
 - Wytyczne źródłowe: `docs/guidelines/forms-audit.md` + `docs/guidelines/proposed-corrections.md`
 
-**Obecny etap: MVP, randki 1–9 i strony stałe** (D-093). Randki 5 i 7 zaakceptowane i scalone z `main` (pull requesty #8 i #9), `docs/how-to-check` (D-091) też. Poprawka ramki o `aria-atomic` w randce 7 (D-098) i cudzysłowy (D-099) scalone (pull request #10). Teraz wdrożenie decyzji D-100–D-106: układ strony demo (D-104, D-105) oraz „Jak sprawdzić?” i sekcja „Czytniki ekranu” na „Narzędziach” (D-100 (6), D-101, D-102) scalone, przełącznik trybu (D-106) i przepisane kroki randek 1–9 (D-100) scalone. Dalej: strony stałe z bilansem randek. Paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone i scalone z `main`; pilot z randką 6 zakończony: GO (D-052).
+**Obecny etap: MVP, randki 1–9 i strony stałe** (D-093). Randki 5 i 7 zaakceptowane i scalone z `main` (pull requesty #8 i #9), `docs/how-to-check` (D-091) też. Poprawka ramki o `aria-atomic` w randce 7 (D-098) i cudzysłowy (D-099) scalone (pull request #10). Teraz wdrożenie decyzji D-100–D-106: układ strony demo (D-104, D-105) oraz „Jak sprawdzić?” i sekcja „Czytniki ekranu” na „Narzędziach” (D-100 (6), D-101, D-102) scalone, przełącznik trybu (D-106) i przepisane kroki randek 1–9 (D-100) scalone. Bilans randek `/summary` (D-107–D-109) zbudowany na gałęzi `feat/dates-summary`. Dalej: pozostałe strony stałe. Paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone i scalone z `main`; pilot z randką 6 zakończony: GO (D-052).
 Buduj tylko randki z bieżącego etapu i tylko tę, o którą prosi PO. **Randek 10, 11 i 12 nie budujemy przed końcem MVP**, dopóki `docs/decisions.md` nie zmieni etapu. Strona startowa i lista randek pokazują niezbudowane randki jako nieklikalne: randki 10–12 „W przygotowaniu” ze zdaniem „Ally ustala termin, prawdopodobnie dopiero po Nowym Roku.” (D-093).
 
 ## Zawsze, przy każdym zadaniu
@@ -28,7 +28,7 @@ Buduj tylko randki z bieżącego etapu i tylko tę, o którą prosi PO. **Randek
 - **Node 26** (wersja na komputerze Product Ownera). Wpisz `26` do `.nvmrc` i ustaw tę samą wersję dla Netlify w `netlify.toml` (`NODE_VERSION`), żeby lokalnie i na Netlify budowało się na tym samym Node. Wersję pnpm w polu `packageManager` ustaw na zainstalowaną lokalnie (`pnpm --version`).
 - **Skrypty i wyspy Vue (D-030):**
   - **Domyślnie TypeScript w `<script>` komponentów Astro.**
-  - **Vue (wyspy) z umiarem**, tylko dla interfejsu aplikacji ze stanem współdzielonym albo dynamicznie renderowanymi listami: werdykty testera z porównaniem, później bilans randek. Inne frameworki (React, Svelte…) nie.
+  - **Vue (wyspy) z umiarem**, tylko dla interfejsu aplikacji ze stanem współdzielonym albo dynamicznie renderowanymi listami: werdykty testera z porównaniem. Bilans randek jest bez Vue (D-108). Inne frameworki (React, Svelte…) nie.
   - **Dema formularzy zawsze bez frameworka**, w czystym DOM, bo muszą dokładnie odtwarzać zachowanie (fokus, regiony live, kolejność w DOM).
   - **Walidacja w demach: własny kod**, bez bibliotek.
   - **Zanim dodasz Vue**, wyjaśnij Product Ownerowi, dlaczego jest potrzebne i dlaczego zwykły `<script>` nie wystarczy.
@@ -78,10 +78,13 @@ src/
     demos/06/*.astro             # formularze testów 6A–6D (wspólne dla obu wersji)
   data/demos/                    # teksty i dane dem (06a.ts…), demoPage.ts
   scripts/testerStore.ts         # werdykty testera w localStorage (bez platformy, D-058)
+  scripts/checklistStore.ts      # zaznaczenia checklisty bilansu (stałe id kroków, D-107)
+  data/summaryTexts.ts           # teksty bilansu i „Co na to swatka Ally?” (progi, D-109)
   pages/
     index.astro
     dates/index.astro
     dates/[slug].astro
+    summary.astro                # bilans randek (D-107, bez Vue: D-108)
     demo/06/...                  # strony dem randki 6 (6a, 6a-fixed, …, 6d)
   styles/global.css
 tests/                           # testy Playwright (pnpm test)
