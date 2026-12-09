@@ -29,7 +29,8 @@ test('„Jak sprawdzić?” (D-091): seven steps, the auditor box with two parag
   await expect(box.getByRole('link', { name: /^technika ARIA22/ })).toHaveAttribute('target', '_blank');
   const rule = section.locator('div').filter({ has: page.getByRole('heading', { name: 'Reguła do zapamiętania', level: 3 }) }).last();
   await expect(rule).toContainText('Fokus zostaje → 4.1.3. Zmienia się stan kontrolki → 4.1.2. Fokus się przenosi → zarządzanie fokusem.');
-  await expect(section).toContainText('Dlaczego te zestawy?');
+  await expect(section).toContainText('Narzędzia: czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden) · Jak obsługiwać czytnik ekranu');
+  await expect(section.getByRole('link', { name: 'Na czym testować?' })).toHaveAttribute('href', '/test-setups');
 });
 
 test('„Jak ocenić?”: three flags, the red one with the sentence from the PO; no report rule (PO, 2026-12-09)', async ({ page }) => {
