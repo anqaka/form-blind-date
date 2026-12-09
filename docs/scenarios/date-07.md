@@ -1,6 +1,6 @@
 # Scenariusz: Randka 7, „Nie mówi, co się zmieniło”
 
-Status: **MVP (D-093), zaktualizowany do obowiązujących zasad, do akceptacji PO (2026-12-09)** · Odczyty: **niezweryfikowane**, ułożone według odczytów z testów PO w randkach 1, 4, 8 i 9 (D-063, D-068)
+Status: **MVP (D-093), zaktualizowany do obowiązujących zasad i zaakceptowany przez PO do budowy (2026-12-09, D-095)** · Odczyty: **niezweryfikowane**, ułożone według odczytów z testów PO w randkach 1, 4, 8 i 9 (D-063, D-068)
 Decyzje: D-011, D-051, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D-039, D-040, D-042, D-044, D-045, D-047, D-048, D-049, D-050, D-055, D-057, D-058, D-060, D-063, D-065, D-066, D-067, D-068, D-082, D-084–D-087, D-089, D-091, D-093, D-095 · Poprawka wytycznych: P-01 (objęta decyzją D-013)
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” to informacje dla budujących i testujących. **Nie trafiają na stronę.** Wszystko inne w sekcjach z treścią dla czytelnika (odczyty, werdykty, teksty) przenosimy słowo w słowo.
@@ -285,13 +285,13 @@ Każda strona etapu pokazuje tylko swoje pola. Wszystkie czytniki mówią to sam
 - Kontekst: „Zanim ugotujecie coś razem, Pani Wyszukiwarka pyta o alergie.”
 - Formularz z `novalidate` (wysyłka przechwytywana w JS):
   - `fieldset` z `legend` **„Masz jakieś alergie pokarmowe?”**, opcje radio: **Nie** (domyślnie zaznaczona), **Tak**,
-  - opcja „Tak” ma opis powiązany przez `aria-describedby`: **„Zapytamy, na co.”** (w obu wersjach, patrz 6.6, pytanie 1),
+  - opcja „Tak” ma opis powiązany przez `aria-describedby`: **„Zapytamy, na co.”** (w obu wersjach, decyzja PO 2026-12-09),
   - pole warunkowe (widoczne tylko po wyborze „Tak”): etykieta **„Na co masz alergię?”**, pole tekstowe, `aria-required="true"`,
   - przycisk **„Gotujemy!”**.
 - Wybór „Nie” po „Tak” usuwa pole warunkowe.
 - Po wysłaniu (obie wersje identycznie, formularz z jednym sprawdzanym polem, wzór z randki 2, D-066): jeśli „Tak” i puste pole, pod polem komunikat **„Napisz, na co masz alergię.”** w regionie na żywo powiązanym z polem przez `aria-describedby`, pole dostaje `aria-invalid="true"`, fokus zostaje na przycisku. Gdy pole przestaje być puste, komunikat i `aria-invalid` znikają. W przeciwnym razie region statusu pod przyciskiem (obecny od początku) pokazuje: „Zapisane. Gotujemy bez: [wpis]” albo „Zapisane. Gotujemy bez ograniczeń.” Fokus zostaje na przycisku.
 
-🔧 Notatka dla zespołu: wcześniej walidacja przeglądarki (`required`, dymek). Zamieniona na wzór komunikatów z całej strony (D-066, D-089), propozycja do akceptacji PO (6.6, pytanie 2).
+🔧 Notatka dla zespołu: wcześniej walidacja przeglądarki (`required`, dymek). Zamieniona na wzór komunikatów z całej strony (D-066, D-089), decyzja PO 2026-12-09.
 
 ### 6.2 Zła wersja (`/demo/07/7b`)
 - **Błąd:**
@@ -337,9 +337,7 @@ Ta sama lista na obu stronach.
 
 **Komentarz Ally:** „O orzechy w deserze pyta się przed gotowaniem. Tu pytanie było, tylko schowane za drzwiami.”
 
-🔧 Notatka dla zespołu, **pytania do PO** (propozycje Claude Code):
-1. **Jeden błąd na demo:** wcześniej zła wersja nie miała też opisu „Zapytamy, na co.” przy „Tak”. Proponowane: opis w obu wersjach, więc wersje różnią się tylko miejscem pola w kodzie i komunikatem o jego pojawieniu się.
-2. **Puste pole po „Gotujemy!”:** zamiast dymku przeglądarki komunikat „Napisz, na co masz alergię.” według wzoru z całej strony (6.1).
+🔧 Notatka dla zespołu (decyzje PO 2026-12-09, D-095): opis „Zapytamy, na co.” przy „Tak” w obu wersjach (wcześniej tylko w dobrej, czyli drugi błąd), więc wersje różnią się tylko miejscem pola w kodzie i komunikatem o jego pojawieniu się. Puste pole po „Gotujemy!”: komunikat „Napisz, na co masz alergię.” według wzoru z całej strony (6.1).
 
 ### 6.7 Kryteria akceptacji testu
 - [ ] W złej wersji pole jest za przyciskiem w DOM, a wizualnie pod pytaniem.
@@ -359,8 +357,8 @@ Ta sama lista na obu stronach.
   - **„Twój e-mail (wyślę listę zakupów)”**: `type="email"`, `autocomplete="email"`, `aria-required="true"`,
   - **„Twój telefon (gdybym się spóźniła)”**: `type="tel"`, `autocomplete="tel"`, bez walidacji,
   - przycisk **„Wyślij mi listę”**.
-- Nad formularzem zdanie: **„E-mail jest obowiązkowy, telefon nie.”** (propozycja, 7.5, pytanie 1).
-- Reguła poprawności e-maila: zawiera znak „@”. Tekst błędu: **„Adres musi zawierać znak @, np. ola@example.com”**. Puste pole po „Wyślij mi listę”: **„Podaj adres e-mail.”** (propozycja, 7.5, pytanie 2). Przed tekstem błędu ikona i ukryte „Błąd:” (D-065).
+- Nad formularzem zdanie: **„E-mail jest obowiązkowy, telefon nie.”** (decyzja PO 2026-12-09).
+- Reguła poprawności e-maila: zawiera znak „@”. Tekst błędu: **„Adres musi zawierać znak @, np. ola@example.com”**. Puste pole po „Wyślij mi listę”: **„Podaj adres e-mail.”** (decyzja PO 2026-12-09), pokazywane w każdym etapie jego sposobem. Przed tekstem błędu ikona i ukryte „Błąd:” (D-065).
 - Puste pole po wyjściu z niego nie dostaje błędu (D-066).
 - Po poprawieniu (gdy wartość staje się poprawna) błąd znika od razu we wszystkich etapach.
 - „Wyślij mi listę” z poprawnym e-mailem: region statusu pod przyciskiem „Lista zakupów poleci na: [e-mail]”. W każdym etapie identycznie, to nie jest przedmiot testu. Fokus zostaje na przycisku.
@@ -421,9 +419,7 @@ Każda strona etapu pokazuje tylko swoje pola.
 
 🔧 Notatka dla zespołu: zdania uzasadnienia przy werdyktach etapów 1 i 2 to **propozycje Claude Code**, do sprawdzenia przez PO przy testach ręcznych (sekcja 10).
 
-🔧 Notatka dla zespołu, **pytania do PO** (propozycje Claude Code):
-1. **Pole obowiązkowe:** e-mail jest wymagany, więc musi być oznaczony (inaczej demo miałoby drugi błąd, z obszaru randek 1 i 4). Proponowane: `aria-required="true"` i zdanie nad formularzem „E-mail jest obowiązkowy, telefon nie.”, identycznie we wszystkich etapach.
-2. **Puste pole po „Wyślij mi listę”:** komunikat „Podaj adres e-mail.” (jak „Podaj …” w randce 9, D-075), pokazywany w każdym etapie jego sposobem (etap 1 cicho, etap 2 przez `role="alert"`, etap 3 przez region pod polem).
+🔧 Notatka dla zespołu (decyzje PO 2026-12-09, D-095): e-mail jest wymagany, więc jest oznaczony (inaczej demo miałoby drugi błąd, z obszaru randek 1 i 4): `aria-required="true"` i zdanie nad formularzem „E-mail jest obowiązkowy, telefon nie.”, identycznie we wszystkich etapach. Puste pole po „Wyślij mi listę”: „Podaj adres e-mail.” (jak „Podaj …” w randce 9, D-075), w każdym etapie jego sposobem (etap 1 cicho, etap 2 przez `role="alert"`, etap 3 przez region pod polem).
 
 ### 7.6 Kryteria akceptacji testu
 - [ ] Wszystkie etapy mają identyczne pola, teksty i regułę walidacji.
@@ -444,10 +440,10 @@ Każda strona etapu pokazuje tylko swoje pola.
 ### 8.1 Wspólne elementy
 - Nagłówek `h1`: „Umówmy się na gotowanie”
 - Kontekst: „Pani Wyszukiwarka chce ustalić szczegóły.”
-- Nad formularzem zdanie: **„Wszystkie pola są obowiązkowe.”** (propozycja, 8.6, pytanie 1).
+- Nad formularzem zdanie: **„Wszystkie pola są obowiązkowe.”** (decyzja PO 2026-12-09).
 - Formularz z `novalidate`:
   - **„Twoje imię”**: pole tekstowe, `autocomplete="given-name"`, `aria-required="true"`,
-  - `fieldset` z `legend` **„Kiedy?”**: radio z terminami z 4.3, wymagane (żaden domyślnie niezaznaczony),
+  - `fieldset` z `legend` **„Kiedy?”**: radio z terminami z 4.3 (żaden domyślnie niezaznaczony), każdy przycisk opcji z atrybutem `required` (wymagane w kodzie; `fieldset` i przycisk opcji nie przyjmują `aria-required`, a `novalidate` wyłącza dymki przeglądarki),
   - **„Twój e-mail”**: `type="email"`, `autocomplete="email"`, `aria-required="true"`,
   - przycisk **„Umówmy się”**.
 - Po wysłaniu z błędami (obie wersje):
@@ -457,7 +453,7 @@ Każda strona etapu pokazuje tylko swoje pola.
     - „Twój e-mail: gdzie wysłać listę zakupów?” → pole e-mail,
   - przy każdym polu z błędem: ten sam tekst błędu (z ikoną i ukrytym „Błąd:”, D-065), `aria-invalid="true"`, `aria-describedby`; teksty pod polami **nie są** regionami na żywo (D-085).
 - Aktywacja linku w podsumowaniu przenosi fokus do pola.
-- Gdy pole staje się poprawne, błąd przy nim i `aria-invalid` znikają od razu. Podsumowanie zmienia się dopiero po kolejnym „Umówmy się” (propozycja, 8.6, pytanie 2).
+- Gdy pole staje się poprawne, błąd przy nim i `aria-invalid` znikają od razu. Podsumowanie zmienia się dopiero po kolejnym „Umówmy się” (decyzja PO 2026-12-09).
 - Poprawne wysłanie: podsumowanie znika, region statusu pod przyciskiem „Umówione!” (szczegóły sukcesu to test 7E). Fokus zostaje na przycisku.
 
 ### 8.2 Zła wersja (`/demo/07/7d`)
@@ -500,9 +496,7 @@ Ta sama lista na obu stronach.
 
 **Komentarz Ally:** „Odmowa bez słowa zostawia z pytaniem, co poszło nie tak. Tu nawet nie wiadomo, że coś poszło nie tak.”
 
-🔧 Notatka dla zespołu, **pytania do PO** (propozycje Claude Code):
-1. **Pola obowiązkowe:** wszystkie pola są wymagane, więc oznaczamy je zdaniem nad formularzem „Wszystkie pola są obowiązkowe.” i `aria-required="true"` (grupa „Kiedy?” w `fieldset` bez `aria-required`, bo `fieldset` go nie obsługuje; wystarcza zdanie), identycznie w obu wersjach.
-2. **Po poprawieniu pól:** błąd przy polu znika od razu, a podsumowanie zmienia się dopiero po kolejnym „Umówmy się” (nie jest regionem na żywo, więc zmiana na żywo i tak nie byłaby ogłaszana).
+🔧 Notatka dla zespołu (decyzje PO 2026-12-09, D-095): wszystkie pola są obowiązkowe, więc są oznaczone wizualnie (zdanie nad formularzem) i **w kodzie**: pola tekstowe `aria-required="true"`, przyciski opcji „Kiedy?” atrybut `required`; identycznie w obu wersjach i w formularzu 7E. Po poprawieniu pola błąd przy nim znika od razu, a podsumowanie zmienia się dopiero po kolejnym „Umówmy się” (nie jest regionem na żywo, więc zmiana na żywo i tak nie byłaby ogłaszana).
 
 ### 8.7 Kryteria akceptacji testu
 - [ ] Obie wersje mają identyczne podsumowanie i błędy przy polach.
@@ -518,7 +512,7 @@ Ta sama lista na obu stronach.
 ### 9.1 Wspólne elementy
 - Nagłówek `h1`: „Umówione?”
 - Kontekst: „Wszystko wypełnione. Zostało tylko kliknąć.”
-- Formularz jak w 7D, **wstępnie wypełniony** danymi z 4.3 (bez błędów), przycisk „Umówmy się”.
+- Formularz jak w 7D (także zdanie „Wszystkie pola są obowiązkowe.” i oznaczenie pól w kodzie), **wstępnie wypełniony** danymi z 4.3 (bez błędów), przycisk „Umówmy się”.
 - Tekst sukcesu: **„Umówione! Sobota, 18:00. Listę zakupów wyślę na ola.test@example.com”** (termin i e-mail z formularza).
 
 ### 9.2 Wersje
