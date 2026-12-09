@@ -8,6 +8,7 @@
  * - arrow-left: any back link („Wróć do randki 6”),
  * - external-link: any link that leaves the site (ExternalLink, D-049),
  * - flag: the link to rating, i.e. to a test's „Twój werdykt” group („Wróć do randki i oceń…”, D-105).
+ * - moon: dark mode, the „Tryb ciemny” button in the header (D-106).
  * Decorative icons inside demo forms (not links), always next to or instead of nothing but an
  * aria-hidden mark: phone, mail, message-circle (date 1, test 1C: Telefon, E-mail, SMS).
  * Error messages in demo forms (date 8, D-065), never on a link: circle-alert, always next to the
@@ -19,7 +20,7 @@ an error text, inside a role="img" wrapper that carries the name and the title t
  * whole label of a field and its name is the useless „ikona”. Never anywhere else.
  * Size (1.25em) and alignment come from .icon-link in global.css.
  *
- * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left, external-link, phone, mail, message-circle, circle-alert, info, flag),
+ * Drawings copied from Lucide, lucide-static v0.460.0 (icons: search, circle-check, arrow-left, external-link, phone, mail, message-circle, circle-alert, info, flag, moon),
  * https://lucide.dev. Licence:
  *
  * ISC License
@@ -39,7 +40,7 @@ an error text, inside a role="img" wrapper that carries the name and the title t
  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
-export type IconName = 'search' | 'circle-check' | 'arrow-left' | 'external-link' | 'phone' | 'mail' | 'message-circle' | 'circle-alert' | 'info' | 'flag';
+export type IconName = 'search' | 'circle-check' | 'arrow-left' | 'external-link' | 'phone' | 'mail' | 'message-circle' | 'circle-alert' | 'info' | 'flag' | 'moon';
 
 interface Props {
   name: IconName;
@@ -130,6 +131,9 @@ const { name, imgLabel } = Astro.props;
         <line x1="4" x2="4" y1="22" y2="15" />
       </>
     )
+  }
+  {
+    name === 'moon' && <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
   }
   {
     name === 'arrow-left' && (

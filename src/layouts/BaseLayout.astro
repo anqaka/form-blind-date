@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { THEME_KEY } from '../scripts/themeKey';
 
 interface Props {
   /** Page name; the site name is appended automatically (except on the home page). */
@@ -39,6 +42,16 @@ const currentPath = normalise(Astro.url.pathname);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    {/* Chosen mode (D-106) before the first paint: data-theme on <html>; without a choice the system's mode. */}
+    <script is:inline define:vars={{ themeKey: THEME_KEY }}>
+      try {
+        var theme = localStorage.getItem(themeKey);
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', theme);
+        }
+      } catch (e) {}
+    </script>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -78,6 +91,10 @@ const currentPath = normalise(Astro.url.pathname);
             }
           </ul>
         </nav>
+        <Button class="gap-2 button-icon" aria-pressed="false" data-theme-toggle>
+          <Icon name="moon" />
+          Tryb ciemny
+        </Button>
       </div>
     </header>
 
@@ -106,6 +123,9 @@ const currentPath = normalise(Astro.url.pathname);
         cookies i analityki.
       </p>
     </footer>
+    <script>
+      import '../scripts/theme';
+    </script>
     <script>
       // Print: open every collapsible section, close the ones we opened afterwards (product.md 5.1).
       const openedForPrint: HTMLDetailsElement[] = [];
