@@ -88,6 +88,50 @@ Czytnik ekranu odczytuje na głos (albo przekazuje na monitor brajlowski) to, co
 
 **Dobra rada na start:** zanim zaczniesz testować, poćwicz kilka minut na zwykłej stronie, np. na stronie tej randki. Czytnik na początku mówi dużo i szybko. Tempo mowy możesz zmienić w ustawieniach.
 
+🔧 Notatka dla zespołu: trzy podsekcje poniżej („Kroki w »Co sprawdzić«”, „Jak dojść do pola formularza”, „Dokumentacja czytników ekranu”) dopisane według D-101 (PO, 2026-12-09), do akceptacji PO. Do nich prowadzą link „Jak obsługiwać czytnik ekranu” nad krokami „Co sprawdzić” (D-100) i w linii „Narzędzia” na stronie randki (D-102), dlatego stoją na początku sekcji, przed opisami poszczególnych czytników.
+
+### Kroki w „Co sprawdzić” {#kroki}
+
+Kroki dla czytnika ekranu w „Co sprawdzić” są ogólne: mówią, co zrobić i co sprawdzić, a nie którymi klawiszami albo gestami. Dzięki temu nadają się do każdego czytnika. Czasowniki w krokach znaczą:
+
+- **Przejdź do:** przenieś fokus czytnika na wskazany element, np. Tabem na komputerze albo przesuwaniem palca na telefonie.
+- **Przeglądaj opcje:** posłuchaj kolejnych opcji listy albo grupy, ale żadnej nie zatwierdzaj.
+- **Otwórz listę:** rozwiń listę rozwijaną, żeby usłyszeć jej opcje.
+- **Wybierz i zatwierdź:** przejdź do opcji i potwierdź wybór, tak jak zrobiłby to użytkownik.
+- **Aktywuj:** naciśnij przycisk, zaznacz albo odznacz pole wyboru, otwórz link.
+- **Wpisz:** wpisz tekst w pole, na komputerze z klawiatury, na telefonie klawiaturą ekranową.
+
+Gdy telefon z Androidem i iPhone zachowują się inaczej, krok ma krótki dopisek, np. „(Android: …)”.
+
+### Jak dojść do pola formularza {#jak-dojsc-do-pola}
+
+**Na komputerze:** kroki mówią zwykle „Przejdź Tabem”, bo `Tab` działa tak samo w każdym czytniku. Czytniki mają też skróty, które przenoszą prosto do następnego pola formularza, i listę elementów strony, np. wszystkich pól albo przycisków. Każdy czytnik ma do tego własne klawisze: znajdziesz je niżej, przy opisie czytnika, i w jego dokumentacji.
+
+**{en:TalkBack} (Android):**
+- przesuwaj jednym palcem w prawo, żeby przechodzić element po elemencie (w lewo: poprzedni element),
+- albo ustaw czytanie „Elementy sterujące”: przesuwaj trzema palcami w prawo lub w lewo, aż usłyszysz „Elementy sterujące”, a potem przesuń jednym palcem w dół, żeby przejść do następnego elementu sterującego (w górę: do poprzedniego). Elementy sterujące to m.in. pola tekstowe, pola wyboru, przełączniki i przyciski.
+
+Nazwy menu i ustawień mogą się różnić w zależności od producenta telefonu. Instrukcja: [Poruszanie się po urządzeniu z użyciem {en:TalkBack}](https://support.google.com/accessibility/android/answer/6006598?hl=pl).
+
+**{en:VoiceOver} (iPhone):**
+- przesuwaj jednym palcem w prawo, żeby przechodzić element po elemencie (w lewo: poprzedni element),
+- albo użyj pokrętła: obracaj dwoma palcami na ekranie, aż usłyszysz „Narzędzia formularzy”, a potem przesuń jednym palcem w dół, żeby przejść do następnego elementu formularza (w górę: do poprzedniego).
+
+Opis na podstawie dokumentacji Apple, jeszcze niesprawdzony na iPhonie. Instrukcja: [Pokrętło {en:VoiceOver} na iPhonie lub iPadzie](https://support.apple.com/pl-pl/111796).
+
+🔧 Notatka dla zespołu: do weryfikacji na iPhonie (PO jeszcze nie sprawdziła). Propozycja: do czasu sprawdzenia na stronie zostaje zdanie „Opis na podstawie dokumentacji Apple, jeszcze niesprawdzony na iPhonie.” jako zwykły tekst pod listą, bez ikony i bez wyróżnienia kolorem; po sprawdzeniu usuwamy je. Według Apple pozycja „Narzędzia formularzy” przechodzi „między przyciskami i menu w formularzach”, a pola tekstowe mają osobną pozycję „Pola tekstowe”: przy weryfikacji sprawdzić, czy „Narzędzia formularzy” trafia też do pól tekstowych, i w razie potrzeby wymienić obie pozycje. Słowo „pokrętło” tylko dla iPhone'a (D-071). Źródło dla {en:TalkBack} sprawdzone przez PO na telefonie.
+
+### Dokumentacja czytników ekranu {#dokumentacja-czytnikow}
+
+- [NVDA: podręcznik użytkownika](https://download.nvaccess.org/documentation/pl/userGuide.html) (Windows)
+- [JAWS: dokumentacja](https://support.freedomscientific.com/products/blindness/jawsdocumentation) (Windows, po angielsku)
+- [Narrator: pełny przewodnik](https://support.microsoft.com/pl-pl/accessibility/windows/narrator/complete-guide-to-narrator) (Windows)
+- [{en:VoiceOver} na Macu: podręcznik użytkownika](https://support.apple.com/pl-pl/guide/voiceover/welcome/mac)
+- [{en:VoiceOver} na iPhonie: włączanie i ćwiczenie gestów](https://support.apple.com/pl-pl/guide/iphone/iph3e2e415f/ios)
+- [{en:TalkBack}: pierwsze kroki na Androidzie](https://support.google.com/accessibility/android/answer/6283677?hl=pl)
+
+🔧 Notatka dla zespołu: linki sprawdzone 2026-12-09 (strona odpowiada i ma oczekiwany tytuł): NVDA „Podręcznik użytkownika - NVDA 2026.3.2” (adres bieżącej wersji, zmienia się z nowymi wydaniami); Microsoft „Pełny przewodnik Narratora” (stary adres przekierowuje na podany); Apple „Podręcznik użytkownika VoiceOver na Macu”, „Włączanie VoiceOver i ćwiczenie gestów na iPhonie”, „Pokrętło VoiceOver na iPhonie lub iPadzie”; Google „Pierwsze kroki na Androidzie z TalkBack”, „Poruszanie się po urządzeniu z użyciem TalkBack”. **JAWS:** strona Freedom Scientific blokuje automatyczne sprawdzanie (ochrona przed botami), więc adres oficjalnej strony dokumentacji pochodzi z wyszukiwarki i nie został otwarty: PO sprawdza go w przeglądarce. Polskiej dokumentacji JAWS-a u producenta nie znaleziono. Wszystkie linki przez `ExternalLink` (D-049).
+
 ### NVDA (Windows) {#nvda}
 
 Darmowy czytnik ekranu dla Windows.
@@ -123,7 +167,7 @@ Czytnik ekranu wbudowany w macOS.
 | `Tab`, `Shift` + `Tab` | przechodzi między elementami interaktywnymi |
 | `VO` + strzałka w prawo / w lewo | przechodzi do następnego / poprzedniego elementu |
 | `VO` + `Spacja` | aktywuje element, np. otwiera listę rozwijaną |
-| `VO` + `U` | lista elementów: nagłówki, linki, pola formularza, przyciski. Strzałki w lewo i w prawo zmieniają listę. W dokumentacji Apple ta funkcja nazywa się »pokrętło« (rotor). |
+| `VO` + `U` | lista elementów: nagłówki, linki, pola formularza, przyciski. Strzałki w lewo i w prawo zmieniają listę. W dokumentacji Apple ta funkcja nazywa się „pokrętło” ({en:rotor}). |
 | `VO` + `Shift` + `F11` | kurtyna ekranu |
 
 **W naszym zakresie** używamy VoiceOvera z Chrome. Apple projektuje VoiceOvera przede wszystkim pod Safari, więc wyniki mogą się różnić. Więcej na stronie „Na czym testować?”.
@@ -214,11 +258,29 @@ Sprawdź, czy narzędzie obsługuje język polski. Jeśli nie, możesz testować
 
 ## Więcej {#wiecej}
 
-- NVDA, pobieranie i dokumentacja: https://www.nvaccess.org/
-- Apple, podręcznik VoiceOvera na Macu: https://support.apple.com/pl-pl/guide/voiceover/welcome/mac
-- Apple, VoiceOver na iPhonie: https://support.apple.com/pl-pl/guide/iphone/iph3e2e415f/ios
-- Google, pomoc TalkBack: https://support.google.com/accessibility/android/answer/6283677
+- NVDA, pobieranie: https://www.nvaccess.org/
 - WebAIM, testowanie z czytnikami ekranu: https://webaim.org/articles/screenreader_testing/
 - Chrome DevTools, funkcje dostępności: https://developer.chrome.com/docs/devtools/accessibility/reference
 
-🔧 Notatka dla zespołu: przed publikacją sprawdzić, czy wszystkie linki z sekcji „Więcej” działają (zwłaszcza polskie wersje stron Apple i Google). Jeśli któryś prowadzi donikąd, zastąpić go wersją angielską albo usunąć.
+🔧 Notatka dla zespołu: dokumentacja czytników przeniesiona do sekcji „Czytniki ekranu” (D-101), tu bez powtórzeń. Przed publikacją sprawdzić, czy wszystkie linki z sekcji „Więcej” działają (zwłaszcza polskie wersje stron Apple i Google). Jeśli któryś prowadzi donikąd, zastąpić go wersją angielską albo usunąć.
+
+---
+
+🔧 Notatka dla zespołu: materiał poniżej był w `main` (D-065), a szkic strony z gałęzi `docs/tools-page` go pominął. Przywrócony przy scaleniu szkicu (D-101), żeby nie zginęły linki sprawdzone 2026-12-02. Przy akceptacji strony PO decyduje, co z niego przenieść do sekcji „Filtry kolorów i skala szarości”.
+
+## Materiał dla PO: skala szarości i symulacja widzenia barw (D-065)
+
+🔧 Notatka dla zespołu: szkic do treści strony, przygotowany przy randce 8 (test 8A, „Co sprawdzić” odsyła na tę stronę). **Nie jest jeszcze publikowany.** Trafi na stronę dopiero, gdy PO włączy go do swojej treści. Linki sprawdzone 2026-12-02. Przed publikacją: sprawdzić, co dokładnie symuluje {en:Pour} i czy nie wysyła treści strony poza przeglądarkę, oraz polskie nazwy menu.
+
+### Skala szarości i symulacja widzenia barw
+
+Pomaga sprawdzić, czy informacja nie jest przekazywana samym kolorem (KS 1.4.1 Użycie koloru), np. czy błąd w formularzu to coś więcej niż czerwona ramka.
+
+**Na komputerze:**
+- **{en:DevTools} w Chrome**, bez instalowania czegokolwiek: menu z trzema kropkami → {en:More tools} → {en:Rendering} → {en:Emulate vision deficiencies}. Do wyboru m.in. {en:Achromatopsia} (skala szarości) i symulacje różnych zaburzeń widzenia barw. Działa tylko na bieżącej karcie. Dokumentacja: https://developer.chrome.com/docs/devtools/rendering/apply-effects?hl=pl
+- **Ustawienia systemu:** filtry kolorów w Windows (https://support.microsoft.com/pl-pl/accessibility/windows/use-color-filters-in-windows) i macOS (https://support.apple.com/pl-pl/guide/mac-help/mchl11ddd4b3/mac). Zmieniają cały ekran, nie tylko przeglądarkę.
+- **Wtyczki do przeglądarki**, np. {en:Pour} (https://chromewebstore.google.com/detail/pour-accessibility-checke/cmebappepecpgihmahkfmaahmajglgch). Uwaga: nie każda wtyczka do testowania dostępności ma symulację kolorów, np. {en:axe DevTools} jej nie ma.
+
+**Na telefonie:**
+- **Android:** ustawienia systemu, korekcja kolorów z opcją „Skala szarości”. Instrukcja: https://support.google.com/accessibility/android/answer/11183305?hl=pl. Nazwy menu różnią się w zależności od producenta telefonu.
+- **iPhone:** Ustawienia → Dostępność → Ekran i wielkość tekstu → Filtry kolorów → Skala szarości. Instrukcja: https://support.apple.com/pl-pl/guide/iphone/iph3e2e1fb0/ios
