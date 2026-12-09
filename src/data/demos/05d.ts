@@ -30,6 +30,7 @@ export const steps: TestStep[] = [
     group: 'screen-reader-desktop',
     substeps: [
       'Przejdź Tabem do pola. Zanotuj, jak czytnik je przedstawia.',
+      'Wpisz „600 100 200” i aktywuj „Wyślij kwiaty”. Zanotuj, czy w komunikacie numer jest w całości.',
     ],
   },
   {
@@ -37,6 +38,7 @@ export const steps: TestStep[] = [
     group: 'screen-reader-phone',
     substeps: [
       'Przejdź do pola i otwórz klawiaturę ekranową. Zanotuj, jak czytnik przedstawia pole i jaka klawiatura ekranowa się pojawia.',
+      'Wpisz „600 100 200” i aktywuj „Wyślij kwiaty”. Zanotuj, czy w komunikacie numer jest w całości.',
     ],
   },
 ];

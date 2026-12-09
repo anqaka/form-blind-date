@@ -28,14 +28,14 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem przez pola. Zanotuj, co słychać.',
+      'Przejdź Tabem przez pola. Zanotuj, co ogłasza czytnik.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Przejdź kolejno przez pola. Zanotuj, co słychać.',
+      'Przejdź kolejno przez pola. Zanotuj, co ogłasza czytnik.',
     ],
   },
 ];

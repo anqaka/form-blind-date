@@ -184,7 +184,7 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola „Imię” i naciśnij strzałkę w dół. Zanotuj, czy pojawiają się propozycje.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola „Imię”. Zanotuj, co słychać i czy czytnik informuje o dostępnych propozycjach.
+   1. Przejdź Tabem do pola „Imię”. Zanotuj, co ogłasza czytnik i czy informuje o dostępnych propozycjach.
 5. **Czytnik ekranu: telefon:**
    1. Przejdź do pola „Imię” i otwórz klawiaturę ekranową. Zanotuj, czy nad klawiaturą pojawiają się propozycje z zapisanego adresu.
 
@@ -238,9 +238,9 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola „Imię”, wybierz propozycję strzałkami i Enterem. Sprawdź wypełnione pola.
 4. **Czytnik ekranu: komputer:**
-   1. Po autouzupełnieniu przejdź Tabem przez pola „Imię” i „Nazwisko”. Zanotuj, co słychać.
+   1. Przejdź Tabem do pola „Imię”, wybierz zapisany adres i przejdź Tabem przez pola „Imię” i „Nazwisko”. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
-   1. Wybierz propozycję nad klawiaturą ekranową i przejdź kolejno przez pola. Zanotuj, co słychać.
+   1. Przejdź do pola „Imię”, otwórz klawiaturę ekranową, wybierz propozycję nad klawiaturą i przejdź kolejno przez pola „Imię” i „Nazwisko”. Zanotuj, co ogłasza czytnik.
 
 ### 5.5 Oczekiwany wynik
 
@@ -289,7 +289,7 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola „Imię”, naciśnij strzałkę w dół i zanotuj, czy pojawiają się propozycje.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem do pola „Imię”. Zanotuj, co słychać.
+   1. Przejdź Tabem do pola „Imię”. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
    1. Przejdź do pola „Imię”, otwórz klawiaturę ekranową i sprawdź, czy nad nią są propozycje.
 
@@ -347,8 +347,10 @@ Ta sama lista na obu stronach.
    1. Wpisz numer, a potem naciśnij strzałkę w górę. Zanotuj, co stało się z numerem.
 4. **Czytnik ekranu: komputer:**
    1. Przejdź Tabem do pola. Zanotuj, jak czytnik je przedstawia.
+   2. Wpisz „600 100 200” i aktywuj „Wyślij kwiaty”. Zanotuj, czy w komunikacie numer jest w całości.
 5. **Czytnik ekranu: telefon:**
    1. Przejdź do pola i otwórz klawiaturę ekranową. Zanotuj, jak czytnik przedstawia pole i jaka klawiatura ekranowa się pojawia.
+   2. Wpisz „600 100 200” i aktywuj „Wyślij kwiaty”. Zanotuj, czy w komunikacie numer jest w całości.
 
 🔧 Notatka dla zespołu: w 5D komunikat sukcesu w obu wersjach dopisuje numer: „Kwiaty w drodze do: [imię], [miasto]. Kurier zadzwoni pod: [telefon].” (pusty numer: „Kurier zadzwoni pod: brak numeru.”). To jedyny test randki 5 z tym dopiskiem, bo bez niego nie widać, że numer się zgubił. Ten sam tekst w obu wersjach (D-006).
 
@@ -445,9 +447,9 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola i wyślij formularz.
 4. **Czytnik ekranu: komputer:**
-   1. Przejdź Tabem przez pola. Zanotuj, co słychać.
+   1. Przejdź Tabem przez pola. Zanotuj, co ogłasza czytnik.
 5. **Czytnik ekranu: telefon:**
-   1. Przejdź kolejno przez pola. Zanotuj, co słychać.
+   1. Przejdź kolejno przez pola. Zanotuj, co ogłasza czytnik.
 
 ### 9.3 Oczekiwany wynik
 - „Treść liściku, pole edycji, wielowierszowe”, „Kolor wstążki, lista rozwijana, Czerwona” (nazwy ról zależą od czytnika).

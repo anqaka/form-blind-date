@@ -28,7 +28,7 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Przejdź Tabem do pola „Imię”. Zanotuj, co słychać.',
+      'Przejdź Tabem do pola „Imię”. Zanotuj, co ogłasza czytnik.',
     ],
   },
   {

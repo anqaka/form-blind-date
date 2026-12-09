@@ -28,14 +28,14 @@ export const steps: TestStep[] = [
     text: '**Czytnik ekranu: komputer:**',
     group: 'screen-reader-desktop',
     substeps: [
-      'Po autouzupełnieniu przejdź Tabem przez pola „Imię” i „Nazwisko”. Zanotuj, co słychać.',
+      'Przejdź Tabem do pola „Imię”, wybierz zapisany adres i przejdź Tabem przez pola „Imię” i „Nazwisko”. Zanotuj, co ogłasza czytnik.',
     ],
   },
   {
     text: '**Czytnik ekranu: telefon:**',
     group: 'screen-reader-phone',
     substeps: [
-      'Wybierz propozycję nad klawiaturą ekranową i przejdź kolejno przez pola. Zanotuj, co słychać.',
+      'Przejdź do pola „Imię”, otwórz klawiaturę ekranową, wybierz propozycję nad klawiaturą i przejdź kolejno przez pola „Imię” i „Nazwisko”. Zanotuj, co ogłasza czytnik.',
     ],
   },
 ];
