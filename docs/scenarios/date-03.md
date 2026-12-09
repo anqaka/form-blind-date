@@ -87,7 +87,7 @@ Nagłówek karty: „Test 3A: Pole 1, Pole 2” (tak samo 3B–3F). Pytanie: „
 6. **Opcje:** etykiety opcji są jasne i widoczne w całości, bez wielokropka.
 7. **Przyciski:** mówią, co robią (np. „Zapisz się do newslettera” zamiast „Wyślij”), zwłaszcza gdy na stronie jest kilka formularzy.
 8. **Ikony:** jeśli etykietą jest tylko ikona, ma tekst alternatywny, a nazwa dostępna zgadza się z tym, co widać.
-9. **Czytnik ekranu:** przejdź przez formularz Tabem (na {en:TalkBack} przesuwaj palcem). Sprawdź, czy odczytane etykiety i instrukcje wystarczą, żeby wiedzieć, co wpisać.
+9. **Czytnik ekranu:** przejdź przez formularz pole po polu (na komputerze Tabem). Sprawdź, czy odczytane etykiety i instrukcje wystarczą, żeby wiedzieć, co wpisać.
 
 ### 2.6 Werdykt Ally (ogólny)
 
@@ -176,11 +176,12 @@ Ta sama lista na obu stronach.
    1. Przeczytaj etykiety. Czy wiesz, co wpisać w każde pole, bez zgadywania?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez pola i przy każdym zanotuj, czy etykieta mówi, czego dotyczy.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem przez pola i zanotuj, co słychać przy każdym z nich.
-   2. **VoiceOver:** przejdź Tabem przez pola i zanotuj, co słychać przy każdym z nich.
-   3. **TalkBack:** przesuwaj palcem w prawo przez pola i zanotuj, co TalkBack ogłasza.
-   4. Zanotuj, czy z samego odczytu wiadomo, co wpisać.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem przez pola. Zanotuj, co słychać przy każdym z nich.
+   2. Zanotuj, czy z samego odczytu wiadomo, co wpisać.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź kolejno przez pola. Zanotuj, co czytnik ogłasza przy każdym z nich.
+   2. Zanotuj, czy z samego odczytu wiadomo, co wpisać.
 
 🔧 Notatka dla zespołu: krok ze skanerem (brzmienie jak w randce 1, D-059, przyjęty przez PO 2026-12-03) pozwala testerowi samodzielnie zobaczyć to, co mówi ramka przy werdykcie: skaner milczy.
 
@@ -236,11 +237,11 @@ Ta sama lista na obu stronach.
    1. Przeczytaj etykiety. Czy wiesz, czyje imię wpisać w każde pole?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez oba pola i zanotuj, czy da się je odróżnić.
-3. **Czytnik ekranu:**
-   1. **NVDA:** otwórz listę pól formularza (NVDA + F7, „Pola formularza”). Zanotuj, czy pola da się odróżnić na liście.
-   2. **VoiceOver (macOS):** przejdź Tabem przez pola formularza i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać pól formularza.
-   3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję „Pola formularza”, a potem przesuwaj palcem w górę lub w dół.
-   4. **TalkBack:** przesuwaj palcem przez pola. Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.
+3. **Czytnik ekranu: komputer:**
+   1. Otwórz w czytniku listę pól formularza. Zanotuj, czy pola da się odróżnić na liście.
+   2. Jeśli lista nie pokazuje pól, przejdź Tabem przez pola i zanotuj, czy da się je odróżnić.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź kolejno przez pola formularza (możesz ustawić w czytniku przechodzenie tylko po polach formularza). Zanotuj, czy da się je odróżnić bez czytania tekstu wokół.
 
 ### 5.5 Oczekiwany wynik
 
@@ -289,10 +290,10 @@ Ta sama lista na obu stronach.
    1. Spójrz na listę, zanim ją otworzysz. Czy wiesz, co wybierasz?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do listy. Zanotuj, czy etykieta mówi, czego dotyczy wybór.
-3. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do listy i zanotuj, co słychać.
-   2. **VoiceOver:** przejdź do listy i zanotuj, co słychać.
-   3. **TalkBack:** przesuń palcem do listy i zanotuj, co TalkBack ogłasza.
+3. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do listy. Zanotuj, co słychać.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź do listy. Zanotuj, co czytnik ogłasza.
 
 🔧 Notatka dla zespołu: na macOS w Chrome strzałka w dół otwiera natywną listę (jak w 6A), więc kroki nie każą poruszać się strzałkami po liście.
 
@@ -347,11 +348,12 @@ Ta sama lista na obu stronach.
    2. Zmniejsz okno przeglądarki albo powiększ stronę do 200% i sprawdź ponownie.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do grupy i poruszaj się strzałkami. Zanotuj, czy przy każdej opcji widać, co wybierasz.
-3. **Czytnik ekranu:**
-   1. **NVDA:** wejdź w grupę i poruszaj się strzałkami. Zanotuj, co słychać przy każdej opcji.
-   2. **VoiceOver:** wejdź w grupę i poruszaj się strzałkami. Zanotuj, co słychać.
-   3. **TalkBack:** przesuwaj palcem przez opcje. Zanotuj, co TalkBack ogłasza.
-   4. Niezależnie od tego, co słychać, spójrz na ekran: czy widać pełną treść opcji?
+3. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do grupy opcji i przeglądaj opcje. Zanotuj, co słychać przy każdej opcji.
+   2. Niezależnie od tego, co słychać, spójrz na ekran: czy widać pełną treść opcji?
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź kolejno przez opcje. Zanotuj, co czytnik ogłasza przy każdej z nich.
+   2. Niezależnie od tego, co słychać, spójrz na ekran: czy widać pełną treść opcji?
 
 ### 7.5 Oczekiwany wynik
 
@@ -405,11 +407,11 @@ Ta sama lista na obu stronach.
    1. Spójrz na przyciski bez czytania nagłówków. Czy wiesz, co robi każdy z nich?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez stronę. Zanotuj, czy przy każdym przycisku wiadomo, co zrobi.
-3. **Czytnik ekranu:**
-   1. **NVDA:** otwórz listę przycisków (NVDA + F7, „Przyciski”). Zanotuj, czy da się je odróżnić.
-   2. **VoiceOver (macOS):** przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać przycisków.
-   3. **VoiceOver (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję „Przyciski”, a potem przesuwaj palcem w górę lub w dół.
-   4. **TalkBack:** przesuwaj palcem przez stronę. Zanotuj, co TalkBack ogłasza przy każdym przycisku.
+3. **Czytnik ekranu: komputer:**
+   1. Otwórz w czytniku listę przycisków. Zanotuj, czy przyciski da się odróżnić.
+   2. Jeśli lista nie pokazuje przycisków, przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź kolejno przez elementy strony. Zanotuj, co czytnik ogłasza przy każdym przycisku.
 
 ### 8.5 Oczekiwany wynik
 
@@ -458,10 +460,10 @@ Ta sama lista na obu stronach.
    1. Spójrz na pole. Czy wiesz, co wpisać? Czy bez ikony też byłoby to jasne?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola i zanotuj, co mówi Ci etykieta.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola i zanotuj, co słychać.
-   2. **VoiceOver:** przejdź do pola i zanotuj, co słychać.
-   3. **TalkBack:** przesuń palcem do pola i zanotuj, co TalkBack ogłasza.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola. Zanotuj, co słychać.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola. Zanotuj, co czytnik ogłasza.
 
 🔧 Notatka dla zespołu: grupa „Narzędzia” przeniesiona na początek (D-055). „panel Accessibility” jak w randce 1 (bez `lang="en"`, jak na stronach dem randki 1).
 

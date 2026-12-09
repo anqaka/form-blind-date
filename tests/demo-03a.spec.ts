@@ -92,9 +92,9 @@ test('readings from the PO tests (2026-12-03): one box, a line per screen reader
 
 test('„Co sprawdzić”: tools first with the scanner (PO, 2026-12-03), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:'].map((t) => steps.indexOf(t));
   expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
-  for (const text of ['NVDA:', 'VoiceOver:', 'TalkBack:', 'Zanotuj, czy z samego odczytu wiadomo, co wpisać.']) expect(steps).toContain(text);
+  for (const text of ['Zanotuj, czy z samego odczytu wiadomo, co wpisać.']) expect(steps).toContain(text);
   expect(steps).toMatch(/Uruchom skaner dostępności\s*\?\s*i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet\./);
   expect(await stepsText(page, FIXED)).toBe(steps);
 });

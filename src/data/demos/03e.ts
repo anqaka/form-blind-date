@@ -42,13 +42,18 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem przez stronę. Zanotuj, czy przy każdym przycisku wiadomo, co zrobi.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** otwórz listę przycisków (NVDA + F7, „Przyciski”). Zanotuj, czy da się je odróżnić.',
-      '**{en:VoiceOver} (macOS):** przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić. Możesz też otworzyć listę elementów (VO + U), ale w Chrome może ona nie pokazywać przycisków.',
-      '**{en:VoiceOver} (iPhone, poza naszym zakresem testów):** otwórz pokrętło i wybierz pozycję „Przyciski”, a potem przesuwaj palcem w górę lub w dół.',
-      '**{en:TalkBack}:** przesuwaj palcem przez stronę. Zanotuj, co {en:TalkBack} ogłasza przy każdym przycisku.',
+      'Otwórz w czytniku listę przycisków. Zanotuj, czy przyciski da się odróżnić.',
+      'Jeśli lista nie pokazuje przycisków, przejdź Tabem przez przyciski i zanotuj, czy da się je odróżnić.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź kolejno przez elementy strony. Zanotuj, co czytnik ogłasza przy każdym przycisku.',
     ],
   },
 ];
