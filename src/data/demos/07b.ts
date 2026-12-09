@@ -39,12 +39,19 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem do grupy i wybierz strzałką „Tak”.', 'Naciśnij Tab. Zanotuj, dokąd trafia fokus.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wybierz strzałką „Tak” i posłuchaj. Naciśnij Tab i zanotuj, co słychać.',
-      '**{en:VoiceOver}:** wybierz strzałką „Tak” i posłuchaj. Naciśnij Tab i zanotuj, co słychać.',
-      '**{en:TalkBack}:** przesuń palcem do „Tak”, stuknij dwukrotnie, a potem przesuń w prawo. Zanotuj, jaki element jest następny.',
+      'Przejdź do grupy opcji, wybierz „Tak” i posłuchaj.',
+      'Przejdź Tabem dalej. Zanotuj, co słychać.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do „Tak” i aktywuj je.',
+      'Przejdź do następnego elementu. Zanotuj, jaki to element.',
     ],
   },
 ];

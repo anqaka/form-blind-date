@@ -29,12 +29,18 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** bez wypełniania naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus. Potem aktywuj pierwszy link w podsumowaniu.',
-      '**{en:VoiceOver}:** bez wypełniania naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest kursor {en:VoiceOver}. Potem aktywuj pierwszy link w podsumowaniu.',
-      '**{en:TalkBack}:** stuknij dwukrotnie „Umówmy się” i zanotuj, co słychać i gdzie jest fokus {en:TalkBack}.',
+      'Bez wypełniania formularza aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.',
+      'Aktywuj pierwszy link w podsumowaniu.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Bez wypełniania formularza aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.',
     ],
   },
 ];

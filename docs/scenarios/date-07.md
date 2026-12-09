@@ -82,7 +82,7 @@ Nagłówek karty: „Test 7A: Co ugotujemy?” (tak samo 7B–7E). Pytanie: „T
 Na podstawie wytycznych, sekcja „Walidacja dynamiczna i powiadomienie o zmianach”:
 
 1. **Znajdź zmiany wywołane przez formularz:** pola warunkowe, wyniki pojawiające się podczas pisania, komunikaty walidacji po wyjściu z pola, podsumowania błędów, potwierdzenia.
-2. **Czytnik ekranu (NVDA, VoiceOver, TalkBack):**
+2. **Czytnik ekranu (na komputerze i na telefonie):**
    1. Wybierz opcję, która pokazuje dodatkowe pola. Pojawienie się nowych pól musi zostać ogłoszone.
    2. Opuść pole, żeby uruchomić walidację. Komunikat o błędzie musi zostać odczytany.
    3. Wpisz tekst w pole wyszukiwania na żywo. Liczba wyników musi zostać ogłoszona, ale nie przy każdej literze.
@@ -234,11 +234,13 @@ Ta sama lista na wszystkich czterech etapach (D-044, także w etapie 1).
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola „Szukaj przepisu” i wpisz powoli „pomidor”.
    2. Wymaż i wpisz „xyz”. Zanotuj, czy fokus cały czas zostaje w polu.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola i wpisz powoli „pomidor”. Zanotuj, co słychać i kiedy. Wymaż i wpisz „xyz”.
-   2. **VoiceOver:** przejdź Tabem do pola i wpisz powoli „pomidor”. Zanotuj, co słychać i kiedy. Wymaż i wpisz „xyz”.
-   3. **TalkBack:** stuknij dwukrotnie w pole, wpisuj „pomidor” na klawiaturze ekranowej i nie zamykaj jej. Zanotuj, czy komunikaty nie zagłuszają echa klawiatury.
-   4. Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie. Zanotuj, czy komunikat pada znowu.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola i wpisz powoli „pomidor”. Zanotuj, co słychać i kiedy.
+   2. Wymaż i wpisz „xyz”.
+   3. Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie. Zanotuj, czy komunikat pada znowu.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola i wpisuj „pomidor” na klawiaturze ekranowej, nie zamykając jej. Zanotuj, czy komunikaty nie zagłuszają echa klawiatury.
+   2. Kontrola komunikatu powtórzonego: wpisz „pomidor”, wymaż ostatnią literę i wpisz ją ponownie. Zanotuj, czy komunikat pada znowu.
 
 ### 5.5 Oczekiwany wynik (D-068)
 
@@ -318,10 +320,12 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do grupy i wybierz strzałką „Tak”.
    2. Naciśnij Tab. Zanotuj, dokąd trafia fokus.
-4. **Czytnik ekranu:**
-   1. **NVDA:** wybierz strzałką „Tak” i posłuchaj. Naciśnij Tab i zanotuj, co słychać.
-   2. **VoiceOver:** wybierz strzałką „Tak” i posłuchaj. Naciśnij Tab i zanotuj, co słychać.
-   3. **TalkBack:** przesuń palcem do „Tak”, stuknij dwukrotnie, a potem przesuń w prawo. Zanotuj, jaki element jest następny.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź do grupy opcji, wybierz „Tak” i posłuchaj.
+   2. Przejdź Tabem dalej. Zanotuj, co słychać.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do „Tak” i aktywuj je.
+   2. Przejdź do następnego elementu. Zanotuj, jaki to element.
 
 ### 6.5 Oczekiwany wynik (D-068)
 
@@ -386,10 +390,12 @@ Ta sama lista na wszystkich trzech etapach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola e-mail i wpisz „ola”.
    2. Naciśnij Tab (przejście do telefonu), a potem Shift+Tab z powrotem. Zanotuj, co widać przy polu e-mail.
-3. **Czytnik ekranu:**
-   1. **NVDA:** wpisz „ola” w polu e-mail i posłuchaj przy każdej literze. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy czytnik informuje o błędzie i kiedy.
-   2. **VoiceOver:** wpisz „ola” w polu e-mail i posłuchaj przy każdej literze. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy VoiceOver informuje o błędzie i kiedy.
-   3. **TalkBack:** wpisz „ola” na klawiaturze ekranowej, zamknij ją, przesuń palcem do pola telefonu, a potem z powrotem do e-maila. Zanotuj, czy TalkBack informuje o błędzie.
+3. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola e-mail i wpisz „ola”, słuchając przy każdej literze.
+   2. Przejdź Tabem do następnego pola, a potem wróć do pola e-mail. Zanotuj, czy czytnik informuje o błędzie i kiedy.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola e-mail i wpisz „ola” na klawiaturze ekranowej.
+   2. Zamknij klawiaturę ekranową, przejdź do pola telefonu, a potem wróć do pola e-mail. Zanotuj, czy czytnik informuje o błędzie.
 
 ### 7.4 Oczekiwany wynik (D-068)
 
@@ -477,10 +483,11 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do „Umówmy się” i naciśnij Enter. Zanotuj, gdzie jest fokus.
    2. Dojdź do pierwszego linku w podsumowaniu i naciśnij Enter. Zanotuj, gdzie jest fokus.
-4. **Czytnik ekranu:**
-   1. **NVDA:** bez wypełniania naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus. Potem aktywuj pierwszy link w podsumowaniu.
-   2. **VoiceOver:** bez wypełniania naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest kursor VoiceOver. Potem aktywuj pierwszy link w podsumowaniu.
-   3. **TalkBack:** stuknij dwukrotnie „Umówmy się” i zanotuj, co słychać i gdzie jest fokus TalkBack.
+4. **Czytnik ekranu: komputer:**
+   1. Bez wypełniania formularza aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.
+   2. Aktywuj pierwszy link w podsumowaniu.
+5. **Czytnik ekranu: telefon:**
+   1. Bez wypełniania formularza aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.
 
 ### 8.5 Oczekiwany wynik (D-068)
 
@@ -535,10 +542,11 @@ Ta sama lista na wszystkich trzech stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do „Umówmy się” i naciśnij Enter. Zanotuj, gdzie jest fokus.
    2. Naciśnij Tab i zanotuj, dokąd prowadzi.
-3. **Czytnik ekranu:**
-   1. **NVDA:** naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus. Naciśnij Tab i zanotuj, dokąd prowadzi.
-   2. **VoiceOver:** naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest kursor VoiceOver. Naciśnij Tab i zanotuj, dokąd prowadzi.
-   3. **TalkBack:** stuknij dwukrotnie „Umówmy się” i przesuń palcem w prawo. Zanotuj, co słychać i gdzie jest fokus TalkBack.
+3. **Czytnik ekranu: komputer:**
+   1. Aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.
+   2. Naciśnij Tab i zanotuj, dokąd prowadzi.
+4. **Czytnik ekranu: telefon:**
+   1. Aktywuj „Umówmy się” i przejdź do następnego elementu. Zanotuj, co słychać i gdzie jest fokus.
 
 ### 9.4 Oczekiwany wynik (D-068)
 

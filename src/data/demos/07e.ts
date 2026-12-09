@@ -20,12 +20,18 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem do „Umówmy się” i naciśnij Enter. Zanotuj, gdzie jest fokus.', 'Naciśnij Tab i zanotuj, dokąd prowadzi.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus. Naciśnij Tab i zanotuj, dokąd prowadzi.',
-      '**{en:VoiceOver}:** naciśnij „Umówmy się”. Zanotuj, co słychać i gdzie jest kursor {en:VoiceOver}. Naciśnij Tab i zanotuj, dokąd prowadzi.',
-      '**{en:TalkBack}:** stuknij dwukrotnie „Umówmy się” i przesuń palcem w prawo. Zanotuj, co słychać i gdzie jest fokus {en:TalkBack}.',
+      'Aktywuj „Umówmy się”. Zanotuj, co słychać i gdzie jest fokus.',
+      'Naciśnij Tab i zanotuj, dokąd prowadzi.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Aktywuj „Umówmy się” i przejdź do następnego elementu. Zanotuj, co słychać i gdzie jest fokus.',
     ],
   },
 ];
