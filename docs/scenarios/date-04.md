@@ -101,7 +101,11 @@ Nagłówek karty: „Test 4A: Podpis tylko na zdjęciu” (tak samo 4B–4G). Py
 6. **Formularze w tabeli:** komórki z polami są powiązane z nagłówkami kolumn i wierszy (`scope="col"` i `scope="row"` albo `id` i `headers`).
 7. **Instrukcje:** dodatkowe podpowiedzi są powiązane z polem przez `aria-describedby` i odczytywane po przejściu do pola Tabem.
 8. **Czytnik ekranu:** przejdź Tabem do każdego pola (na {en:TalkBack} przesuwaj palcem). Czytnik musi odczytać etykietę, gdy pole dostaje fokus.
-9. **Pola obowiązkowe:** są oznaczone wizualnie (z wyjaśnieniem oznaczenia) i w kodzie (`required` albo `aria-required`).
+9. **Pola obowiązkowe:** są oznaczone wizualnie (z wyjaśnieniem oznaczenia) i w kodzie (`aria-required`).
+
+Ramka „Z życia audytora” pod krokami (D-091):
+
+> Pola obowiązkowe w kodzie oznacza też atrybut `required`. Działa prawie tak samo jak `aria-required`, ale dodatkowo włącza walidację przeglądarki: przy próbie wysłania pustego pola przeglądarka pokazuje własny dymek z komunikatem. To też może działać dobrze, ale trzeba je sprawdzić z czytnikiem ekranu i klawiaturą.
 
 ### 2.6 Jak ocenić? (skala dla obszaru)
 

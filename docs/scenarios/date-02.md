@@ -70,7 +70,8 @@ Nagłówek karty: „Test 2A: Podaj mi datę” (tak samo 2B–2C). Pytanie: „
    2. wyjaśnień, gdy dane są niestandardowe (limity, zakresy, zasady).
 2. **Placeholder:** placeholder nie jest jedynym sposobem przekazania tych informacji.
 3. **Czytnik ekranu:** spróbuj wypełnić formularz i sprawdź, czy wszystkie pola są opisane etykietami lub instrukcjami. Upewnij się, że masz wszystkie informacje potrzebne do poprawnego wypełnienia, zanim zaczniesz pisać.
-4. **Pola obowiązkowe:** są odpowiednio oznaczone, a na początku formularza jest wyjaśnienie oznaczenia.
+
+🔧 Notatka dla zespołu: bez kroku „Pola obowiązkowe”, bo żaden test randki 2 ich nie dotyczy; pokazują je testy 1E i 4E (D-091, decyzja PO 2026-12-09).
 
 ### 2.6 Werdykt Ally (ogólny)
 

@@ -45,6 +45,15 @@ test('„Narzędzia” starts with „skanery dostępności” and its „?” b
   await expect(howTo).toContainText('sprawdź, czy nie zgłasza błędów dotyczących pól formularzy.');
 });
 
+test('„Jak sprawdzić?” (D-091): the required step names aria-required only; required is in „Z życia audytora”', async ({ page }) => {
+  await page.goto('/dates/04');
+  const howTo = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak sprawdzić?', level: 2 }) });
+  await expect(howTo.locator('li', { hasText: 'Pola obowiązkowe:' })).toHaveText('Pola obowiązkowe: są oznaczone wizualnie (z wyjaśnieniem oznaczenia) i w kodzie (aria-required).');
+  const box = howTo.locator('aside, section, div').filter({ has: page.getByRole('heading', { name: 'Z życia audytora', level: 3 }) }).last();
+  await expect(box).toContainText('Pola obowiązkowe w kodzie oznacza też atrybut required. Działa prawie tak samo jak aria-required, ale dodatkowo włącza walidację przeglądarki');
+  await expect(box).toContainText('To też może działać dobrze, ale trzeba je sprawdzić z czytnikiem ekranu i klawiaturą.');
+});
+
 test('„Jak ocenić?”: P-16 (D-073), non-unique labels as in date 3', async ({ page }) => {
   await page.goto('/dates/04');
   const section = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak ocenić?', level: 2 }) });

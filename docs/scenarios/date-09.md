@@ -79,7 +79,7 @@ Nagłówek karty: „Test 9A: Za słabe” (tak samo 9B–9F). Pytanie: „Twój
    2. „Hasło musi mieć co najmniej 8 znaków i zawierać cyfrę” (a nie tylko „Hasło jest zbyt słabe”),
    3. „Wybierz wartość od 1 do 100”.
 3. **Gdzie jest sugestia:** w samej treści komunikatu, a nie w dymku po najechaniu ani w placeholderze.
-4. **Czytnik ekranu:** sprawdź, czy sugestia jest odczytywana, gdy fokus trafia na pole z błędem albo na podsumowanie błędów.
+4. **Czytnik ekranu:** sprawdź, czy sugestia jest ogłaszana po wysłaniu formularza i odczytywana po powrocie do pola z błędem. (D-091)
 5. **Powiązanie z polem:** w DevTools sprawdź, czy pole ma `aria-describedby` wskazujące element z sugestią.
 6. **Wyjątek:** to kryterium nie obowiązuje, gdy sugestia zagrażałaby bezpieczeństwu albo celowi treści (np. podpowiedź hasła przy logowaniu).
 

@@ -78,16 +78,24 @@ Nagłówek karty: „Test 7A: Co ugotujemy?” (tak samo 7B–7E). Pytanie: „T
 
 Na podstawie wytycznych, sekcja „Walidacja dynamiczna i powiadomienie o zmianach”:
 
-1. **Znajdź zmiany wywołane przez formularz:** pola warunkowe, wyniki pojawiające się podczas pisania, komunikaty walidacji po wyjściu z pola, kroki postępu, podsumowania błędów, potwierdzenia.
+1. **Znajdź zmiany wywołane przez formularz:** pola warunkowe, wyniki pojawiające się podczas pisania, komunikaty walidacji po wyjściu z pola, podsumowania błędów, potwierdzenia.
 2. **Czytnik ekranu (NVDA, VoiceOver, TalkBack):**
-   1. Wybierz opcję, która pokazuje dodatkowe pola. Pojawienie się nowych pól musi zostać ogłoszone albo fokus musi do nich trafić.
+   1. Wybierz opcję, która pokazuje dodatkowe pola. Pojawienie się nowych pól musi zostać ogłoszone.
    2. Opuść pole, żeby uruchomić walidację. Komunikat o błędzie musi zostać odczytany.
    3. Wpisz tekst w pole wyszukiwania na żywo. Liczba wyników musi zostać ogłoszona, ale nie przy każdej literze.
 3. **Regiony komunikatów:** w DevTools sprawdź kontenery zmieniającej się treści. Powinny mieć `role="status"` lub `aria-live="polite"`, a `role="alert"` tylko przy pilnych sprawach. **Region musi istnieć na stronie, zanim pojawi się w nim treść.**
 4. **Zarządzanie fokusem:** gdy pojawia się nowa, istotna sekcja, fokus przechodzi do niej albo jej pojawienie się jest ogłaszane.
-5. **Podsumowanie błędów:** po wysłaniu formularza z błędami fokus trafia na podsumowanie, a każdy błąd jest powiązany z polem (`aria-describedby`).
+5. **Podsumowanie błędów:** jeśli po wysłaniu formularza z błędami pojawia się podsumowanie z linkami do pól z błędami, fokus trafia na podsumowanie, a każdy błąd jest powiązany z polem (`aria-describedby`).
 6. **Sukces:** po wysłaniu poprawnego formularza potwierdzenie jest ogłaszane (`role="status"`) albo fokus trafia na komunikat.
 7. **Retest po poprawce:** jeśli wcześniej zgłoszono „brak komunikatów”, sprawdź, czy poprawka nie zrobiła z formularza megafonu.
+
+Ramka „Z życia audytora” pod krokami (D-091, teksty zaakceptowane przez PO 2026-12-09):
+
+> Zamiast ogłaszać nowe pole, formularz może też przenieść na nie fokus. Zmianą, o której trzeba poinformować, jest też przejście do kolejnego kroku w formularzu wieloetapowym (np. „Krok 2 z 3”). To też może działać dobrze, ale trzeba je sprawdzić z czytnikiem ekranu i klawiaturą.
+>
+> Regiony komunikatów spotkasz w dwóch zapisach, które można stosować wymiennie, z jedną różnicą: `role="status"` działa jak `aria-live="polite"`, a `role="alert"` jak `aria-live="assertive"`, ale role same ustawiają `aria-atomic="true"`, więc czytnik odczytuje cały komunikat, a nie tylko zmieniony fragment. Przy samym `aria-live` trzeba dopisać `aria-atomic="true"` w kodzie.
+
+🔧 Notatka dla zespołu: kroki 1, 2.1 i 5 oraz ramka według D-091 (decyzje PO 2026-12-09); krok 3 bez zmian. Pozostała część scenariusza czeka na aktualizację do obowiązujących zasad.
 
 **Reguła do zapamiętania:** fokus zostaje → 4.1.3. Zmienia się stan kontrolki → 4.1.2. Fokus się przenosi → zarządzanie fokusem.
 
