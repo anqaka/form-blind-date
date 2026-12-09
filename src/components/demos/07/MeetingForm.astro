@@ -7,9 +7,9 @@
  * Every version: „Wszystkie pola są obowiązkowe.” above the form, and the fields marked in the code
  * (D-095): „Twoje imię” and „Twój e-mail” with aria-required="true", every option of „Kiedy?” with
  * `required` (novalidate: no browser bubbles). „Umówmy się” with missing data:
- * - above the form, a summary (not a live region; tabindex="-1") with the h2 „Brakuje jeszcze N rzeczy”
+ * - above the form, a summary (not a live region; tabindex="-1") with the h2 „Brakuje jeszcze N rzeczy, uzupełnij pola”
  *   and one link per missing field; a link moves focus to its field (the radio group: its first option),
- * - under each missing field the same text with a warning icon and a hidden „Błąd:” (D-065), not live
+ * - under each missing field its error (without the label again) with a warning icon and a hidden „Błąd:” (D-065), not live
  *   (D-085), aria-invalid="true" and aria-describedby on the field (on every option of the group),
  * - once a field is filled in, its error and aria-invalid go at once; the summary changes only after the
  *   next „Umówmy się” (D-095).
@@ -145,7 +145,7 @@ const errorClass = 'flex items-start gap-2 font-semibold text-error';
           const item = document.createElement('li');
           const link = document.createElement('a');
           link.href = `#${controls(f)[0].id}`;
-          link.textContent = f.error;
+          link.textContent = f.link;
           link.className = 'inline-flex min-h-6 items-center';
           link.addEventListener('click', (event) => {
             event.preventDefault();

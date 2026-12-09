@@ -6,7 +6,9 @@
 export interface MeetingField {
   /** id of the field (radio group: of its first option) and of its error („imie-error”). */
   id: string;
-  /** Summary link and field error, the same text (8.1). */
+  /** Summary link (8.1). */
+  link: string;
+  /** Error under the field: without the label again (PO, 2026-12-09). */
   error: string;
 }
 
@@ -29,13 +31,14 @@ export const slots = [
 
 /** 8.1: summary links and field errors, in the order of the form. */
 export const meetingFields = {
-  name: { id: 'imie', error: 'Twoje imię: jak się do Ciebie zwracać?' },
-  when: { id: 'kiedy', error: 'Kiedy?: wybierz termin' },
-  email: { id: 'email', error: 'Twój e-mail: gdzie wysłać listę zakupów?' },
+  name: { id: 'imie', link: 'Twoje imię: jak się do Ciebie zwracać?', error: 'Podaj imię, jak się do Ciebie zwracać?' },
+  when: { id: 'kiedy', link: 'Kiedy?: wybierz termin', error: 'Wybierz termin' },
+  email: { id: 'email', link: 'Twój e-mail: gdzie wysłać listę zakupów?', error: 'Podaj adres e-mail, na który wyślę listę zakupów.' },
 } satisfies Record<string, MeetingField>;
 
-/** 8.1: „Brakuje jeszcze jednej rzeczy” / „… 2 rzeczy” / „… 3 rzeczy”. */
-export const summaryHeading = (n: number): string => `Brakuje jeszcze ${n === 1 ? 'jednej rzeczy' : `${n} rzeczy`}`;
+/** 8.1 (PO, 2026-12-09): „Brakuje jeszcze 3 rzeczy, uzupełnij pola” / „… 2 rzeczy, uzupełnij pola” / „… jednej rzeczy, uzupełnij pole”. */
+export const summaryHeading = (n: number): string =>
+  n === 1 ? 'Brakuje jeszcze jednej rzeczy, uzupełnij pole' : `Brakuje jeszcze ${n} rzeczy, uzupełnij pola`;
 
 /** 9.1: the success text of 7E, from the form („Umówione! Sobota, 18:00. Listę zakupów wyślę na …”). */
 export const successText = (slot: string, email: string): string => `Umówione! ${slot}. Listę zakupów wyślę na ${email}`;

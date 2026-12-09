@@ -9,7 +9,9 @@ const TEST = '/demo/07/7d';
 const FIXED = '/demo/07/7d-fixed';
 const TITLE = 'Test 7D: Umówmy się';
 const SITE = 'Randka w ciemno z formularzem';
-const ERRORS = ['Twoje imię: jak się do Ciebie zwracać?', 'Kiedy?: wybierz termin', 'Twój e-mail: gdzie wysłać listę zakupów?'];
+const LINKS = ['Twoje imię: jak się do Ciebie zwracać?', 'Kiedy?: wybierz termin', 'Twój e-mail: gdzie wysłać listę zakupów?'];
+/** Errors under the fields, without the label again (PO, 2026-12-09). */
+const ERRORS = ['Podaj imię, jak się do Ciebie zwracać?', 'Wybierz termin', 'Podaj adres e-mail, na który wyślę listę zakupów.'];
 
 const name = (page: Page) => page.getByRole('textbox', { name: 'Twoje imię' });
 const email = (page: Page) => page.getByRole('textbox', { name: 'Twój e-mail' });
@@ -48,8 +50,8 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     await page.goto(path);
     await button(page).click();
     await expect(summary(page)).toBeVisible();
-    await expect(summary(page).getByRole('heading', { level: 2 })).toHaveText('Brakuje jeszcze 3 rzeczy');
-    await expect(summary(page).getByRole('link')).toHaveText(ERRORS);
+    await expect(summary(page).getByRole('heading', { level: 2 })).toHaveText('Brakuje jeszcze 3 rzeczy, uzupełnij pola');
+    await expect(summary(page).getByRole('link')).toHaveText(LINKS);
     await expect(summary(page)).not.toHaveAttribute('role');
     await expect(summary(page)).not.toHaveAttribute('aria-live');
     await expect(summary(page)).toHaveAttribute('tabindex', '-1');
@@ -63,11 +65,11 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     }
     // Field errors are not live regions (D-085).
     await expect(page.locator('[data-field-error][role], [data-field-error][aria-live]')).toHaveCount(0);
-    await summary(page).getByRole('link', { name: ERRORS[0] }).click();
+    await summary(page).getByRole('link', { name: LINKS[0] }).click();
     await expect(name(page)).toBeFocused();
-    await summary(page).getByRole('link', { name: ERRORS[1] }).click();
+    await summary(page).getByRole('link', { name: LINKS[1] }).click();
     await expect(page.getByRole('radio', { name: 'Piątek, 19:00' })).toBeFocused();
-    await summary(page).getByRole('link', { name: ERRORS[2] }).press('Enter');
+    await summary(page).getByRole('link', { name: LINKS[2] }).press('Enter');
     await expect(email(page)).toBeFocused();
     // A filled field loses its error at once; the summary changes only after the next „Umówmy się”.
     await name(page).fill('Ola');
@@ -77,8 +79,8 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     await page.getByRole('radio', { name: 'Sobota, 18:00' }).check();
     await expect(radios(page).first()).not.toHaveAttribute('aria-invalid');
     await button(page).click();
-    await expect(summary(page).getByRole('heading', { level: 2 })).toHaveText('Brakuje jeszcze jednej rzeczy');
-    await expect(summary(page).getByRole('link')).toHaveText([ERRORS[2]]);
+    await expect(summary(page).getByRole('heading', { level: 2 })).toHaveText('Brakuje jeszcze jednej rzeczy, uzupełnij pole');
+    await expect(summary(page).getByRole('link')).toHaveText([LINKS[2]]);
     await email(page).fill('ola.test@example.com');
     await button(page).click();
     await expect(summary(page)).toBeHidden();
@@ -90,7 +92,7 @@ for (const [path, version] of [[TEST, 'Wersja do testu'], [FIXED, 'Wersja popraw
     await page.goto(path);
     await name(page).fill('Ola');
     await button(page).click();
-    await expect(summary(page).getByRole('heading', { level: 2 })).toHaveText('Brakuje jeszcze 2 rzeczy');
+    await expect(summary(page).getByRole('heading', { level: 2 })).toHaveText('Brakuje jeszcze 2 rzeczy, uzupełnij pola');
   });
 }
 
@@ -128,16 +130,16 @@ test('links: back, rating, the other version (D-040, D-042, D-060)', async ({ pa
 
 test('readings (D-068)', async ({ page }) => {
   const readers = [
-    ['NVDA', '„Twoje imię, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Twoje imię: jak się do Ciebie zwracać?”'],
-    ['VoiceOver', '„Twoje imię. Błąd, Twoje imię: jak się do Ciebie zwracać?, wymagane, nieprawidłowe dane, edycja tekstu”'],
-    ['TalkBack', '„Błąd, nieprawidłowy wpis. Wymagany. Twoje imię, pole edycji. Błąd: Twoje imię: jak się do Ciebie zwracać?”'],
+    ['NVDA', '„Twoje imię, pole edycji, wymagane, nieprawidłowy wpis. Błąd: Podaj imię, jak się do Ciebie zwracać?”'],
+    ['VoiceOver', '„Twoje imię. Błąd, Podaj imię, jak się do Ciebie zwracać?, wymagane, nieprawidłowe dane, edycja tekstu”'],
+    ['TalkBack', '„Błąd, nieprawidłowy wpis. Wymagany. Twoje imię, pole edycji. Błąd: Podaj imię, jak się do Ciebie zwracać?”'],
   ];
   expect(await readingBoxes(page, TEST)).toEqual([
-    { situation: 'Po »Umówmy się« z pustym formularzem', text: 'Nic nie jest ogłaszane. Fokus zostaje na „Umówmy się, przycisk”. Nie wiadomo, że formularz nie został wysłany.' },
+    { situation: 'Po „Umówmy się” z pustym formularzem', text: 'Nic nie jest ogłaszane. Fokus zostaje na „Umówmy się, przycisk”. Nie wiadomo, że formularz nie został wysłany.' },
     { situation: 'Po pierwszym linku w podsumowaniu', readers },
   ]);
   expect(await readingBoxes(page, FIXED)).toEqual([
-    { situation: 'Po »Umówmy się« z pustym formularzem', text: '„Brakuje jeszcze 3 rzeczy, nagłówek poziom 2. Lista, 3 elementy. Twoje imię: jak się do Ciebie zwracać?, link…”' },
+    { situation: 'Po „Umówmy się” z pustym formularzem', text: '„Brakuje jeszcze 3 rzeczy, uzupełnij pola, nagłówek poziom 2. Lista, 3 elementy. Twoje imię: jak się do Ciebie zwracać?, link…”' },
     { situation: 'Po pierwszym linku w podsumowaniu', readers },
   ]);
 });
