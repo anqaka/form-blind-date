@@ -2,76 +2,83 @@
 
 /*
  * Design tokens.
+ * Each colour has both values in one place: light-dark(light, dark) (D-106). Which one applies
+ * follows color-scheme on <html>: „light dark” without a choice (the system's prefers-color-scheme),
+ * „light” or „dark” after the „Tryb ciemny” button (data-theme on <html>, set before the first paint
+ * by the inline script in BaseLayout). Native form controls in the demos follow the same scheme.
+ * Components need no dark: classes; the dark: variant (below) follows the same rule.
  * Only these colours exist as Tailwind utilities (bg-bg, text-text, border-border…),
  * so every colour on the site has a checked contrast ratio.
  * Contrast (light / dark), checked on both bg and surface:
  *   text, muted, link, link-hover, link-fixed, link-fixed-hover >= 4.5:1; border, focus >= 3:1.
  *   link-fixed (light / dark): 5.38 and 4.86 / 11.07 and 9.84.
  */
+/*
+ * dark: variant (used only as an exception, CLAUDE.md „Style”): the chosen dark mode, or the system's
+ * dark mode when „light” is not chosen. Same rule as the tokens, so the two never drift apart.
+ */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --color-*: initial;
-  --color-bg: #ffffff;
-  --color-surface: #f7f2f4;
-  --color-text: #1f1a24;
-  --color-muted: #4f4657;
-  --color-link: #8f1d4f;
-  --color-link-hover: #5e0f32;
+  --color-bg: light-dark(#ffffff, #16121a);
+  --color-surface: light-dark(#f7f2f4, #231d28);
+  --color-text: light-dark(#1f1a24, #f2edf4);
+  --color-muted: light-dark(#4f4657, #c8bece);
+  --color-link: light-dark(#8f1d4f, #ff9cc6);
+  --color-link-hover: light-dark(#5e0f32, #ffc7de);
   /* „Wersja poprawiona” demo links. */
-  --color-link-fixed: #1e7a3c;
-  --color-link-fixed-hover: #0f5226;
-  --color-border: #766c7e;
-  --color-focus: #0a58b8;
+  --color-link-fixed: light-dark(#1e7a3c, #7ddc99);
+  --color-link-fixed-hover: light-dark(#0f5226, #b5f0c6);
+  --color-border: light-dark(#766c7e, #9a8fa2);
+  --color-focus: light-dark(#0a58b8, #ffd166);
 
   /* Filled button (ButtonLink variant "filled", D-105): the main action, one per page.
      Text on fill (light / dark): 8.55 / 9.53; text on hover fill: 13.20 / 12.75.
      Fill on bg and surface: 8.55 and 7.72 / 9.53 and 8.47. The focus outline is 3px away from the
      button, so it touches only the page background (6.77 / 12.83 on bg). */
-  --color-button-filled: #8f1d4f;
-  --color-button-filled-text: #ffffff;
-  --color-button-filled-hover: #5e0f32;
+  --color-button-filled: light-dark(#8f1d4f, #ff9cc6);
+  --color-button-filled-text: light-dark(#ffffff, #16121a);
+  --color-button-filled-hover: light-dark(#5e0f32, #ffc7de);
 
   /* Flag accents (verdict edges). Decorative only: meaning is always in the text. >= 3:1 on bg and surface. */
-  --color-flag-red: #b3261e;
-  --color-flag-yellow: #9a6700;
-  --color-flag-talk: #5b4fa8;
-  --color-flag-green: #1e7a3c;
+  --color-flag-red: light-dark(#b3261e, #ff8a80);
+  --color-flag-yellow: light-dark(#9a6700, #ffd166);
+  --color-flag-talk: light-dark(#5b4fa8, #b8a9ff);
+  --color-flag-green: light-dark(#1e7a3c, #7ddc99);
 
   /* Error text and the red field border in demo forms (date 8, D-065). Same values as flag-red,
      own meaning. Text >= 4.5:1 and border >= 3:1 on bg and surface:
      light 6.53 / 5.86, dark 8.10 / 7.13. */
-  --color-error: #b3261e;
+  --color-error: light-dark(#b3261e, #ff8a80);
 
   --font-sans:
     system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* Dark mode: same tokens, dark values. Components need no dark: classes. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #16121a;
-    --color-surface: #231d28;
-    --color-text: #f2edf4;
-    --color-muted: #c8bece;
-    --color-link: #ff9cc6;
-    --color-link-hover: #ffc7de;
-    --color-link-fixed: #7ddc99;
-    --color-link-fixed-hover: #b5f0c6;
-    --color-border: #9a8fa2;
-    --color-focus: #ffd166;
-    --color-button-filled: #ff9cc6;
-    --color-button-filled-text: #16121a;
-    --color-button-filled-hover: #ffc7de;
-    --color-flag-red: #ff8a80;
-    --color-flag-yellow: #ffd166;
-    --color-flag-talk: #b8a9ff;
-    --color-flag-green: #7ddc99;
-    --color-error: #ff8a80;
-  }
-}
-
 @layer base {
   html {
     color-scheme: light dark;
+  }
+
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  html {
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
@@ -140,6 +147,38 @@
     flex-shrink: 0;
     width: 1.25em;
     height: 1.25em;
+  }
+
+  /* „Tryb ciemny” (D-106): the switch drawing follows aria-pressed, so the state is visible, not only announced. */
+  .switch-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .switch-icon svg {
+    width: 2.5em;
+    height: 1.375em;
+  }
+
+  /* The knob of the „on” switch: the button's background colour (also on hover), Canvas in forced colours. */
+  .switch-knob-on {
+    fill: var(--color-bg);
+  }
+
+  [data-theme-toggle]:hover .switch-knob-on {
+    fill: var(--color-surface);
+  }
+
+  @media (forced-colors: active) {
+    .switch-knob-on,
+    [data-theme-toggle]:hover .switch-knob-on {
+      fill: Canvas;
+    }
+  }
+
+  [data-theme-toggle][aria-pressed='true'] [data-toggle-off],
+  [data-theme-toggle]:not([aria-pressed='true']) [data-toggle-on] {
+    display: none;
   }
 
   .icon-link-text {
@@ -352,6 +391,12 @@
 
 /* Print: black on white, link addresses written out. Navigation is hidden with print:hidden. */
 @media print {
+  /* Also native form controls, whatever mode is chosen (D-106 (4)). */
+  html,
+  html[data-theme] {
+    color-scheme: light;
+  }
+
   :root {
     --color-bg: #ffffff;
     --color-surface: #ffffff;

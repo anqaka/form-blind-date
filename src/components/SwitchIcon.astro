@@ -1,0 +1,24 @@
+---
+/**
+ * The visible state of a toggle button with aria-pressed (D-106, PO): a switch drawing after the text,
+ * own drawing (larger than a 24 px icon, about 2.5 × 1.4 of the text height, grows with the text).
+ * - off: outline, knob on the left, empty,
+ * - on: the whole switch filled with the text colour, a large knob in the background colour on the right.
+ * Two cues besides colour: the knob's position and filled vs empty (KS 1.4.1). Both drawings are in
+ * the button; CSS in global.css shows one of them from aria-pressed. Hidden from screen readers:
+ * aria-pressed says the state.
+ */
+---
+
+<span class="switch-icon" data-toggle-off>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 22" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="38" height="20" rx="10" fill="none" stroke="currentColor" stroke-width="2" />
+    <circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="2" />
+  </svg>
+</span>
+<span class="switch-icon" data-toggle-on>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 22" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="38" height="20" rx="10" fill="currentColor" stroke="currentColor" stroke-width="2" />
+    <circle class="switch-knob-on" cx="29" cy="11" r="7" />
+  </svg>
+</span>
