@@ -37,6 +37,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.',
       '**{en:VoiceOver}:** przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.',

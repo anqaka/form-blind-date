@@ -23,6 +23,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** czytaj stronę od początku formularza strzałką w dół. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak czytnik odczytuje „*”.',
       '**{en:VoiceOver}:** czytaj od początku formularza (VO + strzałka w prawo). Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak {en:VoiceOver} odczytuje „*”.',

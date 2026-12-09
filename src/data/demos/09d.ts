@@ -20,6 +20,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** wpisz „600 100” i wyślij. Zanotuj, co słychać po wysłaniu. Potem wróć do pola (Shift + Tab) i zanotuj, co słychać.',
       '**{en:VoiceOver}:** to samo. Zanotuj, co słychać.',

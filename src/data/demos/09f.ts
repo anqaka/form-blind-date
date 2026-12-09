@@ -19,6 +19,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** zaloguj się z błędnym hasłem i posłuchaj, co słychać na polu „E-mail” i „Hasło”.',
       '**{en:VoiceOver}:** to samo.',

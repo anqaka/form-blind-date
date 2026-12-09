@@ -55,6 +55,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** przejdź Tabem do „Dzień”, posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”, i wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.',
       '**{en:VoiceOver}:** przejdź do „Dzień”, posłuchaj podpowiedzi i wpisz „13”. Zanotuj, w którym polu jest kursor {en:VoiceOver}.',

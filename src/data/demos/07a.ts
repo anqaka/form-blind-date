@@ -45,6 +45,7 @@ export const steps: TestStep[] = [
   },
   {
     text: '**Czytnik ekranu:**',
+    group: 'screen-reader',
     substeps: [
       '**NVDA:** przejdź Tabem do pola i wpisz powoli „pomidor”. Zanotuj, co słychać i kiedy. Wymaż i wpisz „xyz”.',
       '**{en:VoiceOver}:** przejdź Tabem do pola i wpisz powoli „pomidor”. Zanotuj, co słychać i kiedy. Wymaż i wpisz „xyz”.',
