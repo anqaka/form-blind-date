@@ -31,12 +31,20 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem przez pola wyboru. Zanotuj, czy widać, który termin zaznaczasz.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem przez pola wyboru i zanotuj, co słychać. Potem wejdź w tabelę i poruszaj się Ctrl + Alt + strzałki. Zanotuj, czy czytnik ogłasza nagłówki wierszy i kolumn.',
-      '**{en:VoiceOver}:** przejdź Tabem przez pola wyboru i zanotuj, co słychać. Potem poruszaj się po tabeli VO + strzałki i zanotuj, czy słychać nagłówki.',
-      '**{en:TalkBack}:** przesuwaj palcem przez tabelę. Zanotuj, co {en:TalkBack} ogłasza przy każdym polu.',
+      'Przejdź Tabem przez pola wyboru. Zanotuj, co ogłasza czytnik.',
+      'Poruszaj się po tabeli komórka po komórce. Zanotuj, czy czytnik ogłasza nagłówki wierszy i kolumn.',
+      'Aktywuj pole wyboru „Piątek, Wieczorem”. Zanotuj, co ogłasza czytnik.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź kolejno przez tabelę. Zanotuj, co ogłasza czytnik przy każdym polu.',
+      'Aktywuj pole wyboru „Piątek, Wieczorem”. Zanotuj, co ogłasza czytnik.',
     ],
   },
 ];

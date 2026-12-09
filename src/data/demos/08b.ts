@@ -22,12 +22,19 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
-      '**{en:VoiceOver}:** wyślij pusty formularz i wróć do pola „Twoje imię”. Naciśnij Tab, a potem Shift+Tab. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
-      '**{en:TalkBack}:** wyślij pusty formularz i wróć do pola „Twoje imię”. Przesuń palcem w prawo, a potem w lewo. Zanotuj, czy przy „Twoje imię” nadal słychać błąd.',
+      'Zostaw wszystkie pola puste i aktywuj „Zapisz nas”. Wróć do pola „Twoje imię”.',
+      'Przejdź Tabem do następnego pola, nic nie wpisując, a potem wróć. Zanotuj, czy przy „Twoje imię” czytnik nadal ogłasza błąd.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Zostaw wszystkie pola puste i aktywuj „Zapisz nas”. Wróć do pola „Twoje imię”.',
+      'Przejdź do następnego pola, nic nie wpisując, a potem wróć. Zanotuj, czy przy „Twoje imię” czytnik nadal ogłasza błąd.',
     ],
   },
 ];

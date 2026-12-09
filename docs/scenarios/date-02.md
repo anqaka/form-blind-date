@@ -151,10 +151,12 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola „Data rezerwacji”, wpisz „27 listopada”, przejdź do „Zarezerwuj” i naciśnij Enter.
    2. Zanotuj, czy przed wpisaniem było widać, jakiego formatu oczekuje pole.
-3. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola i zanotuj, czy czytnik odczytuje informację o formacie razem z etykietą.
-   2. **VoiceOver:** przejdź Tabem do pola i zanotuj, czy słychać informację o formacie razem z etykietą.
-   3. **TalkBack:** przesuń palcem do pola i zanotuj, czy TalkBack odczytuje informację o formacie razem z etykietą.
+3. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „Data rezerwacji”. Zanotuj, czy czytnik odczytuje informację o formacie razem z etykietą.
+   2. Wpisz „27 listopada” i aktywuj „Zarezerwuj”. Zanotuj, co ogłasza czytnik i kiedy dowiadujesz się o formacie.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „Data rezerwacji”. Zanotuj, czy czytnik odczytuje informację o formacie razem z etykietą.
+   2. Wpisz „27 listopada” i aktywuj „Zarezerwuj”. Zanotuj, co ogłasza czytnik i kiedy dowiadujesz się o formacie.
 
 ### 4.4 Oczekiwany wynik
 
@@ -211,10 +213,12 @@ Ta sama lista na obu stronach.
    1. Kliknij pole i zacznij wpisywać numer ze spacjami („600 100 200”). Czy po pierwszej cyfrze nadal widzisz wymagania?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola i wpisz pierwszą cyfrę. Zanotuj, czy wymagania są nadal widoczne.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.
-   2. **VoiceOver:** przejdź Tabem do pustego pola, posłuchaj, wpisz cyfrę, wyjdź z pola i wróć. Zanotuj, czy wymagania słychać w obu przypadkach.
-   3. **TalkBack:** przesuń palcem do pustego pola i posłuchaj. Stuknij dwukrotnie, wpisz cyfrę na klawiaturze ekranowej, zamknij ją i wróć do pola. Zanotuj, czy wymagania słychać w obu przypadkach.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pustego pola. Zanotuj, co ogłasza czytnik.
+   2. Wpisz pierwszą cyfrę numeru „600 100 200”, wyjdź z pola i wróć do niego. Zanotuj, czy czytnik ogłasza wymagania w obu przypadkach.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pustego pola. Zanotuj, co ogłasza czytnik.
+   2. Wpisz pierwszą cyfrę numeru „600 100 200”, przejdź do innego elementu i wróć do pola. Zanotuj, czy czytnik ogłasza wymagania w obu przypadkach.
 
 ### 5.4 Oczekiwany wynik
 
@@ -275,10 +279,12 @@ Ta sama lista na obu stronach.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pola, wpisz „8” i naciśnij Enter na „Zarezerwuj”.
    2. Zanotuj, czy zasadę było widać przy polu, przed wpisaniem liczby.
-3. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
-   2. **VoiceOver:** przejdź Tabem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
-   3. **TalkBack:** przesuń palcem do pola i zanotuj, czy zasada jest odczytywana razem z nim.
+3. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „Liczba osób”. Zanotuj, czy zasada jest odczytywana razem z nim.
+   2. Wpisz „8” i aktywuj „Zarezerwuj”. Zanotuj, co ogłasza czytnik.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „Liczba osób”. Zanotuj, czy zasada jest odczytywana razem z nim.
+   2. Wpisz „8” i aktywuj „Zarezerwuj”. Zanotuj, co ogłasza czytnik.
 
 ### 6.4 Oczekiwany wynik
 

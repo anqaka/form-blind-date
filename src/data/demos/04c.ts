@@ -31,12 +31,17 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem do pola. Zanotuj, czy instrukcja jest widoczna obok.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem do pola „O mnie”. Zanotuj, czy instrukcja jest odczytywana razem z polem.',
-      '**{en:VoiceOver}:** przejdź do pola i zanotuj, czy instrukcja jest odczytywana (może pojawić się po krótkiej pauzie).',
-      '**{en:TalkBack}:** przesuń palcem do pola. Zanotuj, czy instrukcja jest odczytywana razem z polem.',
+      'Przejdź Tabem do pola „O mnie”. Zanotuj, czy instrukcja jest odczytywana razem z polem (może pojawić się po krótkiej pauzie).',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do pola „O mnie”. Zanotuj, czy instrukcja jest odczytywana razem z polem.',
     ],
   },
 ];

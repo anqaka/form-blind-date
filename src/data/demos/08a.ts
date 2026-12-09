@@ -58,12 +58,21 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest fokus. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.',
-      '**{en:VoiceOver}:** wyślij formularz jak wyżej. Zanotuj, co słychać po wysłaniu i gdzie jest kursor {en:VoiceOver}. Potem przejdź do pola „Twoje imię” i zanotuj, czy wiesz, co poprawić.',
-      '**{en:TalkBack}:** wyślij formularz jak wyżej i przesuwaj palcem przez pola. Zanotuj, co słychać po wysłaniu i czy {en:TalkBack} informuje o błędzie przy polu.',
+      'Zostaw imię puste, wpisz e-mail bez „@” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.',
+      'Przejdź do pola „Twoje imię”. Zanotuj, czy wiesz, co poprawić.',
+      'Wpisz imię, wyczyść e-mail, wpisz telefon „600 100” i aktywuj „Zapisz nas” jeszcze raz. Zanotuj, czy wiesz, które pole jest złe i dlaczego.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Zostaw imię puste, wpisz e-mail bez „@” i aktywuj „Zapisz nas”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.',
+      'Przejdź kolejno przez pola. Zanotuj, czy czytnik informuje o błędzie przy polu.',
+      'Wpisz imię, wyczyść e-mail, wpisz telefon „600 100” i aktywuj „Zapisz nas” jeszcze raz. Zanotuj, czy wiesz, które pole jest złe i dlaczego.',
     ],
   },
 ];

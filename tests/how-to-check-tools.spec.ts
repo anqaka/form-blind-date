@@ -71,6 +71,22 @@ test('demo pages: the readers line at the top of „Co sprawdzić”, no test se
   }
 });
 
+/** Words that name a reader, its keys or gestures: none of them in the device groups (D-100 (2)). */
+const READER_SPECIFIC = /słychać|posłuchaj|spójrz na ekran|co czytnik ogłasza|zamknij klawiaturę|NVDA|VoiceOver|TalkBack|JAWS|Narrator|VO \+|Insert|CapsLock|stuknij|stuknięci|przesuń palcem|przesuwaj palcem|palcem w|pokrętł|kursor|F7|VO\+U/;
+
+test('step data: the device groups are general, without reader names, keys or gestures (D-100)', () => {
+  let groups = 0;
+  for (const f of readdirSync('src/data/demos').filter((n) => n.endsWith('.ts'))) {
+    const lines = readFileSync(`src/data/demos/${f}`, 'utf8').split('\n');
+    lines.forEach((line, i) => {
+      if (!/group: 'screen-reader-(desktop|phone)'/.test(line)) return;
+      groups++;
+      for (let j = i + 2; !/^\s*\],/.test(lines[j]); j++) expect(lines[j], `${f}:${j + 1}`).not.toMatch(READER_SPECIFIC);
+    });
+  }
+  expect(groups).toBeGreaterThan(0);
+});
+
 test('step data: every „Czytnik ekranu” group has its `group` field (D-100)', () => {
   const files = readdirSync('src/data/demos').filter((f) => f.endsWith('.ts'));
   let groups = 0;
@@ -79,7 +95,7 @@ test('step data: every „Czytnik ekranu” group has its `group` field (D-100)'
     lines.forEach((line, i) => {
       if (/text: '\*\*Czytnik ekranu/.test(line)) {
         groups++;
-        expect(lines[i + 1], `${f}:${i + 1}`).toMatch(/group: 'screen-reader(-desktop|-phone)?'/);
+        expect(lines[i + 1], `${f}:${i + 1}`).toMatch(/group: 'screen-reader-(desktop|phone)'/);
       }
     });
   }

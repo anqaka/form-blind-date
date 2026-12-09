@@ -69,7 +69,7 @@ Na podstawie wytycznych, sekcja „Podczas wprowadzania danych”:
    4. W polach podzielonych na części (data, kod) wpisz wartość. Fokus nie przeskakuje sam do następnego pola.
 2. **Mysz:** kliknij w pole i pisz, zaznacz pole wyboru, zmień wartość listy. Nic poza samą kontrolką nie może się zmienić.
 3. **Dopuszczalne zmiany:** jeśli zmiana kontekstu jest konieczna, sprawdź, czy użytkownik jest o niej uprzedzony, zanim zmieni wartość (np. „Zmiana wyboru odświeży listę miejsc poniżej”).
-4. **Czytnik ekranu (NVDA, VoiceOver lub TalkBack):** zmieniaj wartości pól i sprawdź, czy fokus nie przeskakuje w nieoczekiwany sposób. Na telefonie z TalkBack przechodź między elementami przesunięciem palca w prawo i w lewo, a aktywuj dwukrotnym stuknięciem.
+4. **Czytnik ekranu (na komputerze i na telefonie):** zmieniaj wartości pól i sprawdź, czy fokus nie przeskakuje w nieoczekiwany sposób.
 
 Ramka „Z życia audytora” pod krokami (D-091):
 
@@ -181,11 +181,15 @@ Ta sama lista na obu stronach (wersja do testu i wersja poprawiona), więc nie n
    3. Zanotuj, co się stało i gdzie jest fokus.
    4. Powtórz, otwierając listę: **Alt + strzałka w dół** (Windows) albo **strzałka w dół** (macOS). Wybierz „Do Pragi” i zatwierdź Enterem.
    5. Jeśli formularz ma przycisk, przejdź do niego Tabem i naciśnij Enter. Zanotuj, gdzie jest fokus.
-3. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do listy, posłuchaj, co czytnik ogłasza, i naciśnij strzałkę w dół. Zanotuj, co słychać i gdzie jest fokus.
-   2. **VoiceOver:** przejdź do listy, otwórz ją **VO + spacja**, wybierz „Do Pragi” i zatwierdź. Zanotuj, co słychać i gdzie jest kursor VoiceOver.
-   3. **TalkBack:** przesuwaj palcem w prawo do listy „Dokąd jedziemy?”, stuknij dwukrotnie, w oknie wyboru przejdź do „Do Pragi” i stuknij dwukrotnie. Zanotuj, co się stało i gdzie jest fokus TalkBack.
-   4. Jeśli formularz ma przycisk, naciśnij go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
+3. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do listy „Dokąd jedziemy?”. Zanotuj, co ogłasza czytnik.
+   2. Przeglądaj opcje, nie zatwierdzając wyboru. Zanotuj, co ogłasza czytnik, czy coś się zmienia na stronie i gdzie jest fokus.
+   3. Otwórz listę, wybierz „Do Pragi” i zatwierdź.
+   4. Jeśli formularz ma przycisk, aktywuj go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź do listy „Dokąd jedziemy?” i otwórz ją.
+   2. Wybierz „Do Pragi” i zatwierdź. Zanotuj, co się stało i gdzie jest fokus.
+   3. Jeśli formularz ma przycisk, aktywuj go i zanotuj, co ogłasza czytnik.
 
 ### 4.5 Oczekiwany wynik
 
@@ -264,11 +268,15 @@ Ta sama lista na obu stronach. Przycisk „Zapisz wybory” mają obie wersje, w
    2. Zanotuj, co się stało i gdzie jest fokus.
    3. Spróbuj zaznaczyć jeszcze „Dobre jedzenie”.
    4. Przejdź Tabem do „Zapisz wybory” i naciśnij Enter. Zanotuj, gdzie jest fokus.
-3. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do „Sauna” i naciśnij spację. Zanotuj, co słychać i gdzie jest fokus.
-   2. **VoiceOver:** przejdź do „Sauna” i zaznacz pole **VO + spacja**. Zanotuj, co słychać i gdzie jest kursor VoiceOver.
-   3. **TalkBack:** przesuń palcem do „Sauna”, stuknij dwukrotnie, a potem spróbuj dojść przesunięciem w prawo do „Dobre jedzenie”.
-   4. Naciśnij „Zapisz wybory” i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
+3. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola wyboru „Sauna”. Zanotuj, co ogłasza czytnik.
+   2. Aktywuj „Sauna”. Zanotuj, co ogłasza czytnik, czy coś się zmienia na stronie i gdzie jest fokus.
+   3. Przejdź do „Dobre jedzenie” i spróbuj je aktywować.
+   4. Aktywuj „Zapisz wybory” i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź do „Sauna” i aktywuj je. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
+   2. Spróbuj przejść dalej do „Dobre jedzenie” i je aktywować.
+   3. Aktywuj „Zapisz wybory” i zanotuj, co ogłasza czytnik.
 
 ### 5.5 Oczekiwany wynik
 
@@ -332,11 +340,15 @@ Ta sama lista na obu stronach. Przycisk „Zapisz termin” mają obie wersje, w
    1. Przejdź Tabem do „Dzień” i wpisz „13”.
    2. Zorientuj się, że miało być „12”, i spróbuj to poprawić. Zanotuj, gdzie jest fokus.
    3. Wpisz cały termin, przejdź do „Zapisz termin” i naciśnij Enter. Zanotuj, gdzie jest fokus.
-3. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do „Dzień”, posłuchaj, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”, i wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.
-   2. **VoiceOver:** przejdź do „Dzień”, posłuchaj podpowiedzi i wpisz „13”. Zanotuj, w którym polu jest kursor VoiceOver.
-   3. **TalkBack:** stuknij dwukrotnie w pole „Dzień”, wpisz „13” na klawiaturze ekranowej i spróbuj poprawić. Zwróć uwagę, czy klawiatura ekranowa się nie zamyka i czy TalkBack informuje o zmianie pola.
-   4. Naciśnij „Zapisz termin” i sprawdź, czy czytnik ogłasza komunikat, a fokus zostaje na przycisku.
+3. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „Dzień”. Sprawdź, czy czytnik odczytuje podpowiedź „Na przykład 13 01 2027”.
+   2. Wpisz „13”. Zanotuj, w którym polu jesteś według czytnika.
+   3. Spróbuj poprawić dzień na „12”. Zanotuj, gdzie jest fokus.
+   4. Aktywuj „Zapisz termin” i sprawdź, czy czytnik ogłasza komunikat, a fokus zostaje na przycisku.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „Dzień”, sprawdź, czy czytnik odczytuje podpowiedź, i wpisz „13”.
+   2. Spróbuj poprawić dzień na „12”. Zanotuj, czy klawiatura ekranowa się nie zamyka i czy czytnik informuje o zmianie pola.
+   3. Aktywuj „Zapisz termin” i zanotuj, co ogłasza czytnik.
 
 ### 6.5 Oczekiwany wynik
 
@@ -388,10 +400,14 @@ Strona ma jedną wersję (wersja do testu) i nie ma przycisku.
    1. Przejdź Tabem do listy „Co zjemy po drodze?”.
    2. Zmień wybór strzałką (na macOS strzałka otwiera listę: wybierz „Pizza” i zatwierdź Enterem).
    3. Sprawdź, czy fokus został na liście.
-3. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem do listy i posłuchaj, czy uprzedzenie zostało odczytane. Zmień wybór strzałką i sprawdź, czy komunikat został odczytany, a fokus został na liście.
-   2. **VoiceOver:** przejdź do listy i posłuchaj uprzedzenia. Otwórz listę **VO + spacja**, wybierz „Pizza” i zatwierdź. Sprawdź, czy komunikat został odczytany i gdzie jest kursor VoiceOver.
-   3. **TalkBack:** przesuń palcem do listy i posłuchaj uprzedzenia. Stuknij dwukrotnie, wybierz „Pizza” i stuknij dwukrotnie. Sprawdź, czy komunikat został odczytany i gdzie jest fokus TalkBack.
+3. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do listy „Co zjemy po drodze?” i sprawdź, czy czytnik odczytuje uprzedzenie.
+   2. Otwórz listę, wybierz „Pizza” i zatwierdź.
+   3. Sprawdź, czy czytnik odczytał komunikat i czy fokus został na liście.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź do listy „Co zjemy po drodze?” i sprawdź, czy czytnik odczytuje uprzedzenie.
+   2. Otwórz listę, wybierz „Pizza” i zatwierdź.
+   3. Sprawdź, czy czytnik odczytał komunikat i gdzie jest fokus.
 
 ### 7.4 Oczekiwany wynik
 

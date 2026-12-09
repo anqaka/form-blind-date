@@ -34,12 +34,17 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem przez pola. Zanotuj, czy wizualnie widać różnicę.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem do pola „E-mail” i zanotuj, co słychać.',
-      '**{en:VoiceOver}:** przejdź do pola „E-mail” i zanotuj, co słychać.',
-      '**{en:TalkBack}:** przesuń palcem do pola „E-mail” i zanotuj, co {en:TalkBack} ogłasza.',
+      'Przejdź Tabem do pola „E-mail”. Zanotuj, co ogłasza czytnik.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do pola „E-mail”. Zanotuj, co ogłasza czytnik.',
     ],
   },
 ];

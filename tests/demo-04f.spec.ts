@@ -150,10 +150,11 @@ test('readings (PO tests, 2026-12-03, D-068): two boxes, one line per screen rea
 
 test('„Co sprawdzić”: tools first (DevTools, scanner), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:'].map((t) => steps.indexOf(t));
   expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
   expect(steps).toMatch(/Uruchom skaner dostępności\s*\?\s*i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet\./);
-  expect(steps).toContain('Ctrl + Alt + strzałki');
+  expect(steps).toContain('Poruszaj się po tabeli komórka po komórce. Zanotuj, czy czytnik ogłasza nagłówki wierszy i kolumn.');
+  expect(steps).not.toContain('Ctrl + Alt');
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 

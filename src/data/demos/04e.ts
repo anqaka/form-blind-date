@@ -25,12 +25,17 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem przez pola. Zanotuj, czy obie wersje wyglądają tak samo.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** przejdź Tabem do pola „E-mail” i zanotuj, czy słychać „wymagane”.',
-      '**{en:VoiceOver}:** przejdź do pola „E-mail” i zanotuj, czy słychać „wymagane”.',
-      '**{en:TalkBack}:** przesuń palcem do pola „E-mail” i zanotuj, czy {en:TalkBack} ogłasza, że pole jest wymagane.',
+      'Przejdź Tabem do pola „E-mail”. Zanotuj, czy czytnik ogłasza „wymagane”.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź do pola „E-mail”. Zanotuj, czy czytnik ogłasza, że pole jest wymagane.',
     ],
   },
 ];

@@ -41,12 +41,19 @@ export const steps: TestStep[] = [
     substeps: ['Przejdź Tabem do grupy i poruszaj się strzałkami między opcjami.', 'Zanotuj, czy przy każdej opcji widać, co się wybiera.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wejdź Tabem w grupę i poruszaj się strzałkami. Zanotuj, co czytnik ogłasza przy każdej opcji.',
-      '**{en:VoiceOver}:** wejdź Tabem w grupę i poruszaj się strzałkami. Zanotuj, co słychać przy każdej opcji.',
-      '**{en:TalkBack}:** przesuwaj palcem w prawo przez opcje. Zanotuj, co {en:TalkBack} ogłasza przy każdej z nich.',
+      'Przejdź Tabem do grupy opcji i przeglądaj opcje. Zanotuj, co ogłasza czytnik przy każdej opcji.',
+      'Wybierz jedną opcję i aktywuj „Zapisz”. Zanotuj, co ogłasza czytnik.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Przejdź kolejno przez opcje. Zanotuj, co ogłasza czytnik przy każdej z nich.',
+      'Wybierz jedną opcję i aktywuj „Zapisz”. Zanotuj, co ogłasza czytnik.',
     ],
   },
 ];

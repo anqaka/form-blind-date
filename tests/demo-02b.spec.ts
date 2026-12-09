@@ -131,9 +131,9 @@ test('readings (D-068): one box per situation, screen readers that differ as lin
 
 test('„Co sprawdzić”: tools first (D-055), then mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:'].map((t) => steps.indexOf(t));
   expect(order.every((i, n) => i >= 0 && (n === 0 || i > order[n - 1]))).toBe(true);
-  for (const text of ['NVDA:', 'VoiceOver:', 'TalkBack:', 'kontrast']) expect(steps).toContain(text);
+  for (const text of ['kontrast']) expect(steps).toContain(text);
   expect(await stepsText(page, FIXED)).toBe(steps);
 });
 

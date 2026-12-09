@@ -25,10 +25,17 @@ export const steps: TestStep[] = [
     ],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA, {en:VoiceOver}, {en:TalkBack}:** po autouzupełnieniu przejdź przez pola i zanotuj, które zostały puste.',
+      'Po autouzupełnieniu przejdź Tabem przez pola. Zanotuj, które zostały puste.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Po autouzupełnieniu przejdź kolejno przez pola. Zanotuj, które zostały puste.',
     ],
   },
 ];

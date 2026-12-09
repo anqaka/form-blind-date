@@ -151,7 +151,7 @@ test('„Co sprawdzić”: three groups, the new hint (D-064), the same on both 
     return details.innerText();
   };
   const testSteps = await steps(TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA:', 'VoiceOver:', 'TalkBack:', '„Na przykład 13 01 2027”', 'Zapisz termin']) {
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:', '„Na przykład 13 01 2027”', 'Zapisz termin']) {
     expect(testSteps).toContain(text);
   }
   expect(await steps(FIXED)).toBe(testSteps);

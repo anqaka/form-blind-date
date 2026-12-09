@@ -18,12 +18,19 @@ export const steps: TestStep[] = [
     substeps: ['Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus po błędzie.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** zaloguj się z błędnym hasłem i posłuchaj, co słychać na polu „E-mail” i „Hasło”.',
-      '**{en:VoiceOver}:** to samo.',
-      '**{en:TalkBack}:** to samo.',
+      'Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Aktywuj „Zaloguj się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.',
+      'Przejdź do pól „E-mail” i „Hasło”. Zanotuj, co ogłasza czytnik przy każdym z nich.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Aktywuj „Zaloguj się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.',
+      'Przejdź do pól „E-mail” i „Hasło”. Zanotuj, co ogłasza czytnik przy każdym z nich.',
     ],
   },
 ];

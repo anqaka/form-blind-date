@@ -15,12 +15,17 @@ export const steps: TestStep[] = [
     substeps: ['Zrób to samo klawiaturą.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wpisz „20”, wyślij i posłuchaj komunikatu. Zanotuj, jak czytnik odczytuje „[1;12]”.',
-      '**{en:VoiceOver}:** to samo. Zanotuj, jak {en:VoiceOver} odczytuje „[1;12]”.',
-      '**{en:TalkBack}:** to samo.',
+      'Wpisz „20” i aktywuj „Zarezerwuj salę”. Zanotuj, jak czytnik odczytuje „[1;12]” i czy od razu wiesz, co wpisać.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Wpisz „20” i aktywuj „Zarezerwuj salę”. Zanotuj, jak czytnik odczytuje „[1;12]” i czy od razu wiesz, co wpisać.',
     ],
   },
 ];

@@ -87,7 +87,7 @@ test('readings (D-068, D-079): one box per situation, NVDA, VoiceOver and TalkBa
 
 test('„Co sprawdzić”: „Narzędzia” first (D-055), the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:'].map((t) => steps.indexOf(t));
+  const order = ['Narzędzia:', 'Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:'].map((t) => steps.indexOf(t));
   expect(order.every((at) => at >= 0)).toBe(true);
   expect([...order].sort((a, b) => a - b)).toEqual(order);
   expect(steps).toContain('Wpisz „600 100” i kliknij „Zapisz numer”. W DevTools (panel Accessibility) sprawdź „Opis” pola z błędem.');

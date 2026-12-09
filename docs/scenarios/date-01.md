@@ -78,7 +78,7 @@ Przycisk „?” o nazwie „Co to jest skaner dostępności?” po słowach „
    2. nie znika po najechaniu kursorem ani podczas wpisywania.
 2. **Placeholder:** placeholder nie zastępuje etykiety. Znika po wpisaniu danych, często ma za słaby kontrast i nie wszystkie czytniki odczytują go niezawodnie.
 3. **Opcje do wyboru:** w przyciskach opcji, polach wyboru i listach każda opcja ma podpis, który mówi dokładnie, co się wybiera.
-4. **Czytnik ekranu:** przechodź Tabem przez formularz (na TalkBack przesuwaj palcem). Każde pole musi zostać odczytane razem z etykietą. Pole bez etykiety czytnik przedstawi tylko typem, np. „pole edycji”.
+4. **Czytnik ekranu:** przechodź przez formularz pole po polu (na komputerze Tabem). Każde pole musi zostać odczytane razem z etykietą. Pole bez etykiety czytnik przedstawi tylko typem, np. „pole edycji”.
 5. **Grupy:** każda grupa pól (np. przyciski opcji) ma widoczną nazwę grupy. Grupa w `fieldset` ma `legend` albo nazwę przez `aria-label` lub `aria-labelledby`.
 6. **Pola obowiązkowe:** jeśli są oznaczone gwiazdką, na początku formularza jest wyjaśnienie („* oznacza pole obowiązkowe”).
 
@@ -173,10 +173,10 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem przez wszystkie pola.
    2. Przy każdym polu zanotuj, czy widać, czego dotyczy.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem przez pola i zanotuj, co czytnik ogłasza przy każdym z nich.
-   2. **VoiceOver:** przejdź Tabem przez pola i zanotuj, co słychać przy każdym z nich.
-   3. **TalkBack:** przesuwaj palcem w prawo przez pola i zanotuj, co TalkBack ogłasza przy każdym z nich.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem przez pola. Zanotuj, co ogłasza czytnik przy każdym z nich.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź kolejno przez pola. Zanotuj, co ogłasza czytnik przy każdym z nich.
 
 ### 4.5 Oczekiwany wynik
 
@@ -239,11 +239,16 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pierwszego pola, wpisz coś i przejdź Tabem dalej.
    2. Wypełnij wszystkie pola i zanotuj, czy nadal widać, czego dotyczy każde z nich.
-4. **Czytnik ekranu:**
-   1. **NVDA:** przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.
-   2. **VoiceOver:** przejdź Tabem przez puste pola, a potem przez wypełnione. Zanotuj, co słychać w obu przypadkach.
-   3. **TalkBack:** przesuwaj palcem przez puste pola, wypełnij jedno na klawiaturze ekranowej i wróć do niego. Zanotuj, co słychać w obu przypadkach.
-   4. Niezależnie od tego, co słychać, spójrz na ekran: czy przy wypełnionym polu widać, czego dotyczy?
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do pola „Twoje imię”. Zanotuj, co ogłasza czytnik.
+   2. Wpisz coś, przejdź Tabem do następnego pola i wróć do „Twoje imię”. Zanotuj, co ogłasza czytnik.
+   3. Wypełnij wszystkie pola i przejdź przez nie jeszcze raz. Zanotuj, czy przy każdym czytnik ogłasza, czego dotyczy.
+   4. Niezależnie od tego, co ogłasza czytnik, zweryfikuj wizualnie: czy przy wypełnionym polu widać, czego dotyczy?
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pola „Twoje imię”. Zanotuj, co ogłasza czytnik.
+   2. Wpisz coś, przejdź do następnego pola i wróć do „Twoje imię”. Zanotuj, co ogłasza czytnik.
+   3. Wypełnij wszystkie pola i przejdź przez nie jeszcze raz. Zanotuj, czy przy każdym czytnik ogłasza, czego dotyczy.
+   4. Niezależnie od tego, co ogłasza czytnik, zweryfikuj wizualnie: czy przy wypełnionym polu widać, czego dotyczy?
 
 ### 5.5 Oczekiwany wynik
 
@@ -302,10 +307,12 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do grupy i poruszaj się strzałkami między opcjami.
    2. Zanotuj, czy przy każdej opcji widać, co się wybiera.
-4. **Czytnik ekranu:**
-   1. **NVDA:** wejdź Tabem w grupę i poruszaj się strzałkami. Zanotuj, co czytnik ogłasza przy każdej opcji.
-   2. **VoiceOver:** wejdź Tabem w grupę i poruszaj się strzałkami. Zanotuj, co słychać przy każdej opcji.
-   3. **TalkBack:** przesuwaj palcem w prawo przez opcje. Zanotuj, co TalkBack ogłasza przy każdej z nich.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do grupy opcji i przeglądaj opcje. Zanotuj, co ogłasza czytnik przy każdej opcji.
+   2. Wybierz jedną opcję i aktywuj „Zapisz”. Zanotuj, co ogłasza czytnik.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź kolejno przez opcje. Zanotuj, co ogłasza czytnik przy każdej z nich.
+   2. Wybierz jedną opcję i aktywuj „Zapisz”. Zanotuj, co ogłasza czytnik.
 
 ### 6.5 Oczekiwany wynik
 
@@ -357,10 +364,10 @@ Ta sama lista na obu stronach.
 3. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem do pierwszej opcji i poruszaj się strzałkami.
    2. Zanotuj, czy widać pytanie, na które odpowiadasz.
-4. **Czytnik ekranu:**
-   1. **NVDA:** wejdź Tabem w grupę. Zanotuj, czy czytnik ogłasza nazwę grupy przed pierwszą opcją.
-   2. **VoiceOver:** wejdź Tabem w grupę. Zanotuj, czy słychać nazwę grupy przed pierwszą opcją.
-   3. **TalkBack:** przesuń palcem do pierwszej opcji. Zanotuj, czy TalkBack ogłasza nazwę grupy.
+4. **Czytnik ekranu: komputer:**
+   1. Przejdź Tabem do grupy opcji. Zanotuj, czy czytnik ogłasza nazwę grupy przed pierwszą opcją.
+5. **Czytnik ekranu: telefon:**
+   1. Przejdź do pierwszej opcji. Zanotuj, czy czytnik ogłasza nazwę grupy.
 
 ### 7.5 Oczekiwany wynik
 
@@ -405,10 +412,10 @@ Ta sama lista na obu stronach.
    1. Spójrz na formularz. Czy wiesz, które pola musisz wypełnić i skąd to wiesz?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Przejdź Tabem od początku strony do pierwszego pola. Zanotuj, czy po drodze widać wyjaśnienie gwiazdki.
-3. **Czytnik ekranu:**
-   1. **NVDA:** czytaj stronę od początku formularza strzałką w dół. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak czytnik odczytuje „*”.
-   2. **VoiceOver:** czytaj od początku formularza (VO + strzałka w prawo). Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak VoiceOver odczytuje „*”.
-   3. **TalkBack:** przesuwaj palcem w prawo od początku formularza. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki.
+3. **Czytnik ekranu: komputer:**
+   1. Czytaj formularz po kolei od początku, element po elemencie, nie Tabem. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak czytnik odczytuje „*”.
+4. **Czytnik ekranu: telefon:**
+   1. Przejdź po kolei przez elementy od początku formularza. Zanotuj, czy przed pierwszym polem pada wyjaśnienie gwiazdki i jak czytnik odczytuje „*”.
 
 ### 8.5 Oczekiwany wynik
 

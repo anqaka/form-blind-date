@@ -69,7 +69,7 @@ test('readings from the PO tests (2026-12-03): one box, the same text for every 
 
 test('„Co sprawdzić”: mouse, keyboard, screen reader; the same on both pages', async ({ page }) => {
   const steps = await stepsText(page, TEST);
-  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu:', 'NVDA + F7, „Przyciski”', 'listę elementów (VO + U)', 'pokrętło i wybierz pozycję „Przyciski”']) {
+  for (const text of ['Mysz:', 'Klawiatura (bez czytnika ekranu):', 'Czytnik ekranu: komputer:', 'Czytnik ekranu: telefon:', 'Otwórz w czytniku listę przycisków.', 'Zanotuj, co ogłasza czytnik przy każdym przycisku.']) {
     expect(steps).toContain(text);
   }
   // D-071: on macOS VO + U is the list of elements, never „pokrętło”.

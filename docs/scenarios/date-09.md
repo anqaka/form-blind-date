@@ -177,10 +177,13 @@ Ta sama lista na obu stronach.
    2. Popraw hasło na podstawie komunikatu. Ile prób było potrzebnych?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz „rower1”, przejdź Tabem do „Załóż konto” i naciśnij Enter. Zanotuj, gdzie jest fokus i co mówi komunikat.
-3. **Czytnik ekranu:**
-   1. **NVDA:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać po wysłaniu. Potem wróć do pola (Shift + Tab) i zanotuj, co słychać.
-   2. **VoiceOver:** wpisz „rower1” i wyślij formularz. Zanotuj, co słychać.
-   3. **TalkBack:** wpisz „rower1” na klawiaturze ekranowej, stuknij dwukrotnie „Załóż konto” i zanotuj, co TalkBack ogłasza.
+3. **Czytnik ekranu: komputer:**
+   1. Wpisz „rower1” i aktywuj „Załóż konto”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
+   2. Wróć do pola. Zanotuj, co ogłasza czytnik.
+   3. Popraw hasło na podstawie komunikatu i spróbuj ponownie. Zanotuj, ile prób było potrzebnych.
+4. **Czytnik ekranu: telefon:**
+   1. Wpisz „rower1” i aktywuj „Załóż konto”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
+   2. Popraw hasło na podstawie komunikatu i spróbuj ponownie. Zanotuj, ile prób było potrzebnych.
 
 ### 4.5 Oczekiwany wynik
 
@@ -244,10 +247,12 @@ Ta sama lista na obu stronach.
    2. Popraw datę dokładnie według komunikatu i zapisz ponownie. Zanotuj, co się stało.
 2. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą. Zanotuj, czy komunikat zgadza się z instrukcją nad polem.
-3. **Czytnik ekranu:**
-   1. **NVDA:** wpisz „14 lutego”, wyślij i posłuchaj komunikatu. Zanotuj, czy instrukcja i komunikat mówią to samo.
-   2. **VoiceOver:** to samo. Zanotuj, czy instrukcja i komunikat mówią to samo.
-   3. **TalkBack:** to samo na klawiaturze ekranowej.
+3. **Czytnik ekranu: komputer:**
+   1. Wpisz „14 lutego” i aktywuj „Zapisz datę”. Zanotuj, co ogłasza czytnik i czy instrukcja i komunikat mówią to samo.
+   2. Popraw datę dokładnie według komunikatu i zapisz ponownie. Zanotuj, co się stało.
+4. **Czytnik ekranu: telefon:**
+   1. Wpisz „14 lutego” i aktywuj „Zapisz datę”. Zanotuj, co ogłasza czytnik i czy instrukcja i komunikat mówią to samo.
+   2. Popraw datę dokładnie według komunikatu i zapisz ponownie. Zanotuj, co się stało.
 
 ### 5.5 Oczekiwany wynik
 
@@ -323,10 +328,12 @@ Ta sama lista na obu stronach.
    2. Poszukaj wskazówki, jak poprawić kod. Gdzie jest?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Wpisz „123” i wyślij formularz. Spróbuj dotrzeć do wskazówki samą klawiaturą.
-3. **Czytnik ekranu:**
-   1. **NVDA:** wpisz „123”, wyślij i posłuchaj komunikatu. Zanotuj, czy słychać, jaki kod jest poprawny.
-   2. **VoiceOver:** to samo. Zanotuj, czy słychać, jaki kod jest poprawny.
-   3. **TalkBack:** to samo. Jeśli przy komunikacie jest coś jeszcze, spróbuj tego dotknąć i zanotuj, co się stało.
+3. **Czytnik ekranu: komputer:**
+   1. Wpisz „123” i aktywuj „Dołącz”. Zanotuj, co ogłasza czytnik i czy wiadomo, jaki kod jest poprawny.
+   2. Spróbuj dotrzeć do wskazówki, jak poprawić kod. Zanotuj, co ogłasza czytnik.
+4. **Czytnik ekranu: telefon:**
+   1. Wpisz „123” i aktywuj „Dołącz”. Zanotuj, co ogłasza czytnik i czy wiadomo, jaki kod jest poprawny.
+   2. Jeśli przy komunikacie jest coś jeszcze, spróbuj to aktywować i zanotuj, co się stało.
 
 🔧 Notatka dla zespołu: krok TalkBack nie nazywa ikony „i”, bo lista jest ta sama na obu wersjach, a wersja poprawiona nie ma ikony (D-044; brzmienie zatwierdzone przez PO, 2026-12-04).
 
@@ -391,10 +398,11 @@ Ta sama lista na obu stronach.
    1. Wpisz „600 100” i kliknij „Zapisz numer”. Czy wizualnie widać różnicę między wersjami?
 3. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus.
-4. **Czytnik ekranu:**
-   1. **NVDA:** wpisz „600 100” i wyślij. Zanotuj, co słychać po wysłaniu. Potem wróć do pola (Shift + Tab) i zanotuj, co słychać.
-   2. **VoiceOver:** to samo. Zanotuj, co słychać.
-   3. **TalkBack:** to samo. Zanotuj, co TalkBack ogłasza.
+4. **Czytnik ekranu: komputer:**
+   1. Wpisz „600 100” i aktywuj „Zapisz numer”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.
+   2. Wróć do pola. Zanotuj, co ogłasza czytnik.
+5. **Czytnik ekranu: telefon:**
+   1. Wpisz „600 100” i aktywuj „Zapisz numer”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
 
 🔧 Notatka dla zespołu: grupa „Narzędzia” na początku (D-055), krok z nazwą panelu jak w randce 1 (D-059).
 
@@ -454,10 +462,10 @@ Ta sama lista na obu stronach.
    1. Wpisz „20” i kliknij „Zarezerwuj salę”. Przeczytaj komunikat. Czy od razu wiesz, co wpisać?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą.
-3. **Czytnik ekranu:**
-   1. **NVDA:** wpisz „20”, wyślij i posłuchaj komunikatu. Zanotuj, jak czytnik odczytuje „[1;12]”.
-   2. **VoiceOver:** to samo. Zanotuj, jak VoiceOver odczytuje „[1;12]”.
-   3. **TalkBack:** to samo.
+3. **Czytnik ekranu: komputer:**
+   1. Wpisz „20” i aktywuj „Zarezerwuj salę”. Zanotuj, jak czytnik odczytuje „[1;12]” i czy od razu wiesz, co wpisać.
+4. **Czytnik ekranu: telefon:**
+   1. Wpisz „20” i aktywuj „Zarezerwuj salę”. Zanotuj, jak czytnik odczytuje „[1;12]” i czy od razu wiesz, co wpisać.
 
 ### 8.5 Oczekiwany wynik
 
@@ -512,10 +520,12 @@ Odczyty z testów PO (2026-12-06, D-081): 9A wersja do testu i 9C dosłownie, po
    2. Zastanów się: czy komunikat powinien podpowiedzieć, jak poprawić hasło?
 2. **Klawiatura (bez czytnika ekranu):**
    1. Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus po błędzie.
-3. **Czytnik ekranu:**
-   1. **NVDA:** zaloguj się z błędnym hasłem i posłuchaj, co słychać na polu „E-mail” i „Hasło”.
-   2. **VoiceOver:** to samo.
-   3. **TalkBack:** to samo.
+3. **Czytnik ekranu: komputer:**
+   1. Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Aktywuj „Zaloguj się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
+   2. Przejdź do pól „E-mail” i „Hasło”. Zanotuj, co ogłasza czytnik przy każdym z nich.
+4. **Czytnik ekranu: telefon:**
+   1. Wpisz e-mail z notatki i błędne hasło „Rower-Plaza-41” (inne niż w notatce). Aktywuj „Zaloguj się”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.
+   2. Przejdź do pól „E-mail” i „Hasło”. Zanotuj, co ogłasza czytnik przy każdym z nich.
 
 ### 9.3 Oczekiwany wynik
 

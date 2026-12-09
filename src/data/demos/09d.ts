@@ -19,12 +19,18 @@ export const steps: TestStep[] = [
     substeps: ['Zrób to samo klawiaturą. Zanotuj, gdzie jest fokus.'],
   },
   {
-    text: '**Czytnik ekranu:**',
-    group: 'screen-reader',
+    text: '**Czytnik ekranu: komputer:**',
+    group: 'screen-reader-desktop',
     substeps: [
-      '**NVDA:** wpisz „600 100” i wyślij. Zanotuj, co słychać po wysłaniu. Potem wróć do pola (Shift + Tab) i zanotuj, co słychać.',
-      '**{en:VoiceOver}:** to samo. Zanotuj, co słychać.',
-      '**{en:TalkBack}:** to samo. Zanotuj, co {en:TalkBack} ogłasza.',
+      'Wpisz „600 100” i aktywuj „Zapisz numer”. Zanotuj, co ogłasza czytnik po wysłaniu i gdzie jest fokus.',
+      'Wróć do pola. Zanotuj, co ogłasza czytnik.',
+    ],
+  },
+  {
+    text: '**Czytnik ekranu: telefon:**',
+    group: 'screen-reader-phone',
+    substeps: [
+      'Wpisz „600 100” i aktywuj „Zapisz numer”. Zanotuj, co ogłasza czytnik i gdzie jest fokus.',
     ],
   },
 ];
