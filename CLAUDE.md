@@ -28,7 +28,7 @@ Buduj tylko randki z bieżącego etapu i tylko tę, o którą prosi PO. **Randek
 - **Node 26** (wersja na komputerze Product Ownera). Wpisz `26` do `.nvmrc` i ustaw tę samą wersję dla Netlify w `netlify.toml` (`NODE_VERSION`), żeby lokalnie i na Netlify budowało się na tym samym Node. Wersję pnpm w polu `packageManager` ustaw na zainstalowaną lokalnie (`pnpm --version`).
 - **Skrypty i wyspy Vue (D-030):**
   - **Domyślnie TypeScript w `<script>` komponentów Astro.**
-  - **Vue (wyspy) z umiarem**, tylko dla interfejsu aplikacji ze stanem współdzielonym albo dynamicznie renderowanymi listami: werdykty testera z porównaniem, później bilans randek. Inne frameworki (React, Svelte…) nie.
+  - **Vue (wyspy) z umiarem**, tylko dla interfejsu aplikacji ze stanem współdzielonym albo dynamicznie renderowanymi listami: werdykty testera z porównaniem. Bilans randek jest bez Vue (D-108). Inne frameworki (React, Svelte…) nie.
   - **Dema formularzy zawsze bez frameworka**, w czystym DOM, bo muszą dokładnie odtwarzać zachowanie (fokus, regiony live, kolejność w DOM).
   - **Walidacja w demach: własny kod**, bez bibliotek.
   - **Zanim dodasz Vue**, wyjaśnij Product Ownerowi, dlaczego jest potrzebne i dlaczego zwykły `<script>` nie wystarczy.
