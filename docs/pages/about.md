@@ -29,13 +29,17 @@ Kod strony jest publiczny: [repozytorium na GitHubie](https://github.com/anqaka/
 - Strona może zawierać błędy, zarówno w treści, jak i w demach. Jeśli coś zauważysz, daj znać.
 - Krytyczność błędu (czerwona flaga, żółta flaga, do przegadania) to ocena, a nie wyrok. Zależy od kontekstu, użytkowników i platformy, więc nie wszyscy muszą się z nią zgadzać. Jeśli Twój werdykt różni się od werdyktu Ally, to nie znaczy, że jest zły. Ważne, żeby umieć go uzasadnić.
 - Odczyty czytników ekranu są przybliżone i ujednolicone dla osób, które nie korzystają z czytnika ekranu na co dzień. Czytniki zmieniają się zresztą z każdą aktualizacją.
-- Testuję na trzech zestawach, a nie na wszystkich możliwych. Dlaczego akurat na tych i jak dobrać zestawy do własnego projektu, opisuję na stronie [Na czym testować?](/test-setups).
+- Testuję na trzech zestawach, a nie na wszystkich możliwych: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS) i TalkBack + Chrome (Android). Z nich pochodzą odczyty czytników ekranu. Kroki w „Co sprawdzić” są ogólne i nadają się do każdego czytnika. Dlaczego akurat na tych i jak dobrać zestawy do własnego projektu, opisuję na stronie [Na czym testować?](/test-setups).
 - Wersje do testu celowo zawierają błędy. Nie kopiuj z nich kodu.
 - Strona nie zastępuje WCAG ani profesjonalnego audytu.
 
 ## Twoje dane
 
 Strona nie używa cookies ani analityki. Twoje werdykty zapisują się tylko w Twojej przeglądarce i nigdzie nie są wysyłane. Możesz je w każdej chwili wyczyścić.
+
+W przeglądarce zapisuje się też wybór trybu jasnego lub ciemnego. Jeśli wyczyścisz dane strony w przeglądarce, strona znów dopasuje tryb do ustawień systemu. Strona pamięta też, czy lista „Co sprawdzić” na stronie testu jest rozwinięta. Ta informacja znika po zamknięciu karty.
+
+🔧 Notatka dla zespołu: D-103. Tryb w `localStorage` (D-106), stan „Co sprawdzić” w `sessionStorage` (D-104). Zdanie o „Co sprawdzić” zaproponował Claude Code, do akceptacji PO.
 
 ## Kontakt {#kontakt}
 

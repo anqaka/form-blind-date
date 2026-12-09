@@ -4,7 +4,7 @@ Status: **do akceptacji PO** · Treść na stronę słowo w słowo.
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” nie trafiają na stronę.
 
-🔧 Notatka dla zespołu: adres URL `/test-setups`. Link w stopce: „Na czym testować?”. Na każdej stronie randki, przy linii „Narzędzia” w sekcji „Jak sprawdzić?”, link „Dlaczego te zestawy?” prowadzi tutaj. Dane z badań pochodzą z WebAIM Screen Reader User Survey #11 (lipiec–sierpień 2026). Przy kolejnej edycji ankiety zaktualizować liczby i datę.
+🔧 Notatka dla zespołu: adres URL `/test-setups`. Link w stopce: „Na czym testować?”. Na każdej stronie randki, w sekcji „Jak sprawdzić?”, w linii „Ally sprawdziła te testy na: …” link „Na czym testować?” prowadzi tutaj (D-102). Dane z badań pochodzą z WebAIM Screen Reader User Survey #11 (lipiec–sierpień 2026). Przy kolejnej edycji ankiety zaktualizować liczby i datę.
 
 ---
 
@@ -25,6 +25,10 @@ Wszystkie randki na tej stronie są sprawdzane na trzech zestawach:
 | TalkBack + Chrome | Android | telefon | gesty i czytnik ekranu |
 
 **Dlaczego te trzy?** Są dostępne dla mnie, obejmują trzy systemy, komputer i telefon oraz trzy różne czytniki ekranu. To wystarcza, żeby pokazać, że ten sam kod potrafi działać różnie.
+
+**Kroki i odczyty.** Kroki w „Co sprawdzić” są ogólne i nadają się do każdego czytnika ekranu, a odczyty i werdykty Ally pochodzą z tych trzech zestawów. Testujesz na iPhonie? [Napisz, co słychać](/about#kontakt).
+
+🔧 Notatka dla zespołu: D-103. Link wewnętrzny (zwykłe `<a>`, nie `ExternalLink`).
 
 **To zakres minimalny, a nie pełny.** Nie testujemy na nim:
 - JAWS-a, najpopularniejszego czytnika ekranu na komputerach,

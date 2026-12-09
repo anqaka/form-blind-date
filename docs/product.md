@@ -94,7 +94,9 @@ Od góry do dołu:
 3. **Kandydat / Kandydatka w skrócie:** karta wizualnie oddzielona od reszty (ramka): imię, kontekst, obszar wytycznych, KS. Na liście KS opcjonalnie dodatkowy punkt „Powiązane: …” z KS pomocniczymi, np. „Powiązane: 1.4.1 Użycie koloru (A)” w randce 8 (D-067)
 4. **Scena:** narracja (ok. 80–150 słów) i komentarz Ally
 5. **A w formularzu to znaczy…:** przełożenie na język techniczny (2–4 zdania)
-6. **Jak sprawdzić?:** numerowane kroki z wytycznych, z narzędziami
+6. **Jak sprawdzić?:** numerowane kroki z wytycznych. Przy krokach dwie linie (D-102):
+   - „Narzędzia: [narzędzia tej randki], czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden) · Jak obsługiwać czytnik ekranu” (link do `/tools#czytniki-ekranu`),
+   - „Ally sprawdziła te testy na: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android). Na innym zestawie wynik może być inny. · Na czym testować?” (link do `/test-setups`; zestawy z `src/data/platforms.ts`). Informacja o zestawach jest tylko na stronie randki, nie na stronach dem.
 7. **Jak ocenić?:** skala flag dla tego obszaru (dawny „werdykt ogólny”): co jest czerwoną flagą, żółtą flagą i co jest „do przegadania”
 8. **Twoja kolej:** nagłówek „Twoja kolej”, pod nim „Przetestuj kandydata samodzielnie” albo „Przetestuj kandydatkę samodzielnie” (z pola `candidateLabel`). Zawiera:
    - **karty mikro-scen** (patrz 5.1),
@@ -185,20 +187,37 @@ Każda wersja (do testu i poprawiona) to osobna, pełna strona. Adresy nie zdrad
 
 Tytuł strony (`<title>`) nigdy nie zdradza odpowiedzi: **„Test 6A: Dokąd jedziemy? · Wersja do testu · Randka w ciemno z formularzem”**, na wersji poprawionej **„… · Wersja poprawiona · …”**. Nagłówek `h1` jest taki jak w scenariuszu testu (np. „Dokąd jedziemy?”), bo należy do dema i jego odczytu. Na samej górze, nad `h1`, są okruszki **„Randka 6 › Test 6A”**: „Randka 6” to link do strony randki, „Test 6A” to bieżąca strona.
 
-Strona demo zawiera:
-1. link **„Wróć do randki 6”** ze strzałką w lewo (ikona, ukryta przed czytnikiem), przed formularzem, prowadzi do karty testu na stronie randki (D-039, D-042),
-2. baner:
+Strona demo zawiera, w tej kolejności (D-104):
+1. okruszki i nagłówek `h1` (jak wyżej),
+2. link **„Wróć do randki 6”** ze strzałką w lewo (ikona, ukryta przed czytnikiem), przed formularzem, prowadzi do karty testu na stronie randki (D-039, D-042),
+3. baner:
    - wersja do testu (także pojedyncza, np. 6D): **„Wersja do testu. Ta strona jest częścią ćwiczenia i może zawierać celowe błędy.”**,
    - wersja poprawiona: **„Wersja poprawiona. Tak powinno to działać.”**,
-3. informację „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
-4. krótki kontekst sceny (1–2 zdania),
-5. formularz demo. Komunikat, który wersja do testu pokazuje po własnym przeładowaniu (np. „Jedziemy: W góry!”), stoi tuż przed formularzem, po kontekście, i jest **zwykłą treścią strony, nie regionem na żywo** (bez `role="status"` i `aria-live`): po przeładowaniu nic nie jest ogłaszane, tak jak opisuje scenariusz (D-044),
-6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście. Kroki w trzech grupach: **Mysz**, **Klawiatura (bez czytnika ekranu)**, **Czytnik ekranu** (z podpunktami „NVDA:”, „VoiceOver:”, „TalkBack:”). W testach, które tego wymagają, dodatkowa grupa **Narzędzia** (DevTools, skaner, menedżer haseł, filtry kolorów) **na początku**, przed „Mysz” (D-050, D-055). Przy określeniu „skaner dostępności” przycisk „?” z podpowiedzią (D-055). Ta sama lista na obu wersjach, więc nie nazywa przycisku, który ma tylko wersja poprawiona (D-044),
-7. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Pod nagłówkiem sekcji jedna linia: „Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.” Odczyty bez znaku „≈” (D-061, D-063). Gdy wszystkie czytniki mówią to samo, sam tekst, bez nazw czytników. Jedno pole na sytuację: pogrubiona sytuacja, tekst wspólny dla wszystkich czytników, potem czytniki, które mówią co innego, w osobnych wierszach z samą nazwą czytnika („NVDA”, „VoiceOver”, „TalkBack”, razem np. „NVDA i TalkBack”), zawsze w kolejności NVDA, VoiceOver, TalkBack, a na końcu tego samego pola komentarz dla wszystkich czytników (D-068). Tylko to, co mówi czytnik; wyniki narzędzi (DevTools, skaner) nie trafiają do tej sekcji (D-055). Każda strona demo pokazuje tylko odczyt swojej wersji (kolumna „Zła wersja” albo „Dobra wersja” ze scenariusza), bez tych nazw. Wiersze z „nie dotyczy” pomijamy. Bez dopisku o platformie testera (D-058); system każdego czytnika opisuje strona „Na czym testować?”. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1),
-8. tylko na stronie wersji do testu (także pojedynczej, np. 6D), na dole jako pierwszy link (D-060): **„Wróć do randki i oceń kandydata”** albo **„Wróć do randki i oceń kandydatkę”** (z pola `candidateLabel`), bez ikony. Prowadzi do grupy „Twój werdykt” tego testu na stronie randki, a fokus trafia na tę grupę (D-042).
-9. pod nim link do drugiej wersji (D-040, D-060): na stronie wersji do testu **„Zobacz wersję poprawioną”** z ikoną zaznaczenia w kółku, na stronie wersji poprawionej **„Zobacz wersję do testu”** z ikoną lupy. Pojedynczy test bez wersji poprawionej (np. 6D) nie ma tego linku.
+4. na stronach etapów: neutralna linia etapu, np. „Etap 2 z 4: Megafon” (patrz niżej),
+5. informację „Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.”,
+6. sekcję „Co sprawdzić” z krokami testera, zwiniętą (`<details>`), żeby nie przeszkadzała w teście. Stan (zwinięte albo rozwinięte) zapamiętany w `sessionStorage` dla testu, nie dla adresu: wspólny dla wersji do testu, wersji poprawionej i etapów tego testu; domyślnie zwinięte (D-104). Kroki w grupach: **Mysz**, **Klawiatura (bez czytnika ekranu)**, **Czytnik ekranu: komputer**, **Czytnik ekranu: telefon** (D-100). W testach, które tego wymagają, dodatkowa grupa **Narzędzia** (DevTools, skaner, menedżer haseł, filtry kolorów) **na początku**, przed „Mysz” (D-050, D-055). Przy określeniu „skaner dostępności” przycisk „?” z podpowiedzią (D-055). Ta sama lista na obu wersjach, więc nie nazywa przycisku, który ma tylko wersja poprawiona (D-044).
+   - **Kroki czytnika ekranu są ogólne** (D-100): mówią, co zrobić i co sprawdzić, a nie którymi klawiszami albo gestami, bez skrótów konkretnych czytników. Stały zestaw czasowników: „przejdź do”, „przeglądaj opcje” (bez zatwierdzania), „otwórz listę”, „wybierz i zatwierdź”, „aktywuj” (przycisk, pole wyboru, link), „wpisz”. Gdy zachowanie systemu jest inne i nie da się go opisać ogólnie (np. propozycje autouzupełniania nad klawiaturą ekranową), krótki dopisek „(Android: …)” albo „(iPhone: …)”. W grupie Klawiatura klawisze zostają, bo to one są testowane.
+   - Gdy w krokach jest grupa czytnika ekranu, na górze rozwiniętej sekcji komponent `TestSteps` dodaje linię: „Kroki mówią, co sprawdzić, a nie którymi klawiszami. [Jak obsługiwać czytnik ekranu]” (link do `/tools#czytniki-ekranu`).
+   - **Wzór (test 6A):**
 
-**Strony etapów** (randki 7 i 8, D-050): zwykły baner wersji do testu albo wersji poprawionej, a pod nim neutralna linia „Etap 2 z 4: Megafon”. Tytuł strony: „Test 7A: Co ugotujemy? · Wersja do testu: Etap 2, Megafon · Randka w ciemno z formularzem”, okruszki „Randka 7 › Test 7A, Etap 2”. Na dole złego etapu (D-060): „Wróć do randki i oceń kandydatkę” do grupy werdyktu tego etapu, potem link do kolejnego etapu (np. „Poproś, żeby mówiła, co się dzieje”) i „Zobacz wersję poprawioną” (tylko gdy kolejny etap nie jest już końcowym). Etap końcowy ma „Zobacz wersję do testu” (do etapu 1). Gdy test ma kilka wersji poprawionych (7E), linki mają dopisek po dwukropku: „Zobacz wersję poprawioną: fokus”.
+     **Czytnik ekranu: komputer:**
+     1. Przejdź Tabem do listy „Dokąd jedziemy?” i posłuchaj, co czytnik ogłasza.
+     2. Przeglądaj opcje, nie zatwierdzając wyboru. Zanotuj, co słychać, czy coś się zmienia na stronie i gdzie jest fokus.
+     3. Otwórz listę, wybierz „Do Pragi” i zatwierdź.
+     4. Jeśli formularz ma przycisk, aktywuj go i sprawdź, czy czytnik ogłasza wynik, a fokus zostaje na przycisku.
+
+     **Czytnik ekranu: telefon:**
+     1. Przejdź do listy „Dokąd jedziemy?” i otwórz ją.
+     2. Wybierz „Do Pragi” i zatwierdź. Zanotuj, co się stało i gdzie jest fokus.
+     3. Jeśli formularz ma przycisk, aktywuj go i zanotuj, co słychać.
+7. krótki kontekst sceny (1–2 zdania),
+8. formularz demo. Komunikat, który wersja do testu pokazuje po własnym przeładowaniu (np. „Jedziemy: W góry!”), stoi tuż przed formularzem, po kontekście, i jest **zwykłą treścią strony, nie regionem na żywo** (bez `role="status"` i `aria-live`): po przeładowaniu nic nie jest ogłaszane, tak jak opisuje scenariusz (D-044),
+9. sekcję **„Co mówi czytnik ekranu”** z odczytem czytnika dla tej wersji, zwiniętą (`<details>`), żeby nie zdradzała odpowiedzi przed testem. Pod nagłówkiem sekcji jedna linia: „Przybliżony odczyt. Służy jako informacja dla osób, które nie korzystają z czytnika ekranu na co dzień, a nie jako dokumentacja poszczególnych czytników. Może się różnić w zależności od czytnika, przeglądarki i systemu.” Odczyty bez znaku „≈” (D-061, D-063). Gdy wszystkie czytniki mówią to samo, sam tekst, bez nazw czytników. Jedno pole na sytuację: pogrubiona sytuacja, tekst wspólny dla wszystkich czytników, potem czytniki, które mówią co innego, w osobnych wierszach z samą nazwą czytnika („NVDA”, „VoiceOver”, „TalkBack”, razem np. „NVDA i TalkBack”), zawsze w kolejności NVDA, VoiceOver, TalkBack, a na końcu tego samego pola komentarz dla wszystkich czytników (D-068). Tylko to, co mówi czytnik; wyniki narzędzi (DevTools, skaner) nie trafiają do tej sekcji (D-055). Każda strona demo pokazuje tylko odczyt swojej wersji (kolumna „Zła wersja” albo „Dobra wersja” ze scenariusza), bez tych nazw. Wiersze z „nie dotyczy” pomijamy. Bez dopisku o platformie testera (D-058); system każdego czytnika opisuje strona „Na czym testować?”. Odczyt wersji poprawionej jest na jej stronie, do której prowadzi link „Wersja poprawiona” pod „Werdykt swatki Ally” (5.1). Odczyty zostają dla trzech zestawów Ally (NVDA, VoiceOver, TalkBack), choć kroki są ogólne: kroki mówią, jak testować dowolnym czytnikiem, a odczyty, co słychać na zestawach Ally (D-100),
+10. na dole nagłówek `h2` **„Co dalej z kandydatem?”** albo **„Co dalej z kandydatką?”** (z pola `candidateLabel`), na wersji do testu i na wersji poprawionej, także na etapach i w teście pojedynczym (D-105). Pod nim:
+    - jako pierwszy (D-060): **„Wróć do randki i oceń kandydata”** albo **„Wróć do randki i oceń kandydatkę”**, na obu wersjach. Link wygląda jak przycisk (`ButtonLink` w wariancie wypełnionym, główne działanie, jedno na stronę), z ikoną flagi przed tekstem. Prowadzi do grupy „Twój werdykt” tego testu na stronie randki, a fokus trafia na tę grupę (D-042, D-105). Z wersji poprawionej testu etapowego (7A, 7C) albo testu z kilkoma wersjami poprawionymi (7E): do pierwszej grupy werdyktu w karcie testu,
+    - pod nim link do drugiej wersji (D-040, D-060): na stronie wersji do testu **„Zobacz wersję poprawioną”** z ikoną zaznaczenia w kółku, na stronie wersji poprawionej **„Zobacz wersję do testu”** z ikoną lupy. Pojedynczy test bez wersji poprawionej (np. 6D) nie ma tego linku.
+
+**Strony etapów** (randki 7 i 8, D-050): zwykły baner wersji do testu albo wersji poprawionej, a pod nim neutralna linia „Etap 2 z 4: Megafon”. Tytuł strony: „Test 7A: Co ugotujemy? · Wersja do testu: Etap 2, Megafon · Randka w ciemno z formularzem”, okruszki „Randka 7 › Test 7A, Etap 2”. Na dole złego etapu (D-060): „Wróć do randki i oceń kandydatkę” do grupy werdyktu tego etapu, potem link do kolejnego etapu (np. „Poproś, żeby mówiła, co się dzieje”) i „Zobacz wersję poprawioną” (tylko gdy kolejny etap nie jest już końcowym). Etap końcowy ma „Wróć do randki i oceń kandydatkę” (do pierwszej grupy werdyktu w karcie testu, D-105) i „Zobacz wersję do testu” (do etapu 1). Gdy test ma kilka wersji poprawionych (7E), linki mają dopisek po dwukropku: „Zobacz wersję poprawioną: fokus”.
 
 **Komunikaty o stanie** (`role="status"`) mówią nie tylko, co wybrano, ale też, co zmieniło się na stronie, jeśli zmiana nie jest ogłaszana inaczej (KS 4.1.3), np. „Jedźmy W góry! Plan zaktualizowany: 4 propozycje poniżej.” (D-044).
 
@@ -227,19 +246,20 @@ Typy scen:
 - sekcja „Twoja kolej” z werdyktami testera i porównaniem z Ally (sekcja 5),
 - bilans randek (w MVP, D-093): werdykty testera z wszystkich randek i checklista, z zapisem w przeglądarce (`localStorage`), przycisk „Wyczyść wszystkie moje werdykty”, wersja do druku,
 - finał „Ten jedyny” (do decyzji: w MVP czy po MVP, O-010),
-- stałe adresy URL oparte na numerach.
+- stałe adresy URL oparte na numerach,
+- przełącznik „Tryb ciemny” w nagłówku (`aria-pressed`, ikona księżyca): domyślnie jak w systemie, wybór zapisany w `localStorage` na wszystkich stronach, także na stronach dem; druk zawsze czarno na białym (D-106).
 
 ### Technologia (skrót, szczegóły w `CLAUDE.md`)
 - Astro (statyczne pliki), TypeScript, **Tailwind** (D-025), pnpm (D-018), Node 26 (D-022),
 - JavaScript dozwolony. **Domyślnie TypeScript w `<script>` komponentów Astro**, a **Vue** w wyspach tylko tam, gdzie ma sens (D-030),
-- **brak bazy danych i backendu.** Dane użytkownika tylko w przeglądarce (`localStorage`) (D-029),
+- **brak bazy danych i backendu.** Dane użytkownika tylko w przeglądarce (`localStorage`; stan „Co sprawdzić” w `sessionStorage`, D-104) (D-029),
 - repozytorium na GitHubie, hosting Netlify z Deploy Preview dla każdego pull requesta (D-002),
 - zestawy testowe: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS), TalkBack + Chrome (Android) (D-021).
 
 ### Niefunkcjonalne
 - strona spełnia WCAG 2.2 AA (z wyjątkiem celowych błędów w złych demach),
 - responsywność, powiększenie do 400%, szerokość 320 px,
-- tryb ciemny, ograniczony ruch, wersja do druku,
+- tryb ciemny (według systemu albo wyboru użytkownika, D-106), ograniczony ruch, wersja do druku,
 - statyczne pliki, brak zewnętrznych zasobów, cookies i analityki (Tailwind budowany lokalnie, bez CDN),
 - język polski; słowa angielskie oznaczone `lang="en"` (D-057).
 
