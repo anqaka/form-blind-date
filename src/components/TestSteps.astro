@@ -1,17 +1,24 @@
 ---
 /**
  * Tester steps.
- * - On the date page: a section "Jak sprawdzić?" with a heading.
- * - On demo pages: collapsed in <details> "Co sprawdzić" (docs/product.md, section 6).
+ * - On the date page: a section "Jak sprawdzić?" with a heading and two lines above the steps (D-102):
+ *   „Narzędzia: [the date's tools], czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum
+ *   jeden) · Jak obsługiwać czytnik ekranu” and „Ally sprawdziła te testy na: [test sets from
+ *   platforms.ts]. Na innym zestawie wynik może być inny. · Na czym testować?”. The sets are not on demo pages.
+ * - On demo pages: collapsed in <details> "Co sprawdzić" (docs/product.md, section 6). When the steps
+ *   have a screen reader group (`group` in the data, never rendered, D-100), a line at the top:
+ *   „Kroki mówią, co sprawdzić, a nie którymi klawiszami. Jak obsługiwać czytnik ekranu”.
  *   With `storageKey` (D-104) the open/closed state is kept in sessionStorage under
  *   „co-sprawdzic:<key>” (key: date and test, e.g. „06-6A”), so all pages of a test share it
  *   (test and corrected versions, stages, 7E variants). A small inline script right after <details>
  *   sets the state while the page is parsed, before the first paint (no flicker), and saves every
  *   toggle. Reading and writing are in try/catch: without sessionStorage it stays collapsed.
  * The slot (section mode only) takes callouts shown after the steps.
+ * Inline elements stay on the same source line as the text before them (Astro would drop the space).
  */
 import StepList, { type TestStep } from './StepList.astro';
 import InlineText from './InlineText.astro';
+import { platformOrder, formatTestSet } from '../data/platforms';
 
 export type { TestStep };
 
@@ -19,7 +26,7 @@ interface Props {
   steps: TestStep[];
   heading?: string;
   headingLevel?: 2 | 3 | 4;
-  /** e.g. "klawiatura, czytniki ekranu: …" */
+  /** Date page: the date's own tools, e.g. „drzewo dostępności w {en:DevTools}” (without screen readers, D-102). */
   tools?: string;
   /** Render inside <details> instead of a section with a heading. */
   collapsible?: boolean;
@@ -39,8 +46,13 @@ const {
 } = Astro.props;
 
 const stateKey = storageKey ? `co-sprawdzic:${storageKey}` : undefined;
-
 const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+const READERS_HREF = '/tools#czytniki-ekranu';
+const READERS_LABEL = 'Jak obsługiwać czytnik ekranu';
+/** D-100 (6): old „Czytnik ekranu:” or new „Czytnik ekranu: komputer/telefon:” groups. */
+const hasReaderGroup = steps.some((s) => typeof s !== 'string' && s.group?.startsWith('screen-reader'));
+/** „NVDA + Chrome (Windows), {en:VoiceOver} + Chrome (macOS), {en:TalkBack} + Chrome (Android)” */
+const testSets = platformOrder.map(formatTestSet).join(', ');
 ---
 
 {
@@ -49,9 +61,9 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
       <details class="rounded-lg border border-border bg-surface p-4" data-test-steps data-state-key={stateKey}>
         <summary class="cursor-pointer py-1 font-bold">{summary}</summary>
         <div class="mt-3 flex flex-col gap-3">
-          {tools && (
-            <p>
-              <strong>Narzędzia:</strong> <InlineText text={tools} /> · <a href="/test-setups">Dlaczego te zestawy?</a>
+          {hasReaderGroup && (
+            <p data-steps-readers-line>
+              Kroki mówią, co sprawdzić, a nie którymi klawiszami. <a href={READERS_HREF}>{READERS_LABEL}</a>
             </p>
           )}
           <StepList steps={steps} />
@@ -78,11 +90,12 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
   ) : (
     <section class="flex flex-col gap-3">
       <Heading class="text-2xl">{heading}</Heading>
-      {tools && (
-        <p>
-          <strong>Narzędzia:</strong> <InlineText text={tools} /> · <a href="/test-setups">Dlaczego te zestawy?</a>
-        </p>
-      )}
+      <p data-steps-tools>
+        <strong>Narzędzia:</strong> {tools && <InlineText text={`${tools}, `} />}czytnik ekranu na komputerze i na telefonie (zalecane oba, minimum jeden) · <a href={READERS_HREF}>{READERS_LABEL}</a>
+      </p>
+      <p data-steps-sets>
+        Ally sprawdziła te testy na: <InlineText text={testSets} />. Na innym zestawie wynik może być inny. · <a href="/test-setups">Na czym testować?</a>
+      </p>
       <StepList steps={steps} />
       <slot />
     </section>
