@@ -2,7 +2,8 @@
  * What every demo page of a date needs from the date's content (src/content/dates/NN.md):
  * the test's name (for the page title), its links and this version's readings.
  * Staged tests (8A, later 7A and 7C, D-050) pass the page's link id ("8a-2", "8a-fixed"),
- * so the page knows its stage, its „Twój werdykt” group and the next stage.
+ * so the page knows its stage, its „Twój werdykt” group and the next stage. Tests with several
+ * corrected versions (7E) pass it too, so each page shows only its own readings.
  */
 import { getEntry } from 'astro:content';
 import { readingsForVersion } from '../readings';
@@ -54,8 +55,18 @@ export const demoPageData = async (dateSlug: string, sceneId: string, kind: Demo
     testTitle: scene.title,
     /** The test version; in staged tests stage 1 („Zobacz wersję do testu” on the final stage, D-050). */
     testHref: testLinks[0]?.href,
-    /** The one corrected version, if there is exactly one (several variants are linked from the card). */
+    /** The one corrected version, if there is exactly one. */
     fixedHref: fixedLinks.length === 1 ? fixedLinks[0].href : undefined,
+    /**
+     * Several corrected versions (7E): every one, for the bottom links of the test page
+     * („Zobacz wersję poprawioną: fokus”), in the order of the card.
+     */
+    fixedVariants:
+      fixedLinks.length > 1
+        ? fixedLinks.map((l) => ({ href: l.href, name: l.label.replace(/^Wersja poprawiona: /, '') }))
+        : undefined,
+    /** A corrected variant page (7E): its name after „Wersja poprawiona: ” („fokus”). */
+    variantName: fixedLinks.length > 1 && thisLink?.kind === 'fixed' ? thisLink.label.replace(/^Wersja poprawiona: /, '') : undefined,
     /** Staged tests only. */
     stage,
     /** Staged tests, bad stages only: the next stage (a bad one, or the final, good one). */

@@ -96,8 +96,8 @@ test('navigation: no previous date, date 2 is a link; date 1 card has „Przejd�
     const card = page.locator('main li').filter({ has: heading });
     await expect(card.getByRole('link')).toHaveCount(1);
     await expect(card.getByRole('link', { name: 'Przejdź do randki 1', exact: true })).toHaveAttribute('href', '/dates/01');
-    // „Wkrótce” cards have no link.
-    const soon = page.locator('main li').filter({ has: page.getByRole('heading', { name: /^Randka 7:/ }) });
+    // Cards of dates without a page („W przygotowaniu”, D-093) have no link.
+    const soon = page.locator('main li').filter({ has: page.getByRole('heading', { name: /^Randka 10:/ }) });
     await expect(soon.getByRole('link')).toHaveCount(0);
   }
 });

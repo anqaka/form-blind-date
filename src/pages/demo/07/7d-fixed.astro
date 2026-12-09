@@ -1,0 +1,10 @@
+---
+/** Test 7D, wersja poprawiona (docs/scenarios/date-07.md, section 8). */
+import DemoPage07 from '../../../components/demos/07/DemoPage07.astro';
+import MeetingForm from '../../../components/demos/07/MeetingForm.astro';
+import { texts, steps } from '../../../data/demos/07d';
+---
+
+<DemoPage07 sceneId="7D" linkId="7d-fixed" kind="fixed" h1={texts.h1} context={texts.context} steps={steps}>
+  <MeetingForm summaryFocus success="short" />
+</DemoPage07>

@@ -77,6 +77,10 @@ test('8A „Werdykt swatki Ally”: each stage with its own comment, the auditor
   await expect(details.getByText('Ally:', { exact: true })).toHaveCount(2);
 });
 
+const LATER = ' Werdykt swatki Ally z uzasadnieniem jest niżej, pod oceną ostatniego etapu tego testu.';
+/** Stages before the last one say where the verdict section is (PO, 2026-12-09). */
+const NOT_LAST = new Set(['8a-1']);
+
 for (const [link, group, flag] of [
   ['8a-1', 'Twój werdykt: test 8A, Etap 1, Foch', 'Czerwona flaga'],
   ['8a-2', 'Twój werdykt: test 8A, Etap 2, Po prośbie', 'Czerwona flaga'],
@@ -89,7 +93,7 @@ for (const [link, group, flag] of [
     const verdict = page.locator(`[data-link="${link}"]`);
     await verdict.getByRole('group', { name: group }).getByRole('radio', { name: flag }).check();
     await verdict.locator('[data-compare]').click();
-    await expect(verdict.locator('[data-compare-status]')).toHaveText('Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.');
+    await expect(verdict.locator('[data-compare-status]')).toHaveText(`Zgadza się z werdyktem Ally. Zobacz uzasadnienie poniżej.${NOT_LAST.has(link) ? LATER : ''}`);
   });
 }
 
@@ -103,10 +107,11 @@ test('„Ściąga”: 3.3.1, related 1.4.1, techniques linked to W3C', async ({ 
   }
 });
 
-test('navigation: date 7 „Wkrótce” without a link, next date 9; date 8 card has „Przejdź do randki 8”', async ({ page }) => {
+test('navigation: previous date 7, next date 9; date 8 card has „Przejdź do randki 8”', async ({ page }) => {
   await page.goto('/dates/08');
   const nav = page.getByRole('navigation', { name: 'Poprzednia i następna randka' });
-  await expect(nav.locator('a[href="/dates/07"]')).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: /Poprzednia randka/ })).toHaveAttribute('href', '/dates/07');
+  await expect(nav).not.toContainText('Wkrótce');
   await expect(nav.getByRole('link', { name: /Następna randka/ })).toHaveAttribute('href', '/dates/09');
   await page.goto('/dates');
   await expect(page.getByRole('link', { name: 'Przejdź do randki 8', exact: true })).toHaveAttribute('href', '/dates/08');

@@ -22,9 +22,11 @@ interface Props {
   answers: AllyAnswers;
   /** id of the scene's <details> „Werdykt swatki Ally” */
   detailsId: string;
+  /** Staged tests, every stage but the last: the message also says the verdict section is under the last stage. */
+  notLastStage?: boolean;
 }
 
-const { date, sceneId, link, answers, detailsId } = Astro.props;
+const { date, sceneId, link, answers, detailsId, notLastStage = false } = Astro.props;
 const flagOrder = Object.keys(flags) as FlagType[];
 const name = `verdict-${date}-${link.id}`;
 ---
@@ -36,6 +38,7 @@ const name = `verdict-${date}-${link.id}`;
   data-link={link.id}
   data-stage={link.stage}
   data-details={detailsId}
+  data-not-last-stage={notLastStage ? 'true' : undefined}
   data-answers={JSON.stringify(answers)}
   class="flex flex-col gap-3 rounded-lg border border-border bg-bg p-4"
 >
@@ -106,7 +109,10 @@ const name = `verdict-${date}-${link.id}`;
         announce(status, [yourTurnTexts.noChoice]);
         return;
       }
-      announce(status, compareMessage(chosen, answers));
+      const message = compareMessage(chosen, answers);
+      // Stages before the last: the section with Ally's verdict is further down, under the last stage.
+      if (root.dataset.notLastStage === 'true') message.push(` ${yourTurnTexts.verdictAfterLastStage}`);
+      announce(status, message);
       const details = document.getElementById(detailsId);
       if (details instanceof HTMLDetailsElement) details.open = true;
     });

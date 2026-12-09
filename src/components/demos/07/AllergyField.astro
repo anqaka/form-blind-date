@@ -1,0 +1,25 @@
+---
+/**
+ * Test 7B: the conditional field „Na co masz alergię?” with its error region (6.1). One component, so
+ * both versions have the same field; AllergyForm only puts it in another place in the DOM.
+ * Only the label and the field are hidden while „Nie” is chosen. The error region is never hidden: it
+ * exists from page load and stays empty (so it takes no space) until there is an error (D-066, D-089).
+ */
+import { allergyTexts as t } from '../../../data/demos/07b';
+---
+
+<div class="order-2 flex flex-col gap-1">
+  <div data-allergy-field hidden class="flex flex-col gap-1">
+    <label for="na-co">{t.fieldLabel}</label>
+    <input
+      id="na-co"
+      name="na-co"
+      type="text"
+      aria-required="true"
+      aria-describedby="na-co-blad"
+      class="min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text"
+    />
+  </div>
+  {/* Present from page load, empty at first. Never display:none. aria-atomic, no aria-relevant (D-086). */}
+  <p id="na-co-blad" role="status" aria-atomic="true" data-error class="flex items-start gap-2 font-semibold text-error"></p>
+</div>

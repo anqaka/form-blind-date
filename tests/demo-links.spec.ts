@@ -51,6 +51,7 @@ test('„Co mówi czytnik ekranu” on every demo page: the line about approxima
   const pages = ['1a', '1a-fixed', '1b', '1b-fixed', '1c', '1c-fixed', '1d', '1d-fixed', '1e', '1e-fixed'].map((id) => `/demo/01/${id}`);
   pages.push(...['6a', '6a-fixed', '6b', '6b-fixed', '6c', '6c-fixed', '6d'].map((id) => `/demo/06/${id}`));
   pages.push(...['2a', '2a-fixed', '2b', '2b-fixed', '2c', '2c-fixed'].map((id) => `/demo/02/${id}`));
+  pages.push(...['7a-1', '7a-2', '7a-3', '7a-fixed', '7b', '7b-fixed', '7c-1', '7c-2', '7c-fixed', '7d', '7d-fixed', '7e', '7e-fixed-focus', '7e-fixed-status'].map((id) => `/demo/07/${id}`));
   pages.push(...['8a-1', '8a-2', '8a-fixed', '8b', '8b-fixed', '8c', '8c-fixed', '8d', '8d-fixed'].map((id) => `/demo/08/${id}`));
   pages.push(...['3a', '3a-fixed', '3b', '3b-fixed', '3c', '3c-fixed', '3d', '3d-fixed', '3e', '3e-fixed', '3f', '3f-fixed'].map((id) => `/demo/03/${id}`));
   pages.push(...['4a', '4b', '4c', '4d', '4e', '4f', '4g'].flatMap((id) => [id, `${id}-fixed`]).map((id) => `/demo/04/${id}`));

@@ -1,0 +1,13 @@
+---
+/** Test 7A „Co ugotujemy?”, etap 3 (wersja do testu), docs/scenarios/date-07.md, section 5. */
+import DemoPage07 from '../../../components/demos/07/DemoPage07.astro';
+import RecipeSearch from '../../../components/demos/07/RecipeSearch.astro';
+import { recipeTexts } from '../../../data/demos/07-recipes';
+import { stages, steps } from '../../../data/demos/07a';
+
+const s = stages[3];
+---
+
+<DemoPage07 sceneId="7A" linkId={s.linkId} kind="test" h1={recipeTexts.h1} context={s.context} steps={steps} stageName={s.name} nextLabel={'next' in s ? s.next : undefined}>
+  <RecipeSearch mode={s.mode} />
+</DemoPage07>

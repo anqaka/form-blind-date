@@ -35,7 +35,7 @@ export const expectFrame = async (page: Page, path: string, title: string, h1: s
   await expect(page).toHaveTitle(title);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
   await expect(page.getByRole('navigation', { name: 'Ścieżka nawigacyjna' })).toContainText(breadcrumb);
-  await expect(page.locator('[data-demo-banner]')).toContainText(path.endsWith('-fixed') ? 'Wersja poprawiona.' : 'Wersja do testu.');
+  await expect(page.locator('[data-demo-banner]')).toContainText(/-fixed(-[a-z]+)?$/.test(path) ? 'Wersja poprawiona.' : 'Wersja do testu.');
   await expect(page.getByText('Ten formularz niczego nie wysyła. Nie wpisuj prawdziwych danych.')).toBeVisible();
 };
 

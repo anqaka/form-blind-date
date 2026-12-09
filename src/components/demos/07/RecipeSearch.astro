@@ -1,0 +1,112 @@
+---
+/**
+ * Date 7, test 7A „Co ugotujemy?” (docs/scenarios/date-07.md, 5.1–5.3), shared by the four stages,
+ * so they cannot drift apart: the field „Szukaj przepisu” and the list of 30 recipes, filtered at
+ * every change of the field. Plain DOM, no framework. Nothing leaves the browser.
+ *
+ * The stages differ only in how they tell about the results (`mode`, 5.2):
+ * - silent (stage 1): no message and no live region at all,
+ * - megaphone (stage 2): an aria-live="assertive" region (aria-atomic) present from page load around the
+ *   count and the whole list (PO, 2026-12-09: screen readers read everything); at every `input` event,
+ *   without a pause, the count „N przepisów” changes with the list, so the whole region is read again,
+ * - scattered (stage 3): no region on page load; after the pause in typing a new element with
+ *   role="status" (aria-atomic) is created with the message already in it, and every next message
+ *   replaces it with another new element,
+ * - fixed (stage 4): a role="status" region (aria-atomic) present from page load, empty; after the pause
+ *   in typing (typingPause.ts, D-087) the message goes in through announce.ts, so the same text is
+ *   announced again.
+ * Messages of stages 3 and 4: 07-recipes.ts (5.3). The message is visible too (D-084).
+ */
+import RecipeList from './RecipeList.astro';
+import { recipeTexts as t, type RecipeMode } from '../../../data/demos/07-recipes';
+
+interface Props {
+  mode: RecipeMode;
+}
+
+const { mode } = Astro.props;
+const messageClass = 'font-semibold';
+---
+
+<div data-demo-07-recipes data-mode={mode} class="flex flex-col gap-4">
+  <div class="flex flex-col gap-1" data-field>
+    <label for="szukaj">{t.label}</label>
+    <p id="szukaj-instrukcja" class="text-muted">{t.hint}</p>
+    <input
+      id="szukaj"
+      name="szukaj"
+      type="search"
+      autocomplete="off"
+      aria-describedby="szukaj-instrukcja"
+      class="min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text"
+    />
+  </div>
+  {/* Live regions: present from page load, empty at first. Never display:none. No aria-relevant (D-086). */}
+  {
+    mode === 'megaphone' ? (
+      <div aria-live="assertive" aria-atomic="true" data-results-region class="flex flex-col gap-4">
+        <p data-results-message class={messageClass} />
+        <RecipeList />
+      </div>
+    ) : (
+      <>
+        {mode === 'fixed' && <p role="status" aria-atomic="true" data-results-message class={messageClass} />}
+        <RecipeList />
+      </>
+    )
+  }
+</div>
+
+<script>
+  import { matchingRecipes, megaphoneMessage, resultsMessage, type RecipeMode } from '../../../data/demos/07-recipes';
+  import { announce } from '../../../scripts/announce';
+  import { createTypingPause } from '../../../scripts/typingPause';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-07-recipes]');
+  if (root) {
+    const mode = root.dataset.mode as RecipeMode;
+    const input = root.querySelector<HTMLInputElement>('#szukaj')!;
+    const field = root.querySelector<HTMLElement>('[data-field]')!;
+    const items = [...root.querySelectorAll<HTMLLIElement>('[data-recipes] li')];
+    const region = root.querySelector<HTMLElement>('[data-results-message]');
+    const typing = createTypingPause();
+
+    /** The list follows the field at once, in every stage. */
+    const filter = () => {
+      const found = new Set(matchingRecipes(input.value));
+      for (const item of items) item.hidden = !found.has(item.textContent ?? '');
+    };
+
+    /** Stage 3: a new status element, created with its text already in it, replacing the last one. */
+    const replaceMessage = (message: string) => {
+      const element = document.createElement('p');
+      element.setAttribute('role', 'status');
+      element.setAttribute('aria-atomic', 'true');
+      element.dataset.resultsMessage = '';
+      element.className = 'font-semibold';
+      element.textContent = message;
+      const old = root.querySelector('[data-results-message]');
+      if (old) old.replaceWith(element);
+      else field.after(element);
+    };
+
+    input.addEventListener('input', () => {
+      filter();
+      switch (mode) {
+        case 'megaphone':
+          // At every character, at once (the bug of stage 2).
+          region!.textContent = megaphoneMessage(input.value);
+          break;
+        case 'scattered':
+          typing.schedule(() => replaceMessage(resultsMessage(input.value)));
+          break;
+        case 'fixed':
+          typing.schedule(() => announce(region!, [resultsMessage(input.value)]));
+          break;
+        default:
+          // Stage 1: nothing is said.
+          break;
+      }
+    });
+  }
+</script>

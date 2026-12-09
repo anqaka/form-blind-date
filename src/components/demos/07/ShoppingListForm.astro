@@ -1,0 +1,144 @@
+---
+/**
+ * Date 7, test 7C „Gdzie wysłać listę zakupów?” (docs/scenarios/date-07.md, section 7), shared by the
+ * three stages, so they cannot drift apart. Plain DOM, own validation. Nothing leaves the browser.
+ *
+ * Every stage (7.1): the sentence „E-mail jest obowiązkowy, telefon nie.”, the e-mail field
+ * (aria-required) and the phone field (not checked), novalidate. The e-mail error (07c.ts) shows under
+ * the field with a warning icon and a visually hidden „Błąd:” (D-065), and the field gets a red border.
+ * It comes after leaving the field with a typed, wrong value and after „Wyślij mi listę” (an empty
+ * field gets nothing on leaving it, D-066). Once the value is correct, the error goes at once. A correct
+ * e-mail: „Lista zakupów poleci na: …” in the status region under the button. Focus stays where it was.
+ *
+ * The stages differ only in how the error reaches the screen reader (`mode`, 7.2):
+ * - silent (stage 1): plain text, not linked to the field, no aria-invalid, not live,
+ * - megaphone (stage 2): a role="alert" element (aria-atomic) under the field, linked with
+ *   aria-describedby, aria-invalid; from the first character, at every `input` with a wrong value the
+ *   text is put in again at once (announced at every letter),
+ * - fixed (stage 3, D-066, D-082, D-089): a role="status" region (aria-atomic) under the field, present
+ *   from page load and linked with aria-describedby; aria-invalid; while typing, a changed message only
+ *   after a pause in typing (D-087), and after the button it is announced again.
+ */
+import Icon from '../../Icon.astro';
+import { buttonClass } from '../../buttonStyle';
+import { shoppingTexts as t, type ShoppingMode } from '../../../data/demos/07c';
+
+interface Props {
+  mode: ShoppingMode;
+}
+
+const { mode } = Astro.props;
+const linked = mode !== 'silent';
+const inputClass = 'min-h-11 w-full max-w-md rounded-lg border-2 border-border bg-bg px-3 text-text';
+const errorClass = 'flex items-start gap-2 font-semibold text-error';
+---
+
+<div data-demo-07-shopping data-mode={mode} class="flex flex-col gap-6">
+  <p>{t.requiredNote}</p>
+  <form data-form novalidate class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <label for="email">{t.emailLabel}</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        aria-required="true"
+        aria-describedby={linked ? 'email-error' : undefined}
+        class={inputClass}
+      />
+      {/* Present from page load, empty at first. Never display:none. aria-atomic, no aria-relevant (D-086). */}
+      {mode === 'fixed' && <p id="email-error" role="status" aria-atomic="true" data-error class={errorClass}></p>}
+      {mode === 'megaphone' && <p id="email-error" role="alert" aria-atomic="true" data-error class={errorClass}></p>}
+      {mode === 'silent' && <p id="email-error" data-error class={errorClass}></p>}
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="telefon">{t.phoneLabel}</label>
+      <input id="telefon" name="telefon" type="tel" autocomplete="tel" class={inputClass} />
+    </div>
+    <p>
+      <button type="submit" class={buttonClass}>{t.button}</button>
+    </p>
+  </form>
+
+  {/* Present from page load, empty at first. Never display:none. */}
+  <p role="status" aria-atomic="true" data-status class="font-semibold"></p>
+
+  {/* The warning icon for error texts, cloned by the script (Icon.astro stays the one drawing). */}
+  <template data-error-icon><Icon name="circle-alert" /></template>
+</div>
+
+<script>
+  import { emailError, shoppingTexts, type ShoppingMode } from '../../../data/demos/07c';
+  import { announce, clearRegion } from '../../../scripts/announce';
+  import { showLiveError, clearLiveError, showFieldError } from '../../../scripts/errorText';
+  import { createTypingPause } from '../../../scripts/typingPause';
+
+  const root = document.querySelector<HTMLElement>('[data-demo-07-shopping]');
+  if (root) {
+    const mode = root.dataset.mode as ShoppingMode;
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const input = form.querySelector<HTMLInputElement>('#email')!;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const icon = root.querySelector<HTMLTemplateElement>('[data-error-icon]')!;
+    const typing = createTypingPause();
+    /** The message shown now, or null. */
+    let shown: string | null = null;
+
+    /** `again`: after the button the message is said again, even if it has not changed. */
+    const showError = (message: string, again: boolean) => {
+      if (shown === message && !again && mode !== 'megaphone') return;
+      shown = message;
+      input.classList.replace('border-border', 'border-error');
+      // Stage 1: the state is not in the code (the bug).
+      if (mode !== 'silent') input.setAttribute('aria-invalid', 'true');
+      // Stage 3: the live region is emptied first, so the message is announced again.
+      if (mode === 'fixed') showLiveError(error, message, icon);
+      // Stages 1 and 2: the text is put in at once (stage 2: in role="alert", so at every letter).
+      else showFieldError(error, message, icon);
+    };
+
+    const clearError = () => {
+      typing.cancel();
+      shown = null;
+      input.classList.replace('border-error', 'border-border');
+      input.removeAttribute('aria-invalid');
+      clearLiveError(error);
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      typing.cancel();
+      const message = emailError(input.value);
+      if (message) {
+        clearRegion(status);
+        showError(message, true);
+        return;
+      }
+      clearError();
+      announce(status, [shoppingTexts.sent(input.value.trim())]);
+    });
+
+    // Leaving the field: only a typed, wrong value gets the error (D-066). Already shown: not said again.
+    input.addEventListener('blur', () => {
+      const message = emailError(input.value);
+      if (input.value.trim() === '' || !message) return;
+      typing.cancel();
+      showError(message, false);
+    });
+
+    input.addEventListener('input', () => {
+      const message = emailError(input.value);
+      if (!message) {
+        // The error goes away at once, in every stage.
+        if (shown) clearError();
+        return;
+      }
+      // Stage 2: from the first character, at every letter, without a pause (the bug).
+      if (mode === 'megaphone') return showError(message, true);
+      // Stages 1 and 3: a shown error changes only after a pause in typing (D-087).
+      if (shown) typing.schedule(() => showError(message, false));
+    });
+  }
+</script>
