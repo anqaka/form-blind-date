@@ -18,12 +18,12 @@ test('h1, candidate card with one criterion', async ({ page }) => {
   await expect(card.locator('li')).toHaveText([/3\.3\.2 Etykiety lub instrukcje/]);
 });
 
-test('„Jak sprawdzić?”: screen readers as tools, with „Dlaczego te zestawy?”', async ({ page }) => {
+test('„Jak sprawdzić?”: screen readers as tools, with „Dlaczego te zestawy?”; no „Pola obowiązkowe” step (D-091)', async ({ page }) => {
   await page.goto('/dates/02');
   const section = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Jak sprawdzić?', level: 2 }) });
   await expect(section).toContainText('Narzędzia: czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome');
   await expect(section.getByRole('link', { name: 'Dlaczego te zestawy?' })).toHaveAttribute('href', '/test-setups');
-  await expect(section).toContainText('Pola obowiązkowe:');
+  await expect(section).not.toContainText('Pola obowiązkowe:');
 });
 
 test('„Jak ocenić?”: red flag, yellow flag, „Do przegadania”', async ({ page }) => {
