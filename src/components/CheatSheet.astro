@@ -68,12 +68,12 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
 
   <div class="flex flex-col gap-2">
     <SubHeading class="text-lg">{criteriaHeading}</SubHeading>
-    <ul class="flex flex-col gap-2">
+    <ul class="flex flex-col gap-3">
       {
         criteria.map((id) => (
           <li>
             <p class="font-semibold">{formatCriterion(id)}</p>
-            <ul class="flex flex-wrap gap-x-4">
+            <ul class="flex flex-wrap gap-x-4 gap-y-2">
               <li>
                 <ExternalLink href={wcag[id].translationUrl} class="inline-flex min-h-6 items-center">
                   Treść po polsku<span class="sr-only-inline"> dla {id}</span>
@@ -95,7 +95,7 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
     techniques.length > 0 && (
       <div class="flex flex-col gap-2">
         <SubHeading class="text-lg">Techniki wystarczające</SubHeading>
-        <ul class="flex list-disc flex-col gap-1 pl-6">
+        <ul class="flex list-disc flex-col gap-3 pl-6 leading-relaxed">
           {techniques.map((t) => (
             <li>
               {t.code ? (
@@ -117,7 +117,7 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
     failures.length > 0 && (
       <div class="flex flex-col gap-2">
         <SubHeading class="text-lg">Typowe błędy (failures)</SubHeading>
-        <ul class="flex list-disc flex-col gap-1 pl-6">
+        <ul class="flex list-disc flex-col gap-3 pl-6 leading-relaxed">
           {failures.map((t) => (
             <li>
               <ExternalLink href={techniqueUrl(t.code)} hreflang="en">{t.code}</ExternalLink>
@@ -133,7 +133,7 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
     related.length > 0 && (
       <div class="flex flex-col gap-2">
         <SubHeading class="text-lg">Powiązane</SubHeading>
-        <ul class="flex list-disc flex-col gap-1 pl-6">
+        <ul class="flex list-disc flex-col gap-3 pl-6 leading-relaxed">
           {related.map((r) => (
             <li>
               <ExternalLink href={wcag[r.criterion].understandingUrl} hreflang="en">
@@ -151,7 +151,7 @@ const criteriaHeading = criteria.length > 1 ? 'Kryteria sukcesu WCAG' : 'Kryteri
     links.length > 0 && (
       <div class="flex flex-col gap-2">
         <SubHeading class="text-lg">Wzorce i linki</SubHeading>
-        <ul class="flex list-disc flex-col gap-1 pl-6">
+        <ul class="flex list-disc flex-col gap-3 pl-6 leading-relaxed">
           {links.map((link) => (
             <li>
               {link.intro && <>{link.intro}: </>}
