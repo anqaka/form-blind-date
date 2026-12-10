@@ -32,8 +32,8 @@ Narratorka całej serii. Imię to gra słów: *a11y* czyta się jak „ally”, 
 ### Tekst strony startowej
 
 > Formularze szukają miłości. Każdy z nich twierdzi, że jest dostępny.
-> Ally, Twoja swatka, umówiła Cię na 12 randek. Twoje zadanie: sprawdzić, czy kandydat naprawdę jest taki, za jakiego się podaje.
-> Weź ze sobą klawiaturę, czytnik ekranu i DevTools. Zdrowy sceptycyzm też się przyda.
+> Ally, Twoja swatka, umówiła Cię na 9 randek. Twoje zadanie: sprawdzić, czy kandydat naprawdę jest taki, za jakiego się podaje.
+> Weź ze sobą klawiaturę, czytnik ekranu, mysz i DevTools. Zdrowy sceptycyzm też się przyda.
 
 Pod tekstem jest siatka 12 randek. Nagłówek karty nie jest linkiem; na końcu karty aktywnej randki jest link wyglądający jak przycisk, „Przejdź do randki 1” (z numerem tej karty, D-056). Pod siatką przyciski „Zacznij od pierwszej randki” i „Przejdź do bilansu randek”.
 Karty randek jeszcze niezbudowanych nie mają linku: randki 10, 11 i 12, budowane po MVP, mają etykietę „W przygotowaniu” i zdanie „Ally ustala termin, prawdopodobnie dopiero po Nowym Roku.” (D-093). Tak samo w nawigacji „Poprzednia / Następna randka”.
