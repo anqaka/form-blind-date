@@ -51,7 +51,7 @@ Wymagania: Node 26 (wersja w `.nvmrc`) i [pnpm](https://pnpm.io/).
 
 ## Dostępność
 
-Strona ma spełniać WCAG 2.2 na poziomie AA. Jedyny wyjątek to celowe błędy w wersjach do testu, opisane w scenariuszach. Jeśli znajdziesz błąd dostępności poza nimi, [zgłoś go](https://github.com/anqaka/form-blind-date/issues/new).
+Strona ma spełniać WCAG 2.2 na poziomie AA. Jedyny wyjątek to celowe błędy w wersjach do testu, opisane w scenariuszach. Jeśli znajdziesz błąd dostępności poza nimi, [zgłoś go](https://github.com/anqaka/form-blind-date/issues/new). Więcej: [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ## Kontakt i zgłoszenia
 

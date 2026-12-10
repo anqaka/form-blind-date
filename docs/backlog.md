@@ -9,3 +9,4 @@ Zadania, które nie należą do bieżącego etapu. Plik nie jest publikowany. Gd
 | Finał „Ten jedyny”: scenariusz (do akceptacji PO) i budowa po randkach 10–12. W MVP tylko zapowiedź w ostatniej kwestii Ally na stronie bilansu. | D-111, decyzja PO 2026-12-10 | po randkach 10–12 |
 | Własna domena zamiast form-blind-date.netlify.app: ponowna decyzja PO. | D-112, decyzja PO 2026-12-10 | po MVP |
 | Sekcja „Menedżer haseł” na stronie „Narzędzia” (`#menedzer-hasel`): wraca razem z randką 12. Tekst jest w historii git: `docs/pages/tools.md` w commicie `bff0da4`. | decyzja PO 2026-12-10 (publikacja „Narzędzi”) | z randką 12 |
+| Strona startowa: „umówiła Cię na 9 randek” zmienić na liczbę zbudowanych randek (docelowo 12), gdy dojdą randki 10–12. | decyzja PO 2026-12-10 (koniec MVP) | z randkami 10–12 |
