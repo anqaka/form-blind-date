@@ -1,6 +1,6 @@
 # Randka w ciemno z formularzem: opis produktu
 
-Wersja: 2026-12-08 · Status: **zaakceptowany kierunek, etap MVP (randki 1–9 i strony stałe), D-093**; randki 10, 11 i 12 po MVP; paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone; pilot (randka 6) zaakceptowany: GO (D-052)
+Wersja: 2026-12-08 · Status: **zaakceptowany kierunek; MVP (randki 1–9 i strony stałe, D-093) zakończony 2026-12-10, wydanie v1.0.0 (D-114); następny etap: randki 10–12**; randki 10, 11 i 12 po MVP; paczki A (randki 1, 2, 8) i B (randki 3, 4, 9) zakończone; pilot (randka 6) zaakceptowany: GO (D-052)
 Decyzje szczegółowe: `decisions.md`
 
 ---
