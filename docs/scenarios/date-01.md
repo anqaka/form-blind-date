@@ -230,7 +230,7 @@ Ta sama lista na obu stronach.
 Ta sama lista na obu stronach.
 
 1. **Narzędzia:**
-   1. Sprawdź kontrast tekstu w pustym polu (np. w DevTools albo narzędziem do kontrastu).
+   1. Sprawdź kontrast tekstu w pustym polu (np. w DevTools albo [narzędziem do kontrastu](/tools#kontrast)).
    2. W DevTools (panel Accessibility) sprawdź „Nazwę” każdego pola.
    3. Uruchom skaner dostępności (z podpowiedzią, 2.5.1) i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet.
 2. **Mysz:**

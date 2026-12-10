@@ -208,7 +208,7 @@ Ta sama lista na obu stronach.
 Ta sama lista na obu stronach.
 
 1. **Narzędzia:**
-   1. Sprawdź kontrast tekstu wymagań w pustym polu (np. w DevTools albo narzędziem do kontrastu).
+   1. Sprawdź kontrast tekstu wymagań w pustym polu (np. w DevTools albo [narzędziem do kontrastu](/tools#kontrast)).
 2. **Mysz:**
    1. Kliknij pole i zacznij wpisywać numer ze spacjami („600 100 200”). Czy po pierwszej cyfrze nadal widzisz wymagania?
 3. **Klawiatura (bez czytnika ekranu):**

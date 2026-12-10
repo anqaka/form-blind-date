@@ -16,7 +16,7 @@ export const steps: TestStep[] = [
   {
     text: '**Narzędzia:**',
     substeps: [
-      'Sprawdź kontrast tekstu w pustym polu (np. w {en:DevTools} albo narzędziem do kontrastu).',
+      'Sprawdź kontrast tekstu w pustym polu (np. w {en:DevTools} albo [narzędziem do kontrastu](/tools#kontrast)).',
       'W {en:DevTools} (panel Accessibility) sprawdź „Nazwę” każdego pola.',
       'Uruchom [[skaner dostępności]] i sprawdź, czy zgłasza błędy dotyczące pól formularza i ich etykiet.',
     ],

@@ -28,7 +28,7 @@ export const field: ReservationField = {
 export const steps: TestStep[] = [
   {
     text: '**Narzędzia:**',
-    substeps: ['Sprawdź kontrast tekstu wymagań w pustym polu (np. w {en:DevTools} albo narzędziem do kontrastu).'],
+    substeps: ['Sprawdź kontrast tekstu wymagań w pustym polu (np. w {en:DevTools} albo [narzędziem do kontrastu](/tools#kontrast)).'],
   },
   {
     text: '**Mysz:**',

@@ -258,7 +258,7 @@ export const toolsPage: ToolsBlock[] = [
         "zbadaj element z tekstem, w panelu „{en:Styles}” kliknij kwadracik koloru przy `color`. Próbnik pokazuje współczynnik kontrastu i czy spełnia wymagania"
       ],
       [
-        "**{en:Colour Contrast Analyser}** ({en:TPGi})",
+        "**[{en:Colour Contrast Analyser}](https://vispero.com/colour-contrast-analyser/)** ({en:Vispero})",
         "darmowa aplikacja na Windows i macOS. Pipetą wybierasz kolor tekstu i tła, a aplikacja liczy kontrast"
       ]
     ]
@@ -829,6 +829,9 @@ export const toolsPage: ToolsBlock[] = [
   {
     "type": "ul",
     "items": [
+      {
+        "text": "[Chrome {en:DevTools}: przegląd](https://developer.chrome.com/docs/devtools/overview?hl=pl)"
+      },
       {
         "text": "[{en:WebAIM}: testowanie z czytnikami ekranu](https://webaim.org/articles/screenreader_testing/) (po angielsku)"
       },

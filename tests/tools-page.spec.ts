@@ -85,7 +85,7 @@ test('date 5 „Twoja notatka” → #autouzupelnianie; test 8A → #filtry-kolo
 test('/tools: external links open in a new tab and say so; internal links are plain', async ({ page }) => {
   await page.goto('/tools');
   const external = page.locator('main a[href^="http"]');
-  await expect(external).toHaveCount(17);
+  await expect(external).toHaveCount(19);
   for (const link of await external.all()) {
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', /noopener/);
@@ -100,10 +100,26 @@ test('/tools: external links open in a new tab and say so; internal links are pl
   await expect(page.locator('[data-reader-docs] a')).toHaveCount(6);
 });
 
+test('/tools: Colour Contrast Analyser and the DevTools overview link out (PO 2026-12-10)', async ({ page }) => {
+  await page.goto('/tools');
+  await expect(page.locator('#kontrast').getByRole('link', { name: 'Colour Contrast Analyser (otwiera się w nowej karcie)' })).toHaveAttribute('href', 'https://vispero.com/colour-contrast-analyser/');
+  await expect(page.locator('#wiecej').getByRole('link', { name: 'Chrome DevTools: przegląd (otwiera się w nowej karcie)' })).toHaveAttribute('href', 'https://developer.chrome.com/docs/devtools/overview?hl=pl');
+});
+
+for (const path of ['/demo/01/1b', '/demo/01/1b-fixed', '/demo/02/2b', '/demo/02/2b-fixed']) {
+  test(`${path}: „narzędziem do kontrastu” in „Co sprawdzić” links to /tools#kontrast`, async ({ page }) => {
+    await page.goto(path);
+    await page.locator('details[data-test-steps] summary').click();
+    const link = page.locator('details[data-test-steps]').getByRole('link', { name: 'narzędziem do kontrastu', exact: true });
+    await expect(link).toHaveAttribute('href', '/tools#kontrast');
+    await expect(link).not.toHaveAttribute('target', /.*/);
+  });
+}
+
 test('/tools: English names in lang="en"; keys in <kbd>, attributes in <code>', async ({ page }) => {
   await page.goto('/tools');
   const en = new Set(await page.locator('main [lang="en"]').allTextContents());
-  for (const word of ['DevTools', 'axe DevTools', 'WAVE', 'ARC Toolkit', 'Lighthouse', 'Accessibility Audit Helper', 'Colour Contrast Analyser', 'VoiceOver', 'TalkBack', 'Voice Access', 'Touch ID', 'NV Access', 'Elements', 'Achromatopsia']) {
+  for (const word of ['DevTools', 'axe DevTools', 'WAVE', 'ARC Toolkit', 'Lighthouse', 'Accessibility Audit Helper', 'Colour Contrast Analyser', 'VoiceOver', 'TalkBack', 'Voice Access', 'Touch ID', 'NV Access', 'Elements', 'Achromatopsia', 'Vispero']) {
     expect(en, word).toContain(word);
   }
   const kbd = await page.locator('main kbd').allTextContents();

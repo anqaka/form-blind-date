@@ -100,7 +100,7 @@ Przy nazwie widać też, **skąd pochodzi**: z elementu `label`, z `aria-label`,
 | Narzędzie | Jak używać |
 |---|---|
 | **Próbnik kolorów w {en:DevTools}** | zbadaj element z tekstem, w panelu „{en:Styles}” kliknij kwadracik koloru przy `color`. Próbnik pokazuje współczynnik kontrastu i czy spełnia wymagania |
-| **{en:Colour Contrast Analyser}** ({en:TPGi}) | darmowa aplikacja na Windows i macOS. Pipetą wybierasz kolor tekstu i tła, a aplikacja liczy kontrast |
+| **[{en:Colour Contrast Analyser}](https://vispero.com/colour-contrast-analyser/)** ({en:Vispero}) | darmowa aplikacja na Windows i macOS. Pipetą wybierasz kolor tekstu i tła, a aplikacja liczy kontrast |
 
 **Wymagania (WCAG, poziom AA):** co najmniej 4,5:1 dla zwykłego tekstu, 3:1 dla dużego tekstu oraz elementów interfejsu, np. ramki pola czy obrysu fokusa.
 
@@ -300,8 +300,9 @@ Sprawdź, czy narzędzie obsługuje język polski. Jeśli nie, możesz testować
 
 ## Więcej {#wiecej}
 
+- [Chrome {en:DevTools}: przegląd](https://developer.chrome.com/docs/devtools/overview?hl=pl)
 - [{en:WebAIM}: testowanie z czytnikami ekranu](https://webaim.org/articles/screenreader_testing/) (po angielsku)
 - [Chrome {en:DevTools}: funkcje dostępności](https://developer.chrome.com/docs/devtools/accessibility/reference) (po angielsku)
 - [Na czym testować?](/test-setups): jak dobrać zestawy testowe do własnego projektu
 
-🔧 Notatka dla zespołu: linki sprawdzone 2026-12-10 (strona odpowiada i ma oczekiwany tytuł): Chrome Web Store „Accessibility Audit Helper”; NVDA „Podręcznik użytkownika - NVDA 2026.3.2” (adres bieżącej wersji); NV Access „Download NVDA”; Microsoft „Pełny przewodnik Narratora”, „Używanie kolorowych filtrów w systemie Windows”; Apple „Podręcznik użytkownika VoiceOver na Macu”, „Włączanie VoiceOver i ćwiczenie gestów na iPhonie”, „Pokrętło VoiceOver na iPhonie lub iPadzie”, „Zmienianie kolorów wyświetlacza na Macu…”, „Zmienianie kolorów wyświetlacza na iPhonie…”; Google „Poruszanie się po urządzeniu z użyciem TalkBack”, „Pierwsze kroki na Androidzie z TalkBack”, „Zmienianie ustawień tekstu i wyświetlania” (strona z korekcją kolorów i skalą szarości); Chrome for Developers „Stosuj inne efekty…” (Rendering), „Accessibility features reference”; WebAIM „Testing with Screen Readers”. JAWS (Freedom Scientific): automatyczne sprawdzenie zwraca 403 (ochrona przed botami), link sprawdzony ręcznie przez PO (commit 7bf4f9f). Nazwy kryteriów WCAG 1.3.5, 1.4.1 i 2.5.3 zgodne z wcag.irdpl.pl (D-045), sprawdzone 2026-12-10.
+🔧 Notatka dla zespołu: linki sprawdzone 2026-12-10 (strona odpowiada i ma oczekiwany tytuł): Chrome Web Store „Accessibility Audit Helper”; NVDA „Podręcznik użytkownika - NVDA 2026.3.2” (adres bieżącej wersji); NV Access „Download NVDA”; Microsoft „Pełny przewodnik Narratora”, „Używanie kolorowych filtrów w systemie Windows”; Apple „Podręcznik użytkownika VoiceOver na Macu”, „Włączanie VoiceOver i ćwiczenie gestów na iPhonie”, „Pokrętło VoiceOver na iPhonie lub iPadzie”, „Zmienianie kolorów wyświetlacza na Macu…”, „Zmienianie kolorów wyświetlacza na iPhonie…”; Google „Poruszanie się po urządzeniu z użyciem TalkBack”, „Pierwsze kroki na Androidzie z TalkBack”, „Zmienianie ustawień tekstu i wyświetlania” (strona z korekcją kolorów i skalą szarości); Chrome for Developers „Stosuj inne efekty…” (Rendering), „Accessibility features reference”; WebAIM „Testing with Screen Readers”; Chrome for Developers „Przegląd | Chrome DevTools” (dodany 2026-12-10); Vispero „Colour Contrast Analyser, Free for Windows and Mac” (dodany 2026-12-10). JAWS (Freedom Scientific): automatyczne sprawdzenie zwraca 403 (ochrona przed botami), link sprawdzony ręcznie przez PO (commit 7bf4f9f). Nazwy kryteriów WCAG 1.3.5, 1.4.1 i 2.5.3 zgodne z wcag.irdpl.pl (D-045), sprawdzone 2026-12-10.
