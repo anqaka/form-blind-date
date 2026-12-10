@@ -1,10 +1,10 @@
 # Strona „O stronie” (`/about`)
 
-Status: **do akceptacji PO** · Treść na stronę słowo w słowo. Linki w nawiasach kwadratowych to linki zewnętrzne (D-049).
+Status: **zaakceptowane przez PO 2026-12-10, opublikowane** · Treść na stronę słowo w słowo. Linki do innych domen przez `ExternalLink` (D-049), linki do /… i #… zwykłe.
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” nie trafiają na stronę.
 
-🔧 Notatka dla zespołu: strona jest w pierwszej osobie, w formie żeńskiej, bo to głos autorki. Teksty skierowane do czytelnika są neutralne. Adres URL: `/about`. Link w stopce: „O stronie”. Link „Kontakt” w stopce prowadzi do sekcji `#kontakt` na tej stronie.
+🔧 Notatka dla zespołu: strona jest w pierwszej osobie, w formie żeńskiej, bo to głos autorki (jedyna taka strona, D-113). Teksty skierowane do czytelnika są neutralne. Adres URL: `/about`. Link w stopce: „O stronie”. Link „Kontakt” w stopce prowadzi do sekcji `#kontakt` na tej stronie.
 
 ---
 
@@ -26,8 +26,8 @@ Kod strony jest publiczny: [repozytorium na GitHubie](https://github.com/anqaka/
 
 ## Zanim zaczniesz: kilka zastrzeżeń
 
-- Strona może zawierać błędy, zarówno w treści, jak i w demach. Jeśli coś zauważysz, daj znać. [W sekcji „Kontakt” na dole tej strony](#kontakt).
-- Krytyczność błędu (czerwona flaga, żółta flaga, do przegadania) to ocena, a nie wyrok. Zależy od kontekstu, użytkowników i platformy, więc nie wszyscy muszą się z nią zgadzać. Jeśli Twój werdykt różni się od werdyktu Ally, to nie zawsze znaczy, że jest zły. Ważne, żeby umieć go uzasadnić. To, jak poważny jest błąd, to ocena subiektywna. Najlepiej potwierdzić ją testami z użytkownikami.
+- Strona może zawierać błędy, zarówno w treści, jak i w demach. Jeśli coś zauważysz, [daj znać: sprawdź sekcję „Kontakt”](#kontakt).
+- Krytyczność błędu (czerwona flaga, żółta flaga, do przegadania) to ocena, a nie wyrok. Zależy od kontekstu, użytkowników i platformy, więc nie wszyscy muszą się z nią zgadzać. Jeśli Twój werdykt różni się od werdyktu Ally, to nie zawsze znaczy, że jest zły. Ważne, żeby umieć go uzasadnić, a najlepiej potwierdzić testami z użytkownikami.
 - Odczyty czytników ekranu są przybliżone i ujednolicone dla osób, które nie korzystają z czytnika ekranu na co dzień. Czytniki zmieniają się zresztą z każdą aktualizacją.
 - Testuję na trzech zestawach, a nie na wszystkich możliwych: NVDA + Chrome (Windows), VoiceOver + Chrome (macOS) i TalkBack + Chrome (Android). Z nich pochodzą odczyty czytników ekranu. Kroki w „Co sprawdzić” są ogólne i nadają się do każdego czytnika. Dlaczego akurat na tych i jak dobrać zestawy do własnego projektu, opisuję na stronie [Na czym testować?](/test-setups).
 - Wersje do testu celowo zawierają błędy. Nie kopiuj z nich kodu.
@@ -35,15 +35,15 @@ Kod strony jest publiczny: [repozytorium na GitHubie](https://github.com/anqaka/
 
 ## Twoje dane
 
-Strona nie używa cookies ani analityki. Twoje werdykty zapisują się tylko w Twojej przeglądarce i nigdzie nie są wysyłane. Możesz je w każdej chwili wyczyścić.
+Strona nie używa cookies ani analityki. Twoje werdykty i zaznaczenia na checkliście w bilansie randek zapisują się tylko w Twojej przeglądarce i nigdzie nie są wysyłane. Możesz je w każdej chwili wyczyścić na stronach randek i w bilansie.
 
 W przeglądarce zapisuje się też wybór trybu jasnego lub ciemnego. Jeśli wyczyścisz dane strony w przeglądarce, strona znów dopasuje tryb do ustawień systemu. Strona pamięta też, czy lista „Co sprawdzić” na stronie testu jest rozwinięta. Ta informacja znika po zamknięciu karty.
 
-🔧 Notatka dla zespołu: D-103. Tryb w `localStorage` (D-106), stan „Co sprawdzić” w `sessionStorage` (D-104). Zdanie o „Co sprawdzić” zaproponował Claude Code, do akceptacji PO.
+🔧 Notatka dla zespołu: D-103. Tryb w `localStorage` (D-106), stan „Co sprawdzić” w `sessionStorage` (D-104). Zaznaczenia checklisty bilansu też w `localStorage` (D-107).
 
 ## Kontakt {#kontakt}
 
-Widzisz błąd, masz pomysł na nową randkę, nie zgadzasz się z werdyktem Ally? A może chcesz dodać wyniki testów z innych zestawów testowych (technologie wspomagające, przeglądarki)? Czy może chcesz po prostu pogadać o tym projekcie? Odezwij się:
+Widzisz błąd, masz pomysł na nową randkę, nie zgadzasz się z werdyktem Ally? A może chcesz dodać wyniki testów z innych zestawów testowych (technologie wspomagające, przeglądarki)? Chcesz po prostu pogadać o tym projekcie? Odezwij się:
 
 - [LinkedIn: Anna Karoń](https://www.linkedin.com/in/anna-karon/),
 - [zgłoś problem na GitHubie](https://github.com/anqaka/form-blind-date/issues/new) (wymaga konta na GitHubie).

@@ -25,6 +25,7 @@ const sourceTexts = (file: string): string[] => {
       .replace(/\s*\{#[\w-]+\}$/, '')
       .replace(/^(\d+\.|-)\s+/, '')
       .replace(/\*\*/g, '')
+      .replace(/\{en:([^}]+)\}/g, '$1')
       .replace(/\[([^\]]+)\]\((?:\/|#|https?:\/\/)[^)]*\)/g, '$1')
       .replace(/:\s+https?:\/\/\S+$/, '');
     texts.push(line);
@@ -97,7 +98,7 @@ test('tables: column headers scope="col", row headers scope="row", captions', as
     expect(await t.locator('tbody tr').count()).toBe(await t.locator('tbody th[scope="row"]').count());
     await expect(t.locator('tbody td[scope]')).toHaveCount(0);
   }
-  await expect(page.getByRole('table', { name: 'Nasz zakres' })).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Zakres testów w tym projekcie' })).toBeVisible();
   await expect(page.getByRole('table', { name: 'Komputer' })).toBeVisible();
   await expect(page.getByRole('table', { name: 'Telefon i tablet' })).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'VoiceOver + Chrome' })).toBeVisible();
@@ -128,7 +129,32 @@ test('external links: new tab, rel, icon last, hidden text, name starts with the
     }
   }
   await page.goto('/test-setups');
-  await expect(page.getByRole('link', { name: 'WebAIM, Screen Reader User Survey #11 (otwiera się w nowej karcie)' })).toHaveAttribute('hreflang', 'en');
+  await expect(page.getByRole('link', { name: 'WebAIM: Screen Reader User Survey #11 (otwiera się w nowej karcie)' })).toHaveAttribute('hreflang', 'en');
+  await expect(page.getByRole('link', { name: 'W3C: Understanding Conformance, część „Accessibility Support” (otwiera się w nowej karcie)' })).toHaveAttribute('href', 'https://www.w3.org/WAI/WCAG22/Understanding/conformance');
+});
+
+test('/test-setups and /about: texts accepted by the PO 2026-12-10 (D-113)', async ({ page }) => {
+  await page.goto('/test-setups');
+  const main = page.locator('main');
+  await expect(page.getByRole('heading', { level: 2, name: 'Zakres testów w tym projekcie' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Zakres testów w tym projekcie, tabela' })).toBeVisible();
+  await expect(main).toContainText('Są dostępne dla autorki,');
+  await expect(main).not.toContainText('dla mnie');
+  await expect(main).toContainText('Zakres jest ograniczony, aby skrócić czas pracy nad pierwszym etapem projektu.');
+  await expect(main.locator('ul').first().locator('li')).toHaveText(['JAWS-ie,', 'VoiceOverze na iPhonie,', 'przeglądarkach Safari, Firefox i Edge.']);
+  await expect(main).toContainText('TalkBack 29,5% (można było wskazać więcej niż jeden, dlatego suma przekracza 100%).');
+  await expect(main).toContainText('Voice Access w Androidzie, dostęp głosowy albo Dragon w Windows),');
+  await expect(main.locator('span[lang="en"]', { hasText: /^Dragon$/ })).toHaveCount(1);
+  const tools = main.getByRole('link', { name: 'Narzędzia', exact: true });
+  await expect(tools).toHaveAttribute('href', '/tools');
+  await expect(tools).not.toHaveAttribute('target', /.*/);
+
+  await page.goto('/about');
+  const about = page.locator('main');
+  await expect(about).toContainText('Ważne, żeby umieć go uzasadnić, a najlepiej potwierdzić testami z użytkownikami.');
+  await expect(about).toContainText('Twoje werdykty i zaznaczenia na checkliście w bilansie randek zapisują się tylko w Twojej przeglądarce i nigdzie nie są wysyłane. Możesz je w każdej chwili wyczyścić na stronach randek i w bilansie.');
+  await expect(about).toContainText('Chcesz po prostu pogadać o tym projekcie?');
+  await expect(about).not.toContainText('Czy może chcesz');
 });
 
 test('tooltip: shown on keyboard focus and hover, below the link, Esc hides it, hidden from screen readers', async ({ page }) => {
@@ -193,9 +219,9 @@ test('/tools: h1 „Narzędzia”, no temporary text, breadcrumbs', async ({ pag
   await expect(page.getByRole('navigation', { name: 'Ścieżka nawigacyjna' })).toContainText('Narzędzia');
 });
 
-test('/about: the link „W sekcji „Kontakt” na dole tej strony” goes to the contact section on the same page', async ({ page }) => {
+test('/about: the link „daj znać: sprawdź sekcję „Kontakt”” goes to the contact section on the same page', async ({ page }) => {
   await page.goto('/about');
-  const link = page.getByRole('link', { name: 'W sekcji „Kontakt” na dole tej strony' });
+  const link = page.getByRole('link', { name: 'daj znać: sprawdź sekcję „Kontakt”' });
   await expect(link).toHaveAttribute('href', '#kontakt');
   await link.click();
   await expect(page).toHaveURL(/\/about#kontakt$/);
