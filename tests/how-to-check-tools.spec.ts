@@ -5,8 +5,7 @@
  *   Na innym zestawie wynik może być inny. Na czym testować?”; no screen readers in the date's own tools,
  * - demo pages: „Kroki mówią, co sprawdzić, a nie którymi klawiszami. Jak obsługiwać czytnik ekranu” at the top
  *   of „Co sprawdzić” when the steps have a screen reader group (`group` in the data); no test sets there,
- * - /tools: the section „Czytniki ekranu” (#czytniki-ekranu) word for word from docs/pages/tools.md,
- *   h2 with h3 subsections, external links with the hidden „(otwiera się w nowej karcie)”.
+ * - /tools: the whole page is checked in tests/tools-page.spec.ts.
  * Run: pnpm test
  */
 import { test, expect } from '@playwright/test';
@@ -119,72 +118,3 @@ for (const [from, open] of [
     expect(await page.evaluate(() => document.activeElement?.closest('#czytniki-ekranu') !== null)).toBe(true);
   });
 }
-
-/** Texts of the section „Czytniki ekranu” in docs/pages/tools.md: from its heading to the first reader („### NVDA”). */
-const toolsSectionTexts = (): string[] => {
-  const md = readFileSync('docs/pages/tools.md', 'utf8');
-  const part = md.slice(md.indexOf('## Czytniki ekranu'), md.indexOf('### NVDA'));
-  return part
-    .split('\n')
-    .map((l) => l.trim())
-    .filter((l) => l && !l.startsWith('🔧'))
-    .map((l) =>
-      plain(
-        l
-          .replace(/^#+\s*/, '')
-          .replace(/\s*\{#[\w-]+\}$/, '')
-          .replace(/^(\d+\.|-)\s+/, '')
-          .replace(/\*\*/g, '')
-          .replace(/`/g, '')
-          .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1'),
-      ),
-    );
-};
-
-test('/tools: the section „Czytniki ekranu” word for word from docs/pages/tools.md, no team notes (D-101)', async ({ page }) => {
-  await page.goto('/tools');
-  const section = page.locator('#czytniki-ekranu');
-  const text = await section.evaluate((el) => {
-    const clone = el.cloneNode(true) as HTMLElement;
-    clone.querySelectorAll('.sr-only-inline, .external-tooltip, script').forEach((n) => n.remove());
-    return (clone.textContent ?? '').replace(/\s+/g, ' ');
-  });
-  const texts = toolsSectionTexts();
-  expect(texts.length).toBeGreaterThan(15);
-  expect(texts.filter((t) => !text.includes(t.replace(/\s+/g, ' ')))).toEqual([]);
-  expect(text).not.toContain('🔧');
-  expect(text).not.toContain('Notatka dla zespołu');
-  // The rest of the page is still in preparation; the reader descriptions are not published yet.
-  await expect(page.locator('main')).toContainText('Treść w przygotowaniu.');
-  await expect(page.locator('main')).not.toContainText('Klawisz NVDA');
-});
-
-test('/tools: headings h1 → h2 „Czytniki ekranu” → h3 subsections, with their anchors', async ({ page }) => {
-  await page.goto('/tools');
-  const headings = await page.locator('main :is(h1, h2, h3)').evaluateAll((hs) => hs.map((h) => `${h.tagName} ${h.textContent!.trim()}`));
-  expect(headings).toEqual(['H1 Narzędzia', 'H2 Czytniki ekranu', 'H3 Kroki w „Co sprawdzić”', 'H3 Jak dojść do pola formularza', 'H3 Dokumentacja czytników ekranu']);
-  for (const id of ['czytniki-ekranu', 'kroki', 'jak-dojsc-do-pola', 'dokumentacja-czytnikow']) {
-    await expect(page.locator(`#${id}`)).toHaveCount(1);
-  }
-});
-
-test('/tools: every external link opens in a new tab, says so in its name, has the icon (D-049)', async ({ page }) => {
-  await page.goto('/tools');
-  const links = page.locator('#czytniki-ekranu a[href^="http"]');
-  await expect(links).toHaveCount(8);
-  for (const link of await links.all()) {
-    await expect(link).toHaveAttribute('target', '_blank');
-    await expect(link).toHaveAttribute('rel', /noopener/);
-    await expect(link.locator('.sr-only-inline')).toHaveText(' (otwiera się w nowej karcie)');
-    await expect(link).toHaveAccessibleName(/^\S.* \(otwiera się w nowej karcie\)$/);
-    await expect(link.locator('svg')).toHaveAttribute('aria-hidden', 'true');
-  }
-  const docs = page.locator('[data-reader-docs] a');
-  await expect(docs).toHaveText(['NVDA: podręcznik użytkownika', 'JAWS: dokumentacja', 'Narrator: pełny przewodnik', 'VoiceOver na Macu: podręcznik użytkownika', 'VoiceOver na iPhonie: włączanie i ćwiczenie gestów', 'TalkBack: pierwsze kroki na Androidzie'].map((t) => new RegExp(`^${t}`)));
-});
-
-test('/tools: English names marked with lang="en" (D-057)', async ({ page }) => {
-  await page.goto('/tools');
-  const en = await page.locator('#czytniki-ekranu [lang="en"]').allTextContents();
-  expect(en.sort()).toEqual(['TalkBack', 'TalkBack', 'TalkBack', 'VoiceOver', 'VoiceOver', 'VoiceOver', 'VoiceOver']);
-});

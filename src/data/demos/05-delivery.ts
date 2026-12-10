@@ -111,8 +111,8 @@ export const noteHow = {
   summary: 'Jak zapisać adres w przeglądarce?',
   text: 'Chrome na komputerze i Androidzie: Ustawienia → Autouzupełnianie i hasła → Dane kontaktowe, Adresy → Dodaj. W polu adresu wpisz „ul. Kwiatowa 12”, a numer mieszkania „3” w drugiej linii wewnątrz pola adresu. Możesz też wypełnić formularz w wersji poprawionej i zgodzić się, gdy Chrome zaproponuje zapisanie adresu. Więcej na stronie',
   linkText: '„Narzędzia”',
-  /** D-078: the top of /tools until its section #autouzupelnianie exists (docs/backlog.md). */
-  href: '/tools',
+  /** The section „Autouzupełnianie w przeglądarce” on /tools (D-078). */
+  href: '/tools#autouzupelnianie',
 };
 
 /** 9.1, test 5F „Liścik do bukietu”. */

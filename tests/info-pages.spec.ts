@@ -185,11 +185,11 @@ test('320 px: no sideways scrolling on the info pages', async ({ page }) => {
   }
 });
 
-test('/tools: h1 „Narzędzia”, temporary text, breadcrumbs', async ({ page }) => {
+test('/tools: h1 „Narzędzia”, no temporary text, breadcrumbs', async ({ page }) => {
   await page.goto('/tools');
   await expect(page).toHaveTitle('Narzędzia · Randka w ciemno z formularzem');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Narzędzia');
-  await expect(page.locator('main')).toContainText('Treść w przygotowaniu.');
+  await expect(page.locator('main')).not.toContainText('Treść w przygotowaniu.');
   await expect(page.getByRole('navigation', { name: 'Ścieżka nawigacyjna' })).toContainText('Narzędzia');
 });
 

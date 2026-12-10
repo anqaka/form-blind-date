@@ -267,7 +267,7 @@ test('„Co sprawdzić”: tools first, grayscale ways with links, the same list
     await expect(link).toHaveAttribute('href', href);
     await expect(link).toHaveAttribute('target', '_blank');
   }
-  await expect(details.getByRole('link', { name: 'Narzędzia', exact: true })).toHaveAttribute('href', '/tools');
+  await expect(details.getByRole('link', { name: 'Narzędzia', exact: true })).toHaveAttribute('href', '/tools#filtry-kolorow');
   await expect(details.locator('[lang="en"]', { hasText: 'Achromatopsia' })).toHaveCount(1);
   await expect(details.locator('[lang="en"]', { hasText: 'Pour' })).toHaveCount(1);
 });

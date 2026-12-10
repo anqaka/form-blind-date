@@ -1,0 +1,29 @@
+---
+/**
+ * Page text with keyboard keys (the „Narzędzia” page, docs/pages/tools.md): a key written in
+ * backticks (`Tab`, `Ctrl`, `NVDA`) becomes <kbd>; everything else goes through InlineText
+ * (**bold**, {en:…}, links, and `code` for attribute names such as `autocomplete`).
+ * A **bold** part must not span a key: the build stops if it does.
+ */
+import InlineText from './InlineText.astro';
+
+interface Props {
+  text: string;
+}
+
+const KEYS = [
+  'Tab', 'Shift', 'Enter', 'Spacja', 'Alt', 'Esc', 'F5', 'F7', 'F11', 'F12', 'Cmd', 'Option', 'Control',
+  'Ctrl', 'Insert', 'Caps Lock', 'NVDA', 'VO', 'Win', 'I', 'N', 'Q', 'U', 'H', 'F', 'B', 'T', '+',
+];
+const KEY = new RegExp(`(\`(?:${KEYS.map((k) => k.replace(/[+]/g, '\\+')).join('|')})\`)`, 'u');
+
+const { text } = Astro.props;
+const parts = text.split(KEY);
+for (const [i, part] of parts.entries()) {
+  if (i % 2 === 0 && (part.split('**').length - 1) % 2 === 1) {
+    throw new Error(`KeyText: **bold** spans a key in: ${text}`);
+  }
+}
+---
+
+{parts.map((part, i) => (i % 2 === 1 ? <kbd>{part.slice(1, -1)}</kbd> : part && <InlineText text={part} />))}

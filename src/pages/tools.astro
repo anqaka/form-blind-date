@@ -1,144 +1,125 @@
 ---
 /**
- * „Narzędzia” (D-055). Text verbatim from docs/pages/tools.md, only the parts the PO accepted:
- * the section „Czytniki ekranu” (#czytniki-ekranu, D-101): intro, „Kroki w »Co sprawdzić«” (#kroki),
- * „Jak dojść do pola formularza” (#jak-dojsc-do-pola), „Dokumentacja czytników ekranu”
- * (#dokumentacja-czytnikow). The rest of the page: „Treść w przygotowaniu.” until the PO accepts it.
- * „Jak obsługiwać czytnik ekranu” on date pages and above „Co sprawdzić” on demo pages links to
- * #czytniki-ekranu (D-100, D-102). External links via ExternalLink (D-049), English words lang="en" (D-057).
- * Inline elements stay on the same source line as the text before them: Astro drops a line break
- * between text and a tag, so the space would be lost.
+ * „Narzędzia” (D-055, D-101). The whole page, verbatim from docs/pages/tools.md (accepted by the
+ * PO 2026-12-10), through src/data/toolsPage.ts.
+ * - Each h2 is a section with the fixed anchor from the Markdown ({#skanery} → id="skanery"), so other
+ *   pages link straight to it: „Jak obsługiwać czytnik ekranu” → #czytniki-ekranu (D-100, D-102),
+ *   date 5 „Twoja notatka” → #autouzupelnianie, test 8A → #filtry-kolorow.
+ * - h3 subsections only in „Czytniki ekranu”, with their own anchors.
+ * - Tables: column headers (scope="col") and the first column as row headers (scope="row"); each table
+ *   scrolls inside a focusable box named „[section heading], tabela” (unlike the section's own name,
+ *   so landmarks stay unique) at narrow widths, never the page (KS 1.4.10).
+ * - Keys in <kbd> (KeyText), external links via ExternalLink (D-049), English words lang="en" (D-057).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ExternalLink from '../components/ExternalLink.astro';
+import InlineText from '../components/InlineText.astro';
+import KeyText from '../components/KeyText.astro';
+import { toolsPage, type ToolsBlock } from '../data/toolsPage';
+import { plainText } from '../data/lang';
 
 const breadcrumbs = [{ label: 'Start', href: '/' }, { label: 'Narzędzia' }];
 
-const verbs: [string, string][] = [
-  ['Przejdź do:', 'przenieś fokus czytnika na wskazany element, np. Tabem na komputerze albo przesuwaniem palca na telefonie.'],
-  ['Przeglądaj opcje:', 'posłuchaj kolejnych opcji listy albo grupy, ale żadnej nie zatwierdzaj.'],
-  ['Otwórz listę:', 'rozwiń listę rozwijaną, żeby usłyszeć jej opcje.'],
-  ['Wybierz i zatwierdź:', 'przejdź do opcji i potwierdź wybór, tak jak zrobiłby to użytkownik.'],
-  ['Aktywuj:', 'naciśnij przycisk, zaznacz albo odznacz pole wyboru, otwórz link.'],
-  ['Wpisz:', 'wpisz tekst w pole, na komputerze z klawiatury, na telefonie klawiaturą ekranową.'],
-];
+type Content = Exclude<ToolsBlock, { type: 'h1' | 'h2' | 'h3' }>;
+interface Part {
+  heading: string;
+  id: string;
+  blocks: Content[];
+}
+interface Section extends Part {
+  subsections: Part[];
+}
 
-const sectionHeading = 'text-2xl';
-const subHeading = 'text-xl';
+const [first, ...rest] = toolsPage;
+if (first.type !== 'h1') throw new Error('docs/pages/tools.md: the page starts with „# Narzędzia”');
+const intro: Content[] = [];
+const sections: Section[] = [];
+for (const block of rest) {
+  if (block.type === 'h2') sections.push({ heading: block.text, id: block.id, blocks: [], subsections: [] });
+  else if (block.type === 'h3') sections.at(-1)!.subsections.push({ heading: block.text, id: block.id, blocks: [] });
+  else if (block.type === 'h1') throw new Error('docs/pages/tools.md: only one h1');
+  else {
+    const section = sections.at(-1);
+    (section ? (section.subsections.at(-1) ?? section) : { blocks: intro }).blocks.push(block);
+  }
+}
+
+const listClass = 'flex flex-col gap-2 pl-6';
 ---
 
-<BaseLayout title="Narzędzia" description="Narzędzia do testowania dostępności formularzy." breadcrumbs={breadcrumbs}>
-  <article class="flex max-w-3xl flex-col gap-8">
+<BaseLayout title={first.text} description="Narzędzia do testowania dostępności formularzy." breadcrumbs={breadcrumbs}>
+  <article class="flex max-w-3xl flex-col gap-10">
     <div class="flex flex-col gap-3">
-      <h1 class="text-3xl sm:text-4xl">Narzędzia</h1>
-      <p>Treść w przygotowaniu.</p>
+      <h1 class="text-3xl sm:text-4xl">{first.text}</h1>
+      {intro.map((block) => block.type === 'p' && <p><KeyText text={block.text} /></p>)}
     </div>
 
-    <section class="flex scroll-mt-4 flex-col gap-6" id="czytniki-ekranu" aria-labelledby="czytniki-ekranu-heading" data-screen-readers>
-      <div class="flex flex-col gap-3">
-        <h2 id="czytniki-ekranu-heading" class={sectionHeading}>Czytniki ekranu</h2>
-        <p>
-          Czytnik ekranu odczytuje na głos (albo przekazuje na monitor brajlowski) to, co jest na ekranie i w drzewie
-          dostępności. Na komputerze obsługuje się go klawiaturą, na telefonie gestami (albo klawiaturą zewnętrzną
-          podłączoną do telefonu).
-        </p>
-        <p>
-          <strong>Dobra rada na start:</strong> jeśli używasz czytnika ekranu pierwszy raz, zanim zaczniesz testować,
-          poćwicz kilka minut na zwykłej stronie, np. na stronie jednej z randek. Czytnik na początku mówi dużo i szybko.
-          Tempo mowy możesz zmienić w ustawieniach.
-        </p>
-      </div>
-
-      <section class="flex scroll-mt-4 flex-col gap-3" id="kroki" aria-labelledby="kroki-heading">
-        <h3 id="kroki-heading" class={subHeading}>Kroki w „Co sprawdzić”</h3>
-        <p>
-          Kroki dla czytnika ekranu w „Co sprawdzić” są ogólne: mówią, co zrobić i co sprawdzić, a nie którymi klawiszami
-          albo gestami. Dzięki temu nadają się do każdego czytnika. Czasowniki w krokach znaczą:
-        </p>
-        <ul class="flex list-disc flex-col gap-2 pl-6">
-          {
-            verbs.map(([verb, meaning]) => (
-              <li>
-                <strong>{verb}</strong> {meaning}
-              </li>
-            ))
-          }
-        </ul>
-        <p>Gdy telefon z Androidem i iPhone zachowują się inaczej, krok ma krótki dopisek, np. „(Android: …)”.</p>
-      </section>
-
-      <section class="flex scroll-mt-4 flex-col gap-3" id="jak-dojsc-do-pola" aria-labelledby="jak-dojsc-heading">
-        <h3 id="jak-dojsc-heading" class={subHeading}>Jak dojść do pola formularza</h3>
-        <p>
-          <strong>Na komputerze:</strong> kroki mówią zwykle „Przejdź Tabem”, bo <kbd>Tab</kbd> działa tak samo w każdym czytniku.
-          Czytniki mają też skróty, które przenoszą prosto do następnego pola formularza, i listę elementów strony, np.
-          wszystkich pól albo przycisków. Każdy czytnik ma do tego własne klawisze: znajdziesz je w jego dokumentacji (lista
-          niżej).
-        </p>
-
-        <p><strong><span lang="en">TalkBack</span> (Android):</strong></p>
-        <ul class="flex list-disc flex-col gap-2 pl-6">
-          <li>przesuwaj jednym palcem w prawo, żeby przechodzić element po elemencie (w lewo: poprzedni element),</li>
-          <li>
-            albo ustaw czytanie „Elementy sterujące”: przesuwaj trzema palcami w prawo lub w lewo, aż usłyszysz „Elementy
-            sterujące”, a potem przesuń jednym palcem w dół, żeby przejść do następnego elementu sterującego (w górę: do
-            poprzedniego). Elementy sterujące to m.in. pola tekstowe, pola wyboru, przełączniki i przyciski.
-          </li>
-        </ul>
-        <p>
-          Nazwy menu i ustawień mogą się różnić w zależności od producenta telefonu. Instrukcja: <ExternalLink
-            href="https://support.google.com/accessibility/android/answer/6006598?hl=pl"
-            >Poruszanie się po urządzeniu z użyciem <span lang="en">TalkBack</span></ExternalLink
-          >.
-        </p>
-
-        <p><strong><span lang="en">VoiceOver</span> (iPhone):</strong></p>
-        <ul class="flex list-disc flex-col gap-2 pl-6">
-          <li>przesuwaj jednym palcem w prawo, żeby przechodzić element po elemencie (w lewo: poprzedni element),</li>
-          <li>
-            albo użyj pokrętła: obracaj dwoma palcami na ekranie, aż usłyszysz „Narzędzia formularzy”, a potem przesuń
-            jednym palcem w dół, żeby przejść do następnego elementu formularza (w górę: do poprzedniego).
-          </li>
-        </ul>
-        <p>
-          Opis na podstawie dokumentacji Apple, jeszcze niesprawdzony na iPhonie. Instrukcja: <ExternalLink
-            href="https://support.apple.com/pl-pl/111796">Pokrętło <span lang="en">VoiceOver</span> na iPhonie lub iPadzie</ExternalLink
-          >.
-        </p>
-      </section>
-
-      <section class="flex scroll-mt-4 flex-col gap-3" id="dokumentacja-czytnikow" aria-labelledby="dokumentacja-heading">
-        <h3 id="dokumentacja-heading" class={subHeading}>Dokumentacja czytników ekranu</h3>
-        <ul class="flex list-disc flex-col gap-2 pl-6" data-reader-docs>
-          <li>
-            <ExternalLink href="https://download.nvaccess.org/documentation/pl/userGuide.html">NVDA: podręcznik użytkownika</ExternalLink> (Windows)
-          </li>
-          <li>
-            <ExternalLink href="https://support.freedomscientific.com/products/blindness/jawsdocumentation">JAWS: dokumentacja</ExternalLink> (Windows,
-            po angielsku)
-          </li>
-          <li>
-            <ExternalLink href="https://support.microsoft.com/pl-pl/accessibility/windows/narrator/complete-guide-to-narrator"
-              >Narrator: pełny przewodnik</ExternalLink
-            > (Windows)
-          </li>
-          <li>
-            <ExternalLink href="https://support.apple.com/pl-pl/guide/voiceover/welcome/mac"
-              ><span lang="en">VoiceOver</span> na Macu: podręcznik użytkownika</ExternalLink
-            >
-          </li>
-          <li>
-            <ExternalLink href="https://support.apple.com/pl-pl/guide/iphone/iph3e2e415f/ios"
-              ><span lang="en">VoiceOver</span> na iPhonie: włączanie i ćwiczenie gestów</ExternalLink
-            >
-          </li>
-          <li>
-            <ExternalLink href="https://support.google.com/accessibility/android/answer/6283677?hl=pl"
-              ><span lang="en">TalkBack</span>: pierwsze kroki na Androidzie</ExternalLink
-            >
-          </li>
-        </ul>
-      </section>
-    </section>
+    {
+      sections.map((section) => (
+        <section
+          id={section.id}
+          aria-labelledby={`${section.id}-heading`}
+          class="flex scroll-mt-4 flex-col gap-4"
+          data-screen-readers={section.id === 'czytniki-ekranu' ? '' : undefined}
+        >
+          <h2 id={`${section.id}-heading`} class="text-2xl"><InlineText text={section.heading} /></h2>
+          {[section, ...section.subsections].map((part, index) => {
+            const blocks = part.blocks.map((block) =>
+              block.type === 'p' ? (
+                <p><KeyText text={block.text} /></p>
+              ) : block.type === 'ul' || block.type === 'ol' ? (
+                (() => {
+                  const List = block.type;
+                  return (
+                    <List
+                      class:list={[listClass, block.type === 'ul' ? 'list-disc' : 'list-decimal']}
+                      data-reader-docs={part.id === 'dokumentacja-czytnikow' ? '' : undefined}
+                    >
+                      {block.items.map((item) => (
+                        <li>
+                          <KeyText text={item.text} />
+                          {item.sub && (
+                            <ul class:list={[listClass, 'mt-2 list-disc']}>
+                              {item.sub.map((sub) => <li><KeyText text={sub} /></li>)}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </List>
+                  );
+                })()
+              ) : (
+                <div class="table-scroll" role="region" aria-label={`${plainText(part.heading)}, tabela`} tabindex="0">
+                  <table class="summary-table">
+                    <thead>
+                      <tr>
+                        {block.head.map((cell) => (
+                          <th scope="col"><KeyText text={cell} /></th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {block.rows.map(([head, ...cells]) => (
+                        <tr>
+                          <th scope="row"><KeyText text={head} /></th>
+                          {cells.map((cell) => <td><KeyText text={cell} /></td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ),
+            );
+            return index === 0 ? (
+              blocks
+            ) : (
+              <section id={part.id} aria-labelledby={`${part.id}-heading`} class="flex scroll-mt-4 flex-col gap-3">
+                <h3 id={`${part.id}-heading`} class="text-xl"><InlineText text={part.heading} /></h3>
+                {blocks}
+              </section>
+            );
+          })}
+        </section>
+      ))
+    }
   </article>
 </BaseLayout>
