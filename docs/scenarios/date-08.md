@@ -33,7 +33,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 | Kontekst | Pan Rejestracja zapisuje Was na kurs tańca dla par |
 | Obszar wytycznych | Identyfikacja błędów |
 | KS | 3.3.1 Identyfikacja błędu (A). Pomocniczo: 1.4.1 Użycie koloru (A), 4.1.2 Nazwa, rola, wartość (A), 1.3.1 Informacje i relacje (A) |
-| Narzędzia | {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome (D-021, D-047) |
+| Narzędzia | {en:DevTools}, filtry kolorów albo skala szarości, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome (D-021, D-047) |
 | Liczba mikro-scen | 4 testy: 8A (3 etapy) i 8B–8D (pary), 9 stron demo |
 
 🔧 Notatka dla zespołu: zmiana kontekstu względem czatu. Zamiast „zakładania konta” jest zapis na kurs tańca, bo lepiej pasuje do randek. Granice: **czy błąd jest wskazany i opisany** to ta randka. **Jak go poprawić** to randka 9. **Fokus na podsumowaniu błędów** to randka 7 (7D). Nazwa obszaru wytycznych („Identyfikacja błędów”) zostaje jak w wytycznych, a nazwa KS 3.3.1 jest z tłumaczenia irdpl („Identyfikacja błędu”, D-045).
@@ -78,7 +78,7 @@ Nagłówek karty: „Test 8A: Foch i „Nieprawidłowe dane”” (tak samo 8B�
 
 ### 2.5 Jak sprawdzić?
 
-**Narzędzia:** {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome.
+**Narzędzia:** {en:DevTools}, filtry kolorów albo skala szarości, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome.
 
 > 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048).
 

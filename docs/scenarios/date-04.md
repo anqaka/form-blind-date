@@ -28,7 +28,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 | Kontekst | Pan Profil uzupełnia swój profil w aplikacji randkowej |
 | Obszar wytycznych | Etykieta i instrukcje są zdefiniowane programistycznie (w kodzie) |
 | KS | 1.3.1 Informacje i relacje (A), 3.3.2 Etykiety lub instrukcje (A), 4.1.2 Nazwa, rola, wartość (A). Powiązane: 2.5.3 Etykieta w nazwie (A) |
-| Narzędzia | skanery dostępności, drzewo dostępności w {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome (D-021, D-047) |
+| Narzędzia | skanery dostępności, drzewo dostępności w {en:DevTools}, sterowanie głosem (jeśli masz), czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome (D-021, D-047) |
 | Liczba mikro-scen | 7 testów (4A–4G), każdy jako para: wersja do testu i wersja poprawiona (14 stron demo) |
 
 🔧 Notatka dla zespołu: to najbardziej techniczna randka. **Wizualnie wersje do testu i wersje poprawione wyglądają tak samo** (to jest sedno „catfishingu”: na zdjęciu wszystko się zgadza). Różnica jest tylko w kodzie, więc w każdym teście jest grupa „Narzędzia” z drzewem dostępności w {en:DevTools}. Granica z randką 1: tam etykiety nie ma albo nie widać. Tutaj widać ją zawsze, a sprawdzamy, czy jest powiązana w kodzie i czy kod mówi to samo co ekran. Granica z randką 3: tam etykiety są powiązane poprawnie, a różni się ich treść.
@@ -86,7 +86,7 @@ Nagłówek karty: „Test 4A: Podpis tylko na zdjęciu” (tak samo 4B–4G). Py
 
 ### 2.5 Jak sprawdzić?
 
-**Narzędzia:** skanery dostępności, drzewo dostępności w {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome.
+**Narzędzia:** skanery dostępności, drzewo dostępności w {en:DevTools}, sterowanie głosem (jeśli masz), czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome.
 
 > 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048). Przy „skanery dostępności” (tu i w punkcie 1) przycisk „?” z podpowiedzią (D-055), jak w randkach 1 i 3.
 

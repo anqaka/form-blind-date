@@ -32,3 +32,6 @@ pnpm-debug.log*
 # Playwright output (local tests)
 test-results/
 playwright-report/
+
+# Local working files, never committed
+Claude outputs/

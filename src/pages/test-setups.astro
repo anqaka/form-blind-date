@@ -56,10 +56,10 @@ const caption = 'caption-top pb-2 text-left font-bold';
     </div>
 
     <section class="flex flex-col gap-3" aria-labelledby="nasz-zakres">
-      <h2 id="nasz-zakres" class={sectionHeading}>Nasz zakres</h2>
+      <h2 id="nasz-zakres" class={sectionHeading}>Zakres testów w tym projekcie</h2>
       <p id="nasz-zakres-opis">Wszystkie randki na tej stronie są sprawdzane na trzech zestawach:</p>
       {/* 4 columns do not fit at 320 px: the table scrolls inside a named, focusable box, the page does not (KS 1.4.10). */}
-      <div class="table-scroll" role="region" aria-label="Nasz zakres, tabela" tabindex="0">
+      <div class="table-scroll" role="region" aria-label="Zakres testów w tym projekcie, tabela" tabindex="0">
         <table class={table} aria-labelledby="nasz-zakres" aria-describedby="nasz-zakres-opis">
             <thead>
               <tr>
@@ -79,22 +79,19 @@ const caption = 'caption-top pb-2 text-left font-bold';
           </table>
       </div>
       <p>
-        <strong>Dlaczego te trzy?</strong> Są dostępne dla mnie, obejmują trzy systemy, komputer i telefon oraz trzy różne
-        czytniki ekranu. To wystarcza, żeby pokazać, że ten sam kod potrafi działać różnie.
+        <strong>Dlaczego te trzy?</strong> Są dostępne dla autorki, obejmują trzy systemy, komputer i telefon oraz trzy różne czytniki ekranu. To na początek wystarcza, żeby pokazać, że ten sam kod potrafi działać różnie. Zakres jest ograniczony, aby skrócić czas pracy nad pierwszym etapem projektu.
       </p>
       <p>
-        <strong>Kroki i odczyty.</strong> Kroki w „Co sprawdzić” są ogólne i nadają się do każdego czytnika ekranu, a odczyty
-        i werdykty Ally pochodzą z tych trzech zestawów. Testujesz na iPhonie? <a href="/about#kontakt">Napisz, co słychać</a>.
+        <strong>Kroki i odczyty.</strong> Kroki w „Co sprawdzić” są ogólne i nadają się do każdego czytnika ekranu, a odczyty i werdykty Ally pochodzą z tych trzech zestawów. Testujesz na iPhonie? <a href="/about#kontakt">Napisz, co słychać</a>.
       </p>
-      <p><strong>To zakres minimalny, a nie pełny.</strong> Nie testujemy na nim:</p>
+      <p><strong>To zakres minimalny, a nie pełny.</strong> Nie było testów na:</p>
       <ul class="flex list-disc flex-col gap-1 pl-6">
-        <li>JAWS-a, najpopularniejszego czytnika ekranu na komputerach,</li>
-        <li><span lang="en">VoiceOvera</span> na iPhonie, najpopularniejszego czytnika na telefonach,</li>
-        <li>przeglądarek Safari, Firefox i Edge.</li>
+        <li>JAWS-ie,</li>
+        <li><span lang="en">VoiceOverze</span> na iPhonie,</li>
+        <li>przeglądarkach Safari, Firefox i Edge.</li>
       </ul>
       <p>
-        <strong>Uwaga o <span lang="en">VoiceOverze</span>:</strong> Apple projektuje <span lang="en">VoiceOvera</span> przede wszystkim pod Safari. Używamy Chrome, więc
-        nasze wyniki dla „<span lang="en">VoiceOver</span> + Chrome” nie zawsze przenoszą się na <span lang="en">VoiceOvera</span> z Safari.
+        <strong>Uwaga o <span lang="en">VoiceOverze</span>:</strong> Apple projektuje <span lang="en">VoiceOvera</span> przede wszystkim pod Safari. Używamy Chrome, więc wyniki w projekcie dla „<span lang="en">VoiceOver</span> + Chrome” nie zawsze przenoszą się na <span lang="en">VoiceOvera</span> z Safari.
       </p>
     </section>
 
@@ -133,13 +130,14 @@ const caption = 'caption-top pb-2 text-left font-bold';
           macOS i iOS),
         </li>
         <li>
-          sterują komputerem lub telefonem głosem (Sterowanie głosem w macOS i iOS, <span lang="en">Voice Access</span> w Androidzie, Dragon w
+          sterują komputerem lub telefonem głosem (Sterowanie głosem w macOS i iOS, <span lang="en">Voice Access</span> w Androidzie, dostęp głosowy albo <span lang="en">Dragon</span> w
           Windows),
         </li>
         <li>korzystają z trybów wysokiego kontrastu (np. motywy kontrastowe w Windows),</li>
         <li>zwiększają rozmiar tekstu systemowego albo obracają telefon.</li>
       </ul>
       <p>Część z tych sytuacji warto sprawdzić w każdym audycie, niezależnie od czytnika ekranu.</p>
+      <p>Jak włączyć te narzędzia, opisuje strona <a href="/tools">Narzędzia</a>.</p>
     </section>
 
     <section class="flex flex-col gap-3" aria-labelledby="badania">
@@ -156,7 +154,7 @@ const caption = 'caption-top pb-2 text-left font-bold';
       </p>
       <p>
         <strong>Telefony i tablety:</strong> iOS 73,3%, Android 24,0%. Najczęściej używane czytniki mobilne: <span lang="en">VoiceOver</span> 72,2%,{" "}
-        <span lang="en">TalkBack</span> 29,5%.
+        <span lang="en">TalkBack</span> 29,5% (można było wskazać więcej niż jeden, dlatego suma przekracza 100%).
       </p>
       <p>
         <strong>Jak czytać te liczby:</strong> to dobrowolna, ogólnoświatowa ankieta. Nie pokazuje dokładnie, z czego
@@ -218,10 +216,10 @@ const caption = 'caption-top pb-2 text-left font-bold';
       <h2 id="wiecej" class={sectionHeading}>Więcej</h2>
       <ul class="flex list-disc flex-col gap-2 pl-6">
         <li>
-          <ExternalLink href="https://webaim.org/projects/screenreadersurvey11/" hreflang="en">WebAIM, Screen Reader User Survey #11</ExternalLink>
+          <ExternalLink href="https://webaim.org/projects/screenreadersurvey11/" hreflang="en"><span lang="en">WebAIM</span>: <span lang="en">Screen Reader User Survey</span> #11</ExternalLink> (po angielsku)
         </li>
         <li>
-          <ExternalLink href="https://www.w3.org/WAI/WCAG22/Understanding/conformance" hreflang="en">W3C, „Accessibility Support” (w objaśnieniu zasad zgodności WCAG)</ExternalLink>
+          <ExternalLink href="https://www.w3.org/WAI/WCAG22/Understanding/conformance" hreflang="en">W3C: <span lang="en">Understanding Conformance</span>, część „<span lang="en">Accessibility Support</span>”</ExternalLink> (po angielsku)
         </li>
       </ul>
     </section>

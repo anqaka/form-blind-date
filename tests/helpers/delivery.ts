@@ -62,8 +62,8 @@ export const pairTests = (id: string, title: string, context: string) => {
       await expect(how.locator('summary')).toHaveText('Jak zapisać adres w przeglądarce?');
       await how.locator('summary').click();
       await expect(how).toContainText('Ustawienia → Autouzupełnianie i hasła → Dane kontaktowe, Adresy → Dodaj. W polu adresu wpisz „ul. Kwiatowa 12”, a numer mieszkania „3” w drugiej linii wewnątrz pola adresu.');
-      // D-078: the top of „Narzędzia” until its section exists.
-      await expect(how.getByRole('link', { name: '„Narzędzia”' })).toHaveAttribute('href', '/tools');
+      // The section „Autouzupełnianie w przeglądarce” on „Narzędzia” (D-078).
+      await expect(how.getByRole('link', { name: '„Narzędzia”' })).toHaveAttribute('href', '/tools#autouzupelnianie');
     });
 
     test(`${path}: sending says where the flowers go, focus stays on the button`, async ({ page }) => {

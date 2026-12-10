@@ -1,10 +1,10 @@
 # Strona „Na czym testować?” (`/test-setups`)
 
-Status: **do akceptacji PO** · Treść na stronę słowo w słowo.
+Status: **zaakceptowane przez PO 2026-12-10, opublikowane** · Treść na stronę słowo w słowo.
 
 > **Konwencja:** fragmenty oznaczone „🔧 Notatka dla zespołu” nie trafiają na stronę.
 
-🔧 Notatka dla zespołu: adres URL `/test-setups`. Link w stopce: „Na czym testować?”. Na każdej stronie randki, w sekcji „Jak sprawdzić?”, w linii „Ally sprawdziła te testy na: …” link „Na czym testować?” prowadzi tutaj (D-102). Dane z badań pochodzą z WebAIM Screen Reader User Survey #11 (lipiec–sierpień 2026). Przy kolejnej edycji ankiety zaktualizować liczby i datę.
+🔧 Notatka dla zespołu: adres URL `/test-setups`. Link w stopce: „Na czym testować?”. Na każdej stronie randki, w sekcji „Jak sprawdzić?”, w linii „Ally sprawdziła te testy na: …” link „Na czym testować?” prowadzi tutaj (D-102). Dane z badań pochodzą z WebAIM Screen Reader User Survey #11 (lipiec–sierpień 2026). Liczby sprawdzone przez PO ze źródłem 2026-12-09. Przy kolejnej edycji ankiety zaktualizować liczby i datę.
 
 ---
 
@@ -14,7 +14,7 @@ Ten sam formularz może działać inaczej w różnych systemach, przeglądarkach
 
 **Ally:** „Na pierwszej randce nie poznasz nikogo w każdej sytuacji. Formularza też nie poznasz na jednym zestawie”.
 
-## Nasz zakres
+## Zakres testów w tym projekcie
 
 Wszystkie randki na tej stronie są sprawdzane na trzech zestawach:
 
@@ -24,18 +24,18 @@ Wszystkie randki na tej stronie są sprawdzane na trzech zestawach:
 | VoiceOver + Chrome | macOS | komputer | klawiatura i czytnik ekranu |
 | TalkBack + Chrome | Android | telefon | gesty i czytnik ekranu |
 
-**Dlaczego te trzy?** Są dostępne dla mnie, obejmują trzy systemy, komputer i telefon oraz trzy różne czytniki ekranu. To wystarcza, żeby pokazać, że ten sam kod potrafi działać różnie.
+**Dlaczego te trzy?** Są dostępne dla autorki, obejmują trzy systemy, komputer i telefon oraz trzy różne czytniki ekranu. To na początek wystarcza, żeby pokazać, że ten sam kod potrafi działać różnie. Zakres jest ograniczony, aby skrócić czas pracy nad pierwszym etapem projektu.
 
 **Kroki i odczyty.** Kroki w „Co sprawdzić” są ogólne i nadają się do każdego czytnika ekranu, a odczyty i werdykty Ally pochodzą z tych trzech zestawów. Testujesz na iPhonie? [Napisz, co słychać](/about#kontakt).
 
 🔧 Notatka dla zespołu: D-103. Link wewnętrzny (zwykłe `<a>`, nie `ExternalLink`).
 
-**To zakres minimalny, a nie pełny.** Nie testujemy na nim:
-- JAWS-a, najpopularniejszego czytnika ekranu na komputerach,
-- VoiceOvera na iPhonie, najpopularniejszego czytnika na telefonach,
-- przeglądarek Safari, Firefox i Edge.
+**To zakres minimalny, a nie pełny.** Nie było testów na:
+- JAWS-ie,
+- VoiceOverze na iPhonie,
+- przeglądarkach Safari, Firefox i Edge.
 
-**Uwaga o VoiceOverze:** Apple projektuje VoiceOvera przede wszystkim pod Safari. Używamy Chrome, więc nasze wyniki dla „VoiceOver + Chrome” nie zawsze przenoszą się na VoiceOvera z Safari.
+**Uwaga o VoiceOverze:** Apple projektuje VoiceOvera przede wszystkim pod Safari. Używamy Chrome, więc wyniki w projekcie dla „VoiceOver + Chrome” nie zawsze przenoszą się na VoiceOvera z Safari.
 
 ## Pełniejszy zakres
 
@@ -60,11 +60,13 @@ W prawdziwym audycie warto sięgnąć szerzej. Typowe zestawy:
 **Nie tylko czytniki ekranu.** Z formularzy korzystają też osoby, które:
 - używają wyłącznie klawiatury,
 - powiększają stronę (powiększenie przeglądarki do 200% i 400%) albo cały ekran (Lupa w Windows, Powiększenie w macOS i iOS),
-- sterują komputerem lub telefonem głosem (Sterowanie głosem w macOS i iOS, Voice Access w Androidzie, Dragon w Windows),
+- sterują komputerem lub telefonem głosem (Sterowanie głosem w macOS i iOS, {en:Voice Access} w Androidzie, dostęp głosowy albo {en:Dragon} w Windows),
 - korzystają z trybów wysokiego kontrastu (np. motywy kontrastowe w Windows),
 - zwiększają rozmiar tekstu systemowego albo obracają telefon.
 
 Część z tych sytuacji warto sprawdzić w każdym audycie, niezależnie od czytnika ekranu.
+
+Jak włączyć te narzędzia, opisuje strona [Narzędzia](/tools).
 
 ## Co mówią badania
 
@@ -74,7 +76,7 @@ Najczęściej cytowane dane pochodzą z ankiety WebAIM wśród użytkowników cz
 
 **Najczęstsze połączenia czytnika i przeglądarki:** JAWS z Chrome 31,2%, NVDA z Chrome 17,3%, JAWS z Edge 17,0%, NVDA z Firefoksem 9,1%, NVDA z Edge 5,4%, JAWS z Firefoksem 5,0%, VoiceOver z Safari 4,3%, VoiceOver z Chrome 1,6%.
 
-**Telefony i tablety:** iOS 73,3%, Android 24,0%. Najczęściej używane czytniki mobilne: VoiceOver 72,2%, TalkBack 29,5%.
+**Telefony i tablety:** iOS 73,3%, Android 24,0%. Najczęściej używane czytniki mobilne: VoiceOver 72,2%, TalkBack 29,5% (można było wskazać więcej niż jeden, dlatego suma przekracza 100%).
 
 **Jak czytać te liczby:** to dobrowolna, ogólnoświatowa ankieta. Nie pokazuje dokładnie, z czego korzystają użytkownicy w Polsce ani w konkretnym serwisie. Traktuj ją jako punkt odniesienia, a nie jako jedyne źródło.
 
@@ -99,5 +101,5 @@ Serwis nie wie, kto używa czytnika ekranu. Przeglądarki nie przekazują tej in
 
 ## Więcej
 
-- WebAIM, Screen Reader User Survey #11: https://webaim.org/projects/screenreadersurvey11/
-- W3C, „Accessibility Support” (w objaśnieniu zasad zgodności WCAG): https://www.w3.org/WAI/WCAG22/Understanding/conformance
+- [{en:WebAIM}: {en:Screen Reader User Survey} #11](https://webaim.org/projects/screenreadersurvey11/) (po angielsku)
+- [W3C: {en:Understanding Conformance}, część „{en:Accessibility Support}”](https://www.w3.org/WAI/WCAG22/Understanding/conformance) (po angielsku)

@@ -150,6 +150,7 @@ Strona o dostępności z błędami dostępności traci wiarygodność.
 - Użytkownik to „Ty”, bez założeń o płci. Unikaj form rodzajowych w tekstach skierowanych do „Ty”, chyba że scenariusz podaje je dosłownie.
 - **Cudzysłowy (D-099):** zawsze polskie „…”. »…« tylko wewnątrz „…” (np. w komentarzu Ally, który strona otacza „…”).
 - Narratorka: **Ally**, swatka (gra słów: a11y).
+- **Forma „ja” (D-113):** pierwsza osoba (głos autorki) tylko na stronie „O stronie”. Na pozostałych stronach „my” albo forma bezosobowa („autorka”, „w projekcie”). Nie dotyczy kwestii Ally ani przycisków z perspektywy użytkownika („Wyczyść moje werdykty”).
 - W tekstach dla użytkownika ćwiczenie to „test” („Test 6A”). Słowo „scena” tylko w sekcji „Scena”, czyli w opowieści (D-037).
 - Polskie nazwy kryteriów WCAG z tłumaczenia na https://wcag.irdpl.pl/guidelines/22/ (np. 3.2.2 „Podczas wprowadzania danych”), także gdy scenariusz podaje inne brzmienie (D-045).
 - **VoiceOver na macOS:** skrót VO + U to „lista elementów (VO + U)”, nigdy „pokrętło”. „Pokrętło” tylko dla VoiceOver na iPhonie (D-071).

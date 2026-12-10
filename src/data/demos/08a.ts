@@ -37,7 +37,7 @@ export const steps: TestStep[] = [
           '**Telefon z Androidem:** [Android: korekcja kolorów, opcja Skala szarości](https://support.google.com/accessibility/android/answer/11183305?hl=pl)',
           '**iPhone:** Ustawienia → Dostępność → Ekran i wielkość tekstu → Filtry kolorów → Skala szarości. [iPhone: filtry kolorów](https://support.apple.com/pl-pl/guide/iphone/iph3e2e1fb0/ios)',
         ],
-        after: 'Więcej o tych narzędziach na stronie [Narzędzia](/tools).',
+        after: 'Więcej o tych narzędziach na stronie [Narzędzia](/tools#filtry-kolorow).',
       },
       'Jeszcze raz sprawdź, czy widać, które pole jest błędne.',
     ],

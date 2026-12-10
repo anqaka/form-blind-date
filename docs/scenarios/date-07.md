@@ -20,7 +20,7 @@ Decyzje: D-011, D-051, D-013, D-016, D-021, D-023, D-029, D-036, D-037, D-038, D
 | Kontekst | Pani Wyszukiwarka proponuje wspólne gotowanie |
 | Obszar wytycznych | Walidacja dynamiczna i powiadomienie o zmianach |
 | KS | 4.1.3 Komunikaty o stanie (AA), 4.1.2 Nazwa, rola, wartość (A). Powiązane (D-067): 1.3.2 Zrozumiała kolejność (A), 2.4.3 Kolejność fokusu (A), 3.3.1 Identyfikacja błędu (A) |
-| Narzędzia | czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021, D-047) |
+| Narzędzia | {en:DevTools} (panele {en:Elements} i {en:Accessibility}), czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021, D-047) |
 | Liczba mikro-scen | 5 testów (7A: 4 etapy; 7B: para; 7C: 3 etapy; 7D: para; 7E: wersja do testu + 2 wersje poprawione) |
 
 **Szczególna cecha tej randki:** jedna kandydatka przechodzi przemianę. Uczymy nie tylko pierwszego audytu, ale też **retestu po poprawce** (D-011).
@@ -75,7 +75,7 @@ Nagłówek karty: „Test 7A: Co ugotujemy?” (tak samo 7B–7E). Pytanie: „T
 
 ### 2.5 Jak sprawdzić? (kroki na stronie randki)
 
-**Narzędzia:** czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
+**Narzędzia:** {en:DevTools} (panele {en:Elements} i {en:Accessibility}), czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
 
 > 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048).
 
