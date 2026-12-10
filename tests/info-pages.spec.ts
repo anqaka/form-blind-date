@@ -70,13 +70,13 @@ test('/about: h1, „Kontakt” at /about#kontakt, GitHub and LinkedIn links, no
 test('footer: „O stronie · Na czym testować? · Narzędzia · Kontakt” on date, info and demo pages', async ({ page }) => {
   for (const path of ['/', '/dates/06', '/about', '/demo/06/6a']) {
     await page.goto(path);
-    const nav = page.getByRole('navigation', { name: 'Informacje o stronie' });
+    const nav = page.getByRole('navigation', { name: 'Pomoc i informacje' });
     await expect(nav.getByRole('link')).toHaveText(['O stronie', 'Na czym testować?', 'Narzędzia', 'Kontakt']);
     await expect(nav.getByRole('link', { name: 'Narzędzia' })).toHaveAttribute('href', '/tools');
     await expect(nav.getByRole('link', { name: 'Kontakt' })).toHaveAttribute('href', '/about#kontakt');
   }
   await page.goto('/dates/06');
-  await page.getByRole('navigation', { name: 'Informacje o stronie' }).getByRole('link', { name: 'Kontakt' }).click();
+  await page.getByRole('navigation', { name: 'Pomoc i informacje' }).getByRole('link', { name: 'Kontakt' }).click();
   await expect(page).toHaveURL(/\/about#kontakt$/);
   await expect(page.locator('#kontakt')).toBeInViewport();
 });
