@@ -1,0 +1,48 @@
+---
+/**
+ * „Nie ma takiej strony” (404). Text verbatim from docs/pages/404.md (accepted by the PO 2026-12-10),
+ * without „🔧 Notatka dla zespołu”.
+ * Astro builds dist/404.html; Netlify shows it with status 404 for every address that does not
+ * exist (no redirects in netlify.toml or public/_redirects). No breadcrumbs, noindex, no scripts.
+ * „Błąd 404” is not in the h1 on purpose: the number is in the server's response code.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InlineText from '../components/InlineText.astro';
+
+const links = [
+  { href: '/', label: 'Strona startowa' },
+  { href: '/dates', label: 'Wszystkie randki' },
+  { href: '/summary', label: 'Bilans randek' },
+  { href: '/tools', label: 'Narzędzia' },
+];
+---
+
+<BaseLayout
+  title="Nie ma takiej strony"
+  description="Pod tym adresem nie ma strony. Linki do strony startowej, randek, bilansu i narzędzi."
+  noindex
+>
+  <article class="flex max-w-3xl flex-col gap-8">
+    <div class="flex flex-col gap-3">
+      <h1 class="text-3xl sm:text-4xl">Nie ma takiej strony</h1>
+      <p class="text-lg">
+        <InlineText text="**Ally:** „Czekam i czekam, a pod tym adresem nikt się nie pojawił. Wygląda na to, że ta randka się nie odbędzie”." />
+      </p>
+      <p>Strona mogła zmienić adres albo nigdy nie istniała. Sprawdź, czy adres jest wpisany poprawnie.</p>
+    </div>
+
+    <section aria-labelledby="gdzie-dalej" class="flex flex-col gap-3">
+      <h2 id="gdzie-dalej" class="text-2xl">Gdzie dalej?</h2>
+      <ul class="flex list-disc flex-col pl-6">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class="inline-flex min-h-11 items-center">{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p>Jeśli trafiasz tu z linku na tej stronie, <a href="/about#kontakt">daj znać</a>, żeby można go było poprawić.</p>
+    </section>
+  </article>
+</BaseLayout>
