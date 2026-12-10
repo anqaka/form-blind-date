@@ -20,7 +20,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 | Kontekst | Pani Rezerwacja rezerwuje stolik na Waszą kolejną randkę |
 | Obszar wytycznych | Pole posiada instrukcje (jeśli jest potrzebna) |
 | KS | 3.3.2 Etykiety lub instrukcje (A) |
-| Narzędzia | czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021, D-047) |
+| Narzędzia | narzędzie do kontrastu, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021, D-047) |
 | Liczba mikro-scen | 3 testy (2A–2C), każdy jako para, po jednym na każdy poziom krytyczności |
 
 🔧 Notatka dla zespołu: zmiana kontekstu względem pierwszego opisu w czacie. Zamiast „rezerwacji wizyty” jest rezerwacja stolika na randkę, bo lepiej pasuje do serii. Granice: instrukcja **przed** wpisaniem danych to ta randka. Wskazówka **po** błędzie to randka 9. Jasność samej etykiety to randka 3.
@@ -61,7 +61,7 @@ Nagłówek karty: „Test 2A: Podaj mi datę” (tak samo 2B–2C). Pytanie: „
 
 ### 2.5 Jak sprawdzić?
 
-**Narzędzia:** czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
+**Narzędzia:** narzędzie do kontrastu, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
 
 > 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048).
 

@@ -26,7 +26,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 | Kontekst | Pan Ankieta po randce przysyła ankietę „Jak było?” |
 | Obszar wytycznych | Etykiety i instrukcje są zrozumiałe i jasno informują o danych, które użytkownik ma wprowadzić |
 | KS | 3.3.2 Etykiety lub instrukcje (A), 2.4.6 Nagłówki i etykiety (AA). Powiązane: 1.1.1 Treść nietekstowa (A) |
-| Narzędzia | skanery dostępności, drzewo dostępności w {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome (D-021, D-047) |
+| Narzędzia | skanery dostępności, drzewo dostępności w {en:DevTools}, powiększenie w przeglądarce, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome (D-021, D-047) |
 | Liczba mikro-scen | 6 testów (3A–3F), każdy jako para: wersja do testu i wersja poprawiona (12 stron demo) |
 
 🔧 Notatka dla zespołu: granice z innymi randkami. Randka 1 sprawdza, **czy etykieta istnieje**. Ta randka sprawdza, **czy etykieta coś mówi**: jest konkretna, unikalna i zrozumiała bez otoczenia. Randka 4 sprawdza, **czy etykieta jest poprawnie powiązana w kodzie**. W każdym teście tej randki etykiety są poprawnie powiązane z polami (`<label for>`), więc jedyna różnica to treść.
@@ -75,7 +75,7 @@ Nagłówek karty: „Test 3A: Pole 1, Pole 2” (tak samo 3B–3F). Pytanie: „
 
 ### 2.5 Jak sprawdzić?
 
-**Narzędzia:** skanery dostępności, drzewo dostępności w {en:DevTools}, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome.
+**Narzędzia:** skanery dostępności, drzewo dostępności w {en:DevTools}, powiększenie w przeglądarce, czytniki ekranu: NVDA + Chrome, {en:VoiceOver} + Chrome, {en:TalkBack} + Chrome.
 
 > 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048). Przy „skanery dostępności” przycisk „?” z podpowiedzią (D-055), jak w randce 1.
 

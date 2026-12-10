@@ -22,7 +22,7 @@ Decyzje: D-005, D-006, D-016, D-021, D-023, D-027, D-036, D-037, D-038, D-039, D
 | Kontekst | Pan Kontakt prosi o wiadomość (formularz kontaktowy) |
 | Obszar wytycznych | Etykieta obecna |
 | KS | 1.3.1 Informacje i relacje (A), 3.3.2 Etykiety lub instrukcje (A), 4.1.2 Nazwa, rola, wartość (A) |
-| Narzędzia | skanery dostępności, drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021, D-047) |
+| Narzędzia | skanery dostępności, drzewo dostępności w DevTools, narzędzie do kontrastu, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome (D-021, D-047) |
 | Liczba mikro-scen | 5 testów (1A–1E), każdy jako para: wersja do testu i wersja poprawiona |
 
 🔧 Notatka dla zespołu: to pierwsza randka, więc działa jak wprowadzenie. Testy są proste, a ton łagodniejszy. Granica z randką 4 („Catfishing”): tutaj sprawdzamy, **czy etykieta istnieje i jest widoczna**. Randka 4 sprawdza, **czy widoczna etykieta jest poprawnie powiązana w kodzie**.
@@ -63,7 +63,7 @@ Nagłówek karty: „Test 1A: Jak masz na imię?” (tak samo 1B–1E). Pytanie:
 
 ### 2.5 Jak sprawdzić?
 
-**Narzędzia:** skanery dostępności, drzewo dostępności w DevTools, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
+**Narzędzia:** skanery dostępności, drzewo dostępności w DevTools, narzędzie do kontrastu, czytniki ekranu: NVDA + Chrome, VoiceOver + Chrome, TalkBack + Chrome.
 
 > 🔧 Notatka dla zespołu: przy linii „Narzędzia” link „Dlaczego te zestawy?” do `/test-setups` (D-048). Przy „skanery dostępności” przycisk „?” z podpowiedzią (D-055), tekst w 2.5.1.
 
