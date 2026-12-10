@@ -57,7 +57,7 @@ Karty randek jeszcze niezbudowanych nie mają linku: randki 10, 11 i 12, budowan
 | 11 | Trzeci raz pyta, jak masz na imię | Pani Kreator, wieloetapowy wniosek | Ponowne wprowadzanie danych | 3.3.7 | po MVP (D-093), scenariusz do akceptacji PO: `scenarios/date-11.md` (D-077, P-17) |
 | 12 | Quiz z pamięci na drugiej randce | Pan Logowanie, album „Nasze zdjęcia” | Dostępne uwierzytelnianie (minimum) | 3.3.8 | po MVP (D-093), scenariusz do akceptacji PO: `scenarios/date-12.md` |
 
-**Finał:** „Ten jedyny”, czyli formularz idealny (do decyzji: w MVP czy po MVP, O-010), oraz **bilans randek** (checklista wszystkich obszarów, w MVP, D-093).
+**Finał:** „Ten jedyny”, czyli formularz idealny (po MVP, gdy będą zbudowane randki 10–12; w MVP tylko zapowiedź w ostatniej kwestii Ally w sekcji „Co na to swatka Ally?” na stronie bilansu, D-111), oraz **bilans randek** (checklista wszystkich obszarów, w MVP, D-093).
 
 ---
 
@@ -258,7 +258,7 @@ Typy scen:
 - strona startowa, lista randek, strony randek, strony dem,
 - sekcja „Twoja kolej” z werdyktami testera i porównaniem z Ally (sekcja 5),
 - bilans randek (w MVP, D-093, D-107): „Co na to swatka Ally?” (D-109), werdykty testera z wszystkich randek i checklista do audytu, z zapisem w przeglądarce (`localStorage`), przyciski „Wyczyść wszystkie moje werdykty” i „Wyczyść checklistę” z potwierdzeniem, wersja do druku (5.5),
-- finał „Ten jedyny” (do decyzji: w MVP czy po MVP, O-010),
+- finał „Ten jedyny”: po MVP, po randkach 10–12; w MVP tylko zapowiedź w sekcji „Co na to swatka Ally?” w bilansie, bez osobnej strony, linku i karty (D-111),
 - stałe adresy URL oparte na numerach,
 - przełącznik „Tryb ciemny” w nagłówku (`aria-pressed`, ikona księżyca): domyślnie jak w systemie, wybór zapisany w `localStorage` na wszystkich stronach, także na stronach dem; druk zawsze czarno na białym (D-106).
 
